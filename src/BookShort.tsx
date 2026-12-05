@@ -11,12 +11,12 @@ import {
 import { GlobalBackground } from "./components/GlobalBackground";
 import { SyncedCaptions } from "./components/SyncedCaptions";
 import { TopHighlightBadge } from "./components/TopHighlightBadge";
-import { Scene1Hook } from "./scenes/Scene1Hook";
-import { Scene2BookQuote } from "./scenes/Scene2BookQuote";
-import { Scene3CosmicVoid } from "./scenes/Scene3CosmicVoid";
-import { Scene4UntanglingMind } from "./scenes/Scene4UntanglingMind";
-import { Scene5CosmicBindu } from "./scenes/Scene5CosmicBindu";
-import { Scene6MeditatingYogi } from "./scenes/Scene6MeditatingYogi";
+import { Scene1Hook } from "./scenes/VBT58-Short-hi/Scene1Hook";
+import { Scene2BookQuote } from "./scenes/VBT58-Short-hi/Scene2BookQuote";
+import { Scene3CosmicVoid } from "./scenes/VBT58-Short-hi/Scene3CosmicVoid";
+import { Scene4UntanglingMind } from "./scenes/VBT58-Short-hi/Scene4UntanglingMind";
+import { Scene5CosmicBindu } from "./scenes/VBT58-Short-hi/Scene5CosmicBindu";
+import { Scene6MeditatingYogi } from "./scenes/VBT58-Short-hi/Scene6MeditatingYogi";
 import type { BookShortProps, TimedScene } from "./types/short";
 
 // Remotion Studio generated Google Font loading
@@ -77,10 +77,10 @@ export const BookShort: React.FC<BookShortProps> = ({
   return (
     <>
       <AbsoluteFill>
-        <Audio src={staticFile("audio/voiceover.mp3")} volume={1} />
-      
+        <Audio src={staticFile("audio/VBT58-Short-hi/voiceover.mp3")} volume={1} />
+
         <GlobalBackground />
-      
+
         {scenes.map((scene) => (
           <Sequence
             key={scene.id}
@@ -91,9 +91,9 @@ export const BookShort: React.FC<BookShortProps> = ({
             {renderSceneVisual(scene, bookTitle)}
           </Sequence>
         ))}
-      
+
         <ActiveHighlightOverlay scenes={scenes} />
-      
+
         <SyncedCaptions pages={captionPages} />
       </AbsoluteFill>
       <Interactive.Div

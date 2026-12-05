@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS, DEVANAGARI_FONT } from "../lib/fonts";
+import { COLORS, DEVANAGARI_FONT } from "../../lib/fonts";
 
 type Scene2BookQuoteProps = {
   readonly bookTitle: string;

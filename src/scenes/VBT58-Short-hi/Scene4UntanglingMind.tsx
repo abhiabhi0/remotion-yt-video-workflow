@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS } from "../lib/fonts";
+import { COLORS } from "../../lib/fonts";
 
 const WAVE_ROWS = [-84, -56, -28, 0, 28, 56, 84];
 const SAMPLE_STEPS = 48;

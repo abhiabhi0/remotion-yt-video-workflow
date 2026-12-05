@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS } from "../lib/fonts";
+import { COLORS } from "../../lib/fonts";
 
 const STAR_PARTICLES = Array.from({ length: 36 }, (_, i) => {
   const col = i % 9;

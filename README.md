@@ -1,6 +1,6 @@
 # Spiritual Shorts & Long-Form Video Engine (Remotion + AI Workflow)
 
-A programmatic motion-graphics video pipeline built with **Remotion (React + TypeScript)**, **ElevenLabs**, and **AI coding assistants (Google Antigravity / Gemini / ChatGPT / DeepSeek)** to produce high-retention Hindi spirituality YouTube Shorts (9:16) and long-form videos (16:9) from book excerpts.
+A programmatic motion-graphics video pipeline built with **Remotion (React + TypeScript)**, **ElevenLabs / Edge-TTS**, **Kdenlive**, and **AI assistants (Google Antigravity / Gemini / ChatGPT / DeepSeek)** to produce high-retention spirituality YouTube Shorts (9:16, Hindi/English) and 5–10 minute long-form videos (16:9, English/Hindi) from book excerpts.
 
 ---
 
@@ -8,31 +8,35 @@ A programmatic motion-graphics video pipeline built with **Remotion (React + Typ
 
 ### Prerequisites
 * **Node.js (v18+)**
-* **FFmpeg** (automatically bundled by Remotion, or installed globally via `winget install Gyan.FFmpeg` if running local Whisper)
-* **VS Code** or **Google Antigravity IDE**
+* **FFmpeg** (bundled automatically by Remotion, or install globally via `winget install Gyan.FFmpeg` if using local Whisper)
+* **VS Code** / **Google Antigravity IDE**
+* **Kdenlive** (optional, for 4K timeline upscaling, audio mixing, or final assembly)
 
 ### Scaffolding & Installing Skills
-Run these commands once to create the workspace and install Remotion's official caption/ElevenLabs integrations and Agent Skills:
+Run these commands once to create the workspace and install Remotion's official integrations and Agent Skills:
 
 ```bash
 # 1. Initialize a blank Remotion TypeScript project
 npx create-video@latest --yes --blank spiritual-shorts
 cd spiritual-shorts
 
-# 2. Install ElevenLabs transcript parser, captions engine, and Google Fonts
-npx remotion add @remotion/elevenlabs @remotion/captions @remotion/google-fonts
+# 2. Install ElevenLabs transcript parser, captions engine, media utils, and Google Fonts
+npx remotion add @remotion/elevenlabs @remotion/captions @remotion/media-utils @remotion/google-fonts
 
 # 3. Install Remotion Agent Skills into .agents/skills/
 npx skills add remotion-dev/skills
 # Select: remotion-best-practices, remotion-captions, remotion-create, remotion-multimedia, remotion-render
+
 ```
 
-### Project Directory Structure
+### Scalable Multi-Video Folder Structure
+
+Each video project is isolated by a dedicated slug folder (e.g., `VBT58-Short-hi`, `VBT58-Long-en`) under `public/audio/`, `public/data/`, and `src/scenes/` so you can produce unlimited Shorts and long-form videos without breaking or overwriting earlier projects:
 
 ```text
 spiritual-shorts/
 ├── .agents/
-│   └── skills/
+│   └── skills/                        # Auto-loaded Remotion Agent Skills
 │       ├── remotion-best-practices/
 │       ├── remotion-captions/
 │       ├── remotion-create/
@@ -40,27 +44,53 @@ spiritual-shorts/
 │       └── remotion-render/
 ├── public/
 │   ├── audio/
-│   │   ├── voiceover.mp3          # Hindi narration from ElevenLabs
-│   │   └── bgm.mp3                # Optional low-volume tanpura/flute loop
+│   │   ├── VBT58-Short-hi/
+│   │   │   └── voiceover.mp3          # Hindi Short narration
+│   │   └── VBT58-Long-en/
+│   │       └── voiceover.mp3          # English Long-form narration
 │   └── data/
-│       ├── script.json            # Structured scene breakdown (for Shorts)
-│       └── timestamps.json        # Word-level transcript exported from ElevenLabs Scribe
+│       ├── VBT58-Short-hi/
+│       │   ├── script.json            # Short structured scene breakdown
+│       │   └── timestamps.json        # Word-level timestamps (for Shorts captions)
+│       └── VBT58-Long-en/
+│           └── script.json            # Long-form structured scene breakdown
 ├── src/
-│   ├── scenes/                    # Modular inline-SVG scene animations (Scene1.tsx, etc.)
-│   ├── Composition.tsx            # Master timeline, audio sync, background & captions
-│   ├── Root.tsx                   # Registers compositions (BookShort 9:16, LongBookVideo 16:9)
+│   ├── components/                    # Shared UI across all videos
+│   │   ├── GlobalBackground.tsx
+│   │   ├── SyncedCaptions.tsx
+│   │   └── TopHighlightBadge.tsx
+│   ├── lib/
+│   │   ├── fonts.ts                   # Noto Sans Devanagari & Latin typography loaders
+│   │   └── timing.ts                  # Timestamp & word-count frame calculators
+│   ├── scenes/
+│   │   ├── VBT58-Short-hi/            # 9:16 scenes for Hindi Short
+│   │   │   ├── Scene1Hook.tsx
+│   │   │   ├── Scene2BookQuote.tsx
+│   │   │   ├── Scene3CosmicVoid.tsx
+│   │   │   ├── Scene4UntanglingMind.tsx
+│   │   │   ├── Scene5CosmicBindu.tsx
+│   │   │   └── Scene6MeditatingYogi.tsx
+│   │   └── VBT58-Long-en/             # 16:9 scenes for English Long Video
+│   │       └── Scene1.tsx ... SceneN.tsx
+│   ├── types/
+│   │   └── short.ts
+│   ├── BookShort.tsx                  # 9:16 Shorts composition (with word captions)
+│   ├── LongComposition.tsx            # 16:9 Long-form composition (caption-free, word-count timed)
+│   ├── Root.tsx                       # Registers BookShort & LongBookVideo compositions
 │   └── index.ts
-├── out/                           # Rendered MP4 exports
+├── out/                               # Rendered MP4 exports
 ├── package.json
 └── remotion.config.ts
+
 ```
 
 ---
 
-## 2. How We Created the First Short (*Vijñānabhairava Tantra*)
+## 2. Workflow A: Creating YouTube Shorts (9:16 Hindi with Synced Captions)
 
-### Step 1: Generate the High-Retention Script (`public/data/script.json`)
-Paste your book excerpt into Gemini / ChatGPT / DeepSeek using this master scripting prompt:
+### Step 1: Generate the Short Script (`public/data/<slug>/script.json`)
+
+Paste your book excerpt into Gemini, ChatGPT, or DeepSeek using this prompt:
 
 ```text
 You are an expert Hindi YouTube Shorts scriptwriter and visual director specializing in Indian spirituality, Vedanta, Gita, and classical spiritual literature.
@@ -94,131 +124,199 @@ Return ONLY a valid JSON object matching this exact schema:
 
 ### BOOK EXCERPT:
 [PASTE BOOK EXCERPT HERE]
+
 ```
 
-Save the raw JSON output to `public/data/script.json`.
-
 ### Step 2: Generate Voiceover & Word Timestamps
-1. **Voiceover (`public/audio/voiceover.mp3`):** Combine all `narration` lines from `script.json` into one paragraph, generate the Hindi audio in **ElevenLabs**, and save it as `public/audio/voiceover.mp3`.
-2. **Word Timestamps (`public/data/timestamps.json`):**
-   * Open **ElevenLabs → Speech to Text (Scribe)**, upload `voiceover.mp3`, open the completed transcript editor, and click **Export (top right) → JSON**.
-   * Save it as `public/data/timestamps.json`. *(Note: ElevenLabs Scribe nests words inside `segments[0].words` with `start_time` and `end_time` in seconds.)*
-   * **Offline Alternative (Free):** Run Whisper locally:
-     ```bash
-     whisper public/audio/voiceover.mp3 --language hi --model medium --word_timestamps True --output_format json --output_dir public/data/
-     ```
 
-### Step 3: Build the Remotion Video Composition (Antigravity Build Prompt)
-This exact prompt was used in Google Antigravity to generate the React/SVG compositions from `script.json` and `timestamps.json`:
+1. **Voiceover (`voiceover.mp3`):** Generate the Hindi audio from the combined `narration` lines in **ElevenLabs** (or free `edge-tts --voice hi-IN-MadhurNeural`).
+2. **Word Timestamps (`timestamps.json`):**
+* In **ElevenLabs → Speech to Text (Scribe)**, open the transcript editor and click **Export (top right) → JSON**. *(Note: ElevenLabs nests words inside `segments[0].words` with `start_time` and `end_time` in seconds.)*
+* **Free Offline Alternative (`faster-whisper`):**
+```bash
+pip install faster-whisper
+
+```
+
+
+Run a Python script with `WhisperModel("medium")` and `word_timestamps=True` to output `{"segments": [{"words": [...]}]}`.
+
+
+
+### Step 3: Initial Antigravity Build Prompt (Used to Scaffold `BookShort`)
 
 ```text
 Using the `remotion-best-practices`, `remotion-captions`, and `remotion-multimedia` skills, build a 1080x1920 (9:16), 30fps Remotion composition named `BookShort` in `src/Root.tsx` (and modular scene components in `src/scenes/`).
 
 ### 1. PACKAGES & DATA PARSING:
-- First install `@remotion/elevenlabs`, `@remotion/captions`, and `@remotion/google-fonts` if they are not already in `package.json`.
-- Read `public/data/script.json` and `public/data/timestamps.json` using `staticFile()`.
-- Note on `timestamps.json`: The word list is nested inside `segments[0].words` with `start_time` and `end_time` in seconds. Flatten `segments.flatMap(s => s.words)` (or pass `segments[0]` into `elevenLabsTranscriptToCaptions()` from `@remotion/elevenlabs`) and filter out `" "` whitespace entries.
-- Map each scene (`id: 1` to `6`) in `script.json` to its exact start and end frames by matching the spoken Hindi words in `timestamps.json` to each scene's `narration` text. Set the composition's total `durationInFrames` dynamically to match the exact audio duration (~45–46 seconds at 30fps).
-- Play `public/audio/voiceover.mp3` at 100% volume.
+- Read `public/data/VBT58-Short-hi/script.json` and `public/data/VBT58-Short-hi/timestamps.json` using `staticFile()`.
+- Flatten `segments.flatMap(s => s.words)` from `timestamps.json` and filter out `" "` whitespace entries.
+- Map each scene (`id: 1` to `6`) in `script.json` to its exact start and end frames by matching spoken Hindi words to each scene's `narration` text, and set `durationInFrames` dynamically from `voiceover.mp3`.
 
 ### 2. VISUAL DIRECTION (PURE INLINE SVG MOTION GRAPHICS):
-Do NOT use external PNG/JPG images. Build rich, smooth, custom inline SVG vector animations using `useCurrentFrame()`, `spring()`, and `interpolate()` on a deep indigo `#0F0E17` background with warm saffron `#FF9933` and gold `#D4AF37` accents:
-- Global Background Layer (All Scenes): A slowly rotating sacred geometry lotus/mandala watermark at 6% opacity in the center, plus a thin 4px `#D4AF37` progress bar along the top edge.
-- Scene 1 (`hook`): Silhouette of a running human figure moving toward a glowing `#D4AF37` geometric city mirage that dissolves into drifting `#FF9933` star particles.
-- Scene 2 (`book_quote`): An ornate dark-parchment card displaying `bookTitle` and `quoteText` with an animated `#FF9933` brush-highlighter sweep across the Sanskrit text.
-- Scene 3 (`metaphor`): Concentric `#D4AF37` golden planetary rings slowly contracting and fading into a serene dark void at the center with subtle `#FF9933` ripples.
-- Scene 4 (`metaphor`): A minimal geometric head silhouette where tangled, chaotic `#FF9933` thought-lines smoothly untangle and morph into calm `#D4AF37` sine waves.
-- Scene 5 (`metaphor`): A single luminous `#FF9933` drop descending into a pulsing `#D4AF37` cosmic bindu point framed by sacred geometry.
-- Scene 6 (`takeaway`): A meditating yogi vector silhouette seated in stillness at the center of an expanding `#D4AF37` circular horizon with a soft `#FF9933` inner aura.
+Render custom inline SVG vector animations on a deep indigo `#0F0E17` background with warm saffron `#FF9933` and gold `#D4AF37` accents, a slowly rotating sacred geometry mandala watermark at 6% opacity, and a 4px `#D4AF37` top progress bar.
 
 ### 3. HINDI TYPOGRAPHY & SAFE-ZONE CAPTIONS:
-- Load `Noto Sans Devanagari` (weights 600 and 800) via `@remotion/google-fonts/NotoSansDevanagari` so all Devanagari matras and conjuncts render cleanly.
-- At the top-center safe zone (`y: 220px`), display each scene's `onScreenHighlight` text inside a subtle gold-bordered dark pill badge.
-- In the lower-center safe zone (`y: 1380px`, safely above YouTube Shorts UI buttons), render dynamic word-by-word captions grouped 3–4 words at a time from the synced timestamps, highlighting the currently spoken word in `#FF9933` with a slight scale pulse (`1.08x`).
+- Load `Noto Sans Devanagari` (weights 600 and 800).
+- Display `onScreenHighlight` in a gold-bordered pill badge at `y: 220px`.
+- Render dynamic 3–4 word grouped captions at `y: 1380px`, highlighting the active spoken word in `#FF9933` at `1.08x` scale.
 
-After writing the code, start the Remotion Studio dev server (`npm run dev`) so I can preview it.
-```
-
-### Step 4: High-Quality Render Settings (Remotion Studio or CLI)
-For crisp vector lines and clean `#0F0E17` dark indigo gradients without YouTube compression banding:
-* **Codec:** `H.264` (`.mp4`)
-* **Picture → Scale:** `1.5` (`1620×2880`) or `2` (`2160×3840`) for Shorts *(triggers YouTube's higher-bitrate VP9 encoder)*; use `1` (`1920×1080`) for 8–10 minute videos to keep render times fast.
-* **Picture → Image Format:** `PNG`
-* **Encoding → CRF:** `18` (visually lossless) | **Pixel Format:** `yuv420p` | **x264 Preset:** `medium` or `slow`
-* **Audio → Bitrate:** `320k` (AAC)
-
-**CLI Command:**
-```bash
-npx remotion render BookShort out/BookShort.mp4 --crf=18 --scale=1.5 --image-format=png
 ```
 
 ---
 
-## 3. Zero-Credit Scaling: Creating New Shorts & 8–10 Minute Videos (Using Web LLMs Only)
+## 3. Workflow B: Creating 5–10 Minute Long Videos (16:9 English, Zero Agent Credits)
 
-You do **not** need Antigravity credits to produce unlimited Shorts or 8–10 minute (16:9) YouTube videos. Your existing project acts as a local rendering engine driven by free/web LLMs (**Gemini Pro, ChatGPT, or DeepSeek**).
+For 5–10 minute videos (`1920×1080`, `30fps`), we skip `timestamps.json` and word-by-word captions entirely. Instead, `LongComposition.tsx` automatically calculates each scene's duration proportionally from `scene.narration` word count against the exact length of `voiceover.mp3`, displaying only the chapter badge (`onScreenHighlight`) and custom inline SVG animations.
 
-### Workflow A: Creating New Shorts (Data-Swap Method — Zero Code Edits)
-If a new book excerpt fits the existing 6-scene visual flow:
-1. Generate a new `script.json` (6 scenes) via Web LLM.
-2. Generate `voiceover.mp3` and `timestamps.json` in ElevenLabs.
-3. Overwrite `public/data/script.json`, `public/data/timestamps.json`, and `public/audio/voiceover.mp3`.
-4. Run `npx remotion render BookShort out/short-02.mp4 --crf=18`.
+### Step 1: Generate the 5–10 Min English Script (`script.json` + Narration Paragraph)
 
-### Workflow B: Creating 8–10 Minute Videos (Plain Script + Dynamic `manifest.ts` + Custom `SceneX.tsx`)
-When producing a 1,100–1,350 word (8–10 minute) video from a plain Hindi script (without `scene_id`s in the script), use a **`SCENE_MANIFEST`** architecture so you can generate 20–30 `SceneX.tsx` components in batches using ChatGPT/Gemini/DeepSeek without editing the main timeline wrapper.
-
-#### Step 1: Prepare the Manifest Architecture (One-Time Refactor via Web LLM)
-Upload `src/Root.tsx`, `src/Composition.tsx`, and `src/scenes/Scene1.tsx` to Gemini/ChatGPT and ask it to add a 16:9 `LongBookVideo` (`1920×1080`, `30fps`) composition that reads from `src/scenes/manifest.ts`:
-
-```tsx
-// Example structure of src/scenes/manifest.ts
-import { Scene1 } from './Scene1';
-import { Scene2 } from './Scene2';
-import { Scene3 } from './Scene3';
-
-export interface ManifestEntry {
-  startSec: number;
-  component: React.FC<{ durationInFrames: number }>;
-  highlight?: string;
-}
-
-export const SCENE_MANIFEST: ManifestEntry[] = [
-  { startSec: 0.0, component: Scene1, highlight: 'भूमिका: मन की अशांति' },
-  { startSec: 18.4, component: Scene2, highlight: 'विज्ञान भैरव तंत्र' },
-  { startSec: 42.1, component: Scene3, highlight: 'शून्य ध्यान विधि' },
-  // Add as many scenes as needed for 8–10 minutes
-];
-```
-
-#### Step 2: Generate Audio & Timestamps for the Full Script
-1. Write your 8–10 minute Hindi script in plain text (organized into 5 acts: *Hook → Scriptural Context → Philosophical Breakdown → Step-by-Step Meditation Practice → Closing Reflection*).
-2. Generate `public/audio/voiceover.mp3` in ElevenLabs and export `public/data/timestamps.json` from ElevenLabs Scribe (or local Whisper).
-
-#### Step 3: Generate `manifest.ts` & `SceneX.tsx` Files in Batches (Web LLM Prompt)
-Paste your plain Hindi script + `timestamps.json` into Gemini / ChatGPT / DeepSeek using this prompt:
+Paste your book excerpt into Gemini, ChatGPT, or DeepSeek using this evergreen prompt:
 
 ```text
-I am building an 8–10 minute (1920x1080, 30fps) Hindi spirituality YouTube video in Remotion.
-Based on the attached Hindi script and `timestamps.json`, break the video into 20–25 logical visual scenes (each ~20–30 seconds long).
+You are an expert YouTube long-form scriptwriter, philosophical storyteller, and visual director specializing in Indian spirituality, Vedanta, Tantra, and classical wisdom literature.
 
-### PART 1 — GENERATE `src/scenes/manifest.ts`:
-Match the exact `start_time` (in seconds) from `timestamps.json` where each new scene begins, and output the complete `SCENE_MANIFEST` array mapping `startSec`, `component` (`Scene1` to `SceneN`), and a short Hindi `highlight` title.
+Transform the provided book excerpt (or spiritual concept) into an engaging, deeply immersive **5-to-10 minute YouTube video script** (target **850 to 1,250 words** of narration, broken into **18 to 26 distinct visual scenes** averaging 18–25 seconds each) designed for programmatic SVG motion graphics in **Remotion (1920x1080, 16:9, 30fps)**.
 
-### PART 2 — GENERATE `SceneX.tsx` FILES (IN BATCHES OF 5):
-First write `Scene1.tsx` through `Scene5.tsx`. Every file MUST follow these strict rules so it compiles cleanly:
-1. Export signature: `export const SceneX: React.FC<{ durationInFrames: number }> = ({ durationInFrames }) => { ... }`
-2. Use ONLY `remotion` (`useCurrentFrame`, `useVideoConfig`, `spring`, `interpolate`, `AbsoluteFill`) and inline SVG vector animations.
-3. Render on a transparent background (the master `Composition.tsx` already provides the `#0F0E17` deep indigo background, subtle mandala watermark, top highlight badge, and bottom Hindi captions).
-4. Use warm saffron (`#FF9933`), gold (`#D4AF37`), and soft off-white (`#F5F3EE`) strokes/fills with smooth continuous motion (slow orbital rotations, breathing pulses, morphing waves, sacred geometry) suitable for a 1920x1080 widescreen stage.
+### 1. LONG-FORM RETENTION & NARRATIVE STRATEGY:
+- **Language & Tone:** Write in clear, evocative, conversational English—calm, authoritative, and soul-stirring (like a thoughtful documentary narrator). When introducing Sanskrit terms (e.g., *Shunya*, *Dharana*, *Vairagya*), spell them clearly and immediately unpack their practical meaning.
+- **Act 1 — The Relatable Hook & Paradox (0:00–1:15 | Scenes 1–3):** Do NOT start with the book title. Open with a vivid, relatable modern human struggle (restlessness, overthinking, chasing external validation) and pose the central paradox hidden inside the passage.
+- **Act 2 — The Book & Sacred Context (1:15–2:45 | Scenes 4–6):** Introduce the book, sage/tradition, and the exact original verse or quote (`quoteText`) as a time-tested map rather than dry theory.
+- **Act 3 — Deep Philosophical Unpacking (2:45–5:30 | Scenes 7–14):** Break down the core teaching into 2–3 crystal-clear mental models using concrete everyday metaphors (mirages, untangling threads, ripples on water, space inside a vessel). Shift scenes every 15–25 seconds to maintain visual momentum.
+- **Act 4 — Guided Practical Application / Dharana (5:30–7:30 | Scenes 15–20):** Walk the viewer step-by-step through how to experience or practice this insight directly in real life, pacing the sentences slightly slower so the viewer can breathe and reflect.
+- **Act 5 — Integration & Resonant Closing (7:30–8:30 | Scenes 21–24):** Tie the insight back to the opening paradox and end with a memorable, grounded closing reflection (no generic "like and subscribe" begging).
+
+### 2. VISUAL DIRECTION PER SCENE:
+For every scene, describe the exact minimalist vector metaphor and motion choreography (using deep indigo `#0F0E17` aesthetic with warm saffron `#FF9933` and gold `#D4AF37` accents) so a developer or AI can easily code a custom SVG scene for it.
+
+### 3. STRICT TWO-PART OUTPUT FORMAT:
+Output ONLY the following two sections in exact order—no introductory chatter before Part 1 and no commentary after Part 2:
+
+#### PART 1: COMPLETE JSON (`script.json`)
+Output a valid JSON code block (` ```json ... ``` `) matching this exact schema:
+{
+  "title": "Compelling English YouTube Title (under 65 chars)",
+  "descriptionHook": "First 2 lines of YouTube description with 3 relevant hashtags",
+  "bookTitle": "Exact Name of the Book or Text",
+  "author": "Author or Tradition",
+  "targetDurationSec": 480,
+  "totalWordCount": 1050,
+  "scenes": [
+    {
+      "id": 1,
+      "act": "Act 1: Hook",
+      "type": "hook | book_quote | metaphor | practice | takeaway",
+      "estimatedDurationSec": 20,
+      "narration": "Exact English narration text for this scene.",
+      "onScreenHighlight": "2 to 5 word widescreen header badge",
+      "quoteText": "Original Sanskrit/English book quote if type is book_quote, otherwise null",
+      "visualDescription": "Detailed flat minimalist vector scene description (shapes, silhouettes, sacred geometry, symbols—no text).",
+      "animationCue": "Exact motion choreography (e.g., slow camera zoom, elements dissolving, particles drifting, waves calming over the scene duration).",
+      "sfxCue": "soft-whoosh | page-flip | singing-bowl | none",
+      "pacingNote": "Voice delivery guidance for ElevenLabs (tone, pauses, emphasis)."
+    }
+  ]
+}
+
+#### PART 2: FULL NARRATION TEXT ONLY (ELEVENLABS READY)
+Immediately after the JSON block, output the heading `### FULL NARRATION SCRIPT` followed by the complete, unbroken narration text from all scenes combined into clean, natural paragraphs—with zero scene numbers, zero stage directions, zero brackets, and zero timestamps so it can be pasted directly into ElevenLabs Text-to-Speech.
+
+### BOOK EXCERPT / TOPIC:
+[PASTE YOUR BOOK EXCERPT OR TOPIC HERE]
+
 ```
 
-*(After receiving `Scene1.tsx`–`Scene5.tsx`, reply `"Now write Scene6.tsx through Scene10.tsx"` until all scenes are generated, or reuse earlier scenes like `Scene3` for recurring meditation beats.)*
+Save **Part 1** as `public/data/<slug>/script.json`.
 
-#### Step 4: Preview & Render Locally
-1. Save `manifest.ts` and `Scene1.tsx`...`SceneN.tsx` inside `src/scenes/`.
-2. Preview in Remotion Studio (`npm run dev`) to verify transitions and captions.
-3. Render the final 1080p widescreen MP4 from terminal:
-   ```bash
-   npx remotion render LongBookVideo out/long-video-01.mp4 --crf=18 --scale=1
-   ```
+### Step 2: Generate Voiceover (`public/audio/<slug>/voiceover.mp3`)
+
+* **Option A (ElevenLabs):** Paste **Part 2 (`FULL NARRATION SCRIPT`)** into ElevenLabs and download the MP3 to `public/audio/<slug>/voiceover.mp3`.
+* **Option B (100% Free Unlimited via `edge-tts`):**
+```bash
+pip install edge-tts
+edge-tts --voice en-US-AndrewMultilingualNeural --file narration.txt --write-media public/audio/VBT58-Long-en/voiceover.mp3
+
+```
+
+
+
+### Step 3: Generate Widescreen Wrapper (`LongComposition.tsx` & `Root.tsx`)
+
+If setting up a new long-video slug, use this prompt in any Web LLM to wire `LongComposition.tsx` and `Root.tsx`:
+
+```text
+Create two files (`src/LongComposition.tsx` and an updated `src/Root.tsx`) for a `1920x1080` (16:9), `30fps` Remotion composition named `LongBookVideo` alongside my existing `BookShort` composition.
+
+### REQUIREMENTS (NO `timestamps.json`, NO CAPTIONS):
+1. **Dynamic Audio Duration:** In `src/Root.tsx`, use `calculateMetadata` with `getAudioDurationInSeconds(staticFile('audio/VBT58-Long-en/voiceover.mp3'))` (from `@remotion/media-utils`) so `durationInFrames` automatically equals the exact length of `voiceover.mp3` at 30fps.
+2. **Automatic Scene Timing (Word-Count Weighted):** Read `public/data/VBT58-Long-en/script.json`. Calculate each scene's duration in frames proportionally based on the word count of `scene.narration` relative to the total word count of all scenes, ensuring the sum of all scene frames equals the exact total `durationInFrames` with zero gaps.
+3. **Dynamic Scene Registry:** Import `Scene1` through `SceneN` from `./scenes/VBT58-Long-en/...` into a lookup map and render each scene inside `<Series.Sequence durationInFrames={sceneFrames}>`, passing `{ durationInFrames: sceneFrames, scene }` as props.
+4. **Widescreen Layout & Audio:**
+   - Play `staticFile('audio/VBT58-Long-en/voiceover.mp3')` at 100% volume (and optionally loop `bgm.mp3` at 10% volume if present).
+   - Render a deep indigo `#0F0E17` background with a slowly rotating `#D4AF37` sacred geometry mandala watermark (5% opacity) and a 4px `#D4AF37` progress bar at the top edge.
+   - Display `scene.onScreenHighlight` as an elegant widescreen pill badge in the top-left safe zone (`top: 64px, left: 80px`, font `#D4AF37`).
+   - Do NOT render any subtitles or captions.
+
+Output the complete, ready-to-paste code for `src/LongComposition.tsx` and `src/Root.tsx`.
+
+```
+
+### Step 4: Generate `Scene{id}.tsx` Files in Batches Using Reference `.tsx` (Web LLMs)
+
+Attach **1 or 2 existing `.tsx` scene files** as a structural reference in ChatGPT, Gemini, or DeepSeek, paste **4 scene objects** at a time from `script.json`, and run:
+
+```text
+Using the attached Remotion `.tsx` file(s) strictly as a structural, TypeScript interface, and styling reference, write brand-new Remotion scene component file(s) for the scene(s) provided below.
+
+### STRICT REQUIREMENTS:
+1. **Match Reference Architecture:** Keep the exact same component prop types (`export const Scene{id}: React.FC<{ durationInFrames: number; scene: any }>`), imports (`remotion`, etc.), color palette (`#FF9933` warm saffron, `#D4AF37` gold, `#F5F3EE` off-white), and transparent background layering used in the attached reference `.tsx` file.
+2. **Widescreen 16:9 Framing (`1920x1080`, `30fps`):** Center and scale the inline SVG artwork cleanly for a `1920x1080` canvas, keeping important visual elements inside `x: 160..1760` and `y: 160..960`.
+3. **Custom Inline SVG Animation:** Build completely new inline SVG vector illustrations and smooth `useCurrentFrame()`, `spring()`, and `interpolate()` animations driven by each scene's `visualDescription` and `animationCue` (do NOT copy the illustration from the reference file; create the new visual described in the JSON). If `scene.quoteText` is non-null, render an ornate centered dark-parchment card displaying `scene.quoteText` with an animated `#FF9933` highlighter sweep.
+4. **No External Assets:** Use 100% inline SVG and CSS/React—no external PNGs, SVGs, or URLs.
+5. **Clean Output:** Output each component in its own labeled TypeScript code block (`// src/scenes/VBT58-Long-en/Scene{id}.tsx`) with complete, ready-to-paste code and zero placeholders or `// ...` omissions.
+
+### SCENES TO BUILD:
+[PASTE 4 SCENE JSON OBJECTS HERE]
+
+```
+
+*(Repeat in batches of 4 scenes until all `Scene1.tsx` .. `SceneN.tsx` files are saved in `src/scenes/<slug>/`.)*
+
+---
+
+## 4. Previewing & Rendering (Remotion CLI + Kdenlive 4K Workflow)
+
+### Essential Terminal Commands
+
+```bash
+# 1. Check for TypeScript errors across all scenes before previewing/rendering
+npx tsc --noEmit
+
+# 2. Launch Remotion Studio on a fresh port (note the `--` required by npm)
+npm run dev -- --force-new --port=3005
+
+# 3. Test-render the first 15 seconds (450 frames) of LongBookVideo to verify sync
+npx remotion render LongBookVideo out/VBT58-Long-en-test.mp4 --frames=0-450 --crf=18
+
+# 4. Render Full 1080p MP4 (low RAM usage with --concurrency=2 for 8GB RAM laptops)
+npx remotion render LongBookVideo out/VBT58-Long-en-1080p.mp4 --crf=18 --scale=1 --concurrency=2
+
+# 5. Render Native 4K (3840x2160) directly from Remotion (close browser first to save RAM)
+npx remotion render LongBookVideo out/VBT58-Long-en-4K.mp4 --crf=18 --scale=2 --concurrency=2
+
+```
+
+### Rendering / Upscaling to 4K in Kdenlive (8 GB RAM Friendly)
+
+If you render at **1080p** in Remotion (via browser or CLI) to conserve RAM and want to export in **4K (`3840×2160`)** via Kdenlive (so YouTube assigns its higher-bitrate **VP9** codec to protect dark `#0F0E17` gradients):
+
+1. **Set Project Profile First:** Open Kdenlive → **Project → Project Settings (`Shift + ,`)** → **4K / UHD** → select **4K UHD 2160p 30 fps** (`3840×2160`, `16:9`, `30.00 fps`, `Progressive`, `ITU-R 709`).
+2. **Add Clip & Optional Subtle Sharpen:** Drag your 1080p `.mp4` onto Video Track `V1` (keep the project profile at `3840×2160 30fps`). Optionally apply a light **Sharpen** effect (`Amount: 0.15–0.20`) to keep thin gold SVG lines crisp.
+3. **Export Settings (`Ctrl + Enter`):**
+* **Preset:** `MP4-H264/AAC`
+* **More Options → Quality:** `18` (visually lossless)
+* **Encoder Speed:** `Medium` or `Fast`
+* **Audio:** `AAC` at `256k` or `320k`
+* **Rescale:** Unchecked (exports at full `3840×2160`)
+* **Parallel processing:** Checked (use `2–3` threads on 8 GB RAM laptops)
+

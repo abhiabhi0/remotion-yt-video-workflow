@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS } from "../lib/fonts";
+import { COLORS } from "../../lib/fonts";
 
 const PLANETARY_RINGS = [
   { rx: 380, ry: 215, rot: -14, speed: 0.022, planetPhase: 0.4, delay: 0 },

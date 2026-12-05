@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS } from "../lib/fonts";
+import { COLORS } from "../../lib/fonts";
 
 const SACRED_PETALS = Array.from({ length: 12 }, (_, i) => i * 30);
 

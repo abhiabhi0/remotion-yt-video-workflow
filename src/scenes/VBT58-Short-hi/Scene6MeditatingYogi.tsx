@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { COLORS } from "../lib/fonts";
+import { COLORS } from "../../lib/fonts";
 
 const HORIZON_RINGS = [150, 230, 310, 390, 470];
 
