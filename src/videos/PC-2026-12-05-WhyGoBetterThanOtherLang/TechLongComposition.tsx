@@ -17,32 +17,32 @@ import {
     getAccentForSceneType,
     hexToRgba,
     parseActNumber,
-} from './design/techTheme';
+} from '../../design/techTheme';
 
-import { Scene1 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene1';
-import { Scene2 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene2';
-import { Scene3 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene3';
-import { Scene4 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene4';
-import { Scene5 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene5';
-import { Scene6 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene6';
-import { Scene7 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene7';
-import { Scene8 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene8';
-import { Scene9 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene9';
-import { Scene10 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene10';
-import { Scene11 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene11';
-import { Scene12 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene12';
-import { Scene13 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene13';
-import { Scene14 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene14';
-import { Scene15 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene15';
-import { Scene16 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene16';
-import { Scene17 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene17';
-import { Scene18 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene18';
-import { Scene19 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene19';
-import { Scene20 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene20';
-import { Scene21 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene21';
-import { Scene22 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene22';
-import { Scene23 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene23';
-import { Scene24 } from './scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene24';
+import { Scene1 } from './scenes/Scene1';
+import { Scene2 } from './scenes/Scene2';
+import { Scene3 } from './scenes/Scene3';
+import { Scene4 } from './scenes/Scene4';
+import { Scene5 } from './scenes/Scene5';
+import { Scene6 } from './scenes/Scene6';
+import { Scene7 } from './scenes/Scene7';
+import { Scene8 } from './scenes/Scene8';
+import { Scene9 } from './scenes/Scene9';
+import { Scene10 } from './scenes/Scene10';
+import { Scene11 } from './scenes/Scene11';
+import { Scene12 } from './scenes/Scene12';
+import { Scene13 } from './scenes/Scene13';
+import { Scene14 } from './scenes/Scene14';
+import { Scene15 } from './scenes/Scene15';
+import { Scene16 } from './scenes/Scene16';
+import { Scene17 } from './scenes/Scene17';
+import { Scene18 } from './scenes/Scene18';
+import { Scene19 } from './scenes/Scene19';
+import { Scene20 } from './scenes/Scene20';
+import { Scene21 } from './scenes/Scene21';
+import { Scene22 } from './scenes/Scene22';
+import { Scene23 } from './scenes/Scene23';
+import { Scene24 } from './scenes/Scene24';
 
 export type TechLongCompositionProps = {
     script: TechScriptData;

@@ -1,7 +1,7 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene5.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../../design/techTheme';
 
 const SCENE_START_SEC = 82;
 

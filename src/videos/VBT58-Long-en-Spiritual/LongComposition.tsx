@@ -14,30 +14,30 @@ import {
     Interactive,
 } from 'remotion';
 
-import { Scene1 } from './scenes/VBT58-Long-en/Scene1';
-import { Scene2 } from './scenes/VBT58-Long-en/Scene2';
-import { Scene3 } from './scenes/VBT58-Long-en/Scene3';
-import { Scene4 } from './scenes/VBT58-Long-en/Scene4';
-import { Scene5 } from './scenes/VBT58-Long-en/Scene5';
-import { Scene6 } from './scenes/VBT58-Long-en/Scene6';
-import { Scene7 } from './scenes/VBT58-Long-en/Scene7';
-import { Scene8 } from './scenes/VBT58-Long-en/Scene8';
-import { Scene9 } from './scenes/VBT58-Long-en/Scene9';
-import { Scene10 } from './scenes/VBT58-Long-en/Scene10';
-import { Scene11 } from './scenes/VBT58-Long-en/Scene11';
-import { Scene12 } from './scenes/VBT58-Long-en/Scene12';
-import { Scene13 } from './scenes/VBT58-Long-en/Scene13';
-import { Scene14 } from './scenes/VBT58-Long-en/Scene14';
-import { Scene15 } from './scenes/VBT58-Long-en/Scene15';
-import { Scene16 } from './scenes/VBT58-Long-en/Scene16';
-import { Scene17 } from './scenes/VBT58-Long-en/Scene17';
-import { Scene18 } from './scenes/VBT58-Long-en/Scene18';
-import { Scene19 } from './scenes/VBT58-Long-en/Scene19';
-import { Scene20 } from './scenes/VBT58-Long-en/Scene20';
-import { Scene21 } from './scenes/VBT58-Long-en/Scene21';
-import { Scene22 } from './scenes/VBT58-Long-en/Scene22';
-import { Scene23 } from './scenes/VBT58-Long-en/Scene23';
-import { Scene24 } from './scenes/VBT58-Long-en/Scene24';
+import { Scene1 } from './scenes/Scene1';
+import { Scene2 } from './scenes/Scene2';
+import { Scene3 } from './scenes/Scene3';
+import { Scene4 } from './scenes/Scene4';
+import { Scene5 } from './scenes/Scene5';
+import { Scene6 } from './scenes/Scene6';
+import { Scene7 } from './scenes/Scene7';
+import { Scene8 } from './scenes/Scene8';
+import { Scene9 } from './scenes/Scene9';
+import { Scene10 } from './scenes/Scene10';
+import { Scene11 } from './scenes/Scene11';
+import { Scene12 } from './scenes/Scene12';
+import { Scene13 } from './scenes/Scene13';
+import { Scene14 } from './scenes/Scene14';
+import { Scene15 } from './scenes/Scene15';
+import { Scene16 } from './scenes/Scene16';
+import { Scene17 } from './scenes/Scene17';
+import { Scene18 } from './scenes/Scene18';
+import { Scene19 } from './scenes/Scene19';
+import { Scene20 } from './scenes/Scene20';
+import { Scene21 } from './scenes/Scene21';
+import { Scene22 } from './scenes/Scene22';
+import { Scene23 } from './scenes/Scene23';
+import { Scene24 } from './scenes/Scene24';
 
 // Remotion Studio generated Google Font loading
 loadAcme('normal', {

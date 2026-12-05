@@ -7,12 +7,12 @@ import {
   LongComposition,
   LongCompositionProps,
   LongScriptData,
-} from './LongComposition';
+} from './videos/VBT58-Long-en-Spiritual/LongComposition';
 import {
   TechLongComposition,
   TechLongCompositionProps,
-} from './TechLongComposition';
-import { BookShort } from './BookShort';
+} from './videos/PC-2026-12-05-WhyGoBetterThanOtherLang/TechLongComposition';
+import { BookShort } from './videos/BookSummaries-Shorts/BookShort';
 import { buildCompositionMetadata } from './lib/timing';
 import type { BookShortProps } from './types/short';
 import type { TechScriptData } from './design/techTheme';

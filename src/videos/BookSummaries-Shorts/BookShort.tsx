@@ -8,16 +8,16 @@ import {
   useCurrentFrame,
   Interactive,
 } from "remotion";
-import { GlobalBackground } from "./components/GlobalBackground";
-import { SyncedCaptions } from "./components/SyncedCaptions";
-import { TopHighlightBadge } from "./components/TopHighlightBadge";
-import { Scene1Hook } from "./scenes/VBT58-Short-hi/Scene1Hook";
-import { Scene2BookQuote } from "./scenes/VBT58-Short-hi/Scene2BookQuote";
-import { Scene3CosmicVoid } from "./scenes/VBT58-Short-hi/Scene3CosmicVoid";
-import { Scene4UntanglingMind } from "./scenes/VBT58-Short-hi/Scene4UntanglingMind";
-import { Scene5CosmicBindu } from "./scenes/VBT58-Short-hi/Scene5CosmicBindu";
-import { Scene6MeditatingYogi } from "./scenes/VBT58-Short-hi/Scene6MeditatingYogi";
-import type { BookShortProps, TimedScene } from "./types/short";
+import { GlobalBackground } from "../../components/GlobalBackground";
+import { SyncedCaptions } from "../../components/SyncedCaptions";
+import { TopHighlightBadge } from "../../components/TopHighlightBadge";
+import { Scene1Hook } from "../../scenes/VBT58-Short-hi/Scene1Hook";
+import { Scene2BookQuote } from "../../scenes/VBT58-Short-hi/Scene2BookQuote";
+import { Scene3CosmicVoid } from "../../scenes/VBT58-Short-hi/Scene3CosmicVoid";
+import { Scene4UntanglingMind } from "../../scenes/VBT58-Short-hi/Scene4UntanglingMind";
+import { Scene5CosmicBindu } from "../../scenes/VBT58-Short-hi/Scene5CosmicBindu";
+import { Scene6MeditatingYogi } from "../../scenes/VBT58-Short-hi/Scene6MeditatingYogi";
+import type { BookShortProps, TimedScene } from "../../types/short";
 
 // Remotion Studio generated Google Font loading
 loadAcme("normal", {
