@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene5.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../design/techTheme';
+
+const SCENE_START_SEC = 82;
 
 export const Scene5: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,15 +15,21 @@ export const Scene5: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.28);
-  const b3 = Math.round(dur * 0.56);
-  const b4 = Math.round(dur * 0.80);
+  // Transcript beats:
+  // 1:22 (82s) Second advantage: efficient concurrency
+  // 1:25 (85s) Lightweight goroutines & channels built directly in
+  // 1:29 (89s) Scheduled by Go runtime (M:N) rather than 1:1 OS threads
+  // 1:39 (99s) For network servers and microservices? That changes everything!
+  const b1 = getBeatFrame(82, SCENE_START_SEC, fps, dur);
+  const b2 = getBeatFrame(85, SCENE_START_SEC, fps, dur);
+  const b3 = getBeatFrame(89, SCENE_START_SEC, fps, dur);
+  const b4 = getBeatFrame(99, SCENE_START_SEC, fps, dur);
 
   const gProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const schedProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
-  const threadProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.snappy });
-  const chanProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.smooth });
+  const chanProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
+  const schedProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.snappy });
+  const threadProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.smooth });
+  const microProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.impact });
 
   const goroutineXs = [260, 400, 540, 680, 820, 960, 1100, 1240, 1380, 1520, 1660];
   const osLanes = [
@@ -38,12 +46,12 @@ export const Scene5: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
       <svg viewBox="0 0 1920 780" width="1920" height="780">
         {/* Top title */}
         <text x={960} y={84} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.sans} fontSize={36} fontWeight={700} opacity={gProg}>
-          THOUSANDS OF GOROUTINES
+          LIGHTWEIGHT GOROUTINES (1000s CONCURRENT)
         </text>
 
         {/* Top goroutine streams funneling to scheduler */}
         {goroutineXs.map((gx, i) => {
-          const t = ((frame * 0.035 + i * 0.19) % 1);
+          const t = (frame * 0.035 + i * 0.19) % 1;
           const px = interpolate(t, [0, 1], [gx, 960], { easing: Easing.inOut(Easing.quad) });
           const py = interpolate(t, [0, 1], [125, 345], { easing: Easing.inOut(Easing.quad) });
           return (
@@ -71,16 +79,16 @@ export const Scene5: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
 
         {/* Bottom OS thread lanes */}
         {osLanes.map((lane, i) => {
-          const p = ((frame * 0.028 + i * 0.25) % 1);
-          const py = interpolate(p, [0, 1], [470, 620]);
+          const p = (frame * 0.028 + i * 0.25) % 1;
+          const py = interpolate(p, [0, 1], [470, 610]);
           const px = interpolate(p, [0, 1], [960, lane.x]);
           return (
             <g key={lane.label} opacity={threadProg}>
-              <path d={`M 960 470 Q ${lane.x} 530 ${lane.x} 620`} fill="none" stroke={hexToRgba(TECH_THEME.colors.win, 0.55)} strokeWidth={4} />
+              <path d={`M 960 470 Q ${lane.x} 530 ${lane.x} 610`} fill="none" stroke={hexToRgba(TECH_THEME.colors.win, 0.55)} strokeWidth={4} />
               <circle cx={px} cy={py} r={7} fill={TECH_THEME.colors.win} />
-              <rect x={lane.x - 145} y={620} width={290} height={74} rx={14} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.win} strokeWidth={3} />
-              <rect x={lane.x - 145} y={620} width={290} height={74} rx={14} fill="none" stroke={TECH_THEME.colors.win} strokeWidth={9} opacity={0.18} />
-              <text x={lane.x} y={666} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={700}>
+              <rect x={lane.x - 145} y={610} width={290} height={68} rx={14} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.win} strokeWidth={3} />
+              <rect x={lane.x - 145} y={610} width={290} height={68} rx={14} fill="none" stroke={TECH_THEME.colors.win} strokeWidth={9} opacity={0.18} />
+              <text x={lane.x} y={652} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={700}>
                 {lane.label}
               </text>
             </g>
@@ -96,6 +104,14 @@ export const Scene5: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
           </text>
           <text x={960} y={406} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={24}>
             M:N SCHEDULER
+          </text>
+        </g>
+
+        {/* Microservices callout pill at 1:39 */}
+        <g opacity={microProg} transform={`translate(960 726) scale(${interpolate(microProg, [0, 1], [0.9, 1])}) translate(-960 -726)`}>
+          <rect x={630} y={698} width={660} height={46} rx={23} fill={hexToRgba(TECH_THEME.colors.win, 0.14)} stroke={TECH_THEME.colors.win} strokeWidth={2.5} />
+          <text x={960} y={729} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={22} fontWeight={700}>
+            NETWORK SERVERS &amp; MICROSERVICES GAME-CHANGER
           </text>
         </g>
       </svg>

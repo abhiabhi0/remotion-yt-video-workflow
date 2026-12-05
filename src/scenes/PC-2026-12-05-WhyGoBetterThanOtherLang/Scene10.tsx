@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene10.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame } from '../../design/techTheme';
+
+const SCENE_START_SEC = 189;
 
 export const Scene10: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,15 +15,19 @@ export const Scene10: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.30);
-  const b3 = Math.round(dur * 0.58);
-  const b4 = Math.round(dur * 0.80);
+  // Transcript beats:
+  // 3:09 (189s) / 3:10 (190s) Start with Java -> mature, battle-tested, massive ecosystem
+  // 3:14 (194s) Go's practical edge: simpler model, goroutines, native vs JVM, single binary
+  // 3:27 (207s) Acknowledge modern Java including virtual threads
+  const bJava = getBeatFrame(190, SCENE_START_SEC, fps, dur);
+  const bGo = getBeatFrame(194, SCENE_START_SEC, fps, dur);
+  const bJvm = getBeatFrame(201, SCENE_START_SEC, fps, dur);
+  const bVt = getBeatFrame(207, SCENE_START_SEC, fps, dur);
 
-  const colProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const goDrop = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
-  const jvmProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.snappy });
-  const vtProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.smooth });
+  const javaProg = spring({ frame: frame - bJava, fps, config: TECH_THEME.springs.smooth });
+  const goDrop = spring({ frame: frame - bGo, fps, config: TECH_THEME.springs.snappy });
+  const jvmProg = spring({ frame: frame - bJvm, fps, config: TECH_THEME.springs.snappy });
+  const vtProg = spring({ frame: frame - bVt, fps, config: TECH_THEME.springs.smooth });
 
   const binaryY = interpolate(goDrop, [0, 1], [180, 360], {
     easing: Easing.out(Easing.cubic),
@@ -35,7 +41,7 @@ export const Scene10: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
         <line x1={960} y1={90} x2={960} y2={690} stroke={TECH_THEME.colors.border} strokeWidth={3} strokeDasharray="10 10" />
 
         {/* Left: Go Single Binary */}
-        <g opacity={colProg}>
+        <g opacity={goDrop}>
           <text x={520} y={110} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.sans} fontSize={40} fontWeight={700}>
             GO NATIVE
           </text>
@@ -46,7 +52,7 @@ export const Scene10: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
               SINGLE BINARY
             </text>
             <text x={520} y={464} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
-              GOROUTINES + NATIVE
+              SIMPLE · GOROUTINES · NO JVM
             </text>
           </g>
           <rect x={260} y={560} width={520} height={84} rx={14} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.border} strokeWidth={3} />
@@ -56,7 +62,7 @@ export const Scene10: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
         </g>
 
         {/* Right: Java Ecosystem + JVM + Virtual Threads */}
-        <g opacity={colProg}>
+        <g opacity={javaProg}>
           <text x={1400} y={110} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.sans} fontSize={40} fontWeight={700}>
             MODERN JAVA
           </text>
@@ -73,7 +79,7 @@ export const Scene10: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
             </g>
           ))}
           <text x={1400} y={348} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={22} opacity={vtProg}>
-            VIRTUAL THREADS
+            VIRTUAL THREADS (NUANCE)
           </text>
 
           {/* JVM + JIT Layer */}
@@ -84,7 +90,7 @@ export const Scene10: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
               JVM + JIT ENGINE
             </text>
             <text x={1400} y={476} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
-              HOT-PATH OPTIMIZER
+              SEPARATE RUNTIME LAYER
             </text>
           </g>
 

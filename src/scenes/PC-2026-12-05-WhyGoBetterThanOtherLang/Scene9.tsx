@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene9.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../design/techTheme';
+
+const SCENE_START_SEC = 170;
 
 export const Scene9: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,23 +15,31 @@ export const Scene9: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.25);
-  const b3 = Math.round(dur * 0.45);
+  // Transcript beats:
+  // 2:50 (170s) Expect the follow-up -> central Go hub
+  // 2:55 (175s) Why not Java? -> JAVA node
+  // 2:58 (178s) Why not C or Python? -> C / C++ & PYTHON nodes
+  // 3:00 (180s) Keep your scope clear -> dashed scope box draws
+  // 3:01 (181s) Typical backend services & systems (not universal dominance) -> NODE.JS & RUST + scope caption
+  const bHub = getBeatFrame(170, SCENE_START_SEC, fps, dur);
+  const bJava = getBeatFrame(175, SCENE_START_SEC, fps, dur);
+  const bCPy = getBeatFrame(178, SCENE_START_SEC, fps, dur);
+  const bScope = getBeatFrame(180, SCENE_START_SEC, fps, dur);
+  const bRest = getBeatFrame(182, SCENE_START_SEC, fps, dur);
 
-  const boxProg = interpolate(frame, [b1, b2], [0, 1], {
+  const hubProg = spring({ frame: frame - bHub, fps, config: TECH_THEME.springs.snappy });
+  const boxProg = interpolate(frame, [bScope, bScope + 45], [0, 1], {
     easing: Easing.out(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const hubProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
 
   const perimeter = [
-    { label: 'JAVA', x: 420, y: 220, delay: b3 },
-    { label: 'C++', x: 1500, y: 220, delay: b3 + 12 },
-    { label: 'PYTHON', x: 360, y: 540, delay: b3 + 24 },
-    { label: 'NODE.JS', x: 1560, y: 540, delay: b3 + 36 },
-    { label: 'RUST', x: 960, y: 635, delay: b3 + 48 },
+    { label: 'JAVA', x: 420, y: 220, delay: bJava },
+    { label: 'C / C++', x: 1500, y: 220, delay: bCPy },
+    { label: 'PYTHON', x: 360, y: 540, delay: bCPy + 12 },
+    { label: 'NODE.JS', x: 1560, y: 540, delay: bRest },
+    { label: 'RUST', x: 960, y: 635, delay: bRest + 12 },
   ];
 
   const boxPerimeter = 2 * (1520 + 620);
@@ -49,9 +59,10 @@ export const Scene9: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
           strokeWidth={3}
           strokeDasharray="16 12"
           strokeDashoffset={boxPerimeter * (1 - boxProg)}
+          opacity={boxProg > 0 ? 1 : 0}
         />
         <text x={960} y={132} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} opacity={boxProg}>
-          SCOPE: BACKEND & SYSTEMS
+          CLEAR SCOPE: BACKEND SERVICES &amp; SYSTEMS (NOT UNIVERSAL DOMINANCE)
         </text>
 
         {/* Radar beams + perimeter nodes */}

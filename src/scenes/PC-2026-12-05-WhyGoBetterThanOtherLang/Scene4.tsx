@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene4.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame } from '../../design/techTheme';
+
+const SCENE_START_SEC = 58;
 
 export const Scene4: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,20 +15,28 @@ export const Scene4: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.30);
-  const b3 = Math.round(dur * 0.58);
-  const b4 = Math.round(dur * 0.80);
+  // Transcript beats:
+  // 0:58 (58s) Core intent: efficient, reliable, maintainable systems without unnecessary complexity
+  // 1:07 (67s) First advantage: simplicity and maintainability -> tree dissolves, right side activates
+  // 1:12 (72s) Small spec, implicit interfaces, composition -> blocks snap in sequentially
+  // 1:17 (77s) Large teams read & maintain effortlessly -> confirmation glow
+  const b1 = getBeatFrame(58, SCENE_START_SEC, fps, dur);
+  const b2 = getBeatFrame(67, SCENE_START_SEC, fps, dur);
+  const b3a = getBeatFrame(72, SCENE_START_SEC, fps, dur);
+  const b3b = getBeatFrame(73.5, SCENE_START_SEC, fps, dur);
+  const b3c = getBeatFrame(75, SCENE_START_SEC, fps, dur);
+  const b4 = getBeatFrame(77, SCENE_START_SEC, fps, dur);
 
   const leftEnter = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const dissolve = interpolate(frame, [b2, b3], [1, 0.22], {
+  const dissolve = interpolate(frame, [b2, b3a], [1, 0.22], {
     easing: Easing.inOut(Easing.quad),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const block1 = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
-  const block2 = spring({ frame: frame - (b2 + 16), fps, config: TECH_THEME.springs.snappy });
-  const block3 = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.snappy });
+  const socketProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
+  const block1 = spring({ frame: frame - b3a, fps, config: TECH_THEME.springs.snappy });
+  const block2 = spring({ frame: frame - b3b, fps, config: TECH_THEME.springs.snappy });
+  const block3 = spring({ frame: frame - b3c, fps, config: TECH_THEME.springs.snappy });
   const glowProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.smooth });
 
   const treeNodes = [
@@ -39,21 +49,28 @@ export const Scene4: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
   ];
 
   const blocks = [
-    { y: 215, label: 'Reader', prog: block1 },
-    { y: 345, label: 'Writer', prog: block2 },
-    { y: 475, label: 'Closer', prog: block3 },
+    { y: 215, label: 'Small Spec', prog: block1 },
+    { y: 345, label: 'Implicit Iface', prog: block2 },
+    { y: 475, label: 'Composition', prog: block3 },
   ];
 
   return (
     <AbsoluteFill style={{ opacity: stageOpacity }}>
       <svg viewBox="0 0 1920 780" width="1920" height="780">
+        {/* Core Intent Banner */}
+        <g opacity={leftEnter}>
+          <text x={960} y={48} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
+            CORE INTENT: EFFICIENT · RELIABLE · MAINTAINABLE
+          </text>
+        </g>
+
         {/* Divider */}
         <line x1={960} y1={110} x2={960} y2={670} stroke={TECH_THEME.colors.border} strokeWidth={3} strokeDasharray="10 10" />
 
         {/* Left panel: Tangled Inheritance */}
         <g opacity={leftEnter * dissolve}>
           <text x={470} y={108} textAnchor="middle" fill={TECH_THEME.colors.danger} fontFamily={TECH_THEME.fonts.sans} fontSize={36} fontWeight={700}>
-            DEEP INHERITANCE
+            TANGLED INHERITANCE
           </text>
           <path d="M 470 218 L 310 282 M 470 218 L 630 282 M 310 348 L 240 432 M 310 348 L 470 432 M 630 348 L 470 432 M 630 348 L 700 432 M 240 465 L 630 315 M 700 465 L 310 315" stroke={TECH_THEME.colors.danger} strokeWidth={3} opacity={0.75} />
           {treeNodes.map((n) => (
@@ -65,14 +82,14 @@ export const Scene4: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
             </g>
           ))}
           <text x={470} y={620} textAnchor="middle" fill={TECH_THEME.colors.danger} fontFamily={TECH_THEME.fonts.mono} fontSize={24}>
-            FRAGILE HIERARCHIES
+            UNNECESSARY COMPLEXITY
           </text>
         </g>
 
         {/* Right panel: Go Composition & Implicit Interfaces */}
-        <g>
+        <g opacity={0.25 + 0.75 * socketProg}>
           <text x={1410} y={108} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.sans} fontSize={36} fontWeight={700}>
-            GO COMPOSITION
+            SIMPLICITY &amp; COMPOSITION
           </text>
 
           {/* Interface socket */}
@@ -113,7 +130,7 @@ export const Scene4: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
                 <rect x={xPos} y={blk.y} width={250} height={84} rx={14} fill="none" stroke={accent} strokeWidth={9} opacity={0.18} />
                 <line x1={xPos + 250} y1={blk.y + 42} x2={1520} y2={blk.y + 42} stroke={TECH_THEME.colors.win} strokeWidth={4} opacity={glowProg} />
                 <circle cx={1520} cy={blk.y + 42} r={8} fill={TECH_THEME.colors.win} opacity={glowProg} />
-                <text x={xPos + 125} y={blk.y + 50} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={600}>
+                <text x={xPos + 125} y={blk.y + 50} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={600}>
                   {blk.label}
                 </text>
               </g>

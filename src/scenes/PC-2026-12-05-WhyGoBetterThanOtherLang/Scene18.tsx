@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene18.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../design/techTheme';
+
+const SCENE_START_SEC = 370;
 
 export const Scene18: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,15 +15,23 @@ export const Scene18: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.25);
-  const b3 = Math.round(dur * 0.48);
-  const b4 = Math.round(dur * 0.74);
+  // Transcript beats:
+  // 6:10 (370s) Second myth: Go has no runtime
+  // 6:13 (373s) Don't say this -> Impact X
+  // 6:14 (374s) Go absolutely has a runtime -> Binary splits open
+  // 6:16 (376s) Manages GC, goroutine scheduling, stack growth -> 3 gears spin
+  // 6:21 (381s) Avoids requiring a separate JVM-style VM -> bottom note
+  const bMyth = getBeatFrame(370, SCENE_START_SEC, fps, dur);
+  const bX = getBeatFrame(373, SCENE_START_SEC, fps, dur);
+  const bSplit = getBeatFrame(374, SCENE_START_SEC, fps, dur);
+  const bGears = getBeatFrame(376, SCENE_START_SEC, fps, dur);
+  const bVm = getBeatFrame(381, SCENE_START_SEC, fps, dur);
 
-  const mythProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.snappy });
-  const xProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.impact });
-  const splitProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.smooth });
-  const innerProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.snappy });
+  const mythProg = spring({ frame: frame - bMyth, fps, config: TECH_THEME.springs.snappy });
+  const xProg = spring({ frame: frame - bX, fps, config: TECH_THEME.springs.impact });
+  const splitProg = spring({ frame: frame - bSplit, fps, config: TECH_THEME.springs.smooth });
+  const innerProg = spring({ frame: frame - bGears, fps, config: TECH_THEME.springs.snappy });
+  const vmProg = spring({ frame: frame - bVm, fps, config: TECH_THEME.springs.smooth });
 
   const splitOffset = interpolate(splitProg, [0, 1], [0, 260], {
     easing: Easing.out(Easing.cubic),
@@ -37,9 +47,9 @@ export const Scene18: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
         <g opacity={mythProg}>
           <rect x={540} y={76} width={840} height={110} rx={18} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={3.5} />
           <text x={960} y={144} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={38} fontWeight={700}>
-            MYTH: NO RUNTIME
+            MYTH 2: NO RUNTIME
           </text>
-          {frame >= b2 && (
+          {frame >= bX && (
             <g>
               <line x1={620} y1={96} x2={620 + 680 * xProg} y2={96 + 70 * xProg} stroke={accent} strokeWidth={8} strokeLinecap="round" />
               <line x1={1300} y1={96} x2={1300 - 680 * xProg} y2={96 + 70 * xProg} stroke={accent} strokeWidth={8} strokeLinecap="round" />
@@ -70,21 +80,21 @@ export const Scene18: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
         </g>
 
         {/* Outer Cyan Binary Shell Splitting Open */}
-        <g transform={`translate(${-splitOffset} 0)`}>
+        <g transform={`translate(${-splitOffset} 0)`} opacity={mythProg}>
           <path d="M 960 260 L 660 260 Q 620 260 620 300 L 620 580 Q 620 620 660 620 L 960 620 Z" fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.go} strokeWidth={4} />
           <text x={785} y={452} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.mono} fontSize={28} fontWeight={700}>
             BINARY
           </text>
         </g>
-        <g transform={`translate(${splitOffset} 0)`}>
+        <g transform={`translate(${splitOffset} 0)`} opacity={mythProg}>
           <path d="M 960 260 L 1260 260 Q 1300 260 1300 300 L 1300 580 Q 1300 620 1260 620 L 960 620 Z" fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.go} strokeWidth={4} />
           <text x={1135} y={452} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.mono} fontSize={28} fontWeight={700}>
             SHELL
           </text>
         </g>
 
-        <text x={960} y={696} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} opacity={innerProg}>
-          NO EXTERNAL VM REQUIRED
+        <text x={960} y={696} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} opacity={vmProg}>
+          AVOIDS SEPARATE JVM-STYLE VIRTUAL MACHINE
         </text>
       </svg>
     </AbsoluteFill>

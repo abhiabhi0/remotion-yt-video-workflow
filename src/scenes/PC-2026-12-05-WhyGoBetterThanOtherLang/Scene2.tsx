@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene2.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../design/techTheme';
+
+const SCENE_START_SEC = 21;
 
 export const Scene2: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,22 +15,35 @@ export const Scene2: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.28);
-  const b3 = Math.round(dur * 0.56);
-  const b4 = Math.round(dur * 0.80);
+  // Transcript beats:
+  // 0:21 (21s) Here is the trap
+  // 0:23 (23s) Courtroom debate
+  // 0:26 (26s) Prove Go is objectively better -> giant block slams
+  // 0:30 (30s) Call Java bloated, dismiss C as unreadable, write off Python as slow
+  // 0:37 (37s) Doesn't sound like expertise
+  // 0:40 (40s) Sounds like blind advocacy
+  const b1 = getBeatFrame(21, SCENE_START_SEC, fps, dur);
+  const b2 = getBeatFrame(23, SCENE_START_SEC, fps, dur);
+  const b3 = getBeatFrame(26, SCENE_START_SEC, fps, dur);
+  const bJava = getBeatFrame(30, SCENE_START_SEC, fps, dur);
+  const bC = getBeatFrame(32.5, SCENE_START_SEC, fps, dur);
+  const bPy = getBeatFrame(35, SCENE_START_SEC, fps, dur);
+  const b5 = getBeatFrame(37, SCENE_START_SEC, fps, dur);
+  const b6 = getBeatFrame(40, SCENE_START_SEC, fps, dur);
 
   const scaleEnter = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const slamProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.impact });
+  const debateProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
+  const slamProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.impact });
   const tiltDeg = interpolate(slamProg, [0, 1], [0, -16], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   const badges = [
-    { label: 'JAVA', x: 1210, y: 245, delay: b3 },
-    { label: 'C++', x: 1410, y: 210, delay: b3 + 12 },
-    { label: 'PYTHON', x: 1610, y: 175, delay: b3 + 24 },
+    { label: 'JAVA', sub: 'BLOATED', x: 1180, y: 245, delay: bJava },
+    { label: 'C / C++', sub: 'UNREADABLE', x: 1410, y: 210, delay: bC },
+    { label: 'PYTHON', sub: 'SLOW', x: 1640, y: 175, delay: bPy },
   ];
 
-  const flicker = frame >= b4 ? 0.55 + 0.45 * Math.abs(Math.sin(frame * 0.45)) : 0;
+  const warnProg = spring({ frame: frame - b5, fps, config: TECH_THEME.springs.snappy });
+  const flicker = frame >= b6 ? 0.65 + 0.35 * Math.abs(Math.sin(frame * 0.45)) : warnProg * 0.85;
   const slamDropY = interpolate(slamProg, [0, 1], [-140, 0], {
     easing: Easing.out(Easing.cubic),
     extrapolateLeft: 'clamp',
@@ -38,6 +53,14 @@ export const Scene2: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
   return (
     <AbsoluteFill style={{ opacity: stageOpacity }}>
       <svg viewBox="0 0 1920 780" width="1920" height="780">
+        {/* Top context badge */}
+        <g opacity={debateProg}>
+          <rect x={770} y={42} width={380} height={44} rx={22} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={2} />
+          <text x={960} y={71} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={22} fontWeight={700}>
+            TRAP: COURTROOM DEBATE
+          </text>
+        </g>
+
         {/* Fulcrum base */}
         <g opacity={scaleEnter}>
           <polygon
@@ -55,7 +78,7 @@ export const Scene2: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
           <circle cx={960} cy={459} r={18} fill={TECH_THEME.colors.go} />
 
           {/* Left oversized Go block slamming down */}
-          <g transform={`translate(0 ${slamDropY})`}>
+          <g transform={`translate(0 ${slamDropY})`} opacity={debateProg}>
             <rect
               x={340}
               y={220}
@@ -81,54 +104,57 @@ export const Scene2: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
               GO WINS ALL
             </text>
             <text x={520} y={372} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24}>
-              OVERLOADED CLAIM
+              OBJECTIVELY BEST?
             </text>
           </g>
         </g>
 
-        {/* Opposing amber badges with coral X slashes */}
+        {/* Opposing amber badges with coral X slashes synced to Java, C, Python */}
         {badges.map((b) => {
           const xProg = spring({ frame: frame - b.delay, fps, config: TECH_THEME.springs.impact });
           return (
-            <g key={b.label} opacity={scaleEnter}>
+            <g key={b.label} opacity={debateProg}>
               <rect
-                x={b.x - 84}
-                y={b.y - 44}
-                width={168}
-                height={88}
+                x={b.x - 94}
+                y={b.y - 46}
+                width={188}
+                height={92}
                 rx={16}
                 fill={TECH_THEME.colors.surface}
                 stroke={TECH_THEME.colors.tradeoff}
                 strokeWidth={3}
               />
-              <text x={b.x} y={b.y + 10} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
+              <text x={b.x} y={b.y + 4} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
                 {b.label}
               </text>
               {frame >= b.delay && (
                 <g opacity={xProg}>
+                  <text x={b.x} y={b.y + 34} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={18} fontWeight={700}>
+                    &quot;{b.sub}&quot;
+                  </text>
                   <line
-                    x1={b.x - 62}
-                    y1={b.y - 34}
-                    x2={b.x - 62 + 124 * xProg}
-                    y2={b.y - 34 + 68 * xProg}
+                    x1={b.x - 72}
+                    y1={b.y - 36}
+                    x2={b.x - 72 + 144 * xProg}
+                    y2={b.y - 36 + 72 * xProg}
                     stroke={accent}
                     strokeWidth={7}
                     strokeLinecap="round"
                   />
                   <line
-                    x1={b.x + 62}
-                    y1={b.y - 34}
-                    x2={b.x + 62 - 124 * xProg}
-                    y2={b.y - 34 + 68 * xProg}
+                    x1={b.x + 72}
+                    y1={b.y - 36}
+                    x2={b.x + 72 - 144 * xProg}
+                    y2={b.y - 36 + 72 * xProg}
                     stroke={accent}
                     strokeWidth={7}
                     strokeLinecap="round"
                   />
                   <line
-                    x1={b.x - 62}
-                    y1={b.y - 34}
-                    x2={b.x - 62 + 124 * xProg}
-                    y2={b.y - 34 + 68 * xProg}
+                    x1={b.x - 72}
+                    y1={b.y - 36}
+                    x2={b.x - 72 + 144 * xProg}
+                    y2={b.y - 36 + 72 * xProg}
                     stroke={accent}
                     strokeWidth={13}
                     opacity={0.18}
@@ -140,7 +166,7 @@ export const Scene2: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
           );
         })}
 
-        {/* Bottom flickering warning strip */}
+        {/* Bottom warning strip */}
         <g opacity={flicker}>
           <rect
             x={260}
@@ -153,7 +179,7 @@ export const Scene2: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
             strokeWidth={2.5}
           />
           <text x={960} y={708} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
-            SIGNAL: BLIND ADVOCACY
+            {frame >= b6 ? 'SIGNAL: BLIND ADVOCACY (NOT EXPERTISE)' : 'TO A HIRING MANAGER: NOT EXPERTISE'}
           </text>
         </g>
       </svg>

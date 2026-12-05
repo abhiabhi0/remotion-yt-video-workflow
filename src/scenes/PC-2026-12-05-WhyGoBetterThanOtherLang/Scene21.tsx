@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene21.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../design/techTheme';
+
+const SCENE_START_SEC = 434;
 
 export const Scene21: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,17 +15,22 @@ export const Scene21: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.24);
-  const b3 = Math.round(dur * 0.56);
-  const b4 = Math.round(dur * 0.78);
+  // Transcript beats:
+  // 7:14 (434s) Fifth myth: goroutines mean we don't need synchronization
+  // 7:18 (438s) Nothing exposes a junior mental model faster -> strike-through
+  // 7:21 (441s) Race conditions, deadlocks, silent goroutine leaks -> knot pulses
+  // 7:30 (450s) Synchronization, context cancellation, clean lifecycle -> emerald gates descend
+  const bMyth = getBeatFrame(434, SCENE_START_SEC, fps, dur);
+  const bStrike = getBeatFrame(438, SCENE_START_SEC, fps, dur);
+  const bKnot = getBeatFrame(441, SCENE_START_SEC, fps, dur);
+  const bGates = getBeatFrame(450, SCENE_START_SEC, fps, dur);
 
-  const mythProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.snappy });
-  const strikeProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.impact });
-  const gateProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.snappy });
-  const flowProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.smooth });
+  const mythProg = spring({ frame: frame - bMyth, fps, config: TECH_THEME.springs.snappy });
+  const strikeProg = spring({ frame: frame - bStrike, fps, config: TECH_THEME.springs.impact });
+  const knotProg = spring({ frame: frame - bKnot, fps, config: TECH_THEME.springs.snappy });
+  const gateProg = spring({ frame: frame - bGates, fps, config: TECH_THEME.springs.snappy });
 
-  const knotOpacity = interpolate(gateProg, [0, 0.7], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const knotOpacity = knotProg * interpolate(gateProg, [0, 0.7], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const gateY = interpolate(gateProg, [0, 1], [-120, 0], {
     easing: Easing.out(Easing.cubic),
     extrapolateLeft: 'clamp',
@@ -38,9 +45,9 @@ export const Scene21: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
         <g opacity={mythProg}>
           <rect x={460} y={66} width={1000} height={106} rx={18} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={3.5} />
           <text x={960} y={132} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={36} fontWeight={700}>
-            MYTH: NO SYNCHRONIZATION NEEDED
+            MYTH 5: NO SYNCHRONIZATION NEEDED
           </text>
-          {frame >= b2 && (
+          {frame >= bStrike && (
             <line
               x1={510}
               y1={156}
@@ -58,7 +65,7 @@ export const Scene21: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
           const speed = gateProg > 0.5 ? 9 : 0;
           const dotX = gateProg > 0.5 ? 240 + ((frame * speed + i * 210) % 1440) : 870 + i * 20;
           return (
-            <g key={ly}>
+            <g key={ly} opacity={mythProg}>
               <line x1={220} y1={ly} x2={1700} y2={ly} stroke={hexToRgba(TECH_THEME.colors.go, 0.45)} strokeWidth={5} />
               <circle cx={dotX} cy={ly} r={11} fill={TECH_THEME.colors.go} />
               <circle cx={dotX} cy={ly} r={17} fill="none" stroke={TECH_THEME.colors.go} strokeWidth={6} opacity={0.18} />
@@ -70,8 +77,8 @@ export const Scene21: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
         <g transform={`translate(960 430) scale(${knotPulse})`} opacity={knotOpacity}>
           <circle cx={0} cy={0} r={118} fill={hexToRgba(accent, 0.16)} stroke={accent} strokeWidth={5} strokeDasharray="18 10" />
           <path d="M -70 -50 C 40 -70, -40 70, 70 50 M -70 50 C 40 70, -40 -70, 70 -50" fill="none" stroke={accent} strokeWidth={6} />
-          <text x={0} y={156} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
-            DEADLOCK &amp; RACES
+          <text x={0} y={162} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
+            RACES · DEADLOCKS · LEAKS
           </text>
         </g>
 
@@ -91,8 +98,8 @@ export const Scene21: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
           ))}
         </g>
 
-        <text x={960} y={694} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700} opacity={flowProg}>
-          DISCIPLINED LIFECYCLE DESIGN
+        <text x={960} y={694} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700} opacity={gateProg}>
+          SYNCHRONIZATION · CONTEXT · LIFECYCLE
         </text>
       </svg>
     </AbsoluteFill>

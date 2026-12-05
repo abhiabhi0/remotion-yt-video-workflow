@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene6.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate } from 'remotion';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../design/techTheme';
+
+const SCENE_START_SEC = 103;
 
 export const Scene6: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,15 +15,20 @@ export const Scene6: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.28);
-  const b3 = Math.round(dur * 0.56);
-  const b4 = Math.round(dur * 0.80);
+  // Transcript beats:
+  // 1:43 (103s) Sweet spot between raw performance & developer productivity -> axes
+  // 1:49 (109s) Statically typed + native machine code vs interpreted Python
+  // 1:57 (117s) Automatic GC removes manual memory burden of C/C++
+  // 2:00 (120s) Converging into the Go sweet spot
+  const b1 = getBeatFrame(103, SCENE_START_SEC, fps, dur);
+  const b2 = getBeatFrame(109, SCENE_START_SEC, fps, dur);
+  const b3 = getBeatFrame(117, SCENE_START_SEC, fps, dur);
+  const b4 = getBeatFrame(120, SCENE_START_SEC, fps, dur);
 
   const axisProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const extremeProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
-  const goProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.snappy });
-  const sweetProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.smooth });
+  const pythonProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
+  const cppProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.snappy });
+  const goProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.snappy });
 
   const radarAngle = (frame * 2.2) % 360;
   const originX = 340;
@@ -39,12 +46,12 @@ export const Scene6: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
           width={640}
           height={280}
           rx={18}
-          fill={hexToRgba(TECH_THEME.colors.win, 0.1 * sweetProg)}
-          stroke={hexToRgba(TECH_THEME.colors.win, 0.55 * sweetProg)}
+          fill={hexToRgba(TECH_THEME.colors.win, 0.1 * goProg)}
+          stroke={hexToRgba(TECH_THEME.colors.win, 0.55 * goProg)}
           strokeWidth={2.5}
           strokeDasharray="10 8"
         />
-        <text x={1300} y={145} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={700} opacity={sweetProg}>
+        <text x={1300} y={145} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={700} opacity={goProg}>
           SWEET SPOT QUADRANT
         </text>
 
@@ -65,7 +72,7 @@ export const Scene6: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
         </g>
 
         {/* Extreme marker 1: C / C++ */}
-        <g transform={`translate(520 190) scale(${extremeProg})`} opacity={extremeProg}>
+        <g transform={`translate(520 190) scale(${cppProg})`} opacity={cppProg}>
           <circle cx={0} cy={0} r={22} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.tradeoff} strokeWidth={4} />
           <text x={0} y={-36} textAnchor="middle" fill={TECH_THEME.colors.tradeoff} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
             C / C++
@@ -76,7 +83,7 @@ export const Scene6: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
         </g>
 
         {/* Extreme marker 2: Python */}
-        <g transform={`translate(1440 560) scale(${extremeProg})`} opacity={extremeProg}>
+        <g transform={`translate(1440 560) scale(${pythonProg})`} opacity={pythonProg}>
           <circle cx={0} cy={0} r={22} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.tradeoff} strokeWidth={4} />
           <text x={0} y={-36} textAnchor="middle" fill={TECH_THEME.colors.tradeoff} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
             PYTHON
@@ -103,8 +110,8 @@ export const Scene6: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
           <text x={0} y={12} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.sans} fontSize={38} fontWeight={700}>
             GO
           </text>
-          <text x={0} y={134} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={600}>
-            NATIVE + GC
+          <text x={0} y={134} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={22} fontWeight={600}>
+            STATIC + NATIVE + GC
           </text>
         </g>
       </svg>

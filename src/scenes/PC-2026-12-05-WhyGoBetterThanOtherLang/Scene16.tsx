@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene16.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate } from 'remotion';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../design/techTheme';
+
+const SCENE_START_SEC = 321;
 
 export const Scene16: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,20 +15,27 @@ export const Scene16: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.28);
-  const b3 = Math.round(dur * 0.54);
-  const b4 = Math.round(dur * 0.78);
+  // Transcript beats:
+  // 5:21 (321s) Real production microservices
+  // 5:28 (328s) Communicating over HTTP
+  // 5:32 (332s) gRPC and message brokers -> streams, DVR, caching
+  // 5:40 (340s) / 5:42 (342s) Heavy I/O concurrency with predictable resources
+  const bMesh = getBeatFrame(321, SCENE_START_SEC, fps, dur);
+  const bHttp = getBeatFrame(328, SCENE_START_SEC, fps, dur);
+  const bGrpc = getBeatFrame(332, SCENE_START_SEC, fps, dur);
+  const bBroker = getBeatFrame(334, SCENE_START_SEC, fps, dur);
+  const bMeter = getBeatFrame(340, SCENE_START_SEC, fps, dur);
 
-  const meshProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const protoProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
-  const targetProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.snappy });
-  const meterProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.smooth });
+  const meshProg = spring({ frame: frame - bMesh, fps, config: TECH_THEME.springs.smooth });
+  const httpProg = spring({ frame: frame - bHttp, fps, config: TECH_THEME.springs.snappy });
+  const grpcProg = spring({ frame: frame - bGrpc, fps, config: TECH_THEME.springs.snappy });
+  const brokerProg = spring({ frame: frame - bBroker, fps, config: TECH_THEME.springs.snappy });
+  const meterProg = spring({ frame: frame - bMeter, fps, config: TECH_THEME.springs.smooth });
 
   const targets = [
-    { y: 170, proto: 'HTTP', label: 'MEDIA STREAMS' },
-    { y: 335, proto: 'gRPC', label: 'DVR STORAGE' },
-    { y: 500, proto: 'BROKER', label: 'EDGE CACHE' },
+    { y: 170, proto: 'HTTP', label: 'MEDIA STREAMS', prog: httpProg },
+    { y: 335, proto: 'gRPC', label: 'DVR STORAGE', prog: grpcProg },
+    { y: 500, proto: 'BROKER', label: 'EDGE CACHE', prog: brokerProg },
   ];
 
   const steadyCpu = 42 + Math.sin(frame * 0.08) * 2.5;
@@ -74,11 +83,11 @@ export const Scene16: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
         {targets.map((t, i) => {
           const px = 940 + ((frame * 7 + i * 110) % 410);
           return (
-            <g key={t.label} opacity={targetProg}>
+            <g key={t.label} opacity={t.prog}>
               <line x1={940} y1={t.y} x2={1360} y2={t.y} stroke={hexToRgba(TECH_THEME.colors.win, 0.55)} strokeWidth={3.5} />
               <circle cx={px} cy={t.y} r={7} fill={TECH_THEME.colors.win} />
-              <rect x={1085} y={t.y - 24} width={130} height={44} rx={10} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={2} opacity={protoProg} />
-              <text x={1150} y={t.y + 6} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={22} fontWeight={700} opacity={protoProg}>
+              <rect x={1085} y={t.y - 24} width={130} height={44} rx={10} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={2} />
+              <text x={1150} y={t.y + 6} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={22} fontWeight={700}>
                 {t.proto}
               </text>
 

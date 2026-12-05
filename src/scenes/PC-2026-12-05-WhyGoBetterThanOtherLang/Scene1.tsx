@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene1.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame } from '../../design/techTheme';
+
+const SCENE_START_SEC = 0;
 
 export const Scene1: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,10 +15,11 @@ export const Scene1: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
   const exitOpacity = interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const stageOpacity = entryOpacity * exitOpacity;
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.30);
-  const b3 = Math.round(dur * 0.58);
-  const b4 = Math.round(dur * 0.82);
+  // Transcript beats: 0:00 (0s), 0:04 (4s), 0:08 (8s), 0:15 (15s)
+  const b1 = getBeatFrame(0, SCENE_START_SEC, fps, dur);
+  const b2 = getBeatFrame(4, SCENE_START_SEC, fps, dur);
+  const b3 = getBeatFrame(8, SCENE_START_SEC, fps, dur);
+  const b4 = getBeatFrame(15, SCENE_START_SEC, fps, dur);
 
   const tableProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
   const bubbleProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
@@ -31,9 +34,9 @@ export const Scene1: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
 
   const orbiters = [
     { label: 'JAVA', angle: -145, rx: 350, ry: 175, color: TECH_THEME.colors.tradeoff },
-    { label: 'C++', angle: -35, rx: 350, ry: 175, color: TECH_THEME.colors.textSecondary },
+    { label: 'C / C++', angle: -35, rx: 350, ry: 175, color: TECH_THEME.colors.textSecondary },
     { label: 'PYTHON', angle: 145, rx: 350, ry: 175, color: TECH_THEME.colors.tradeoff },
-    { label: 'RUST', angle: 35, rx: 350, ry: 175, color: TECH_THEME.colors.textSecondary },
+    { label: 'OTHERS', angle: 35, rx: 350, ry: 175, color: TECH_THEME.colors.textSecondary },
   ];
 
   const warnRadius = interpolate(warnProg, [0, 1], [150, 295], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -43,6 +46,14 @@ export const Scene1: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
     <AbsoluteFill style={{ opacity: stageOpacity }}>
       <svg viewBox="0 0 1920 780" width="1920" height="780">
         <g transform={`translate(960 390) scale(${zoom}) translate(-960 -390)`}>
+          {/* Minute 40 context pill */}
+          <g opacity={tableProg}>
+            <rect x={835} y={44} width={250} height={40} rx={20} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.border} strokeWidth={2} />
+            <text x={960} y={71} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={20} fontWeight={600}>
+              MIN 40:00 · INTERVIEW
+            </text>
+          </g>
+
           {/* Interview table baseline */}
           <line
             x1={960 - 660 * tableProg}
@@ -103,8 +114,8 @@ export const Scene1: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
             const pulse = 1 + Math.sin(frame * 0.1 + idx * 1.4) * 0.06;
             return (
               <g key={item.label} transform={`translate(${cx} ${cy}) scale(${pulse * orbitProg})`} opacity={orbitProg}>
-                <rect x={-74} y={-32} width={148} height={64} rx={14} fill={TECH_THEME.colors.surface} stroke={item.color} strokeWidth={2.5} />
-                <rect x={-74} y={-32} width={148} height={64} rx={14} fill="none" stroke={item.color} strokeWidth={8.5} opacity={0.18} />
+                <rect x={-78} y={-32} width={156} height={64} rx={14} fill={TECH_THEME.colors.surface} stroke={item.color} strokeWidth={2.5} />
+                <rect x={-78} y={-32} width={156} height={64} rx={14} fill="none" stroke={item.color} strokeWidth={8.5} opacity={0.18} />
                 <text x={0} y={9} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={600}>
                   {item.label}
                 </text>
@@ -118,7 +129,7 @@ export const Scene1: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
               <circle cx={960} cy={320} r={warnRadius} fill="none" stroke={accent} strokeWidth={4} strokeDasharray="16 10" />
               <circle cx={960} cy={320} r={warnRadius} fill="none" stroke={accent} strokeWidth={10} opacity={0.18} />
               <text x={960} y={566} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
-                HIGH-RISK TRAP
+                NEXT 30s: HIGH-RISK TRAP
               </text>
             </g>
           )}
@@ -151,7 +162,7 @@ export const Scene1: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
               WHY GO?
             </text>
             <text x={960} y={346} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24}>
-              30-SECOND TEST
+              DECEPTIVELY SIMPLE
             </text>
           </g>
         </g>

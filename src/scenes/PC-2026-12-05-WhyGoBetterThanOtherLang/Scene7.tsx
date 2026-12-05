@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene7.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame } from '../../design/techTheme';
+
+const SCENE_START_SEC = 125;
 
 export const Scene7: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,22 +15,29 @@ export const Scene7: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.30);
-  const b3 = Math.round(dur * 0.56);
-  const b4 = Math.round(dur * 0.78);
+  // Transcript beats:
+  // 2:05 (125s) Speed of feedback / fast compilation + toolchain
+  // 2:11 (131s) Remarkably fast compiler -> go build
+  // 2:13 (133s) Standardized formatting -> gofmt
+  // 2:16 (136s) Built-in testing & deps -> go test
+  // 2:20 (140s) Shorter CI/CD build times -> CI/CD READY
+  const b1 = getBeatFrame(125, SCENE_START_SEC, fps, dur);
+  const bBuild = getBeatFrame(131, SCENE_START_SEC, fps, dur);
+  const bFmt = getBeatFrame(133, SCENE_START_SEC, fps, dur);
+  const bTest = getBeatFrame(136, SCENE_START_SEC, fps, dur);
+  const bCicd = getBeatFrame(140, SCENE_START_SEC, fps, dur);
 
-  const trackProg = interpolate(frame, [b1, b4], [0, 1], {
+  const trackProg = interpolate(frame, [b1, bCicd], [0, 1], {
     easing: Easing.out(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const checkProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.snappy });
+  const checkProg = spring({ frame: frame - bCicd, fps, config: TECH_THEME.springs.snappy });
 
   const nodes = [
-    { x: 340, cmd: 'gofmt', sub: 'AUTO FORMAT', beat: b1 },
-    { x: 760, cmd: 'go test', sub: 'BUILT-IN TESTS', beat: b2 },
-    { x: 1180, cmd: 'go build', sub: 'FAST COMPILE', beat: b3 },
+    { x: 340, cmd: 'go build', sub: 'FAST COMPILER', beat: bBuild },
+    { x: 760, cmd: 'gofmt', sub: 'AUTO FORMAT', beat: bFmt },
+    { x: 1180, cmd: 'go test', sub: 'TEST + DEPS', beat: bTest },
   ];
 
   const stopwatchCirc = 2 * Math.PI * 76;
@@ -48,7 +57,7 @@ export const Scene7: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
         <circle cx={pulseX} cy={420} r={14} fill={TECH_THEME.colors.win} />
         <circle cx={pulseX} cy={420} r={22} fill="none" stroke={TECH_THEME.colors.win} strokeWidth={6} opacity={0.18} />
 
-        {/* Three terminal pill nodes */}
+        {/* Three terminal pill nodes ordered by spoken narration */}
         {nodes.map((n) => {
           const lit = spring({ frame: frame - n.beat, fps, config: TECH_THEME.springs.snappy });
           const color = lit > 0.5 ? TECH_THEME.colors.win : accent;
@@ -72,7 +81,7 @@ export const Scene7: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
           <circle cx={0} cy={0} r={84} fill="none" stroke={TECH_THEME.colors.win} strokeWidth={10} opacity={0.18 * checkProg} />
           <path d="M -32 4 L -8 28 L 36 -24" fill="none" stroke={TECH_THEME.colors.win} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" opacity={checkProg} />
           <text x={0} y={128} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={700}>
-            CI/CD READY
+            SHORTER CI/CD
           </text>
         </g>
 
@@ -95,7 +104,7 @@ export const Scene7: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
             {(trackProg * 1.4).toFixed(1)}s
           </text>
           <text x={0} y={114} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
-            FAST FEEDBACK LOOP
+            BATTERIES-INCLUDED FEEDBACK LOOP
           </text>
         </g>
       </svg>

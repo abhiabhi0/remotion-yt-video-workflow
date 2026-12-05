@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene19.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../design/techTheme';
+
+const SCENE_START_SEC = 391;
 
 export const Scene19: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,15 +15,23 @@ export const Scene19: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.24);
-  const b3 = Math.round(dur * 0.48);
-  const b4 = Math.round(dur * 0.72);
+  // Transcript beats:
+  // 6:31 (391s) / 6:32 (392s) Third myth: Go is completely memory-safe because it has GC
+  // 6:35 (395s) Myth strike-through
+  // 6:36 (396s) GC prevents manual memory-lifetime bugs -> emerald safety net
+  // 6:42 (402s) Data races, broken concurrency logic, unsafe pointer bugs -> right card sparks
+  // 6:50 (410s) GC is a safety net, not invincibility
+  const bMyth = getBeatFrame(391, SCENE_START_SEC, fps, dur);
+  const bStrike = getBeatFrame(395, SCENE_START_SEC, fps, dur);
+  const bNet = getBeatFrame(396, SCENE_START_SEC, fps, dur);
+  const bRace = getBeatFrame(402, SCENE_START_SEC, fps, dur);
+  const bEnd = getBeatFrame(410, SCENE_START_SEC, fps, dur);
 
-  const mythProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.snappy });
-  const strikeProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.impact });
-  const netProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.smooth });
-  const raceProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.impact });
+  const mythProg = spring({ frame: frame - bMyth, fps, config: TECH_THEME.springs.snappy });
+  const strikeProg = spring({ frame: frame - bStrike, fps, config: TECH_THEME.springs.impact });
+  const netProg = spring({ frame: frame - bNet, fps, config: TECH_THEME.springs.smooth });
+  const raceProg = spring({ frame: frame - bRace, fps, config: TECH_THEME.springs.impact });
+  const endProg = spring({ frame: frame - bEnd, fps, config: TECH_THEME.springs.snappy });
 
   const leakY = interpolate(netProg, [0, 1], [230, 345], {
     easing: Easing.out(Easing.bounce),
@@ -37,9 +47,9 @@ export const Scene19: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
         <g opacity={mythProg}>
           <rect x={470} y={70} width={980} height={106} rx={18} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={3.5} />
           <text x={960} y={136} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={36} fontWeight={700}>
-            MYTH: GC = 100% MEMORY SAFE
+            MYTH 3: GC = 100% MEMORY SAFE
           </text>
-          {frame >= b2 && (
+          {frame >= bStrike && (
             <line
               x1={520}
               y1={160}
@@ -100,11 +110,11 @@ export const Scene19: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
           </g>
 
           <text x={1330} y={560} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
-            DATA RACES &amp; UNSAFE
+            DATA RACES &amp; UNSAFE.POINTER
           </text>
         </g>
 
-        <text x={960} y={708} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24}>
+        <text x={960} y={708} textAnchor="middle" fill={endProg > 0.5 ? TECH_THEME.colors.win : TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700} opacity={endProg}>
           SAFETY NET, NOT INVINCIBILITY
         </text>
       </svg>

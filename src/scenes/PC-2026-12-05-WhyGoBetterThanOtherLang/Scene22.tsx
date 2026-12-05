@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene22.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame } from '../../design/techTheme';
+
+const SCENE_START_SEC = 457;
 
 export const Scene22: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,19 +15,27 @@ export const Scene22: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.25);
-  const b3 = Math.round(dur * 0.72);
+  // Transcript beats:
+  // 7:37 (457s) Bring yourself back into that interview room -> room silhouettes
+  // 7:39 (459s) 5 pillars, Java/C/Python, Node/Rust, microservices, avoided every rookie trap -> 5 checks cascade
+  // 7:51 (471s) Crisp closing line that lands the argument -> horizontal cyan bridge stabilizes
+  const bRoom = getBeatFrame(457, SCENE_START_SEC, fps, dur);
+  const c1 = getBeatFrame(459, SCENE_START_SEC, fps, dur);
+  const c2 = getBeatFrame(462, SCENE_START_SEC, fps, dur);
+  const c3 = getBeatFrame(464.5, SCENE_START_SEC, fps, dur);
+  const c4 = getBeatFrame(467, SCENE_START_SEC, fps, dur);
+  const c5 = getBeatFrame(469, SCENE_START_SEC, fps, dur);
+  const bBridge = getBeatFrame(471, SCENE_START_SEC, fps, dur);
 
-  const roomProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const bridgeProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.smooth });
+  const roomProg = spring({ frame: frame - bRoom, fps, config: TECH_THEME.springs.smooth });
+  const bridgeProg = spring({ frame: frame - bBridge, fps, config: TECH_THEME.springs.smooth });
 
   const checks = [
-    { label: '5 PILLARS', x: 520, delay: b2 },
-    { label: 'TRADE-OFFS', x: 740, delay: b2 + 12 },
-    { label: 'BALANCE', x: 960, delay: b2 + 24 },
-    { label: 'SYSTEMS', x: 1180, delay: b2 + 36 },
-    { label: 'NO MYTHS', x: 1400, delay: b2 + 48 },
+    { label: '5 PILLARS', x: 520, delay: c1 },
+    { label: 'JAVA/C/PY', x: 740, delay: c2 },
+    { label: 'NODE/RUST', x: 960, delay: c3 },
+    { label: 'MICROSVCS', x: 1180, delay: c4 },
+    { label: 'NO TRAPS', x: 1400, delay: c5 },
   ];
 
   const zoom = interpolate(frame, [0, dur], [1.04, 1], {
@@ -89,7 +99,7 @@ export const Scene22: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
                 <circle cx={0} cy={0} r={44} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={3.5} />
                 <circle cx={0} cy={0} r={44} fill="none" stroke={accent} strokeWidth={9.5} opacity={0.18} />
                 <path d="M -18 2 L -5 15 L 20 -14" fill="none" stroke={accent} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
-                <text x={0} y={82} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={22} fontWeight={600}>
+                <text x={0} y={82} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={21} fontWeight={600}>
                   {c.label}
                 </text>
               </g>

@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene15.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../design/techTheme';
+
+const SCENE_START_SEC = 300;
 
 export const Scene15: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,19 +15,28 @@ export const Scene15: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.28);
-  const b3 = Math.round(dur * 0.52);
-  const b4 = Math.round(dur * 0.76);
+  // Transcript beats:
+  // 5:00 (300s) Picture a triangle with three engineering goals -> triangle outline
+  // 5:04 (304s) Performance through native compilation
+  // 5:06 (306s) Concurrency through goroutines
+  // 5:08 (308s) Simplicity through maintainable code
+  // 5:10 (310s) Most languages push toward 1 or 2 corners
+  // 5:15 (315s) Go sits right in the equilibrium
+  const bTri = getBeatFrame(300, SCENE_START_SEC, fps, dur);
+  const bPerf = getBeatFrame(304, SCENE_START_SEC, fps, dur);
+  const bConc = getBeatFrame(306, SCENE_START_SEC, fps, dur);
+  const bSimp = getBeatFrame(308, SCENE_START_SEC, fps, dur);
+  const bEq = getBeatFrame(315, SCENE_START_SEC, fps, dur);
 
-  const v1 = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.snappy });
-  const v2 = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
-  const v3 = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.snappy });
-  const centerProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.smooth });
+  const triProg = spring({ frame: frame - bTri, fps, config: TECH_THEME.springs.smooth });
+  const v1 = spring({ frame: frame - bPerf, fps, config: TECH_THEME.springs.snappy });
+  const v2 = spring({ frame: frame - bConc, fps, config: TECH_THEME.springs.snappy });
+  const v3 = spring({ frame: frame - bSimp, fps, config: TECH_THEME.springs.snappy });
+  const centerProg = spring({ frame: frame - bEq, fps, config: TECH_THEME.springs.smooth });
 
-  const top = { x: 960, y: 120, label: 'PERFORMANCE', sub: 'NATIVE CODE', prog: v1 };
+  const top = { x: 960, y: 120, label: 'PERFORMANCE', sub: 'NATIVE COMPILATION', prog: v1 };
   const left = { x: 540, y: 635, label: 'CONCURRENCY', sub: 'GOROUTINES', prog: v2 };
-  const right = { x: 1380, y: 635, label: 'SIMPLICITY', sub: 'MAINTAINABLE', prog: v3 };
+  const right = { x: 1380, y: 635, label: 'SIMPLICITY', sub: 'MAINTAINABLE CODE', prog: v3 };
   const cx = 960;
   const cy = 463;
 
@@ -40,14 +51,14 @@ export const Scene15: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
           fill={hexToRgba(accent, 0.06)}
           stroke={accent}
           strokeWidth={4}
-          opacity={v1}
+          opacity={triProg}
         />
         <polygon
           points={`${top.x},${top.y} ${right.x},${right.y} ${left.x},${left.y}`}
           fill="none"
           stroke={accent}
           strokeWidth={10}
-          opacity={0.18 * v1}
+          opacity={0.18 * triProg}
         />
 
         {/* Energy lines to centroid */}
@@ -79,7 +90,7 @@ export const Scene15: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
 
         {/* Three glowing emerald vertices */}
         {[
-          { ...top, tx: 960, ty: 74, align: 'middle' as const },
+          { ...top, tx: 960, ty: 66, align: 'middle' as const },
           { ...left, tx: 375, ty: 635, align: 'end' as const },
           { ...right, tx: 1545, ty: 635, align: 'start' as const },
         ].map((v) => (
@@ -89,7 +100,7 @@ export const Scene15: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
             <text x={v.tx} y={v.ty} textAnchor={v.align} fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={32} fontWeight={700}>
               {v.label}
             </text>
-            <text x={v.tx} y={v.ty + 32} textAnchor={v.align} fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
+            <text x={v.tx} y={v.ty + 32} textAnchor={v.align} fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={20}>
               {v.sub}
             </text>
           </g>

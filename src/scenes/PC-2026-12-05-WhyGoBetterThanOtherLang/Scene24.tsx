@@ -1,7 +1,9 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene24.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../design/techTheme';
+
+const SCENE_START_SEC = 493;
 
 export const Scene24: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
   const frame = useCurrentFrame();
@@ -13,13 +15,17 @@ export const Scene24: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.30);
-  const b3 = Math.round(dur * 0.60);
+  // Transcript beats:
+  // 8:13 (493s) Interviews aren't really about which language you love -> nodes appear
+  // 8:18 (498s) Distributed system, weigh trade-offs -> edges & packets glide
+  // 8:24 (504s) Keep both servers and team running cleanly at scale -> horizon & closing message
+  const bNodes = getBeatFrame(493, SCENE_START_SEC, fps, dur);
+  const bEdges = getBeatFrame(498, SCENE_START_SEC, fps, dur);
+  const bHorizon = getBeatFrame(504, SCENE_START_SEC, fps, dur);
 
-  const nodeProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const lineProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.smooth });
-  const horizonProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.smooth });
+  const nodeProg = spring({ frame: frame - bNodes, fps, config: TECH_THEME.springs.smooth });
+  const lineProg = spring({ frame: frame - bEdges, fps, config: TECH_THEME.springs.smooth });
+  const horizonProg = spring({ frame: frame - bHorizon, fps, config: TECH_THEME.springs.smooth });
 
   const zoomOut = interpolate(frame, [0, dur], [1.08, 0.94], {
     easing: Easing.inOut(Easing.quad),
@@ -71,7 +77,7 @@ export const Scene24: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
           {edges.map(([a, b], idx) => {
             const na = nodes[a];
             const nb = nodes[b];
-            const t = ((frame * 0.015 + idx * 0.13) % 1);
+            const t = (frame * 0.015 + idx * 0.13) % 1;
             const px = interpolate(t, [0, 1], [na.x, nb.x]);
             const py = interpolate(t, [0, 1], [na.y, nb.y]);
             return (
@@ -97,7 +103,7 @@ export const Scene24: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =
             SCALE WITH ENGINEERING BALANCE
           </text>
           <text x={960} y={704} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={24} opacity={horizonProg}>
-            SYSTEMS · TEAMS · TRADE-OFFS
+            SERVERS &amp; TEAMS RUNNING CLEANLY AT SCALE
           </text>
         </g>
       </svg>

@@ -110,3 +110,13 @@ export const parseActNumber = (actLabel: string): number => {
     const parsed = Number(match[1]);
     return Math.min(5, Math.max(1, Number.isNaN(parsed) ? 1 : parsed));
 };
+
+export const getBeatFrame = (
+    beatSec: number,
+    sceneStartSec: number,
+    fps: number,
+    durationInFrames: number
+): number => {
+    const raw = Math.round((beatSec - sceneStartSec) * fps);
+    return Math.min(Math.max(0, durationInFrames - 15), Math.max(0, raw));
+};

@@ -1,24 +1,32 @@
 // src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene3.tsx
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, hexToRgba } from '../../design/techTheme';
+import { TECH_THEME, TechSceneProps, getBeatFrame, hexToRgba } from '../../design/techTheme';
 
-export const Scene3: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
+const SCENE_START_SEC = 43;
+
+export const Scene3: React.FC<TechSceneProps> = ({ durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const _accent = getAccentForSceneType(scene.type);
   const dur = Math.max(30, durationInFrames);
 
   const stageOpacity =
     interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
     interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
-  const b1 = Math.round(dur * 0.05);
-  const b2 = Math.round(dur * 0.28);
-  const b3 = Math.round(dur * 0.54);
-  const b4 = Math.round(dur * 0.78);
+  // Transcript beats:
+  // 0:43 (43s) Not asking to crown a winner -> beam levels
+  // 0:46 (46s) Testing three things -> header appears
+  // 0:48 (48s) Why Go was designed + practical advantages in real systems -> Cards 1 & 2
+  // 0:53 (53s) Architectural maturity to talk honestly about trade-offs -> Card 3
+  const b1 = getBeatFrame(43, SCENE_START_SEC, fps, dur);
+  const b2 = getBeatFrame(46, SCENE_START_SEC, fps, dur);
+  const b3 = getBeatFrame(48, SCENE_START_SEC, fps, dur);
+  const b3b = getBeatFrame(50.5, SCENE_START_SEC, fps, dur);
+  const b4 = getBeatFrame(53, SCENE_START_SEC, fps, dur);
 
   const levelProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
+  const headerProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
   const beamAngle = interpolate(levelProg, [0, 1], [-12, 0], {
     easing: Easing.out(Easing.cubic),
     extrapolateLeft: 'clamp',
@@ -26,9 +34,9 @@ export const Scene3: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
   });
 
   const cards = [
-    { x: 420, title: 'DESIGN INTENT', sub: 'WHY GO EXISTS', color: TECH_THEME.colors.go, beat: b2 },
-    { x: 960, title: 'REAL SYSTEMS', sub: 'PRACTICAL GAINS', color: TECH_THEME.colors.win, beat: b3 },
-    { x: 1500, title: 'TRADE-OFFS', sub: 'HONEST LIMITS', color: TECH_THEME.colors.tradeoff, beat: b4 },
+    { x: 420, title: 'DESIGN INTENT', sub: 'WHY GO EXISTS', color: TECH_THEME.colors.go, beat: b3 },
+    { x: 960, title: 'REAL SYSTEMS', sub: 'PRACTICAL GAINS', color: TECH_THEME.colors.win, beat: b3b },
+    { x: 1500, title: 'TRADE-OFFS', sub: 'ARCHITECTURAL MATURITY', color: TECH_THEME.colors.tradeoff, beat: b4 },
   ];
 
   const hexPoints = (cx: number, cy: number, r: number) =>
@@ -39,7 +47,7 @@ export const Scene3: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
       })
       .join(' ');
 
-  const conn1 = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.snappy });
+  const conn1 = spring({ frame: frame - b3b, fps, config: TECH_THEME.springs.snappy });
   const conn2 = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.snappy });
 
   return (
@@ -103,16 +111,16 @@ export const Scene3: React.FC<TechSceneProps> = ({ durationInFrames, scene }) =>
               <text x={c.x} y={388} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={32} fontWeight={700}>
                 {c.title}
               </text>
-              <text x={c.x} y={428} textAnchor="middle" fill={c.color} fontFamily={TECH_THEME.fonts.mono} fontSize={22} fontWeight={600}>
+              <text x={c.x} y={428} textAnchor="middle" fill={c.color} fontFamily={TECH_THEME.fonts.mono} fontSize={20} fontWeight={600}>
                 {c.sub}
               </text>
             </g>
           );
         })}
 
-        {/* Subtle top label */}
-        <text x={960} y={96} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} opacity={levelProg}>
-          3 EVALUATION AXES
+        {/* Header */}
+        <text x={960} y={82} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} opacity={headerProg}>
+          TESTING 3 EVALUATION AXES (NOT CROWNING A WINNER)
         </text>
       </svg>
     </AbsoluteFill>
