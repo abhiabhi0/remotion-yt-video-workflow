@@ -1,3 +1,5 @@
+import { Voiceover2 } from './Voiceover2';
+import { Voiceover } from './Voiceover';
 import React from 'react';
 import { CalculateMetadataFunction, Composition, staticFile } from 'remotion';
 import { getAudioDurationInSeconds } from '@remotion/media-utils';
@@ -6,13 +8,21 @@ import {
   LongCompositionProps,
   LongScriptData,
 } from './LongComposition';
+import {
+  TechLongComposition,
+  TechLongCompositionProps,
+} from './TechLongComposition';
 import { BookShort } from './BookShort';
 import { buildCompositionMetadata } from './lib/timing';
 import type { BookShortProps } from './types/short';
+import type { TechScriptData } from './design/techTheme';
 
 const SHORT_FPS = 30;
 const LONG_FPS = 30;
+const TECH_FPS = 30;
 const FALLBACK_DURATION_SEC = 480;
+const TECH_FALLBACK_DURATION_SEC = 494;
+const TECH_VIDEO_SLUG = 'PC-2026-12-05-WhyGoBetterThanOtherLang';
 
 const calculateShortMetadata: CalculateMetadataFunction<BookShortProps> = async ({
   abortSignal,
@@ -58,6 +68,39 @@ const calculateLongBookMetadata: CalculateMetadataFunction<LongCompositionProps>
   };
 };
 
+const calculateGolangInterviewMetadata: CalculateMetadataFunction<TechLongCompositionProps> = async () => {
+  const [scriptResponse, audioDurationSec, bgmAvailable] = await Promise.all([
+    fetch(staticFile(`data/${TECH_VIDEO_SLUG}/script.json`)),
+    getAudioDurationInSeconds(
+      staticFile(`audio/${TECH_VIDEO_SLUG}/voiceover.mp3`)
+    ).catch(() => TECH_FALLBACK_DURATION_SEC),
+    fetch(staticFile(`audio/${TECH_VIDEO_SLUG}/bgm.mp3`), { method: 'HEAD' })
+      .then((res) => res.ok)
+      .catch(() => false),
+  ]);
+
+  if (!scriptResponse.ok) {
+    throw new Error(
+      `Failed to load public/data/${TECH_VIDEO_SLUG}/script.json (${scriptResponse.status} ${scriptResponse.statusText})`
+    );
+  }
+
+  const script = (await scriptResponse.json()) as TechScriptData;
+  const durationInFrames = Math.max(1, Math.ceil(audioDurationSec * TECH_FPS));
+
+  return {
+    durationInFrames,
+    fps: TECH_FPS,
+    width: 1920,
+    height: 1080,
+    props: {
+      script,
+      hasBgm: bgmAvailable,
+      enableBgm: true,
+    },
+  };
+};
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -77,7 +120,7 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={calculateShortMetadata}
       />
 
-      {/* 16:9 Widescreen Long-Form Composition */}
+      {/* 16:9 Widescreen Long-Form Book Composition */}
       <Composition
         id="LongBookVideo"
         component={LongComposition}
@@ -94,6 +137,41 @@ export const RemotionRoot: React.FC = () => {
           hasBgm: false,
         }}
         calculateMetadata={calculateLongBookMetadata}
+      />
+
+      {/* 16:9 Widescreen Tech Interview Composition */}
+      <Composition
+        id="GolangInterviewVideo"
+        component={TechLongComposition}
+        durationInFrames={TECH_FALLBACK_DURATION_SEC * TECH_FPS}
+        fps={TECH_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          script: {
+            title: 'Why Go? How to Ace the Senior Golang Interview Question',
+            scenes: [],
+          },
+          hasBgm: false,
+          enableBgm: true,
+        }}
+        calculateMetadata={calculateGolangInterviewMetadata}
+      />
+      <Composition
+        id="Voiceover"
+        component={Voiceover}
+        durationInFrames={15244}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Voiceover2"
+        component={Voiceover2}
+        durationInFrames={15244}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </>
   );
