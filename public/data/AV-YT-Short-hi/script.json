@@ -1,0 +1,113 @@
+{
+    "title": "You Are the Source You Have Been Searching For | Vedanta",
+    "description": "A powerful Vedanta teaching on the nature of Brahman, manifestation, and self-realization. Deep, cinematic, and highly engaging vertical short.",
+    "aspectRatio": "9:16",
+    "style": "Mystical Kinetic Minimal",
+    "colorPalette": {
+        "background": "#0B0F1A",
+        "primary": "#F4A261",
+        "text": "#F8F1E3",
+        "accent": "#2A9D8F",
+        "glow": "#E76F51"
+    },
+    "scenes": [
+        {
+            "id": 1,
+            "start": 0.0,
+            "end": 4.0,
+            "narration": "हम ही सब रूपों में प्रकट हैं। हम केवल एक रूप में प्रकट नहीं हैं।",
+            "visual": "Dark indigo background. Soft golden light slowly expands from center. Multiple faint human silhouettes appear and dissolve into pure light. Large kinetic text appears word by word in the center: 'We are all manifest in forms'."
+        },
+        {
+            "id": 2,
+            "start": 4.0,
+            "end": 9.1,
+            "narration": "अग्नि कभी बोल पाए, अग्नि के कभी जबान आ जाए, तो वो कहेगी जितनी आग है मैं ही हूँ।",
+            "visual": "Abstract soft flame rises in the center with warm orange glow. Text appears above the flame: 'If fire could speak...'. Flame gently pulses with the words 'I am the fire'."
+        },
+        {
+            "id": 3,
+            "start": 9.1,
+            "end": 15.4,
+            "narration": "यदि ब्रह्म कभी बोल पाएगा, ब्रह्म को बोलने का मौका मिल जाए, तो कहेगा जितने चेतन हैं ये सब मैं ही हूँ।",
+            "visual": "A soft glowing orb (Brahman) appears in the center. Tiny points of light (consciousness) orbit around it and slowly merge into the orb. Text: 'Whatever is conscious... is Me'."
+        },
+        {
+            "id": 4,
+            "start": 15.4,
+            "end": 20.0,
+            "narration": "मैं ही प्रकट हुआ हूँ अनेक रूपों में, पर ये ब्रह्म बोल पाएगा। तो ब्रह्म कहाँ से बोलेगा?",
+            "visual": "Many translucent forms rise and dissolve. Camera slowly pushes in. Large question appears: 'From where will Brahma speak?' with soft particle dust floating."
+        },
+        {
+            "id": 5,
+            "start": 20.0,
+            "end": 26.7,
+            "narration": "जिस अंताकरण में तप है, त्याग है, तपस्या है, वैराज्य है, उस अंताकरण से ब्रह्म बोलेगा।",
+            "visual": "A calm, still human silhouette sits in meditation. Soft vertical beam of golden light descends into the heart. Words appear one by one around the silhouette: Tapas • Tyaga • Vairagya"
+        },
+        {
+            "id": 6,
+            "start": 26.7,
+            "end": 35.4,
+            "narration": "मैं ब्रह्म हूँ और मुझसे सब हुए। ब्रह्म तभी बोल पाता है जब बोलने का अवसर मिल जाए।",
+            "visual": "Powerful close-up of expanding golden light. Text 'I am Brahman' appears large with strong soft glow. Background particles rush outward."
+        },
+        {
+            "id": 7,
+            "start": 35.4,
+            "end": 39.0,
+            "narration": "जो अभिमानी हैं, देहाभिमानी हैं, उनके यहाँ से ब्रह्म नहीं बोल पाएगा।",
+            "visual": "Darker scene. A silhouette with a heavy, opaque body and small ego crown. Light cannot pass through. Text appears cold and distant: 'Ego blocks the voice of Brahman'."
+        },
+        {
+            "id": 8,
+            "start": 39.0,
+            "end": 47.0,
+            "narration": "जिनके अंदर त्याग है, तप है, वैराज्य है, काम, क्रोध, लोभ, मोह से बचते हैं — उनकी चेतना में ये ख्याल आ पाएगा कि मैं ब्रह्म हूँ।",
+            "visual": "Silhouette becomes transparent. Dark clouds (lust, anger, greed) dissolve one by one. Soft golden light fills the figure from within. Text: 'I am Brahman' gently fades in."
+        },
+        {
+            "id": 9,
+            "start": 47.0,
+            "end": 54.3,
+            "narration": "और जब ये ख्याल आ पाएगा कि मैं ब्रह्म हूँ, तब वो ये सोच पाएंगे कि फिर मैं ही तो सब कुछ हूँ। कौन है जो मेरे अलावा प्रकट हुआ है?",
+            "visual": "Wide cosmic shot. The same glowing consciousness expands and fills the entire frame. Multiple forms appear and instantly dissolve back into the light. Text: 'Who else is there?'"
+        },
+        {
+            "id": 10,
+            "start": 54.3,
+            "end": 63.4,
+            "narration": "नहीं। सब रूपों में। इसलिए मैं सर्वव्यापी हूँ।",
+            "visual": "Light spreads in every direction. Soft morphing shapes continuously form and dissolve. Large elegant text: 'I am all-pervasive' with gentle scale animation."
+        },
+        {
+            "id": 11,
+            "start": 63.4,
+            "end": 71.8,
+            "narration": "कभी मैंने कहा था — चिड़िया का अंडा भीतर है तो बाहर नहीं। असल में ये ब्रह्म बाहर भी है, भीतर भी।",
+            "visual": "Minimal abstract egg shape appears, then dissolves. Space expands both inward and outward simultaneously. Soft text: 'Inside and Outside — the same'."
+        },
+        {
+            "id": 12,
+            "start": 71.8,
+            "end": 76.9,
+            "narration": "आकाश घड़े में भी है, मकान में भी है और जहां घड़ा मकान कोई नहीं है — इस खाली सब जगह वो वही है।",
+            "visual": "Simple outline of a pot and a house appear. Soft space (light particles) fills them and continues outside. The outlines then fade away, leaving only pure space. Text: 'The pot is not Him. The space is.'"
+        },
+        {
+            "id": 13,
+            "start": 76.9,
+            "end": 79.8,
+            "narration": "सब जगह है और भीतर भी हुई है। तो जो सब जगह है वही भीतर है, जो भीतर है वही सब जगह।",
+            "visual": "Beautiful slow merge of inner light and outer space. Two glowing orbs (inside & outside) slowly become one. Soft final text appears: 'Inside = Outside'."
+        },
+        {
+            "id": 14,
+            "start": 79.8,
+            "end": 81.94,
+            "narration": "You are the very source you have been searching for.",
+            "visual": "Full screen soft golden light. Extremely clean and powerful. Large centered text slowly scales up with soft glow: 'You are the Source'. Then smaller text fades in below: 'You have been searching for'. Hold on final frame with gentle particle movement."
+        }
+    ]
+}

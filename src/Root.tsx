@@ -1,5 +1,3 @@
-import { Voiceover2 } from './Voiceover2';
-import { Voiceover } from './Voiceover';
 import React from 'react';
 import { CalculateMetadataFunction, Composition, staticFile } from 'remotion';
 import { getAudioDurationInSeconds } from '@remotion/media-utils';
@@ -7,33 +5,82 @@ import {
   LongComposition,
   LongCompositionProps,
   LongScriptData,
-} from './videos/VBT58-Long-en-Spiritual/LongComposition';
+} from './videos/AV-YT-Long-en/LongComposition';
 import {
   TechLongComposition,
   TechLongCompositionProps,
-} from './videos/PC-2026-12-05-WhyGoBetterThanOtherLang/TechLongComposition';
-import { BookShort } from './videos/BookSummaries-Shorts/BookShort';
-import { buildCompositionMetadata } from './lib/timing';
-import type { BookShortProps } from './types/short';
+} from './videos/PC-YT-Long-en/TechLongComposition';
+import {
+  BookShort,
+  type AVScriptData,
+  type AVShortProps,
+} from './videos/AV-YT-Short-hi/BookShort';
 import type { TechScriptData } from './design/techTheme';
 
 const SHORT_FPS = 30;
+const SHORT_FALLBACK_DURATION_SEC = 81.94;
 const LONG_FPS = 30;
 const TECH_FPS = 30;
 const FALLBACK_DURATION_SEC = 480;
 const TECH_FALLBACK_DURATION_SEC = 494;
 const TECH_VIDEO_SLUG = 'PC-2026-12-05-WhyGoBetterThanOtherLang';
 
-const calculateShortMetadata: CalculateMetadataFunction<BookShortProps> = async ({
+const assetExists = async (
+  path: string,
+  signal?: AbortSignal
+): Promise<boolean> => {
+  try {
+    const res = await fetch(staticFile(path), { method: 'HEAD', signal });
+    return res.ok;
+  } catch {
+    return false;
+  }
+};
+
+const calculateShortMetadata: CalculateMetadataFunction<AVShortProps> = async ({
   abortSignal,
 }) => {
-  return buildCompositionMetadata({
-    scriptUrl: staticFile('data/VBT58-Short-hi/script.json'),
-    timestampsUrl: staticFile('data/VBT58-Short-hi/timestamps.json'),
-    audioUrl: staticFile('audio/VBT58-Short-hi/voiceover.mp3'),
+  const audioSrc = 'audio/AV-YT-Short-hi/voiceover.m4a';
+  const bgmPath = 'audio/AV-YT-Short-hi/bgm.mp3';
+
+  const [scriptRes, transcriptRes, audioDurationSec, hasBgm] = await Promise.all([
+    fetch(staticFile('data/AV-YT-Short-hi/script.json'), { signal: abortSignal }),
+    fetch(staticFile('data/AV-YT-Short-hi/transcript.txt'), { signal: abortSignal }),
+    getAudioDurationInSeconds(staticFile(audioSrc)).catch(
+      () => SHORT_FALLBACK_DURATION_SEC
+    ),
+    assetExists(bgmPath, abortSignal),
+  ]);
+
+  if (!scriptRes.ok) {
+    throw new Error(
+      `Failed to fetch public/data/AV-YT-Short-hi/script.json (${scriptRes.status})`
+    );
+  }
+  if (!transcriptRes.ok) {
+    throw new Error(
+      `Failed to fetch public/data/AV-YT-Short-hi/transcript.txt (${transcriptRes.status})`
+    );
+  }
+
+  const script = (await scriptRes.json()) as AVScriptData;
+  const transcript = await transcriptRes.text();
+  const durationInFrames = Math.max(1, Math.ceil(audioDurationSec * SHORT_FPS));
+
+  return {
+    durationInFrames,
     fps: SHORT_FPS,
-    abortSignal,
-  });
+    width: 1080,
+    height: 1920,
+    props: {
+      script,
+      transcript,
+      audioDurationSec,
+      audioSrc,
+      hasBgm,
+      bgmSrc: bgmPath,
+    },
+  };
 };
 
 const calculateLongBookMetadata: CalculateMetadataFunction<LongCompositionProps> = async () => {
@@ -108,14 +155,20 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="BookShort"
         component={BookShort}
-        durationInFrames={1353}
+        durationInFrames={Math.ceil(SHORT_FALLBACK_DURATION_SEC * SHORT_FPS)}
         fps={SHORT_FPS}
         width={1080}
         height={1920}
         defaultProps={{
-          bookTitle: 'Vijñānabhairava Tantra',
-          scenes: [],
-          captionPages: [],
+          script: {
+            title: 'You Are the Source You Have Been Searching For | Vedanta',
+            scenes: [],
+          },
+          transcript: '',
+          audioDurationSec: SHORT_FALLBACK_DURATION_SEC,
+          audioSrc: 'audio/AV-YT-Short-hi/voiceover.m4a',
+          hasBgm: false,
+          bgmSrc: 'audio/AV-YT-Short-hi/bgm.mp3',
         }}
         calculateMetadata={calculateShortMetadata}
       />
@@ -156,22 +209,6 @@ export const RemotionRoot: React.FC = () => {
           enableBgm: true,
         }}
         calculateMetadata={calculateGolangInterviewMetadata}
-      />
-      <Composition
-        id="Voiceover"
-        component={Voiceover}
-        durationInFrames={15244}
-        fps={30}
-        width={1920}
-        height={1080}
-      />
-      <Composition
-        id="Voiceover2"
-        component={Voiceover2}
-        durationInFrames={15244}
-        fps={30}
-        width={1920}
-        height={1080}
       />
     </>
   );
