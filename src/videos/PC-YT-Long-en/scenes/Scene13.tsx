@@ -1,128 +1,228 @@
-// src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene13.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../../design/techTheme';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, FONTS, getSceneByNumber } from './constants';
+import {
+  AnimatedArrow,
+  ArchNode,
+  CLAMP,
+  CanvasBackdrop,
+  DataPacket,
+  SceneHeader,
+  absSecToLocalFrame,
+  interpolateAbs,
+  reachedAbsSec,
+  springAtAbsSec,
+  useLocalSec,
+} from './Shared';
 
-const SCENE_START_SEC = 261;
+const SCENE = getSceneByNumber(13);
 
-export const Scene13: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
+export const Scene13: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const accent = getAccentForSceneType(scene.type);
-  const dur = Math.max(30, durationInFrames);
+  const sec = useLocalSec();
+  const s0 = SCENE.startSeconds;
 
-  const stageOpacity =
-    interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
-    interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // 351.8..363.8: Write bypasses Cache straight to DB; later read misses and populates Cache
+  const bypassProg = interpolateAbs(frame, fps, s0, [351.8, 354.0], [0, 1]);
+  const writeStartF = absSecToLocalFrame(353.3, s0, fps);
+  const writeEndF = absSecToLocalFrame(358.8, s0, fps);
+  const showWritePacket = frame >= writeStartF && frame < writeEndF;
+  const writePacketT = showWritePacket ? (((frame - writeStartF) / fps) % 2.75) / 2.75 : 0;
 
-  // Transcript beats:
-  // 4:21 (261s) Asked about Node.js or Rust
-  // 4:24 (264s) Node.js single event loop vs Go multithreaded goroutines
-  // 4:33 (273s) Rust steep curve (ownership & lifetimes) vs Go gentle learning curve
-  // 4:38 (278s) Rust strict compile-time memory safety padlock
-  const bIntro = getBeatFrame(261, SCENE_START_SEC, fps, dur);
-  const bNode = getBeatFrame(264, SCENE_START_SEC, fps, dur);
-  const bRust = getBeatFrame(273, SCENE_START_SEC, fps, dur);
-  const bLock = getBeatFrame(278, SCENE_START_SEC, fps, dur);
+  const showReadMiss = reachedAbsSec(frame, fps, s0, 359.1) && !reachedAbsSec(frame, fps, s0, 363.8);
+  const readMissT = interpolateAbs(frame, fps, s0, [359.1, 363.4], [0, 1]);
 
-  const introProg = spring({ frame: frame - bIntro, fps, config: TECH_THEME.springs.smooth });
-  const topProg = spring({ frame: frame - bNode, fps, config: TECH_THEME.springs.snappy });
-  const botProg = spring({ frame: frame - bRust, fps, config: TECH_THEME.springs.snappy });
-  const curveProg = interpolate(frame, [bRust, bLock + 20], [0, 1], {
-    easing: Easing.out(Easing.cubic),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const lockProg = spring({ frame: frame - bLock, fps, config: TECH_THEME.springs.snappy });
+  // 366.3..382.32: Memory meter enters (366.3s), shows pollution (372.7..380.4s) then Write-Around protection (380.4s+)
+  const meterSpring = springAtAbsSec(frame, fps, s0, 366.3, 13, 140);
+  const isPollutedPhase = reachedAbsSec(frame, fps, s0, 372.7) && !reachedAbsSec(frame, fps, s0, 380.4);
+  const isProtectedPhase = reachedAbsSec(frame, fps, s0, 380.4);
 
-  const loopRad = ((frame * 5) * Math.PI) / 180;
+  const coldFillCount = isPollutedPhase
+    ? Math.floor(interpolateAbs(frame, fps, s0, [373.0, 379.8], [0, 7]))
+    : 0;
 
   return (
-    <AbsoluteFill style={{ opacity: stageOpacity }}>
-      <svg viewBox="0 0 1920 780" width="1920" height="780">
-        {/* Top Strip: Node.js Event Loop vs Go Parallel Lanes */}
-        <g opacity={0.2 + 0.8 * Math.max(introProg * 0.3, topProg)}>
-          <rect x={160} y={70} width={1600} height={290} rx={22} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.border} strokeWidth={3} />
-          <text x={450} y={128} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.sans} fontSize={32} fontWeight={700}>
-            NODE.JS EVENT LOOP
-          </text>
-          <circle cx={450} cy={240} r={74} fill="none" stroke={accent} strokeWidth={5} strokeDasharray="24 10" />
-          <circle cx={450 + Math.cos(loopRad) * 74} cy={240 + Math.sin(loopRad) * 74} r={10} fill={accent} />
-          <text x={450} y={248} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
-            1 LOOP
-          </text>
+    <AbsoluteFill>
+      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.appNode} />
 
-          <line x1={840} y1={115} x2={840} y2={325} stroke={TECH_THEME.colors.border} strokeWidth={2.5} strokeDasharray="8 8" />
+      <SceneHeader
+        badge="Strategy 5 • Write Pattern"
+        badgeColor={COLORS.cacheNode}
+        title="5. Write-Around Caching"
+        subtitle="Writes go directly to the database, bypassing the cache to prevent cache pollution"
+      />
 
-          <text x={1300} y={128} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.sans} fontSize={32} fontWeight={700}>
-            GO MULTITHREADED GOROUTINES
-          </text>
-          {[185, 235, 285].map((ly, i) => (
-            <g key={ly}>
-              <line x1={940} y1={ly} x2={1660} y2={ly} stroke={hexToRgba(TECH_THEME.colors.go, 0.45)} strokeWidth={4} />
-              <circle cx={960 + ((frame * 10 + i * 160) % 680)} cy={ly} r={9} fill={TECH_THEME.colors.go} />
-              <circle cx={960 + ((frame * 10 + i * 160) % 680)} cy={ly} r={15} fill="none" stroke={TECH_THEME.colors.go} strokeWidth={5} opacity={0.18} />
-            </g>
-          ))}
-        </g>
+      {/* Top Architecture Diagram */}
+      <svg width="1920" height="1080" style={{ position: 'absolute', inset: 0 }}>
+        {/* Curved bypass write arrow arcing BELOW the Cache straight from App to DB */}
+        <AnimatedArrow
+          x1={460}
+          y1={460}
+          x2={1455}
+          y2={460}
+          cx={960}
+          cy={650}
+          color={COLORS.appNode}
+          strokeWidth={4.5}
+          progress={bypassProg}
+          label="WRITE: App → Database (Bypass Cache)"
+          labelOffsetY={26}
+        />
 
-        {/* Bottom Strip: Rust Steep Curve + Safety Lock vs Go Gentle Ramp */}
-        <g opacity={botProg}>
-          <rect x={160} y={420} width={1600} height={290} rx={22} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.border} strokeWidth={3} />
+        {/* Read path App -> Cache (populates on miss) */}
+        <AnimatedArrow
+          x1={470}
+          y1={405}
+          x2={815}
+          y2={405}
+          color={reachedAbsSec(frame, fps, s0, 359.1) ? COLORS.hitSuccess : COLORS.borderBright}
+          strokeWidth={3}
+          dashed
+          dashSpeed={1.4}
+          label="Read populates on miss"
+          labelOffsetY={-22}
+          bidirectional
+        />
 
-          {/* Rust side */}
-          <text x={500} y={476} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.sans} fontSize={32} fontWeight={700}>
-            RUST: STRICT SAFETY
-          </text>
-          <path
-            d="M 240 660 Q 430 655 560 515"
-            fill="none"
-            stroke={accent}
-            strokeWidth={6}
-            strokeDasharray="420"
-            strokeDashoffset={420 * (1 - curveProg)}
-            strokeLinecap="round"
+        {/* Animated Write Bypass Packet */}
+        {showWritePacket && (
+          <DataPacket
+            x1={460}
+            y1={460}
+            x2={1455}
+            y2={460}
+            cx={960}
+            cy={650}
+            t={writePacketT}
+            label="LOG / RECORD"
+            color={COLORS.appNode}
           />
-          {/* Padlock */}
-          <g transform="translate(650 545)" opacity={lockProg}>
-            <path d="M -22 0 V -20 A 22 22 0 0 1 22 -20 V 0" fill="none" stroke={TECH_THEME.colors.win} strokeWidth={5} />
-            <rect x={-32} y={0} width={64} height={52} rx={10} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.win} strokeWidth={3.5} />
-            <text x={0} y={82} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={20}>
-              OWNERSHIP &amp;
-            </text>
-            <text x={0} y={106} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={20}>
-              LIFETIMES
-            </text>
-          </g>
+        )}
 
-          <line x1={840} y1={465} x2={840} y2={675} stroke={TECH_THEME.colors.border} strokeWidth={2.5} strokeDasharray="8 8" />
+        {/* Later Read Packet populating Cache */}
+        {showReadMiss && (
+          <DataPacket
+            x1={470}
+            y1={405}
+            x2={815}
+            y2={405}
+            t={readMissT}
+            label="READ → CACHE"
+            color={COLORS.hitSuccess}
+          />
+        )}
 
-          {/* Go side */}
-          <text x={1300} y={476} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.sans} fontSize={32} fontWeight={700}>
-            GO: FAST ONBOARDING
-          </text>
-          <path
-            d="M 940 660 L 1640 570"
-            fill="none"
-            stroke={TECH_THEME.colors.go}
-            strokeWidth={6}
-            strokeDasharray="720"
-            strokeDashoffset={720 * (1 - curveProg)}
-            strokeLinecap="round"
-          />
-          <path
-            d="M 940 660 L 1640 570"
-            fill="none"
-            stroke={TECH_THEME.colors.go}
-            strokeWidth={12}
-            opacity={0.18 * curveProg}
-            strokeLinecap="round"
-          />
-          <text x={1300} y={664} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
-            GENTLE LEARNING CURVE
-          </text>
-        </g>
+        <ArchNode
+          x={330}
+          y={420}
+          width={270}
+          height={142}
+          kind="app"
+          title="App Server"
+          subtitle="Writes Direct to DB"
+        />
+
+        <ArchNode
+          x={960}
+          y={405}
+          width={280}
+          height={142}
+          kind="cache"
+          title="Redis Cache"
+          subtitle={isProtectedPhase ? '100% Hot Keys Preserved' : 'Bypassed on Write'}
+          status={isProtectedPhase ? 'FRESH' : undefined}
+          highlight={isProtectedPhase}
+        />
+
+        <ArchNode
+          x={1590}
+          y={420}
+          width={270}
+          height={142}
+          kind="db"
+          title="Database"
+          subtitle="Primary Write Target"
+          highlight={showWritePacket}
+        />
       </svg>
+
+      {/* Bottom Cache Memory Meter Simulation (14s..31s) */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 70,
+          left: 140,
+          right: 140,
+          opacity: interpolate(meterSpring, [0, 0.35], [0, 1], CLAMP),
+          transform: `translateY(${interpolate(meterSpring, [0, 1], [55, 0], CLAMP)}px)`,
+          backgroundColor: COLORS.surfaceCard,
+          border: `2.5px solid ${isProtectedPhase ? COLORS.hitSuccess : COLORS.missFailure}`,
+          borderRadius: 22,
+          padding: '26px 34px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 18,
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <span
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 16,
+                fontWeight: 800,
+                color: isProtectedPhase ? COLORS.hitSuccess : COLORS.missFailure,
+                backgroundColor: isProtectedPhase ? '#14532D' : '#7F1D1D',
+                padding: '6px 14px',
+                borderRadius: 999,
+              }}
+            >
+              {isProtectedPhase ? '🛡 WRITE-AROUND ENABLED' : '⚠ WITHOUT WRITE-AROUND'}
+            </span>
+            <span style={{ fontFamily: FONTS.heading, fontSize: 24, fontWeight: 800, color: COLORS.textPrimary }}>
+              {isProtectedPhase
+                ? 'Prevents Cache Pollution & Hot Data Eviction'
+                : 'Cold Write-Once Records Flood Cache & Evict Hot Keys'}
+            </span>
+          </div>
+          <span style={{ fontFamily: FONTS.mono, fontSize: 16, color: COLORS.textSecondary }}>
+            CACHE MEMORY SLOTS (10/10)
+          </span>
+        </div>
+
+        {/* 10 Memory Slots */}
+        <div style={{ display: 'flex', gap: 12 }}>
+          {Array.from({ length: 10 }).map((_, idx) => {
+            const isCold = isPollutedPhase && idx < coldFillCount;
+            return (
+              <div
+                key={idx}
+                style={{
+                  flex: 1,
+                  height: 58,
+                  borderRadius: 12,
+                  backgroundColor: isCold ? '#1E293B' : '#291D0A',
+                  border: `2px solid ${isCold ? COLORS.missFailure : COLORS.cacheNode}`,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontFamily: FONTS.mono,
+                  fontSize: 13,
+                  fontWeight: 800,
+                  color: isCold ? '#FCA5A5' : '#FCD34D',
+                }}
+              >
+                <span>{isCold ? 'COLD' : 'HOT 🔥'}</span>
+                <span style={{ fontSize: 12, color: isCold ? '#E2E8F0' : '#FDE68A' }}>
+                  {isCold ? `log:${idx + 1}` : `prod:${idx + 1}`}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };

@@ -1,188 +1,409 @@
-// src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene2.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../../design/techTheme';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, FONTS, getSceneByNumber } from './constants';
+import {
+  CLAMP,
+  CanvasBackdrop,
+  SceneHeader,
+  absSecToLocalFrame,
+  interpolateAbs,
+  springAtAbsSec,
+  useLocalSec,
+} from './Shared';
 
-const SCENE_START_SEC = 21;
+const SCENE = getSceneByNumber(2);
 
-export const Scene2: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
+const WORKLOADS = [
+  {
+    title: 'Product Catalog',
+    tag: 'Read-Heavy',
+    color: COLORS.appNode,
+    readPct: 95,
+    writePct: 5,
+    note: 'Millions of reads, occasional updates',
+    cueSec: 29.8,
+    icon: (
+      <svg width="44" height="44" viewBox="0 0 48 48">
+        <path
+          d="M12 16h24l-2 24H14l-2-24z"
+          fill="#3B82F628"
+          stroke="#3B82F6"
+          strokeWidth="2.8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M18 16v-4a6 6 0 0 1 12 0v4"
+          fill="none"
+          stroke="#3B82F6"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
+      </svg>
+    ),
+  },
+  {
+    title: 'Payment Service',
+    tag: 'Strict Consistency',
+    color: COLORS.missFailure,
+    readPct: 50,
+    writePct: 50,
+    note: 'Zero tolerance for stale balances or data loss',
+    cueSec: 31.1,
+    icon: (
+      <svg width="44" height="44" viewBox="0 0 48 48">
+        <rect
+          x="6"
+          y="12"
+          width="36"
+          height="24"
+          rx="4"
+          fill="#EF444428"
+          stroke="#EF4444"
+          strokeWidth="2.8"
+        />
+        <line x1="6" y1="20" x2="42" y2="20" stroke="#EF4444" strokeWidth="2.8" />
+        <rect x="12" y="26" width="10" height="4" rx="1" fill="#EF4444" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Analytics System',
+    tag: 'High Write Throughput',
+    color: COLORS.cacheNode,
+    readPct: 12,
+    writePct: 88,
+    note: 'Massive event stream, eventual consistency OK',
+    cueSec: 32.2,
+    icon: (
+      <svg width="44" height="44" viewBox="0 0 48 48">
+        <rect x="8" y="26" width="8" height="14" rx="2" fill="#F59E0B44" stroke="#F59E0B" strokeWidth="2.4" />
+        <rect x="20" y="18" width="8" height="22" rx="2" fill="#F59E0B66" stroke="#F59E0B" strokeWidth="2.4" />
+        <rect x="32" y="10" width="8" height="30" rx="2" fill="#F59E0B88" stroke="#F59E0B" strokeWidth="2.4" />
+      </svg>
+    ),
+  },
+];
+
+const ROADMAP = [
+  { num: '1', label: 'Strategies', sub: '5 core patterns', color: COLORS.appNode, startSec: 36.2, endSec: 37.9 },
+  { num: '2', label: 'How They Work', sub: 'Read & write flows', color: COLORS.cyanAccent, startSec: 37.9, endSec: 38.8 },
+  { num: '3', label: 'When to Use', sub: 'Trade-offs & limits', color: COLORS.cacheNode, startSec: 38.8, endSec: 40.3 },
+  { num: '4', label: 'Interview Answer', sub: 'Senior rubric', color: COLORS.hitSuccess, startSec: 40.3, endSec: 44.95 },
+];
+
+export const Scene2: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const accent = getAccentForSceneType(scene.type);
-  const dur = Math.max(30, durationInFrames);
+  const sec = useLocalSec();
+  const s0 = SCENE.startSeconds;
 
-  const stageOpacity =
-    interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
-    interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // 00:33.7 abs: red != symbols flash on 'Probably not'
+  const mismatchOpacity = interpolateAbs(frame, fps, s0, [33.6, 33.9, 34.8, 35.2], [0, 1, 1, 0]);
+  const mismatchPulse = 1 + Math.sin(sec * 16) * 0.08;
 
-  // Transcript beats:
-  // 0:21 (21s) Here is the trap
-  // 0:23 (23s) Courtroom debate
-  // 0:26 (26s) Prove Go is objectively better -> giant block slams
-  // 0:30 (30s) Call Java bloated, dismiss C as unreadable, write off Python as slow
-  // 0:37 (37s) Doesn't sound like expertise
-  // 0:40 (40s) Sounds like blind advocacy
-  const b1 = getBeatFrame(21, SCENE_START_SEC, fps, dur);
-  const b2 = getBeatFrame(23, SCENE_START_SEC, fps, dur);
-  const b3 = getBeatFrame(26, SCENE_START_SEC, fps, dur);
-  const bJava = getBeatFrame(30, SCENE_START_SEC, fps, dur);
-  const bC = getBeatFrame(32.5, SCENE_START_SEC, fps, dur);
-  const bPy = getBeatFrame(35, SCENE_START_SEC, fps, dur);
-  const b5 = getBeatFrame(37, SCENE_START_SEC, fps, dur);
-  const b6 = getBeatFrame(40, SCENE_START_SEC, fps, dur);
+  // 00:34.9 abs: Cards collapse upward and roadmap appears
+  const cardsScale = interpolateAbs(frame, fps, s0, [34.8, 35.8], [1, 0.78]);
+  const cardsY = interpolateAbs(frame, fps, s0, [34.8, 35.8], [0, -110]);
+  const cardsOpacity = interpolateAbs(frame, fps, s0, [34.8, 35.8], [1, 0.45]);
 
-  const scaleEnter = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const debateProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
-  const slamProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.impact });
-  const tiltDeg = interpolate(slamProg, [0, 1], [0, -16], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-  const badges = [
-    { label: 'JAVA', sub: 'BLOATED', x: 1180, y: 245, delay: bJava },
-    { label: 'C / C++', sub: 'UNREADABLE', x: 1410, y: 210, delay: bC },
-    { label: 'PYTHON', sub: 'SLOW', x: 1640, y: 175, delay: bPy },
-  ];
-
-  const warnProg = spring({ frame: frame - b5, fps, config: TECH_THEME.springs.snappy });
-  const flicker = frame >= b6 ? 0.65 + 0.35 * Math.abs(Math.sin(frame * 0.45)) : warnProg * 0.85;
-  const slamDropY = interpolate(slamProg, [0, 1], [-140, 0], {
-    easing: Easing.out(Easing.cubic),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const roadmapSpring = springAtAbsSec(frame, fps, s0, 35.0, 14, 130);
+  const roadmapY = interpolate(roadmapSpring, [0, 1], [80, 0], CLAMP);
+  const roadmapOpacity = interpolateAbs(frame, fps, s0, [35.0, 35.7], [0, 1]);
 
   return (
-    <AbsoluteFill style={{ opacity: stageOpacity }}>
-      <svg viewBox="0 0 1920 780" width="1920" height="780">
-        {/* Top context badge */}
-        <g opacity={debateProg}>
-          <rect x={770} y={42} width={380} height={44} rx={22} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={2} />
-          <text x={960} y={71} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={22} fontWeight={700}>
-            TRAP: COURTROOM DEBATE
-          </text>
-        </g>
+    <AbsoluteFill>
+      <CanvasBackdrop panX={sec * 8} accentColor={COLORS.appNode} />
 
-        {/* Fulcrum base */}
-        <g opacity={scaleEnter}>
-          <polygon
-            points="960,460 895,620 1025,620"
-            fill={TECH_THEME.colors.surface}
-            stroke={TECH_THEME.colors.border}
-            strokeWidth={4}
-          />
-          <rect x={820} y={620} width={280} height={18} rx={9} fill={TECH_THEME.colors.border} />
-        </g>
+      <SceneHeader
+        badge="One Size Does Not Fit All"
+        badgeColor={COLORS.highlightAccent}
+        title="Different Workloads Need Different Caching"
+        subtitle="Would you use the same caching strategy for all three?"
+      />
 
-        {/* Tilting balance beam */}
-        <g transform={`rotate(${tiltDeg} 960 460)`} opacity={scaleEnter}>
-          <rect x={300} y={448} width={1320} height={22} rx={11} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.textSecondary} strokeWidth={3} />
-          <circle cx={960} cy={459} r={18} fill={TECH_THEME.colors.go} />
+      {/* 3-Column Workload Contrast */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 295,
+          left: 72,
+          right: 72,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 28,
+          transform: `translateY(${cardsY}px) scale(${cardsScale})`,
+          opacity: cardsOpacity,
+        }}
+      >
+        {WORKLOADS.map((w, idx) => {
+          const sp = springAtAbsSec(frame, fps, s0, w.cueSec, 13, 140);
+          const op = interpolate(sp, [0, 0.35], [0, 1], CLAMP);
+          const ty = interpolate(sp, [0, 1], [50, 0], CLAMP);
 
-          {/* Left oversized Go block slamming down */}
-          <g transform={`translate(0 ${slamDropY})`} opacity={debateProg}>
-            <rect
-              x={340}
-              y={220}
-              width={360}
-              height={216}
-              rx={22}
-              fill={TECH_THEME.colors.surface}
-              stroke={TECH_THEME.colors.go}
-              strokeWidth={4}
-            />
-            <rect
-              x={340}
-              y={220}
-              width={360}
-              height={216}
-              rx={22}
-              fill="none"
-              stroke={TECH_THEME.colors.go}
-              strokeWidth={10}
-              opacity={0.18}
-            />
-            <text x={520} y={322} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.sans} fontSize={44} fontWeight={700}>
-              GO WINS ALL
-            </text>
-            <text x={520} y={372} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24}>
-              OBJECTIVELY BEST?
-            </text>
-          </g>
-        </g>
-
-        {/* Opposing amber badges with coral X slashes synced to Java, C, Python */}
-        {badges.map((b) => {
-          const xProg = spring({ frame: frame - b.delay, fps, config: TECH_THEME.springs.impact });
           return (
-            <g key={b.label} opacity={debateProg}>
-              <rect
-                x={b.x - 94}
-                y={b.y - 46}
-                width={188}
-                height={92}
-                rx={16}
-                fill={TECH_THEME.colors.surface}
-                stroke={TECH_THEME.colors.tradeoff}
-                strokeWidth={3}
-              />
-              <text x={b.x} y={b.y + 4} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
-                {b.label}
-              </text>
-              {frame >= b.delay && (
-                <g opacity={xProg}>
-                  <text x={b.x} y={b.y + 34} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={18} fontWeight={700}>
-                    &quot;{b.sub}&quot;
-                  </text>
-                  <line
-                    x1={b.x - 72}
-                    y1={b.y - 36}
-                    x2={b.x - 72 + 144 * xProg}
-                    y2={b.y - 36 + 72 * xProg}
-                    stroke={accent}
-                    strokeWidth={7}
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1={b.x + 72}
-                    y1={b.y - 36}
-                    x2={b.x + 72 - 144 * xProg}
-                    y2={b.y - 36 + 72 * xProg}
-                    stroke={accent}
-                    strokeWidth={7}
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1={b.x - 72}
-                    y1={b.y - 36}
-                    x2={b.x - 72 + 144 * xProg}
-                    y2={b.y - 36 + 72 * xProg}
-                    stroke={accent}
-                    strokeWidth={13}
-                    opacity={0.18}
-                    strokeLinecap="round"
-                  />
-                </g>
+            <React.Fragment key={w.title}>
+              <div
+                style={{
+                  width: 495,
+                  backgroundColor: COLORS.surfaceCard,
+                  border: `2px solid ${w.color}`,
+                  borderRadius: 20,
+                  padding: '28px 30px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 18,
+                  opacity: op,
+                  transform: `translateY(${ty}px)`,
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                  <div
+                    style={{
+                      width: 64,
+                      height: 64,
+                      borderRadius: 14,
+                      backgroundColor: `${w.color}1C`,
+                      border: `1.5px solid ${w.color}`,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    {w.icon}
+                  </div>
+                  <div>
+                    <div
+                      style={{
+                        fontFamily: FONTS.heading,
+                        fontSize: 26,
+                        fontWeight: 800,
+                        color: COLORS.textPrimary,
+                      }}
+                    >
+                      {w.title}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: FONTS.mono,
+                        fontSize: 15,
+                        fontWeight: 700,
+                        color: w.color,
+                        marginTop: 4,
+                      }}
+                    >
+                      {w.tag}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Read / Write Ratio Bar */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      fontFamily: FONTS.mono,
+                      fontSize: 14,
+                      color: COLORS.textSecondary,
+                    }}
+                  >
+                    <span>READ {w.readPct}%</span>
+                    <span>WRITE {w.writePct}%</span>
+                  </div>
+                  <div
+                    style={{
+                      width: '100%',
+                      height: 12,
+                      borderRadius: 999,
+                      backgroundColor: COLORS.backgroundDeep,
+                      overflow: 'hidden',
+                      display: 'flex',
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: `${w.readPct * sp}%`,
+                        height: '100%',
+                        backgroundColor: COLORS.cyanAccent,
+                      }}
+                    />
+                    <div
+                      style={{
+                        width: `${w.writePct * sp}%`,
+                        height: '100%',
+                        backgroundColor: COLORS.cacheNode,
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    fontFamily: FONTS.body,
+                    fontSize: 18,
+                    color: COLORS.textSecondary,
+                    lineHeight: 1.4,
+                  }}
+                >
+                  {w.note}
+                </div>
+              </div>
+
+              {/* Red != mismatch indicator between cards */}
+              {idx < 2 && (
+                <div
+                  style={{
+                    opacity: mismatchOpacity,
+                    transform: `scale(${mismatchPulse})`,
+                    width: 66,
+                    height: 66,
+                    borderRadius: '50%',
+                    backgroundColor: '#7F1D1D',
+                    border: `3px solid ${COLORS.missFailure}`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontFamily: FONTS.mono,
+                    fontSize: 32,
+                    fontWeight: 900,
+                    color: '#FECACA',
+                    flexShrink: 0,
+                  }}
+                >
+                  ≠
+                </div>
               )}
-            </g>
+            </React.Fragment>
           );
         })}
+      </div>
 
-        {/* Bottom warning strip */}
-        <g opacity={flicker}>
-          <rect
-            x={260}
-            y={672}
-            width={1400}
-            height={54}
-            rx={12}
-            fill={hexToRgba(accent, 0.14)}
-            stroke={accent}
-            strokeWidth={2.5}
-          />
-          <text x={960} y={708} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
-            {frame >= b6 ? 'SIGNAL: BLIND ADVOCACY (NOT EXPERTISE)' : 'TO A HIRING MANAGER: NOT EXPERTISE'}
-          </text>
-        </g>
-      </svg>
+      {/* 4-Step Horizontal Roadmap (00:34–00:45 -> local 9–20s) */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 108,
+          left: 72,
+          right: 72,
+          opacity: roadmapOpacity,
+          transform: `translateY(${roadmapY}px)`,
+          backgroundColor: COLORS.surfaceCard,
+          border: `2px solid ${COLORS.borderBright}`,
+          borderRadius: 24,
+          padding: '32px 40px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 24,
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 16,
+              fontWeight: 700,
+              color: COLORS.cyanAccent,
+              letterSpacing: '0.08em',
+            }}
+          >
+            VIDEO ROADMAP
+          </span>
+          <span
+            style={{
+              fontFamily: FONTS.body,
+              fontSize: 18,
+              color: COLORS.textSecondary,
+              fontWeight: 600,
+            }}
+          >
+            From core intuition to senior interview structure
+          </span>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18 }}>
+          {ROADMAP.map((step, idx) => {
+            const startF = absSecToLocalFrame(step.startSec, s0, fps);
+            const endF = absSecToLocalFrame(step.endSec, s0, fps);
+            const isActive = frame >= startF && frame < endF;
+            return (
+              <React.Fragment key={step.num}>
+                <div
+                  style={{
+                    flex: 1,
+                    backgroundColor: isActive ? `${step.color}20` : COLORS.backgroundDeep,
+                    border: `2px solid ${isActive ? step.color : COLORS.borderSubtle}`,
+                    borderRadius: 16,
+                    padding: '20px 22px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 16,
+                    transform: `scale(${isActive ? 1.03 : 1})`,
+                  }}
+                >
+                  <div
+                    style={{
+                      width: 44,
+                      height: 44,
+                      borderRadius: 12,
+                      backgroundColor: step.color,
+                      color: COLORS.backgroundDeep,
+                      fontFamily: FONTS.mono,
+                      fontSize: 22,
+                      fontWeight: 900,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    {step.num}
+                  </div>
+                  <div>
+                    <div
+                      style={{
+                        fontFamily: FONTS.heading,
+                        fontSize: 22,
+                        fontWeight: 800,
+                        color: COLORS.textPrimary,
+                      }}
+                    >
+                      {step.label}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: FONTS.body,
+                        fontSize: 15,
+                        color: COLORS.textSecondary,
+                      }}
+                    >
+                      {step.sub}
+                    </div>
+                  </div>
+                </div>
+                {idx < ROADMAP.length - 1 && (
+                  <div
+                    style={{
+                      fontFamily: FONTS.mono,
+                      fontSize: 26,
+                      color: COLORS.borderBright,
+                      fontWeight: 800,
+                    }}
+                  >
+                    →
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };

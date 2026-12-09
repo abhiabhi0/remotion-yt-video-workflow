@@ -1,0 +1,14 @@
+[
+  { "id": 1, "start": 0.0, "end": 2.0, "startFrame": 0, "endFrame": 60, "text": "भगवान मिलेगा नहीं।", "isPause": false },
+  { "id": 2, "start": 2.0, "end": 4.0, "startFrame": 60, "endFrame": 120, "text": "देखो, बीज को वृक्ष", "isPause": false },
+  { "id": 3, "start": 4.0, "end": 6.0, "startFrame": 120, "endFrame": 180, "text": "मिलता नहीं।", "isPause": false },
+  { "id": 4, "start": 6.0, "end": 8.0, "startFrame": 180, "endFrame": 240, "text": "", "isPause": true },
+  { "id": 5, "start": 8.0, "end": 10.0, "startFrame": 240, "endFrame": 300, "text": "बीज से वृक्ष निकलता है।", "isPause": false },
+  { "id": 6, "start": 10.0, "end": 12.0, "startFrame": 300, "endFrame": 360, "text": "भगवान मिलता नहीं,", "isPause": false },
+  { "id": 7, "start": 12.0, "end": 14.0, "startFrame": 360, "endFrame": 420, "text": "भगवान तुम में प्रकट होता है।", "isPause": false },
+  { "id": 8, "start": 14.0, "end": 16.0, "startFrame": 420, "endFrame": 480, "text": "तुम भगवान हो सकते हो,", "isPause": false },
+  { "id": 9, "start": 16.0, "end": 18.0, "startFrame": 480, "endFrame": 540, "text": "पा नहीं सकते।", "isPause": false },
+  { "id": 10, "start": 18.0, "end": 20.0, "startFrame": 540, "endFrame": 600, "text": "", "isPause": true },
+  { "id": 11, "start": 20.0, "end": 22.0, "startFrame": 600, "endFrame": 660, "text": "पर भगवान के पाने के लालच में,", "isPause": false },
+  { "id": 12, "start": 22.0, "end": 24.0, "startFrame": 660, "endFrame": 720, "text": "हो सकता है भीतर कुछ निकल पड़े।", "isPause": false }
+]

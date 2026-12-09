@@ -1,102 +1,200 @@
-// src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene14.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../../design/techTheme';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, FONTS, getSceneByNumber } from './constants';
+import {
+  CLAMP,
+  CanvasBackdrop,
+  SceneHeader,
+  interpolateAbs,
+  springAtAbsSec,
+  useLocalSec,
+} from './Shared';
 
-const SCENE_START_SEC = 284;
+const SCENE = getSceneByNumber(14);
 
-export const Scene14: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
+const USE_CASES = [
+  {
+    title: 'Logging Systems',
+    desc: 'High-volume audit & application logs written once, rarely queried',
+    icon: 'LOG',
+    color: COLORS.appNode,
+    cueSec: 389.48,
+  },
+  {
+    title: 'Historical Records',
+    desc: 'Archived orders, compliance snapshots, cold ledger history',
+    icon: 'ARC',
+    color: COLORS.cyanAccent,
+    cueSec: 390.78,
+  },
+  {
+    title: 'Data Ingestion',
+    desc: 'Bulk ETL pipelines & event streams imported into storage',
+    icon: 'ETL',
+    color: COLORS.databaseNode,
+    cueSec: 392.3,
+  },
+];
+
+export const Scene14: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const accent = getAccentForSceneType(scene.type);
-  const dur = Math.max(30, durationInFrames);
+  const sec = useLocalSec();
+  const s0 = SCENE.startSeconds;
 
-  const stageOpacity =
-    interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
-    interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-  // Transcript beats:
-  // 4:44 (284s) Notice a pattern across every comparison?
-  // 4:47 (287s) Rarely wins by being the most extreme language
-  // 4:50 (290s) Doesn't out-control C, out-script Python, or out-verify Rust
-  // 4:56 (296s) Wins through deliberate architectural balance
-  const b1 = getBeatFrame(284, SCENE_START_SEC, fps, dur);
-  const bC = getBeatFrame(290, SCENE_START_SEC, fps, dur);
-  const bPy = getBeatFrame(292, SCENE_START_SEC, fps, dur);
-  const bRust = getBeatFrame(294, SCENE_START_SEC, fps, dur);
-  const bBalance = getBeatFrame(296, SCENE_START_SEC, fps, dur);
-
-  const spikeEnter = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const retract = interpolate(frame, [bC, bBalance], [1, 0.34], {
-    easing: Easing.inOut(Easing.cubic),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const coreProg = spring({ frame: frame - bBalance, fps, config: TECH_THEME.springs.snappy });
-
-  const spikes = [
-    { angle: -90, label: 'OUT-CONTROL C++', beat: bC },
-    { angle: 30, label: 'OUT-SCRIPT PYTHON', beat: bPy },
-    { angle: 150, label: 'OUT-VERIFY RUST', beat: bRust },
-  ];
+  // 394.26..403.31: Trade-off balance scale enters ('The trade-off') and tilts toward 'Cache Efficiency' (398.96..402.5)
+  const scaleSpring = springAtAbsSec(frame, fps, s0, 394.26, 12, 130);
+  const tiltDeg = interpolateAbs(frame, fps, s0, [398.96, 402.5], [0, 11]);
 
   return (
-    <AbsoluteFill style={{ opacity: stageOpacity }}>
-      <svg viewBox="0 0 1920 780" width="1920" height="780">
-        {/* Top pattern prompt */}
-        <text x={960} y={54} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={22} opacity={spikeEnter}>
-          THE PATTERN ACROSS EVERY COMPARISON
-        </text>
+    <AbsoluteFill>
+      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.databaseNode} />
 
-        {/* Retracting extreme spikes */}
-        {spikes.map((s) => {
-          const rad = (s.angle * Math.PI) / 180;
-          const len = 300 * spikeEnter * retract;
-          const tx = 960 + Math.cos(rad) * len;
-          const ty = 400 + Math.sin(rad) * len;
-          const lx = 960 + Math.cos(rad) * 355;
-          const ly = 400 + Math.sin(rad) * 320;
-          const isMentioned = frame >= s.beat;
+      <SceneHeader
+        badge="Strategy 5 • Write-Around"
+        badgeColor={COLORS.cacheNode}
+        title="When to Use Write-Around & The Deliberate Trade-Off"
+        subtitle="Protect precious RAM for genuinely hot data"
+      />
+
+      {/* Top Row: 3 Use-Case Tiles (0..12s) */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 265,
+          left: 72,
+          right: 72,
+          display: 'flex',
+          gap: 30,
+        }}
+      >
+        {USE_CASES.map((uc) => {
+          const sp = springAtAbsSec(frame, fps, s0, uc.cueSec, 12, 150);
           return (
-            <g key={s.label} opacity={spikeEnter * interpolate(retract, [0.34, 1], [0.4, 0.95])}>
-              <line x1={960} y1={400} x2={tx} y2={ty} stroke={TECH_THEME.colors.tradeoff} strokeWidth={5} strokeLinecap="round" />
-              <circle cx={tx} cy={ty} r={10} fill={TECH_THEME.colors.tradeoff} />
-              <text x={lx} y={ly} textAnchor="middle" fill={isMentioned ? TECH_THEME.colors.tradeoff : TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={isMentioned ? 700 : 500}>
-                {s.label}
+            <div
+              key={uc.title}
+              style={{
+                flex: 1,
+                backgroundColor: COLORS.surfaceCard,
+                border: `2px solid ${uc.color}`,
+                borderRadius: 20,
+                padding: '28px 30px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 14,
+                opacity: interpolate(sp, [0, 0.35], [0, 1], CLAMP),
+                transform: `translateY(${interpolate(sp, [0, 1], [45, 0], CLAMP)}px)`,
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <span
+                  style={{
+                    width: 56,
+                    height: 56,
+                    borderRadius: 14,
+                    backgroundColor: `${uc.color}22`,
+                    border: `1.5px solid ${uc.color}`,
+                    color: uc.color,
+                    fontFamily: FONTS.mono,
+                    fontSize: 16,
+                    fontWeight: 900,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  {uc.icon}
+                </span>
+                <span style={{ fontFamily: FONTS.heading, fontSize: 26, fontWeight: 800, color: COLORS.textPrimary }}>
+                  {uc.title}
+                </span>
+              </div>
+              <div style={{ fontFamily: FONTS.body, fontSize: 19, color: COLORS.textSecondary, lineHeight: 1.45 }}>
+                {uc.desc}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Bottom Row: Animated Trade-Off Balance Scale (12.8s..22s) */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 72,
+          left: 140,
+          right: 140,
+          height: 360,
+          backgroundColor: COLORS.surfaceCard,
+          border: `2px solid ${COLORS.borderBright}`,
+          borderRadius: 24,
+          opacity: interpolate(scaleSpring, [0, 0.35], [0, 1], CLAMP),
+          transform: `translateY(${interpolate(scaleSpring, [0, 1], [50, 0], CLAMP)}px)`,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '26px 40px',
+          boxSizing: 'border-box',
+        }}
+      >
+        <div style={{ fontFamily: FONTS.heading, fontSize: 26, fontWeight: 800, color: COLORS.textPrimary }}>
+          Deliberate Trade-Off:{' '}
+          <span style={{ color: COLORS.cacheNode }}>Sacrifice 1st-Read Latency</span> →{' '}
+          <span style={{ color: COLORS.hitSuccess }}>Preserve Cache Efficiency</span>
+        </div>
+
+        <svg width="1100" height="230" viewBox="0 0 1100 230">
+          {/* Fulcrum triangle */}
+          <polygon points="550,150 515,212 585,212" fill={COLORS.surfaceElevated} stroke={COLORS.borderBright} strokeWidth="3" />
+          <circle cx="550" cy="142" r="11" fill={COLORS.highlightAccent} />
+
+          {/* Tilting beam */}
+          <g transform={`translate(550, 142) rotate(${tiltDeg})`}>
+            <rect x="-360" y="-6" width="720" height="12" rx="6" fill={COLORS.borderBright} />
+
+            {/* Left pan: 1st Read = DB Query (higher) */}
+            <g transform="translate(-310, -48)">
+              <rect
+                x="-145"
+                y="-34"
+                width="290"
+                height="68"
+                rx="14"
+                fill="#291D0A"
+                stroke={COLORS.cacheNode}
+                strokeWidth="2.5"
+              />
+              <text x="0" y="-4" textAnchor="middle" fill={COLORS.cacheNode} fontFamily={FONTS.mono} fontSize="18" fontWeight="800">
+                1st Read = DB Query
+              </text>
+              <text x="0" y="20" textAnchor="middle" fill="#FDE68A" fontFamily={FONTS.body} fontSize="14">
+                Acceptable cold-miss cost
               </text>
             </g>
-          );
-        })}
 
-        {/* Converging concentric cyan ripples */}
-        {[240, 180, 125].map((r, i) => {
-          const rr = r * (1 - 0.12 * Math.sin(frame * 0.08 + i));
-          return (
-            <circle
-              key={r}
-              cx={960}
-              cy={400}
-              r={rr}
-              fill="none"
-              stroke={hexToRgba(accent, 0.25 + i * 0.15)}
-              strokeWidth={2.5}
-              opacity={coreProg}
-            />
-          );
-        })}
-
-        {/* Serene symmetrical Go core */}
-        <g transform={`translate(960 400) scale(${coreProg})`} opacity={coreProg}>
-          <circle cx={0} cy={0} r={104} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={4} />
-          <circle cx={0} cy={0} r={104} fill="none" stroke={accent} strokeWidth={10} opacity={0.18} />
-          <text x={0} y={-4} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={34} fontWeight={700}>
-            BALANCE
-          </text>
-          <text x={0} y={32} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={20}>
-            ARCHITECTURAL
-          </text>
-        </g>
-      </svg>
+            {/* Right pan: Cache Efficiency (heavier / prioritized) */}
+            <g transform="translate(310, -48)">
+              <rect
+                x="-155"
+                y="-34"
+                width="310"
+                height="68"
+                rx="14"
+                fill="#052E16"
+                stroke={COLORS.hitSuccess}
+                strokeWidth="3"
+              />
+              <text x="0" y="-4" textAnchor="middle" fill={COLORS.hitSuccess} fontFamily={FONTS.mono} fontSize="18" fontWeight="800">
+                ★ Cache Efficiency
+              </text>
+              <text x="0" y="20" textAnchor="middle" fill="#BBF7D0" fontFamily={FONTS.body} fontSize="14">
+                Zero pollution • Higher hit ratio
+              </text>
+            </g>
+          </g>
+        </svg>
+      </div>
     </AbsoluteFill>
   );
 };

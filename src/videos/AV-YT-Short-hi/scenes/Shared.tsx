@@ -1,314 +1,414 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  useCurrentFrame,
-  useVideoConfig,
-  interpolate,
-  spring,
-  random,
-} from "remotion";
-import { COLORS, FONT_FAMILY, SAFE_ZONE } from "./constants";
+import { AbsoluteFill, interpolate, random, useCurrentFrame } from "remotion";
+import { CLAMP, COLORS, DEVANAGARI_FONT_FAMILY, SAFE_ZONE } from "./constants";
 
-/**
- * Soft floating cosmic particles with continuous vertical and opacity oscillation.
- */
-export const Particles: React.FC<{
-  count?: number;
-  color?: string;
-  speedMultiplier?: number;
-}> = ({ count = 40, color = COLORS.primary, speedMultiplier = 1 }) => {
+export interface SceneComponentProps {
+  readonly durationInFrames?: number;
+}
+
+export const useSceneEnvelope = (
+  durationInFrames: number,
+  fadeInFrames = 10,
+  fadeOutFrames = 10
+): number => {
   const frame = useCurrentFrame();
-
-  return (
-    <AbsoluteFill style={{ pointerEvents: "none" }}>
-      {new Array(count).fill(0).map((_, i) => {
-        const x = random(`x-${i}`) * 88 + 4;
-        const baseY = random(`y-${i}`) * 100;
-        const size = random(`s-${i}`) * 3.5 + 1.5;
-        const speed = (random(`sp-${i}`) * 0.32 + 0.12) * speedMultiplier;
-        const driftY = ((baseY - frame * speed * 0.12) % 100 + 100) % 100;
-        const opacity = interpolate(
-          (frame * speed * 2 + i * 23) % 120,
-          [0, 60, 120],
-          [0.12, 0.68, 0.12],
-          { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-        );
-
-        return (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: `${x}%`,
-              top: `${driftY}%`,
-              width: size,
-              height: size,
-              borderRadius: "50%",
-              backgroundColor: color,
-              opacity,
-              transform: `translateX(${Math.sin(frame * 0.025 + i) * 14}px)`,
-              boxShadow: `0 0 ${size * 3.5}px ${color}`,
-            }}
-          />
-        );
-      })}
-    </AbsoluteFill>
-  );
-};
-
-/**
- * Breathing luminous orb representing Brahman / pure consciousness.
- */
-export const GlowingOrb: React.FC<{
-  size?: number;
-  intensity?: number;
-  color?: string;
-  coreColor?: string;
-}> = ({
-  size = 280,
-  intensity = 1,
-  color = COLORS.primary,
-  coreColor = COLORS.text,
-}) => {
-  const frame = useCurrentFrame();
-  const pulse = Math.sin(frame * 0.065) * 0.07 + 1;
-  const scaled = size * pulse;
-  const outerSize = scaled * (1.5 + intensity * 0.25);
-
-  return (
-    <div
-      style={{
-        position: "relative",
-        width: scaled,
-        height: scaled,
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      {/* Outer wide atmospheric halo */}
-      <div
-        style={{
-          position: "absolute",
-          width: outerSize,
-          height: outerSize,
-          borderRadius: "50%",
-          background: `radial-gradient(circle, ${color}55 0%, ${color}24 38%, ${color}08 62%, transparent 74%)`,
-          filter: `blur(${16 * intensity}px)`,
-          opacity: 0.9,
-          pointerEvents: "none",
-        }}
-      />
-      {/* Inner core orb */}
-      <div
-        style={{
-          width: scaled,
-          height: scaled,
-          borderRadius: "50%",
-          background: `radial-gradient(circle, ${coreColor}dd 0%, ${color}cc 28%, ${color}44 56%, transparent 74%)`,
-          opacity: 0.94,
-        }}
-      />
-    </div>
-  );
-};
-
-/**
- * Word-by-word spring-animated kinetic typography constrained inside the 9:16 safe area.
- */
-export const KineticText: React.FC<{
-  text: string;
-  startFrame?: number;
-  style?: React.CSSProperties;
-  delayPerWord?: number;
-}> = ({ text, startFrame = 0, style = {}, delayPerWord = 4 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const words = text.split(" ");
-
-  return (
-    <div
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        justifyContent: "center",
-        gap: "0.28em",
-        fontFamily: FONT_FAMILY,
-        fontWeight: 700,
-        color: COLORS.text,
-        textAlign: "center",
-        letterSpacing: "0.01em",
-        ...style,
-      }}
-    >
-      {words.map((word, i) => {
-        const delay = startFrame + i * delayPerWord;
-        const progress = spring({
-          frame: frame - delay,
-          fps,
-          config: { damping: 18, stiffness: 140, mass: 0.8 },
-        });
-
-        const opacity = interpolate(progress, [0, 1], [0, 1], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        });
-        const y = interpolate(progress, [0, 1], [22, 0]);
-        const scale = interpolate(progress, [0, 1], [0.88, 1]);
-
-        return (
-          <span
-            key={i}
-            style={{
-              opacity,
-              transform: `translateY(${y}px) scale(${scale})`,
-              display: "inline-block",
-            }}
-          >
-            {word}
-          </span>
-        );
-      })}
-    </div>
-  );
-};
-
-/**
- * Safe-area frame wrapper for visual content (keeps right 140px and bottom 340px clear).
- */
-export const SafeVisualStage: React.FC<{
-  children: React.ReactNode;
-  style?: React.CSSProperties;
-}> = ({ children, style }) => {
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top: SAFE_ZONE.top,
-        left: SAFE_ZONE.left,
-        right: SAFE_ZONE.right,
-        bottom: SAFE_ZONE.titleBottomFloor,
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        ...style,
-      }}
-    >
-      {children}
-    </div>
-  );
-};
-
-/**
- * Stylized human silhouette SVG used across manifestation and meditation scenes.
- */
-export const HumanSilhouetteSvg: React.FC<{
-  width?: number;
-  height?: number;
-  fill?: string;
-  stroke?: string;
-  strokeWidth?: number;
-  opacity?: number;
-  meditating?: boolean;
-  style?: React.CSSProperties;
-}> = ({
-  width = 120,
-  height = 200,
-  fill = `${COLORS.primary}44`,
-  stroke = "none",
-  strokeWidth = 0,
-  opacity = 1,
-  meditating = false,
-  style,
-}) => {
-  if (meditating) {
-    return (
-      <svg
-        width={width}
-        height={height}
-        viewBox="0 0 180 200"
-        fill="none"
-        style={{ opacity, ...style }}
-      >
-        {/* Head */}
-        <circle cx="90" cy="38" r="22" fill={fill} stroke={stroke} strokeWidth={strokeWidth} />
-        {/* Torso + Lotus Base */}
-        <path
-          d="M90 66 C66 66 52 92 48 124 L26 154 C18 166 26 178 44 178 L136 178 C154 178 162 166 154 154 L132 124 C128 92 114 66 90 66 Z"
-          fill={fill}
-          stroke={stroke}
-          strokeWidth={strokeWidth}
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-
-  return (
-    <svg
-      width={width}
-      height={height}
-      viewBox="0 0 120 220"
-      fill="none"
-      style={{ opacity, ...style }}
-    >
-      <circle cx="60" cy="34" r="21" fill={fill} stroke={stroke} strokeWidth={strokeWidth} />
-      <path
-        d="M60 62 C34 62 22 86 22 122 L28 198 C29 208 38 212 60 212 C82 212 91 208 92 198 L98 122 C98 86 86 62 60 62 Z"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth={strokeWidth}
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-};
-
-/**
- * Mystical Kinetic Minimal base background with subtle ambient breathing gradient.
- */
-export const SceneBackground: React.FC<{
-  children?: React.ReactNode;
-  ambientColor?: string;
-  vignetteStrength?: number;
-}> = ({ children, ambientColor = COLORS.primary, vignetteStrength = 0.65 }) => {
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  const breath = Math.sin(frame * 0.04) * 0.05 + 1;
+  const fadeOutStart = Math.max(fadeInFrames + 1, durationInFrames - fadeOutFrames);
+  const fadeIn = interpolate(frame, [0, fadeInFrames], [0, 1], CLAMP);
   const fadeOut = interpolate(
     frame,
-    [Math.max(0, durationInFrames - 8), durationInFrames],
-    [1, 0.92],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+    [fadeOutStart, durationInFrames],
+    [1, 0],
+    CLAMP
   );
+  return fadeIn * fadeOut;
+};
+
+export interface CosmicBackgroundProps {
+  readonly intensity?: number;
+  readonly ringOpacity?: number;
+  readonly seedOffset?: number;
+}
+
+export const CosmicBackground: React.FC<CosmicBackgroundProps> = ({
+  intensity = 1,
+  ringOpacity = 0.12,
+  seedOffset = 0,
+}) => {
+  const frame = useCurrentFrame();
+  const slowRotate = interpolate(frame, [0, 720], [0, 18], CLAMP);
+  const counterRotate = interpolate(frame, [0, 720], [0, -12], CLAMP);
+  const pulse = 0.92 + 0.08 * Math.sin((frame + seedOffset * 17) * 0.06);
 
   return (
     <AbsoluteFill
       style={{
         backgroundColor: COLORS.background,
         overflow: "hidden",
-        opacity: fadeOut,
       }}
     >
-      {/* Subtle mystical deep nebula wash */}
+      {/* Deep cosmic indigo vertical and radial atmospheric depth */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: `radial-gradient(ellipse at 47% 40%, ${ambientColor}18 0%, #0B0F1A00 62%)`,
-          transform: `scale(${breath})`,
+          background: `radial-gradient(circle at ${SAFE_ZONE.visualCenterX}px ${SAFE_ZONE.visualCenterY}px, ${COLORS.indigoHalo} 0%, ${COLORS.backgroundMid} 34%, ${COLORS.background} 68%, ${COLORS.backgroundDeep} 100%)`,
+          opacity: intensity * pulse,
         }}
       />
-      {/* Radial vignette */}
+
+      {/* Subtle sacred geometry orbital rings centered in the safe visual stage */}
+      <svg
+        width={1080}
+        height={1920}
+        viewBox="0 0 1080 1920"
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          opacity: ringOpacity,
+        }}
+      >
+        <g
+          transform={`translate(${SAFE_ZONE.visualCenterX}, ${SAFE_ZONE.visualCenterY}) rotate(${slowRotate})`}
+        >
+          <circle
+            cx={0}
+            cy={0}
+            r={350}
+            fill="none"
+            stroke={COLORS.gold}
+            strokeWidth={1}
+            strokeDasharray="4 14"
+          />
+          <circle
+            cx={0}
+            cy={0}
+            r={260}
+            fill="none"
+            stroke={COLORS.gold}
+            strokeWidth={0.8}
+            strokeOpacity={0.7}
+          />
+        </g>
+        <g
+          transform={`translate(${SAFE_ZONE.visualCenterX}, ${SAFE_ZONE.visualCenterY}) rotate(${counterRotate})`}
+        >
+          <circle
+            cx={0}
+            cy={0}
+            r={415}
+            fill="none"
+            stroke={COLORS.primary}
+            strokeWidth={0.8}
+            strokeDasharray="2 22"
+            strokeOpacity={0.55}
+          />
+        </g>
+      </svg>
+
+      {/* Soft edge vignette */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: `radial-gradient(ellipse at center, transparent 34%, rgba(4, 6, 12, ${vignetteStrength}) 100%)`,
+          background:
+            "radial-gradient(ellipse at 50% 45%, rgba(15, 14, 23, 0) 42%, rgba(7, 6, 13, 0.72) 100%)",
+          pointerEvents: "none",
         }}
       />
-      {children}
     </AbsoluteFill>
+  );
+};
+
+export interface GoldenDustParticlesProps {
+  readonly count?: number;
+  readonly seedPrefix?: string;
+  readonly mode?: "float" | "inward";
+  readonly convergeProgress?: number;
+  readonly targetX?: number;
+  readonly targetY?: number;
+  readonly opacity?: number;
+}
+
+export const GoldenDustParticles: React.FC<GoldenDustParticlesProps> = ({
+  count = 36,
+  seedPrefix = "dust",
+  mode = "float",
+  convergeProgress = 0,
+  targetX = SAFE_ZONE.visualCenterX,
+  targetY = SAFE_ZONE.visualCenterY,
+  opacity = 0.85,
+}) => {
+  const frame = useCurrentFrame();
+
+  const particles = React.useMemo(() => {
+    return Array.from({ length: count }, (_, i) => {
+      const baseX =
+        SAFE_ZONE.left + random(`${seedPrefix}-x-${i}`) * SAFE_ZONE.visualWidth;
+      const baseY =
+        SAFE_ZONE.visualTop -
+        40 +
+        random(`${seedPrefix}-y-${i}`) * (SAFE_ZONE.visualHeight + 120);
+      const radius = 1.4 + random(`${seedPrefix}-r-${i}`) * 3.1;
+      const speedY = 0.35 + random(`${seedPrefix}-sy-${i}`) * 0.85;
+      const swayAmp = 6 + random(`${seedPrefix}-sa-${i}`) * 18;
+      const swayFreq = 0.025 + random(`${seedPrefix}-sf-${i}`) * 0.04;
+      const phase = random(`${seedPrefix}-ph-${i}`) * Math.PI * 2;
+      const isSaffron = random(`${seedPrefix}-col-${i}`) > 0.62;
+      const baseAlpha = 0.25 + random(`${seedPrefix}-al-${i}`) * 0.6;
+      return {
+        id: i,
+        baseX,
+        baseY,
+        radius,
+        speedY,
+        swayAmp,
+        swayFreq,
+        phase,
+        isSaffron,
+        baseAlpha,
+      };
+    });
+  }, [count, seedPrefix]);
+
+  return (
+    <svg
+      width={1080}
+      height={1920}
+      viewBox="0 0 1080 1920"
+      style={{
+        position: "absolute",
+        inset: 0,
+        pointerEvents: "none",
+        opacity,
+      }}
+    >
+      {particles.map((p) => {
+        const floatX = p.baseX + Math.sin(frame * p.swayFreq + p.phase) * p.swayAmp;
+        const floatY = p.baseY - frame * p.speedY;
+
+        const x =
+          mode === "inward"
+            ? interpolate(convergeProgress, [0, 1], [floatX, targetX], CLAMP)
+            : floatX;
+        const y =
+          mode === "inward"
+            ? interpolate(convergeProgress, [0, 1], [floatY, targetY], CLAMP)
+            : floatY;
+
+        const twinkle = 0.55 + 0.45 * Math.sin(frame * 0.09 + p.phase);
+        const inwardFade =
+          mode === "inward"
+            ? interpolate(convergeProgress, [0.78, 1], [1, 0.15], CLAMP)
+            : 1;
+
+        return (
+          <circle
+            key={p.id}
+            cx={x}
+            cy={y}
+            r={p.radius}
+            fill={p.isSaffron ? COLORS.primary : COLORS.goldBright}
+            fillOpacity={p.baseAlpha * twinkle * inwardFade}
+          />
+        );
+      })}
+    </svg>
+  );
+};
+
+export interface RadialAuraProps {
+  readonly cx?: number;
+  readonly cy?: number;
+  readonly size?: number;
+  readonly tone?: "gold" | "saffron" | "blended";
+  readonly opacity?: number;
+  readonly pulseSpeed?: number;
+}
+
+export const RadialAura: React.FC<RadialAuraProps> = ({
+  cx = SAFE_ZONE.visualCenterX,
+  cy = SAFE_ZONE.visualCenterY,
+  size = 560,
+  tone = "blended",
+  opacity = 0.75,
+  pulseSpeed = 0.07,
+}) => {
+  const frame = useCurrentFrame();
+  const scale = 0.96 + 0.05 * Math.sin(frame * pulseSpeed);
+
+  const gradient =
+    tone === "saffron"
+      ? `radial-gradient(circle, ${COLORS.saffronGlow} 0%, ${COLORS.saffronGlowSoft} 40%, rgba(15, 14, 23, 0) 74%)`
+      : tone === "gold"
+      ? `radial-gradient(circle, ${COLORS.goldGlow} 0%, ${COLORS.goldGlowSoft} 42%, rgba(15, 14, 23, 0) 74%)`
+      : `radial-gradient(circle, ${COLORS.saffronGlow} 0%, ${COLORS.goldGlow} 32%, ${COLORS.goldGlowSoft} 55%, rgba(15, 14, 23, 0) 76%)`;
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: cx - size / 2,
+        top: cy - size / 2,
+        width: size,
+        height: size,
+        borderRadius: "50%",
+        background: gradient,
+        opacity,
+        transform: `scale(${scale})`,
+        pointerEvents: "none",
+      }}
+    />
+  );
+};
+
+export interface TopTitleBadgeProps {
+  readonly label?: string;
+  readonly opacity?: number;
+}
+
+export const TopTitleBadge: React.FC<TopTitleBadgeProps> = ({
+  label = "बीज और वृक्ष",
+  opacity = 0.85,
+}) => {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: SAFE_ZONE.top,
+        left: SAFE_ZONE.left,
+        width: SAFE_ZONE.visualWidth,
+        display: "flex",
+        justifyContent: "center",
+        pointerEvents: "none",
+        opacity,
+      }}
+    >
+      <div
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 12,
+          padding: "8px 22px",
+          borderRadius: 999,
+          border: `1px solid ${COLORS.borderGold}`,
+          backgroundColor: "rgba(15, 14, 23, 0.52)",
+          color: COLORS.muted,
+          fontFamily: DEVANAGARI_FONT_FAMILY,
+          fontSize: 22,
+          fontWeight: 500,
+          letterSpacing: "0.02em",
+        }}
+      >
+        <span
+          style={{
+            width: 7,
+            height: 7,
+            borderRadius: "50%",
+            backgroundColor: COLORS.primary,
+            boxShadow: `0 0 10px ${COLORS.primary}`,
+          }}
+        />
+        <span>{label}</span>
+      </div>
+    </div>
+  );
+};
+
+export interface AnimatedStrokePathProps {
+  readonly d: string;
+  readonly length: number;
+  readonly progress: number;
+  readonly stroke?: string;
+  readonly strokeWidth?: number;
+  readonly opacity?: number;
+  readonly glowColor?: string;
+  readonly glowWidth?: number;
+  readonly strokeLinecap?: "round" | "butt" | "square";
+  readonly strokeLinejoin?: "round" | "miter" | "bevel";
+  readonly fill?: string;
+  readonly fillOpacity?: number;
+}
+
+export const AnimatedStrokePath: React.FC<AnimatedStrokePathProps> = ({
+  d,
+  length,
+  progress,
+  stroke = COLORS.gold,
+  strokeWidth = 3,
+  opacity = 1,
+  glowColor,
+  glowWidth,
+  strokeLinecap = "round",
+  strokeLinejoin = "round",
+  fill = "none",
+  fillOpacity = 0,
+}) => {
+  const clamped = interpolate(progress, [0, 1], [0, 1], CLAMP);
+  const dashOffset = interpolate(clamped, [0, 1], [length, 0], CLAMP);
+
+  if (clamped <= 0.001) {
+    return null;
+  }
+
+  return (
+    <g opacity={opacity}>
+      {glowColor ? (
+        <path
+          d={d}
+          fill="none"
+          stroke={glowColor}
+          strokeWidth={glowWidth ?? strokeWidth * 2.8}
+          strokeLinecap={strokeLinecap}
+          strokeLinejoin={strokeLinejoin}
+          strokeDasharray={length}
+          strokeDashoffset={dashOffset}
+          strokeOpacity={0.34}
+        />
+      ) : null}
+      <path
+        d={d}
+        fill={fill}
+        fillOpacity={fillOpacity}
+        stroke={stroke}
+        strokeWidth={strokeWidth}
+        strokeLinecap={strokeLinecap}
+        strokeLinejoin={strokeLinejoin}
+        strokeDasharray={length}
+        strokeDashoffset={dashOffset}
+      />
+    </g>
+  );
+};
+
+export interface SafeVisualStageProps {
+  readonly children: React.ReactNode;
+  readonly opacity?: number;
+}
+
+/**
+ * Keeps all primary SVG artwork strictly inside the upper-middle safe zone:
+ * x: [80, 940] (right margin >= 140px), y: [240, 1300] (well above captions at bottom: 380px).
+ * Local coordinate space is 860x1060 with center at (430, 530).
+ */
+export const SafeVisualStage: React.FC<SafeVisualStageProps> = ({
+  children,
+  opacity = 1,
+}) => {
+  return (
+    <svg
+      width={SAFE_ZONE.visualWidth}
+      height={SAFE_ZONE.visualHeight}
+      viewBox={`0 0 ${SAFE_ZONE.visualWidth} ${SAFE_ZONE.visualHeight}`}
+      style={{
+        position: "absolute",
+        left: SAFE_ZONE.left,
+        top: SAFE_ZONE.visualTop,
+        overflow: "visible",
+        opacity,
+      }}
+    >
+      {children}
+    </svg>
   );
 };

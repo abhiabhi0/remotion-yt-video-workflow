@@ -1,42 +1,49 @@
-import { loadFont as loadCormorant } from "@remotion/google-fonts/CormorantGaramond";
-import { loadFont as loadNotoDevanagari } from "@remotion/google-fonts/NotoSansDevanagari";
-
-const devanagariFont = loadNotoDevanagari("normal", {
-  weights: ["400", "600", "700", "800"],
-  subsets: ["devanagari", "latin"],
-});
-
-const displayFont = loadCormorant("normal", {
-  weights: ["600", "700"],
-  subsets: ["latin"],
-});
-
 export const COLORS = {
-  background: "#0B0F1A",
-  primary: "#F4A261",
-  text: "#F8F1E3",
-  softWhite: "#F8F1E3",
-  accent: "#2A9D8F",
-  glow: "#E76F51",
-  mutedDark: "#141A29",
+  background: "#0F0E17",
+  backgroundDeep: "#090810",
+  backgroundMid: "#19162B",
+  primary: "#FF9933",
+  gold: "#D4AF37",
+  goldBright: "#F3D98B",
+  text: "#F5EFE6",
+  muted: "rgba(245, 239, 230, 0.65)",
+  subtle: "rgba(245, 239, 230, 0.32)",
+  goldGlow: "rgba(212, 175, 55, 0.36)",
+  goldGlowSoft: "rgba(212, 175, 55, 0.14)",
+  saffronGlow: "rgba(255, 153, 51, 0.4)",
+  saffronGlowSoft: "rgba(255, 153, 51, 0.16)",
+  indigoHalo: "rgba(44, 38, 84, 0.45)",
+  borderGold: "rgba(212, 175, 55, 0.28)",
+  captionBg: "rgba(15, 14, 23, 0.72)",
 } as const;
 
-export const FONT_FAMILY = `${displayFont.fontFamily}, ${devanagariFont.fontFamily}, sans-serif`;
-export const DEVANAGARI_FONT_FAMILY = `${devanagariFont.fontFamily}, sans-serif`;
+export const DEVANAGARI_FONT_FAMILY =
+  "'Noto Sans Devanagari', 'Tiro Devanagari Hindi', 'Kohinoor Devanagari', sans-serif";
 
-/**
- * 9:16 YouTube Shorts safe-zone boundaries (1080x1920):
- * - Bottom 340px reserved for Shorts title/audio bar
- * - Right 140px reserved for like/comment/share buttons
- */
 export const SAFE_ZONE = {
-  width: 1080,
-  height: 1920,
-  top: 140,
-  left: 70,
+  top: 180,
+  bottom: 480,
+  left: 80,
   right: 140,
-  bottom: 340,
   captionBottom: 380,
   captionMaxWidth: 860,
-  titleBottomFloor: 620,
+  visualTop: 240,
+  visualBottom: 1300,
+  visualWidth: 860,
+  visualHeight: 1060,
+  visualCenterX: 510,
+  visualCenterY: 770,
 } as const;
+
+export const VIDEO_METRICS = {
+  width: 1080,
+  height: 1920,
+  fps: 30,
+  durationSec: 24,
+  durationInFrames: 720,
+} as const;
+
+export const CLAMP = {
+  extrapolateLeft: "clamp" as const,
+  extrapolateRight: "clamp" as const,
+};

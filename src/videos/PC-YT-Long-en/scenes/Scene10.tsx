@@ -1,105 +1,298 @@
-// src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene10.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame } from '../../../design/techTheme';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, FONTS, getSceneByNumber } from './constants';
+import {
+  CLAMP,
+  CanvasBackdrop,
+  SceneHeader,
+  interpolateAbs,
+  springAtAbsSec,
+  useLocalSec,
+} from './Shared';
 
-const SCENE_START_SEC = 189;
+const SCENE = getSceneByNumber(10);
 
-export const Scene10: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
+export const Scene10: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const accent = getAccentForSceneType(scene.type);
-  const dur = Math.max(30, durationInFrames);
+  const sec = useLocalSec();
+  const s0 = SCENE.startSeconds;
 
-  const stageOpacity =
-    interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
-    interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // 271.2..277.5: Stacked latency bar expands horizontally ('Every write now involves both...')
+  const cacheBarW = interpolateAbs(frame, fps, s0, [271.2, 273.2], [0, 150]);
+  const dbBarW = interpolateAbs(frame, fps, s0, [273.2, 276.8], [0, 440]);
+  const tradeOffOpacity = interpolateAbs(frame, fps, s0, [270.16, 271.2], [0, 1]);
 
-  // Transcript beats:
-  // 3:09 (189s) / 3:10 (190s) Start with Java -> mature, battle-tested, massive ecosystem
-  // 3:14 (194s) Go's practical edge: simpler model, goroutines, native vs JVM, single binary
-  // 3:27 (207s) Acknowledge modern Java including virtual threads
-  const bJava = getBeatFrame(190, SCENE_START_SEC, fps, dur);
-  const bGo = getBeatFrame(194, SCENE_START_SEC, fps, dur);
-  const bJvm = getBeatFrame(201, SCENE_START_SEC, fps, dur);
-  const bVt = getBeatFrame(207, SCENE_START_SEC, fps, dur);
-
-  const javaProg = spring({ frame: frame - bJava, fps, config: TECH_THEME.springs.smooth });
-  const goDrop = spring({ frame: frame - bGo, fps, config: TECH_THEME.springs.snappy });
-  const jvmProg = spring({ frame: frame - bJvm, fps, config: TECH_THEME.springs.snappy });
-  const vtProg = spring({ frame: frame - bVt, fps, config: TECH_THEME.springs.smooth });
-
-  const binaryY = interpolate(goDrop, [0, 1], [180, 360], {
-    easing: Easing.out(Easing.cubic),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  // 282.5..286.26: High-volume write packets queue up ('not ideal for extremely write heavy workloads')
+  const queueOpacity = interpolateAbs(frame, fps, s0, [282.0, 283.0], [0, 1]);
+  const warnSpring = springAtAbsSec(frame, fps, s0, 282.96, 12, 160);
 
   return (
-    <AbsoluteFill style={{ opacity: stageOpacity }}>
-      <svg viewBox="0 0 1920 780" width="1920" height="780">
-        <line x1={960} y1={90} x2={960} y2={690} stroke={TECH_THEME.colors.border} strokeWidth={3} strokeDasharray="10 10" />
+    <AbsoluteFill>
+      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.cacheNode} />
 
-        {/* Left: Go Single Binary */}
-        <g opacity={goDrop}>
-          <text x={520} y={110} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.sans} fontSize={40} fontWeight={700}>
-            GO NATIVE
-          </text>
-          <g transform={`translate(0 ${binaryY - 360})`}>
-            <rect x={300} y={360} width={440} height={140} rx={20} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.go} strokeWidth={3.5} />
-            <rect x={300} y={360} width={440} height={140} rx={20} fill="none" stroke={TECH_THEME.colors.go} strokeWidth={9.5} opacity={0.18} />
-            <text x={520} y={424} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={32} fontWeight={700}>
-              SINGLE BINARY
-            </text>
-            <text x={520} y={464} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
-              SIMPLE · GOROUTINES · NO JVM
-            </text>
-          </g>
-          <rect x={260} y={560} width={520} height={84} rx={14} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.border} strokeWidth={3} />
-          <text x={520} y={612} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={26}>
-            OS / HARDWARE
-          </text>
-        </g>
+      <SceneHeader
+        badge="Strategy 3 • Write-Through"
+        badgeColor={COLORS.cacheNode}
+        title="When to Use Write-Through & Its Trade-Off"
+        subtitle="Strong freshness after writes, at the cost of higher write latency"
+      />
 
-        {/* Right: Java Ecosystem + JVM + Virtual Threads */}
-        <g opacity={javaProg}>
-          <text x={1400} y={110} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.sans} fontSize={40} fontWeight={700}>
-            MODERN JAVA
-          </text>
+      {/* Left Panel: Stacked Latency Bar & Write Congestion Queue */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 265,
+          left: 72,
+          width: 840,
+          height: 680,
+          backgroundColor: COLORS.surfaceCard,
+          border: `1.5px solid ${COLORS.borderSubtle}`,
+          borderRadius: 22,
+          padding: '32px 36px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 32,
+          boxSizing: 'border-box',
+        }}
+      >
+        <div>
+          <div style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 700, color: COLORS.cacheNode, marginBottom: 10 }}>
+            WRITE LATENCY BREAKDOWN
+          </div>
+          <div style={{ fontFamily: FONTS.heading, fontSize: 28, fontWeight: 800, color: COLORS.textPrimary }}>
+            Every Write Pays Cache + DB Latency
+          </div>
+        </div>
 
-          {/* App + Virtual threads */}
-          <rect x={1140} y={180} width={520} height={132} rx={18} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={3} />
-          <text x={1400} y={232} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={28} fontWeight={700}>
-            MATURE ECOSYSTEM
-          </text>
-          {[0, 1, 2, 3].map((i) => (
-            <g key={i} opacity={vtProg}>
-              <line x1={1185} y1={264 + i * 11} x2={1615} y2={264 + i * 11} stroke={TECH_THEME.colors.win} strokeWidth={3} />
-              <circle cx={1195 + ((frame * 6 + i * 85) % 410)} cy={264 + i * 11} r={4.5} fill={TECH_THEME.colors.win} />
-            </g>
-          ))}
-          <text x={1400} y={348} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={22} opacity={vtProg}>
-            VIRTUAL THREADS (NUANCE)
-          </text>
+        {/* Stacked Horizontal Latency Bar */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div
+              style={{
+                width: cacheBarW,
+                height: 62,
+                borderRadius: '12px 0 0 12px',
+                backgroundColor: COLORS.cacheNode,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontFamily: FONTS.mono,
+                fontSize: 16,
+                fontWeight: 800,
+                color: COLORS.backgroundDeep,
+                overflow: 'hidden',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {cacheBarW > 75 ? 'Cache (~2ms)' : ''}
+            </div>
+            <div
+              style={{
+                width: dbBarW,
+                height: 62,
+                borderRadius: '0 12px 12px 0',
+                backgroundColor: COLORS.databaseNode,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontFamily: FONTS.mono,
+                fontSize: 18,
+                fontWeight: 800,
+                color: COLORS.backgroundDeep,
+                overflow: 'hidden',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {dbBarW > 140 ? '+ Database Sync Write (~48ms)' : ''}
+            </div>
+          </div>
 
-          {/* JVM + JIT Layer */}
-          <g opacity={jvmProg}>
-            <rect x={1140} y={376} width={520} height={134} rx={18} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={3.5} />
-            <rect x={1140} y={376} width={520} height={134} rx={18} fill="none" stroke={accent} strokeWidth={9.5} opacity={0.18} />
-            <text x={1400} y={438} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.sans} fontSize={32} fontWeight={700}>
-              JVM + JIT ENGINE
-            </text>
-            <text x={1400} y={476} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
-              SEPARATE RUNTIME LAYER
-            </text>
-          </g>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              fontFamily: FONTS.mono,
+              fontSize: 17,
+              color: COLORS.textSecondary,
+            }}
+          >
+            <span>0 ms</span>
+            <span style={{ color: COLORS.textPrimary, fontWeight: 800 }}>
+              Total Write Latency ≈ {Math.round((cacheBarW / 150) * 2 + (dbBarW / 440) * 48)} ms
+            </span>
+          </div>
+        </div>
 
-          <rect x={1140} y={560} width={520} height={84} rx={14} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.border} strokeWidth={3} />
-          <text x={1400} y={612} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={26}>
-            OS / HARDWARE
-          </text>
-        </g>
-      </svg>
+        {/* Write Congestion Queue (22s..29s) */}
+        <div
+          style={{
+            marginTop: 12,
+            opacity: queueOpacity,
+            backgroundColor: COLORS.backgroundDeep,
+            border: `2px solid ${COLORS.missFailure}`,
+            borderRadius: 18,
+            padding: '24px 26px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 16,
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 800, color: COLORS.missFailure }}>
+              HIGH WRITE TRAFFIC CONGESTION
+            </span>
+            <span
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 13,
+                fontWeight: 800,
+                backgroundColor: '#7F1D1D',
+                color: '#FECACA',
+                padding: '4px 12px',
+                borderRadius: 999,
+              }}
+            >
+              🔒 SYNC BOTTLENECK
+            </span>
+          </div>
+
+          {/* Queued packets */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            {[1, 2, 3, 4, 5, 6].map((idx) => {
+              const wobble = Math.sin(sec * 10 + idx) * 3;
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    flex: 1,
+                    height: 46,
+                    borderRadius: 10,
+                    backgroundColor: idx === 6 ? '#7F1D1D' : '#291D0A',
+                    border: `1.5px solid ${idx === 6 ? COLORS.missFailure : COLORS.cacheNode}`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontFamily: FONTS.mono,
+                    fontSize: 14,
+                    fontWeight: 700,
+                    color: idx === 6 ? '#FECACA' : '#FDE68A',
+                    transform: `translateX(${wobble}px)`,
+                  }}
+                >
+                  W{idx}
+                </div>
+              );
+            })}
+            <div
+              style={{
+                padding: '10px 16px',
+                borderRadius: 10,
+                backgroundColor: COLORS.missFailure,
+                color: COLORS.textPrimary,
+                fontFamily: FONTS.mono,
+                fontSize: 14,
+                fontWeight: 900,
+              }}
+            >
+              WAIT
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Panel: Use Cases + Trade-Off Cards */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 265,
+          left: 948,
+          right: 72,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 24,
+        }}
+      >
+        {/* Best For Card */}
+        <div
+          style={{
+            backgroundColor: COLORS.surfaceCard,
+            border: `2px solid ${COLORS.hitSuccess}`,
+            borderRadius: 22,
+            padding: '28px 32px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 18,
+          }}
+        >
+          <div style={{ fontFamily: FONTS.heading, fontSize: 26, fontWeight: 800, color: COLORS.hitSuccess }}>
+            ✓ Frequently Read Right After Write
+          </div>
+
+          {[
+            { title: 'User Profiles', sub: 'User updates bio/avatar and immediately reloads page', delay: 267.06 },
+            { title: 'App Configuration', sub: 'Admin changes setting and all requests must see it now', delay: 268.52 },
+          ].map((item) => {
+            const sp = springAtAbsSec(frame, fps, s0, item.delay, 13, 140);
+            return (
+              <div
+                key={item.title}
+                style={{
+                  backgroundColor: COLORS.backgroundDeep,
+                  border: `1.5px solid ${COLORS.borderSubtle}`,
+                  borderRadius: 14,
+                  padding: '18px 22px',
+                  opacity: interpolate(sp, [0, 0.35], [0, 1], CLAMP),
+                  transform: `translateY(${interpolate(sp, [0, 1], [24, 0], CLAMP)}px)`,
+                }}
+              >
+                <div style={{ fontFamily: FONTS.heading, fontSize: 22, fontWeight: 800, color: COLORS.textPrimary }}>
+                  • {item.title}
+                </div>
+                <div style={{ fontFamily: FONTS.body, fontSize: 17, color: COLORS.textSecondary, marginTop: 4 }}>
+                  {item.sub}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Trade-Off Card */}
+        <div
+          style={{
+            backgroundColor: '#291D0A',
+            border: `2px solid ${COLORS.cacheNode}`,
+            borderRadius: 22,
+            padding: '24px 30px',
+            opacity: tradeOffOpacity,
+          }}
+        >
+          <div style={{ fontFamily: FONTS.heading, fontSize: 23, fontWeight: 800, color: COLORS.cacheNode }}>
+            ⚠ Trade-Off: Higher Write Latency
+          </div>
+          <div style={{ fontFamily: FONTS.body, fontSize: 19, color: COLORS.textPrimary, marginTop: 8, lineHeight: 1.45 }}>
+            Every write hits both Cache and Database synchronously before returning to the caller.
+          </div>
+        </div>
+
+        {/* Red Warning Badge (23s..29s) */}
+        <div
+          style={{
+            backgroundColor: '#450A0A',
+            border: `2.5px solid ${COLORS.missFailure}`,
+            borderRadius: 18,
+            padding: '20px 28px',
+            fontFamily: FONTS.heading,
+            fontSize: 22,
+            fontWeight: 800,
+            color: '#FECACA',
+            opacity: interpolate(warnSpring, [0, 0.35], [0, 1], CLAMP),
+            transform: `scale(${interpolate(warnSpring, [0, 1], [0.92, 1], CLAMP)})`,
+          }}
+        >
+          ✗ Not ideal for extremely write-heavy workloads
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };

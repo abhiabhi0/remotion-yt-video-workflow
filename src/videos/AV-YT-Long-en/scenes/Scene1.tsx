@@ -1,122 +1,239 @@
-// src/scenes/Scene1.tsx
-import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import React from 'react';
+import { Easing, useCurrentFrame, useVideoConfig } from 'remotion';
+import type { SceneComponentProps } from '../LongComposition';
+import {
+  CANVAS,
+  MEDITATOR_PATHS,
+  MeditatorLinework,
+  NocturneCanvas,
+  PALETTE,
+  clampInterpolate,
+  generateParticles,
+  particleColor,
+  useBreath,
+  useSceneFade,
+} from './Shared';
 
-const COLORS = {
-    bg: "#0F0E17",
-    saffron: "#FF9933",
-    gold: "#D4AF37",
-    offWhite: "#F5F3EE",
+const DUST_PARTICLES = generateParticles(28, 101, {
+  xMin: 260,
+  xMax: 1660,
+  yMin: 180,
+  yMax: 740,
+});
+
+const SPINE_NODES = [700, 650, 602, 554, 506, 464, 428];
+
+/**
+ * Scene 1: Arrival (0.0s–16.5s)
+ * Centered minimalist meditating silhouette in thin antique gold (#D4AF37)
+ * linework above a soft horizon line; subtle saffron (#FF9933) vertical
+ * alignment glow rising along the spine.
+ */
+const Scene1: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+
+  // Scene 1 fades in over 60 frames (2.0s) and fades out over 45 frames (1.5s)
+  const fadeOpacity = useSceneFade(durationInFrames, 60, 45);
+  const breath = useBreath(8);
+
+  // Vertical alignment glow rises gently along the spine from 1.2s to 10.5s
+  const spineRise = clampInterpolate(
+    frame,
+    [36, 315],
+    [0, 1],
+    Easing.inOut(Easing.sin)
+  );
+  const spineGlowTopY = clampInterpolate(spineRise, [0, 1], [724, 412]);
+  const spineGlowOpacity =
+    clampInterpolate(frame, [30, 150], [0, 0.58], Easing.inOut(Easing.sin)) *
+    (0.86 + 0.14 * breath);
+
+  // Outer halo settles slowly from a wider softer radius into calm presence
+  const haloScale =
+    clampInterpolate(frame, [0, 210], [1.14, 1.0], Easing.out(Easing.cubic)) +
+    0.03 * breath;
+  const haloOpacity =
+    clampInterpolate(frame, [15, 165], [0, 0.36], Easing.inOut(Easing.sin)) *
+    (0.85 + 0.15 * breath);
+
+  // Subtle horizon reveal
+  const horizonHalfWidth = clampInterpolate(
+    frame,
+    [15, 180],
+    [220, 740],
+    Easing.out(Easing.cubic)
+  );
+
+  // Imperceptible breathing lift on the silhouette
+  const silhouetteDriftY = -2.5 * breath;
+
+  return (
+    <NocturneCanvas
+      scenePrefix="s1"
+      fadeOpacity={fadeOpacity}
+      bgGlowCenterY="54%"
+      bgGlowRadius="58%"
+      defs={
+        <>
+          <radialGradient id="s1-halo-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={PALETTE.saffron} stopOpacity={0.55} />
+            <stop offset="42%" stopColor={PALETTE.gold} stopOpacity={0.18} />
+            <stop offset="100%" stopColor={PALETTE.bg} stopOpacity={0} />
+          </radialGradient>
+
+          <linearGradient id="s1-spine-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stopColor={PALETTE.saffron} stopOpacity={0.85} />
+            <stop offset="65%" stopColor={PALETTE.gold} stopOpacity={0.45} />
+            <stop offset="100%" stopColor={PALETTE.saffron} stopOpacity={0} />
+          </linearGradient>
+
+          <linearGradient id="s1-horizon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor={PALETTE.gold} stopOpacity={0} />
+            <stop offset="22%" stopColor={PALETTE.gold} stopOpacity={0.32} />
+            <stop offset="50%" stopColor={PALETTE.gold} stopOpacity={0.62} />
+            <stop offset="78%" stopColor={PALETTE.gold} stopOpacity={0.32} />
+            <stop offset="100%" stopColor={PALETTE.gold} stopOpacity={0} />
+          </linearGradient>
+
+          <filter id="s1-soft-blur" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="24" />
+          </filter>
+
+          <filter id="s1-spine-blur" x="-200%" y="-20%" width="500%" height="140%">
+            <feGaussianBlur stdDeviation="12" />
+          </filter>
+
+          <filter id="s1-line-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </>
+      }
+    >
+      {/* Ambient slow-drifting dust */}
+      <g>
+        {DUST_PARTICLES.map((p) => {
+          const px = p.x + Math.sin(t * 0.25 * p.speed + p.phase) * 16;
+          const py = p.y + (t * p.driftY * 0.22) % 140;
+          const twinkle = 0.55 + 0.45 * Math.sin(t * 0.6 * p.speed + p.phase);
+          return (
+            <circle
+              key={p.id}
+              cx={px}
+              cy={py}
+              r={p.r * 0.75}
+              fill={particleColor(p.tone)}
+              opacity={p.opacity * 0.45 * twinkle}
+            />
+          );
+        })}
+      </g>
+
+      {/* Settling outer saffron-gold halo behind silhouette */}
+      <g
+        transform={`translate(${CANVAS.cx}, 575) scale(${haloScale}) translate(${-CANVAS.cx}, -575)`}
+        opacity={haloOpacity}
+      >
+        <circle
+          cx={CANVAS.cx}
+          cy={575}
+          r={270}
+          fill="url(#s1-halo-grad)"
+          filter="url(#s1-soft-blur)"
+        />
+        <circle
+          cx={CANVAS.cx}
+          cy={575}
+          r={215}
+          fill="none"
+          stroke={PALETTE.gold}
+          strokeWidth={0.9}
+          strokeOpacity={0.22}
+          strokeDasharray="3 10"
+        />
+      </g>
+
+      {/* Soft horizontal horizon line */}
+      <line
+        x1={CANVAS.cx - horizonHalfWidth}
+        y1={740}
+        x2={CANVAS.cx + horizonHalfWidth}
+        y2={740}
+        stroke="url(#s1-horizon-grad)"
+        strokeWidth={1.6}
+      />
+      <ellipse
+        cx={CANVAS.cx}
+        cy={742}
+        rx={210 + 18 * breath}
+        ry={10}
+        fill={PALETTE.saffron}
+        opacity={0.14 * (0.85 + 0.15 * breath)}
+        filter="url(#s1-soft-blur)"
+      />
+
+      {/* Rising saffron vertical alignment glow along the spine */}
+      <g transform={`translate(0, ${silhouetteDriftY})`}>
+        <line
+          x1={MEDITATOR_PATHS.spineX}
+          y1={726}
+          x2={MEDITATOR_PATHS.spineX}
+          y2={spineGlowTopY}
+          stroke="url(#s1-spine-grad)"
+          strokeWidth={16}
+          strokeLinecap="round"
+          opacity={spineGlowOpacity * 0.75}
+          filter="url(#s1-spine-blur)"
+        />
+        <line
+          x1={MEDITATOR_PATHS.spineX}
+          y1={726}
+          x2={MEDITATOR_PATHS.spineX}
+          y2={spineGlowTopY}
+          stroke={PALETTE.saffron}
+          strokeWidth={2}
+          strokeLinecap="round"
+          opacity={spineGlowOpacity * 0.9}
+        />
+
+        {/* Delicate spine alignment nodes illuminating sequentially */}
+        {SPINE_NODES.map((ny, idx) => {
+          const threshold = idx / (SPINE_NODES.length - 1);
+          const nodeOpacity = clampInterpolate(
+            spineRise,
+            [Math.max(0, threshold - 0.12), Math.min(1, threshold + 0.08)],
+            [0, 0.55],
+            Easing.inOut(Easing.sin)
+          );
+          return (
+            <circle
+              key={ny}
+              cx={MEDITATOR_PATHS.spineX}
+              cy={ny}
+              r={2.4 + 0.7 * breath}
+              fill={PALETTE.saffron}
+              opacity={nodeOpacity * (0.8 + 0.2 * breath)}
+            />
+          );
+        })}
+
+        {/* Minimalist meditating silhouette in thin antique gold linework */}
+        <MeditatorLinework
+          stroke={PALETTE.gold}
+          strokeWidth={2.1}
+          opacity={0.72}
+          fill={PALETTE.bg}
+          fillOpacity={0.35}
+          filter="url(#s1-line-glow)"
+        />
+      </g>
+    </NocturneCanvas>
+  );
 };
 
-const RINGS = [150, 210, 275, 340];
-const SPARKS = [
-    { angle: 0.3, dist: 135, speed: 0.42, phase: 0.1 },
-    { angle: 1.1, dist: 165, speed: 0.55, phase: 1.4 },
-    { angle: 2.0, dist: 145, speed: 0.48, phase: 2.3 },
-    { angle: 2.8, dist: 185, speed: 0.62, phase: 0.7 },
-    { angle: 3.7, dist: 150, speed: 0.51, phase: 3.1 },
-    { angle: 4.5, dist: 175, speed: 0.58, phase: 1.9 },
-    { angle: 5.3, dist: 140, speed: 0.46, phase: 4.2 },
-    { angle: 5.9, dist: 195, speed: 0.65, phase: 2.8 },
-];
-const CLOCKS = [
-    { x: -330, y: -150, r: 34, speed: 0.18 },
-    { x: 340, y: -130, r: 30, speed: -0.22 },
-    { x: -300, y: 170, r: 28, speed: 0.25 },
-    { x: 310, y: 180, r: 32, speed: -0.16 },
-];
-
-export const Scene1: React.FC<{ durationInFrames: number; scene: any }> = ({
-    durationInFrames,
-}) => {
-    const frame = useCurrentFrame();
-    const { fps } = useVideoConfig();
-
-    const fadeIn = interpolate(frame, [0, 15], [0, 1], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-    });
-    const fadeOut = interpolate(frame, [durationInFrames - 15, durationInFrames], [1, 0], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-    });
-    const entrance = spring({ frame, fps, config: { damping: 18, stiffness: 90 } });
-
-    return (
-        <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
-            <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ width: "100%", height: "100%" }}>
-                <g transform="translate(960, 560)">
-                    {RINGS.map((r, i) => {
-                        const dir = i % 2 === 0 ? 1 : -1;
-                        const rot = frame * (1.4 + i * 0.45) * dir;
-                        return (
-                            <g key={r} transform={`rotate(${rot}) scale(${entrance})`}>
-                                <circle
-                                    cx={0}
-                                    cy={0}
-                                    r={r}
-                                    fill="none"
-                                    stroke={COLORS.gold}
-                                    strokeWidth={i % 2 === 0 ? 2 : 1.5}
-                                    strokeOpacity={0.55 - i * 0.08}
-                                    strokeDasharray={i % 2 === 0 ? "24 14 6 14" : "10 12"}
-                                />
-                                <circle cx={r} cy={0} r={4.5} fill={COLORS.gold} opacity={0.85} />
-                            </g>
-                        );
-                    })}
-
-                    {CLOCKS.map((c, idx) => (
-                        <g key={idx} transform={`translate(${c.x}, ${c.y}) scale(${entrance})`} opacity={0.8}>
-                            <circle cx={0} cy={0} r={c.r} fill="#121020" stroke={COLORS.gold} strokeWidth={2} />
-                            <line
-                                x1={0}
-                                y1={0}
-                                x2={Math.cos(frame * c.speed) * (c.r * 0.68)}
-                                y2={Math.sin(frame * c.speed) * (c.r * 0.68)}
-                                stroke={COLORS.offWhite}
-                                strokeWidth={2}
-                                strokeLinecap="round"
-                            />
-                            <line
-                                x1={0}
-                                y1={0}
-                                x2={Math.cos(frame * c.speed * 0.25) * (c.r * 0.45)}
-                                y2={Math.sin(frame * c.speed * 0.25) * (c.r * 0.45)}
-                                stroke={COLORS.gold}
-                                strokeWidth={2.5}
-                                strokeLinecap="round"
-                            />
-                        </g>
-                    ))}
-
-                    {SPARKS.map((s, idx) => {
-                        const flicker = Math.max(0, Math.sin(frame * s.speed + s.phase));
-                        const sx = Math.cos(s.angle + frame * 0.015) * s.dist;
-                        const sy = -70 + Math.sin(s.angle + frame * 0.015) * (s.dist * 0.72);
-                        return (
-                            <g key={idx} transform={`translate(${sx}, ${sy})`} opacity={flicker}>
-                                <path
-                                    d="M 0,-12 L 3,-3 L 12,0 L 3,3 L 0,12 L -3,3 L -12,0 L -3,-3 Z"
-                                    fill={COLORS.saffron}
-                                />
-                            </g>
-                        );
-                    })}
-
-                    <g transform={`scale(${0.92 + entrance * 0.08})`}>
-                        <circle cx={0} cy={-95} r={30} fill="#121020" stroke={COLORS.offWhite} strokeWidth={2.5} />
-                        <path
-                            d="M -22,-65 C -52,-56 -74,-22 -80,26 L -102,84 C -126,94 -134,118 -118,134 C -100,148 -46,146 0,146 C 46,146 100,148 118,134 C 134,118 126,94 102,84 L 80,26 C 74,-22 52,-56 22,-65 Z"
-                            fill="#121020"
-                            stroke={COLORS.offWhite}
-                            strokeWidth={2.6}
-                            strokeLinejoin="round"
-                        />
-                    </g>
-                </g>
-            </svg>
-        </AbsoluteFill>
-    );
-};
+export default Scene1;

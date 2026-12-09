@@ -1,111 +1,227 @@
-// src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene15.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../../design/techTheme';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, FONTS, getSceneByNumber } from './constants';
+import {
+  CLAMP,
+  CanvasBackdrop,
+  PillBadge,
+  SceneHeader,
+  brightTextForAccent,
+  interpolateAbs,
+  reachedAbsSec,
+  springAtAbsSec,
+  useLocalSec,
+} from './Shared';
 
-const SCENE_START_SEC = 300;
+const SCENE = getSceneByNumber(15);
 
-export const Scene15: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
+const MATRIX_ROWS = [
+  {
+    workload: 'Read-Heavy + App Control',
+    strategy: 'Cache-Aside',
+    behavior: 'App checks cache, loads DB on miss',
+    watchout: 'Cold start / TTL misses hit DB',
+    color: COLORS.cyanAccent,
+    startSec: 410.5,
+    endSec: 418.0,
+  },
+  {
+    workload: 'Consistent Cache-Managed Misses',
+    strategy: 'Read-Through',
+    behavior: 'Cache layer loads DB transparently',
+    watchout: 'Needs cache library / loader infra',
+    color: COLORS.appNode,
+    startSec: 418.0,
+    endSec: 423.85,
+  },
+  {
+    workload: 'Freshness Right After Write',
+    strategy: 'Write-Through',
+    behavior: 'Sync write to Cache + DB together',
+    watchout: 'Higher write latency on every write',
+    color: COLORS.hitSuccess,
+    startSec: 423.85,
+    endSec: 429.86,
+  },
+  {
+    workload: 'Extreme Write Throughput (Async OK)',
+    strategy: 'Write-Behind',
+    behavior: 'Instant cache ACK + async DB batch',
+    watchout: 'Data loss risk if cache crashes',
+    color: COLORS.cacheNode,
+    startSec: 429.86,
+    endSec: 436.05,
+  },
+  {
+    workload: 'Write-Once, Rarely Read',
+    strategy: 'Write-Around',
+    behavior: 'Writes bypass cache straight to DB',
+    watchout: 'Higher 1st-read latency on miss',
+    color: COLORS.highlightAccent,
+    startSec: 436.05,
+    endSec: 442.98,
+  },
+];
+
+const FACTORS = [
+  { label: 'Read / Write Ratio', cueSec: 448.28 },
+  { label: 'Consistency', cueSec: 449.3 },
+  { label: 'Latency', cueSec: 450.8 },
+  { label: 'Failure Handling', cueSec: 452.0 },
+];
+
+export const Scene15: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const accent = getAccentForSceneType(scene.type);
-  const dur = Math.max(30, durationInFrames);
+  const sec = useLocalSec();
+  const s0 = SCENE.startSeconds;
 
-  const stageOpacity =
-    interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
-    interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-  // Transcript beats:
-  // 5:00 (300s) Picture a triangle with three engineering goals -> triangle outline
-  // 5:04 (304s) Performance through native compilation
-  // 5:06 (306s) Concurrency through goroutines
-  // 5:08 (308s) Simplicity through maintainable code
-  // 5:10 (310s) Most languages push toward 1 or 2 corners
-  // 5:15 (315s) Go sits right in the equilibrium
-  const bTri = getBeatFrame(300, SCENE_START_SEC, fps, dur);
-  const bPerf = getBeatFrame(304, SCENE_START_SEC, fps, dur);
-  const bConc = getBeatFrame(306, SCENE_START_SEC, fps, dur);
-  const bSimp = getBeatFrame(308, SCENE_START_SEC, fps, dur);
-  const bEq = getBeatFrame(315, SCENE_START_SEC, fps, dur);
-
-  const triProg = spring({ frame: frame - bTri, fps, config: TECH_THEME.springs.smooth });
-  const v1 = spring({ frame: frame - bPerf, fps, config: TECH_THEME.springs.snappy });
-  const v2 = spring({ frame: frame - bConc, fps, config: TECH_THEME.springs.snappy });
-  const v3 = spring({ frame: frame - bSimp, fps, config: TECH_THEME.springs.snappy });
-  const centerProg = spring({ frame: frame - bEq, fps, config: TECH_THEME.springs.smooth });
-
-  const top = { x: 960, y: 120, label: 'PERFORMANCE', sub: 'NATIVE COMPILATION', prog: v1 };
-  const left = { x: 540, y: 635, label: 'CONCURRENCY', sub: 'GOROUTINES', prog: v2 };
-  const right = { x: 1380, y: 635, label: 'SIMPLICITY', sub: 'MAINTAINABLE CODE', prog: v3 };
-  const cx = 960;
-  const cy = 463;
-
-  const ringRot = interpolate(frame, [0, dur], [0, 180], { easing: Easing.linear });
+  // 442.98..454.32: Table dims slightly; bold banner + 4 factor chips pop in on exact spoken words
+  const summaryPhase = reachedAbsSec(frame, fps, s0, 442.98);
+  const tableOpacity = interpolateAbs(frame, fps, s0, [442.98, 444.1], [1, 0.72]);
+  const bannerSpring = springAtAbsSec(frame, fps, s0, 442.98, 13, 150);
 
   return (
-    <AbsoluteFill style={{ opacity: stageOpacity }}>
-      <svg viewBox="0 0 1920 780" width="1920" height="780">
-        {/* Triangle outline */}
-        <polygon
-          points={`${top.x},${top.y} ${right.x},${right.y} ${left.x},${left.y}`}
-          fill={hexToRgba(accent, 0.06)}
-          stroke={accent}
-          strokeWidth={4}
-          opacity={triProg}
-        />
-        <polygon
-          points={`${top.x},${top.y} ${right.x},${right.y} ${left.x},${left.y}`}
-          fill="none"
-          stroke={accent}
-          strokeWidth={10}
-          opacity={0.18 * triProg}
-        />
+    <AbsoluteFill>
+      <CanvasBackdrop panX={sec * 4} accentColor={COLORS.databaseNode} />
 
-        {/* Energy lines to centroid */}
-        {[top, left, right].map((v) => (
-          <line
-            key={v.label}
-            x1={v.x}
-            y1={v.y}
-            x2={interpolate(centerProg, [0, 1], [v.x, cx])}
-            y2={interpolate(centerProg, [0, 1], [v.y, cy])}
-            stroke={TECH_THEME.colors.win}
-            strokeWidth={3}
-            strokeDasharray="10 8"
-            opacity={centerProg}
-          />
-        ))}
+      <SceneHeader
+        badge="Decision Matrix"
+        badgeColor={COLORS.databaseNode}
+        title="Which Caching Strategy Should You Choose?"
+        subtitle="Map your workload characteristics directly to the right caching pattern"
+      />
 
-        {/* Calibration crosshairs & equilibrium core */}
-        <g transform={`translate(${cx} ${cy}) scale(${centerProg})`} opacity={centerProg}>
-          <line x1={-120} y1={0} x2={120} y2={0} stroke={TECH_THEME.colors.mutedTrack} strokeWidth={2} />
-          <line x1={0} y1={-120} x2={0} y2={120} stroke={TECH_THEME.colors.mutedTrack} strokeWidth={2} />
-          <circle cx={0} cy={0} r={88} fill="none" stroke={accent} strokeWidth={3.5} strokeDasharray="24 12" transform={`rotate(${ringRot})`} />
-          <circle cx={0} cy={0} r={62} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.win} strokeWidth={4} />
-          <circle cx={0} cy={0} r={62} fill="none" stroke={TECH_THEME.colors.win} strokeWidth={10} opacity={0.18} />
-          <text x={0} y={14} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.sans} fontSize={40} fontWeight={700}>
-            GO
-          </text>
-        </g>
+      {/* 5-Row Decision Matrix Table */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 252,
+          left: 72,
+          right: 72,
+          opacity: tableOpacity,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 12,
+        }}
+      >
+        {/* Table Header */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1.35fr 0.85fr 1.35fr 1.25fr',
+            gap: 16,
+            padding: '12px 26px',
+            fontFamily: FONTS.mono,
+            fontSize: 15,
+            fontWeight: 700,
+            color: COLORS.textSecondary,
+            textTransform: 'uppercase',
+            letterSpacing: '0.06em',
+          }}
+        >
+          <span>Workload Pattern</span>
+          <span>Strategy</span>
+          <span>How It Works</span>
+          <span>Key Trade-Off</span>
+        </div>
 
-        {/* Three glowing emerald vertices */}
-        {[
-          { ...top, tx: 960, ty: 66, align: 'middle' as const },
-          { ...left, tx: 375, ty: 635, align: 'end' as const },
-          { ...right, tx: 1545, ty: 635, align: 'start' as const },
-        ].map((v) => (
-          <g key={v.label} opacity={v.prog}>
-            <circle cx={v.x} cy={v.y} r={24 * v.prog} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.win} strokeWidth={4} />
-            <circle cx={v.x} cy={v.y} r={24 * v.prog} fill="none" stroke={TECH_THEME.colors.win} strokeWidth={10} opacity={0.18} />
-            <text x={v.tx} y={v.ty} textAnchor={v.align} fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={32} fontWeight={700}>
-              {v.label}
-            </text>
-            <text x={v.tx} y={v.ty + 32} textAnchor={v.align} fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={20}>
-              {v.sub}
-            </text>
-          </g>
-        ))}
-      </svg>
+        {/* Rows */}
+        {MATRIX_ROWS.map((row) => {
+          const sp = springAtAbsSec(frame, fps, s0, row.startSec, 14, 150);
+          const isSpotlight =
+            !summaryPhase &&
+            reachedAbsSec(frame, fps, s0, row.startSec) &&
+            !reachedAbsSec(frame, fps, s0, row.endSec);
+
+          return (
+            <div
+              key={row.strategy}
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '1.35fr 0.85fr 1.35fr 1.25fr',
+                gap: 16,
+                alignItems: 'center',
+                backgroundColor: isSpotlight ? `${row.color}1C` : COLORS.surfaceCard,
+                border: `2px solid ${isSpotlight ? row.color : COLORS.borderSubtle}`,
+                borderRadius: 16,
+                padding: '20px 26px',
+                opacity: interpolate(sp, [0, 0.35], [0, 1], CLAMP),
+                transform: `translateX(${interpolate(sp, [0, 1], [-45, 0], CLAMP)}px) scale(${isSpotlight ? 1.015 : 1})`,
+              }}
+            >
+              <div style={{ fontFamily: FONTS.heading, fontSize: 22, fontWeight: 800, color: COLORS.textPrimary }}>
+                {row.workload}
+              </div>
+
+              <div>
+                <span
+                  style={{
+                    display: 'inline-block',
+                    padding: '7px 16px',
+                    borderRadius: 999,
+                    backgroundColor: `${row.color}26`,
+                    border: `1.8px solid ${row.color}`,
+                    color: brightTextForAccent(row.color),
+                    fontFamily: FONTS.mono,
+                    fontSize: 16,
+                    fontWeight: 800,
+                  }}
+                >
+                  {row.strategy}
+                </span>
+              </div>
+
+              <div style={{ fontFamily: FONTS.body, fontSize: 19, color: COLORS.textPrimary }}>
+                {row.behavior}
+              </div>
+
+              <div style={{ fontFamily: FONTS.body, fontSize: 18, color: COLORS.textSecondary }}>
+                {row.watchout}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Bottom 'No Universally Best Strategy' Banner + 4 Decision Factor Chips (39..50s) */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 56,
+          left: 72,
+          right: 72,
+          opacity: interpolate(bannerSpring, [0, 0.35], [0, 1], CLAMP),
+          transform: `translateY(${interpolate(bannerSpring, [0, 1], [45, 0], CLAMP)}px)`,
+          backgroundColor: COLORS.backgroundDeep,
+          border: `2.5px solid ${COLORS.databaseNode}`,
+          borderRadius: 20,
+          padding: '22px 32px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 24,
+        }}
+      >
+        <div style={{ fontFamily: FONTS.heading, fontSize: 25, fontWeight: 900, color: COLORS.textPrimary }}>
+          No Universally Best Strategy — Depends On:
+        </div>
+
+        <div style={{ display: 'flex', gap: 14 }}>
+          {FACTORS.map((f) => {
+            const fsp = springAtAbsSec(frame, fps, s0, f.cueSec, 12, 160);
+            return (
+              <PillBadge
+                key={f.label}
+                text={f.label}
+                color={COLORS.databaseNode}
+                opacity={interpolate(fsp, [0, 0.35], [0, 1], CLAMP)}
+                scale={interpolate(fsp, [0, 1], [0.8, 1], CLAMP)}
+              />
+            );
+          })}
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };

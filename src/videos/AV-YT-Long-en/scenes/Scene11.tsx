@@ -1,79 +1,80 @@
-// src/scenes/Scene11.tsx
-import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import React from 'react';
+import type { SceneComponentProps } from '../LongComposition';
+import {
+  CANVAS,
+  NocturneCanvas,
+  PALETTE,
+  useBreath,
+  useSceneFade,
+} from './Shared';
 
-const COLORS = {
-  bg: "#0F0E17",
-  saffron: "#FF9933",
-  gold: "#D4AF37",
-  offWhite: "#F5F3EE",
-};
+/**
+ * Scene 11: Effortless Stillness (240.0s–266.0s, 780 frames)
+ * Minimalist pure deep indigo (#080912) canvas with only a single tiny,
+ * softly breathing antique gold (#D4AF37) bindu point at exact center
+ * (960, 540), pulsing almost imperceptibly during the deep silence.
+ */
+const Scene11: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
+  const fadeOpacity = useSceneFade(durationInFrames, 45, 45);
+  // Slow, serene 10-second meditative breath pulse
+  const breath = useBreath(10);
 
-const NODES = [
-  { x: 420, y: 360 },
-  { x: 760, y: 270 },
-  { x: 1140, y: 340 },
-  { x: 1480, y: 290 },
-  { x: 1340, y: 650 },
-  { x: 960, y: 540 },
-  { x: 600, y: 690 },
-  { x: 380, y: 590 },
-];
-const EDGES = [
-  [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [1, 5], [2, 5], [0, 5],
-];
-
-export const Scene11: React.FC<{ durationInFrames: number; scene: any }> = ({
-  durationInFrames,
-}) => {
-  const frame = useCurrentFrame();
-  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const fadeOut = interpolate(frame, [durationInFrames - 15, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
-  const hopFrames = 24;
-  const step = Math.floor(frame / hopFrames);
-  const t = (frame % hopFrames) / hopFrames;
-  const fromNode = NODES[step % NODES.length];
-  const toNode = NODES[(step + 1) % NODES.length];
-  const sx = interpolate(t, [0, 1], [fromNode.x, toNode.x]);
-  const sy = interpolate(t, [0, 1], [fromNode.y, toNode.y]);
+  const binduRadius = 3.2 + breath * 1.4;
+  const haloRadius = 38 + breath * 22;
+  const coreOpacity = 0.62 + breath * 0.22;
+  const haloOpacity = 0.24 + breath * 0.14;
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
-      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ width: "100%", height: "100%" }}>
-        {EDGES.map(([a, b], i) => (
-          <line
-            key={i}
-            x1={NODES[a].x}
-            y1={NODES[a].y}
-            x2={NODES[b].x}
-            y2={NODES[b].y}
-            stroke={COLORS.gold}
-            strokeWidth={2.5}
-            strokeOpacity={0.55}
-          />
-        ))}
-        {NODES.map((n, i) => (
-          <circle key={i} cx={n.x} cy={n.y} r={10} fill="#141222" stroke={COLORS.gold} strokeWidth={2.5} />
-        ))}
+    <NocturneCanvas
+      scenePrefix="s11"
+      fadeOpacity={fadeOpacity}
+      bgGlowCenterY="50%"
+      bgGlowRadius="42%"
+      bgGlowOpacity={0.35 + 0.08 * breath}
+      defs={
+        <>
+          <radialGradient id="s11-bindu-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={PALETTE.gold} stopOpacity={0.75} />
+            <stop offset="28%" stopColor={PALETTE.saffron} stopOpacity={0.28} />
+            <stop offset="68%" stopColor={PALETTE.gold} stopOpacity={0.05} />
+            <stop offset="100%" stopColor={PALETTE.bg} stopOpacity={0} />
+          </radialGradient>
 
-        {/* Ricochet trail + saffron spark */}
-        <line
-          x1={fromNode.x}
-          y1={fromNode.y}
-          x2={sx}
-          y2={sy}
-          stroke={COLORS.saffron}
-          strokeWidth={2.5}
-          strokeOpacity={0.7}
-        />
-        <circle cx={sx} cy={sy} r={22} fill={COLORS.saffron} opacity={0.28} />
-        <circle cx={sx} cy={sy} r={10} fill={COLORS.saffron} />
-        <circle cx={sx} cy={sy} r={4} fill={COLORS.offWhite} />
-      </svg>
-    </AbsoluteFill>
+          <filter id="s11-bindu-blur" x="-200%" y="-200%" width="500%" height="500%">
+            <feGaussianBlur stdDeviation="8" />
+          </filter>
+        </>
+      }
+    >
+      {/* Whisper-soft luminous halo around the central bindu */}
+      <circle
+        cx={CANVAS.cx}
+        cy={CANVAS.cy}
+        r={haloRadius}
+        fill="url(#s11-bindu-halo)"
+        opacity={haloOpacity}
+      />
+
+      {/* Soft glow core */}
+      <circle
+        cx={CANVAS.cx}
+        cy={CANVAS.cy}
+        r={binduRadius * 2.4}
+        fill={PALETTE.saffron}
+        opacity={0.22 + breath * 0.1}
+        filter="url(#s11-bindu-blur)"
+      />
+
+      {/* Single tiny antique gold bindu point at exact center (960, 540) */}
+      <circle
+        cx={CANVAS.cx}
+        cy={CANVAS.cy}
+        r={binduRadius}
+        fill={PALETTE.gold}
+        opacity={coreOpacity}
+      />
+    </NocturneCanvas>
   );
 };
+
+export default Scene11;

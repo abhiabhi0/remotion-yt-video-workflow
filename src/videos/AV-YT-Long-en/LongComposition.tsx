@@ -1,420 +1,228 @@
-import { loadFont as loadAcme } from '@remotion/google-fonts/Acme';
-import React, { useEffect, useMemo, useState } from 'react';
+import React from 'react';
 import {
-    AbsoluteFill,
-    Audio,
-    Series,
-    continueRender,
-    delayRender,
-    interpolate,
-    spring,
-    staticFile,
-    useCurrentFrame,
-    useVideoConfig,
-    Interactive,
+  AbsoluteFill,
+  Audio,
+  Easing,
+  Sequence,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
 } from 'remotion';
+import scriptData from '../../../public/data/AV-YT-Long-en/script.json';
+import Scene1 from './scenes/Scene1';
+import Scene2 from './scenes/Scene2';
+import Scene3 from './scenes/Scene3';
+import Scene4 from './scenes/Scene4';
+import Scene5 from './scenes/Scene5';
+import Scene6 from './scenes/Scene6';
+import Scene7 from './scenes/Scene7';
+import Scene8 from './scenes/Scene8';
+import Scene9 from './scenes/Scene9';
+import Scene10 from './scenes/Scene10';
+import Scene11 from './scenes/Scene11';
+import Scene12 from './scenes/Scene12';
 
-import { Scene1 } from './scenes/Scene1';
-import { Scene2 } from './scenes/Scene2';
-import { Scene3 } from './scenes/Scene3';
-import { Scene4 } from './scenes/Scene4';
-import { Scene5 } from './scenes/Scene5';
-import { Scene6 } from './scenes/Scene6';
-import { Scene7 } from './scenes/Scene7';
-import { Scene8 } from './scenes/Scene8';
-import { Scene9 } from './scenes/Scene9';
-import { Scene10 } from './scenes/Scene10';
-import { Scene11 } from './scenes/Scene11';
-import { Scene12 } from './scenes/Scene12';
-import { Scene13 } from './scenes/Scene13';
-import { Scene14 } from './scenes/Scene14';
-import { Scene15 } from './scenes/Scene15';
-import { Scene16 } from './scenes/Scene16';
-import { Scene17 } from './scenes/Scene17';
-import { Scene18 } from './scenes/Scene18';
-import { Scene19 } from './scenes/Scene19';
-import { Scene20 } from './scenes/Scene20';
-import { Scene21 } from './scenes/Scene21';
-import { Scene22 } from './scenes/Scene22';
-import { Scene23 } from './scenes/Scene23';
-import { Scene24 } from './scenes/Scene24';
-
-// Remotion Studio generated Google Font loading
-loadAcme('normal', {
-    weights: ['400'],
-    subsets: ['latin']
-});
-
-export interface LongSceneData {
-    id: number;
-    act?: string;
-    type: 'hook' | 'book_quote' | 'metaphor' | 'practice' | 'takeaway' | string;
-    estimatedDurationSec?: number;
-    narration: string;
-    onScreenHighlight: string;
-    quoteText?: string | null;
-    visualDescription?: string;
-    animationCue?: string;
-    sfxCue?: string;
-    pacingNote?: string;
+export interface ScriptPalette {
+  background: string;
+  backgroundGlow: string;
+  gold: string;
+  saffron: string;
+  mist: string;
 }
 
-export interface LongScriptData {
-    title: string;
-    descriptionHook?: string;
-    bookTitle: string;
-    author?: string;
-    targetDurationSec?: number;
-    totalWordCount?: number;
-    scenes: LongSceneData[];
+export interface SceneData {
+  id: number;
+  phase: string;
+  type: string;
+  startSec: number;
+  endSec: number;
+  narration: string;
+  onScreenHighlight: string;
+  quoteText: string | null;
+  visualDescription: string;
+  animationCue: string;
+  sfxCue: string;
 }
+
+export interface ScriptData {
+  title: string;
+  slug: string;
+  style: string;
+  bookTitle: string;
+  reference: string;
+  fps: number;
+  totalDurationSec: number;
+  palette: ScriptPalette;
+  scenes: SceneData[];
+}
+
+export type LongScriptData = ScriptData;
 
 export interface SceneComponentProps {
-    durationInFrames: number;
-    scene: LongSceneData;
+  durationInFrames: number;
+  scene: SceneData;
 }
 
-export type LongCompositionProps = {
-    script: LongScriptData;
-    hasBgm?: boolean;
+export interface LongCompositionProps {
+  script?: ScriptData;
+  audioSrc?: string;
+  hasBgm?: boolean;
+  bgmSrc?: string;
+}
+
+const typedScript = scriptData as ScriptData;
+
+const SCENE_COMPONENTS: Record<number, React.FC<SceneComponentProps>> = {
+  1: Scene1,
+  2: Scene2,
+  3: Scene3,
+  4: Scene4,
+  5: Scene5,
+  6: Scene6,
+  7: Scene7,
+  8: Scene8,
+  9: Scene9,
+  10: Scene10,
+  11: Scene11,
+  12: Scene12,
 };
 
-const SCENE_REGISTRY: Record<number, React.ComponentType<SceneComponentProps>> = {
-    1: Scene1,
-    2: Scene2,
-    3: Scene3,
-    4: Scene4,
-    5: Scene5,
-    6: Scene6,
-    7: Scene7,
-    8: Scene8,
-    9: Scene9,
-    10: Scene10,
-    11: Scene11,
-    12: Scene12,
-    13: Scene13,
-    14: Scene14,
-    15: Scene15,
-    16: Scene16,
-    17: Scene17,
-    18: Scene18,
-    19: Scene19,
-    20: Scene20,
-    21: Scene21,
-    22: Scene22,
-    23: Scene23,
-    24: Scene24,
+export const LONG_COMPOSITION_FPS = typedScript.fps || 30;
+export const LONG_COMPOSITION_DURATION_IN_FRAMES = Math.round(
+  typedScript.totalDurationSec * LONG_COMPOSITION_FPS
+);
+
+interface HighlightBadgeProps {
+  scene: SceneData;
+  durationInFrames: number;
+}
+
+const HighlightBadge: React.FC<HighlightBadgeProps> = ({
+  scene,
+  durationInFrames,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  if (!scene.onScreenHighlight) {
+    return null;
+  }
+
+  const fadeInStart = 18;
+  const fadeInEnd = 54;
+  const isStillness = scene.type === 'stillness' || scene.id === 11;
+  // Scene 11 animationCue: "On-screen badge fades out completely after 5 seconds"
+  const fadeOutEnd = isStillness
+    ? Math.min(durationInFrames, Math.round(5 * fps))
+    : scene.id === 12
+      ? Math.max(fadeInEnd + 30, durationInFrames - 120)
+      : Math.max(fadeInEnd + 30, durationInFrames - 45);
+  const fadeOutStart = Math.max(fadeInEnd + 15, fadeOutEnd - 36);
+
+  const fadeIn = interpolate(frame, [fadeInStart, fadeInEnd], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.inOut(Easing.sin),
+  });
+  const fadeOut = interpolate(frame, [fadeOutStart, fadeOutEnd], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.inOut(Easing.sin),
+  });
+  const opacity = Math.min(fadeIn, fadeOut);
+  const translateY = interpolate(frame, [fadeInStart, fadeInEnd], [6, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.cubic),
+  });
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 52,
+        left: 64,
+        opacity,
+        transform: `translateY(${translateY}px)`,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 12,
+        padding: '10px 20px',
+        borderRadius: 999,
+        backgroundColor: 'rgba(15, 14, 23, 0.55)',
+        border: '1px solid rgba(212, 175, 55, 0.28)',
+        pointerEvents: 'none',
+      }}
+    >
+      <div
+        style={{
+          width: 7,
+          height: 7,
+          borderRadius: '50%',
+          backgroundColor: '#FF9933',
+          boxShadow: '0 0 10px rgba(255, 153, 51, 0.7)',
+        }}
+      />
+      <span
+        style={{
+          fontFamily: '"Cormorant Garamond", "Georgia", serif',
+          fontSize: 22,
+          letterSpacing: '0.08em',
+          color: 'rgba(212, 175, 55, 0.85)',
+          fontWeight: 500,
+        }}
+      >
+        {scene.onScreenHighlight}
+      </span>
+    </div>
+  );
 };
 
-const countWords = (text: string): number => {
-    const trimmed = text.trim();
-    if (!trimmed) return 1;
-    return Math.max(1, trimmed.split(/\s+/).length);
-};
+export const LongComposition: React.FC<LongCompositionProps> = ({
+  script,
+  audioSrc = 'audio/AV-YT-Long-en/voiceover.mp3',
+  hasBgm = false,
+  bgmSrc = 'audio/AV-YT-Long-en/bgm.mp3',
+}) => {
+  const { fps } = useVideoConfig();
+  const activeScript = script?.scenes?.length ? script : typedScript;
 
-/**
- * Distributes exact `totalFrames` across scenes proportionally by narration word count
- * using the largest-remainder method so sum(sceneFrames) === totalFrames with zero gaps.
- */
-const allocateSceneFrames = (scenes: LongSceneData[], totalFrames: number): number[] => {
-    if (scenes.length === 0) return [];
-    if (totalFrames <= 0) return scenes.map(() => 1);
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#080912' }}>
+      <Audio src={staticFile(audioSrc)} volume={1} />
+      {hasBgm ? <Audio src={staticFile(bgmSrc)} volume={0.12} loop /> : null}
 
-    const weights = scenes.map((s) => countWords(s.narration));
-    const totalWeight = weights.reduce((acc, w) => acc + w, 0);
+      {activeScript.scenes.map((scene) => {
+        const from = Math.round(scene.startSec * fps);
+        const end = Math.round(scene.endSec * fps);
+        const durationInFrames = Math.max(1, end - from);
+        const SceneComponent = SCENE_COMPONENTS[scene.id];
 
-    const exactShares = weights.map((w) => (w / totalWeight) * totalFrames);
-    const floored = exactShares.map((share) => Math.max(1, Math.floor(share)));
-
-    let assigned = floored.reduce((acc, f) => acc + f, 0);
-    const remainders = exactShares
-        .map((share, index) => ({
-            index,
-            remainder: share - Math.floor(share),
-        }))
-        .sort((a, b) => b.remainder - a.remainder);
-
-    let cursor = 0;
-    while (assigned < totalFrames) {
-        const targetIdx = remainders[cursor % remainders.length].index;
-        floored[targetIdx] += 1;
-        assigned += 1;
-        cursor += 1;
-    }
-
-    while (assigned > totalFrames) {
-        const widestIdx = floored.indexOf(Math.max(...floored));
-        if (floored[widestIdx] <= 1) break;
-        floored[widestIdx] -= 1;
-        assigned -= 1;
-    }
-
-    return floored;
-};
-
-const SacredMandalaWatermark: React.FC<{ rotationDeg: number }> = ({ rotationDeg }) => {
-    const petals = Array.from({ length: 12 }, (_, i) => i * 30);
-    const outerTicks = Array.from({ length: 24 }, (_, i) => i * 15);
-
-    return (
-        <AbsoluteFill
-            style={{
-                justifyContent: 'center',
-                alignItems: 'center',
-                pointerEvents: 'none',
-            }}
-        >
-            <svg
-                width="1160"
-                height="1160"
-                viewBox="-580 -580 1160 1160"
-                style={{
-                    opacity: 0.05,
-                    transform: `rotate(${rotationDeg}deg)`,
-                }}
-            >
-                <circle cx="0" cy="0" r="540" fill="none" stroke="#D4AF37" strokeWidth="1.5" />
-                <circle cx="0" cy="0" r="460" fill="none" stroke="#D4AF37" strokeWidth="1" strokeDasharray="6 10" />
-                <circle cx="0" cy="0" r="340" fill="none" stroke="#D4AF37" strokeWidth="1.5" />
-                <circle cx="0" cy="0" r="190" fill="none" stroke="#D4AF37" strokeWidth="1.2" />
-                <circle cx="0" cy="0" r="24" fill="none" stroke="#D4AF37" strokeWidth="1.5" />
-
-                {/* Interlocking Sacred Triangles (Sri Yantra inspired) */}
-                <polygon
-                    points="0,-340 294.4,170 -294.4,170"
-                    fill="none"
-                    stroke="#D4AF37"
-                    strokeWidth="1.2"
-                />
-                <polygon
-                    points="0,340 294.4,-170 -294.4,-170"
-                    fill="none"
-                    stroke="#D4AF37"
-                    strokeWidth="1.2"
-                />
-                <polygon
-                    points="0,-240 207.8,120 -207.8,120"
-                    fill="none"
-                    stroke="#D4AF37"
-                    strokeWidth="1"
-                />
-                <polygon
-                    points="0,240 207.8,-120 -207.8,-120"
-                    fill="none"
-                    stroke="#D4AF37"
-                    strokeWidth="1"
-                />
-
-                {/* 12-Petal Lotus Ring */}
-                {petals.map((angle) => (
-                    <g key={`petal-${angle}`} transform={`rotate(${angle})`}>
-                        <path
-                            d="M 0,-340 Q 46,-405 0,-460 Q -46,-405 0,-340 Z"
-                            fill="none"
-                            stroke="#D4AF37"
-                            strokeWidth="1.2"
-                        />
-                    </g>
-                ))}
-
-                {/* 24 Radial Rays */}
-                {outerTicks.map((angle) => (
-                    <line
-                        key={`tick-${angle}`}
-                        x1="0"
-                        y1="-460"
-                        x2="0"
-                        y2="-540"
-                        stroke="#D4AF37"
-                        strokeWidth="1"
-                        transform={`rotate(${angle})`}
-                    />
-                ))}
-            </svg>
-        </AbsoluteFill>
-    );
-};
-
-const HighlightBadge: React.FC<{
-    text: string;
-    sceneDurationFrames: number;
-}> = ({ text, sceneDurationFrames }) => {
-    const frame = useCurrentFrame();
-    const { fps } = useVideoConfig();
-
-    if (!text) return null;
-
-    const enterProgress = spring({
-        frame,
-        fps,
-        config: { damping: 20, stiffness: 120, mass: 0.8 },
-    });
-
-    const fadeOutStart = Math.max(15, sceneDurationFrames - 15);
-    const exitOpacity = interpolate(frame, [fadeOutStart, sceneDurationFrames], [1, 0], {
-        extrapolateLeft: 'clamp',
-        extrapolateRight: 'clamp',
-    });
-
-    const translateY = interpolate(enterProgress, [0, 1], [-10, 0]);
-    const opacity = enterProgress * exitOpacity;
-
-    return (
-        <div
-            style={{
-                position: 'absolute',
-                top: 64,
-                left: 80,
-                zIndex: 20,
-                opacity,
-                transform: `translateY(${translateY}px)`,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 12,
-                padding: '10px 22px',
-                borderRadius: 999,
-                backgroundColor: 'rgba(15, 14, 23, 0.78)',
-                border: '1px solid rgba(212, 175, 55, 0.35)',
-                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
-                backdropFilter: 'blur(6px)',
-            }}
-        >
-            <span
-                style={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: '50%',
-                    backgroundColor: '#FF9933',
-                    boxShadow: '0 0 10px rgba(255, 153, 51, 0.7)',
-                    flexShrink: 0,
-                }}
-            />
-            <span
-                style={{
-                    color: '#D4AF37',
-                    fontSize: 22,
-                    fontWeight: 600,
-                    letterSpacing: '0.04em',
-                    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                    lineHeight: 1.2,
-                }}
-            >
-                {text}
-            </span>
-        </div>
-    );
-};
-
-export const LongComposition: React.FC<LongCompositionProps> = ({ script, hasBgm }) => {
-    const frame = useCurrentFrame();
-    const { durationInFrames } = useVideoConfig();
-
-    // Optional auto-detection for public/audio/bgm.mp3 if not passed via calculateMetadata
-    const [detectedBgm, setDetectedBgm] = useState<boolean>(Boolean(hasBgm));
-
-    useEffect(() => {
-        if (typeof hasBgm === 'boolean') {
-            setDetectedBgm(hasBgm);
-            return;
+        if (!SceneComponent) {
+          return null;
         }
 
-        const handle = delayRender('Checking optional public/audio/VBT58-Long-en/bgm.mp3');
-        fetch(staticFile('audio/VBT58-Long-en/bgm.mp3'), { method: 'HEAD' })
-            .then((res) => {
-                setDetectedBgm(res.ok);
-            })
-            .catch(() => {
-                setDetectedBgm(false);
-            })
-            .finally(() => {
-                continueRender(handle);
-            });
-    }, [hasBgm]);
-
-    const scenes = script?.scenes ?? [];
-
-    const sceneFrameDurations = useMemo(
-        () => allocateSceneFrames(scenes, durationInFrames),
-        [scenes, durationInFrames]
-    );
-
-    // Slow continuous clockwise rotation (~1 full rotation every 4 minutes at 30fps)
-    const mandalaRotation = (frame / 7200) * 360;
-
-    // Top progress bar percentage
-    const progressPercent =
-        durationInFrames > 1
-            ? Math.min(100, Math.max(0, (frame / (durationInFrames - 1)) * 100))
-            : 0;
-
-    return (
-        <>
-            <AbsoluteFill style={{ backgroundColor: '#0F0E17', overflow: 'hidden' }}>
-                {/* Primary Voiceover Audio (100% Volume) */}
-                <Audio src={staticFile('audio/VBT58-Long-en/voiceover.mp3')} volume={1} />
-            
-                {/* Optional Looping Ambient BGM (10% Volume) */}
-                {detectedBgm ? (
-                    <Audio src={staticFile('audio/VBT58-Long-en/bgm.mp3')} volume={0.1} loop />
-                ) : null}
-            
-                {/* Background Sacred Geometry Watermark (5% Opacity) */}
-                <SacredMandalaWatermark rotationDeg={mandalaRotation} />
-            
-                {/* Word-Count Weighted Scene Sequence */}
-                <Series>
-                    {scenes.map((scene, index) => {
-                        const sceneFrames = sceneFrameDurations[index] ?? 1;
-                        const SceneComponent = SCENE_REGISTRY[scene.id];
-            
-                        return (
-                            <Series.Sequence key={scene.id} durationInFrames={sceneFrames}>
-                                <AbsoluteFill>
-                                    {SceneComponent ? (
-                                        <SceneComponent durationInFrames={sceneFrames} scene={scene} />
-                                    ) : null}
-            
-                                    <HighlightBadge
-                                        text={scene.onScreenHighlight}
-                                        sceneDurationFrames={sceneFrames}
-                                    />
-                                </AbsoluteFill>
-                            </Series.Sequence>
-                        );
-                    })}
-                </Series>
-            
-                {/* 4px Top-Edge Gold Progress Bar */}
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: 4,
-                        backgroundColor: 'rgba(212, 175, 55, 0.15)',
-                        zIndex: 50,
-                    }}
-                >
-                    <div
-                        style={{
-                            width: `${progressPercent}%`,
-                            height: '100%',
-                            backgroundColor: '#D4AF37',
-                        }}
-                    />
-                </div>
-            </AbsoluteFill>
-            <Interactive.Div
-                name="Text"
-                style={{
-                    position: 'absolute',
-                    translate: '1682.1px 961.7px',
-                    fontFamily: 'Acme',
-                    fontSize: 25,
-                    color: '#6d2626'
-                }}
-            >atmanam.viddhi</Interactive.Div>
-        </>
-    );
+        return (
+          <Sequence
+            key={scene.id}
+            from={from}
+            durationInFrames={durationInFrames}
+            name={`Scene ${scene.id}: ${scene.phase}`}
+          >
+            <SceneComponent
+              durationInFrames={durationInFrames}
+              scene={scene}
+            />
+            <HighlightBadge
+              scene={scene}
+              durationInFrames={durationInFrames}
+            />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
 };
+
+export default LongComposition;

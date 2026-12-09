@@ -1,35 +1,839 @@
 {
   "version": 1,
   "skills": {
-    "remotion-best-practices": {
-      "source": "remotion-dev/skills",
+    "3d-asset-generation": {
+      "source": "OpenMontageInc/OpenMontage",
       "sourceType": "github",
-      "skillPath": "skills/remotion-best-practices/SKILL.md",
-      "computedHash": "70635cf6d1fc87a628792414a800805f9a24d860108abcd9da0381a35d1925ac"
+      "skillPath": ".agents/skills/3d-asset-generation/SKILL.md",
+      "computedHash": "53120b7de2071a566f77041f64485c40f589e751cac0e06492c5ce2311c7f82f"
+    },
+    "acestep": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/acestep/SKILL.md",
+      "computedHash": "3722bae84ece4743d0c3106ec6bb8c2196fe5d69dd802f0f69c16aac8381f27e"
+    },
+    "agents": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "agents/SKILL.md",
+      "computedHash": "928c04cf22e0bd46d96b3f62683bb87958954babed364fd01560865478d6c0b8"
+    },
+    "ai-video-gen": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/ai-video-gen/SKILL.md",
+      "computedHash": "6f6dbc5227ff62a3412ddbf22cc0566466395bcb98bcc49e9d354650046aa18a"
+    },
+    "analytics-dashboard": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/analytics-dashboard/SKILL.md",
+      "computedHash": "931ba9d9d963050df9c56e17d04d9a435ccc649b1aa3f6910eaae212fd36e8e5"
+    },
+    "atlas-cloud": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/atlas-cloud/SKILL.md",
+      "computedHash": "68474b9ef61eeff2429699d03d9e3bb2b10142d165463f0f4ee4501b488c9647"
+    },
+    "avatar-video": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/avatar-video/SKILL.md",
+      "computedHash": "66a49290a0412d7bad634aac7e9cc24c5722ea6f508d6427e19ac2241bce8740"
+    },
+    "azure-speech-to-text": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/azure-speech-to-text/SKILL.md",
+      "computedHash": "bcbf029701e198414f138cd84841f8476dce9e18354b8dcb6e19bbac37c6eb36"
+    },
+    "azure-text-to-speech": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/azure-text-to-speech/SKILL.md",
+      "computedHash": "b57baf0ae959ef8f0882c1e10c3a8bb64cec93cde88e0dddd9dfc6700539c559"
+    },
+    "beautiful-mermaid": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/beautiful-mermaid/SKILL.md",
+      "computedHash": "0bbbe0bb6d026f50ba64b18bca28fbf646b2602456da9c1ce0f8f3d27bf80b03"
+    },
+    "bfl-api": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/bfl-api/SKILL.md",
+      "computedHash": "2c695760ec4be9342a55b7580113189bb9010255a2d8d7738dabbbfcb7f3fcd4"
+    },
+    "captions-overlay": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/captions-overlay/SKILL.md",
+      "computedHash": "0b2a08fafef5f298be649dcd6ab24110e6f278b647cfbdaadd9c43be884e0336"
+    },
+    "changelog-video": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/changelog-video/SKILL.md",
+      "computedHash": "0ccc8a6aa93ba4fb134bc54325e16f0b420d178dcb4033b4271686e27d61b137"
+    },
+    "character-animation-qa": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/character-animation-qa/SKILL.md",
+      "computedHash": "727ca3217c8d69cce95452c3d843db8c78536feaf8c61d0006bb2a62618ef9c7"
+    },
+    "comfyui": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/comfyui/SKILL.md",
+      "computedHash": "92977dd30c179c3017890cd91cdee3d209c001bbb061f623e2bbadb47367fc77"
+    },
+    "content-matrix": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/content-matrix/SKILL.md",
+      "computedHash": "147a6f8a3d4a5454aad102f7e67116b23deb01d410389f400a007b38c6847467"
+    },
+    "create-video": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/create-video/SKILL.md",
+      "computedHash": "cc85de7d334304112e35863409f0ea0c0bb66b80223f21583fd3c5158930db8d"
+    },
+    "cut-the-curve": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/cut-the-curve/SKILL.md",
+      "computedHash": "bbeb16d03b35311292c50a47f474d239646f3cb585ac3792883bf5fb3c612360"
+    },
+    "d3-viz": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/d3-viz/SKILL.md",
+      "computedHash": "f9db9de6d2fcc5719e3d230ca100d3414536e0f35168888e560792c6dacb3329"
+    },
+    "dashscope": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/dashscope/SKILL.md",
+      "computedHash": "e92b06f97fda41c2e1acb3a39170d5c400e9b08db3c751e144972be928995691"
+    },
+    "doubao-tts": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/doubao-tts/SKILL.md",
+      "computedHash": "b842727fcc27863c0cc8df9445b4086189aa95b223ad995dcc2c79112b6fe010"
+    },
+    "dubbing": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "dubbing/SKILL.md",
+      "computedHash": "e4a727334bc88ccd0b7daa833cf325517952bcb82c3028a2bcaa47c017184103"
+    },
+    "elevenlabs": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/elevenlabs/SKILL.md",
+      "computedHash": "9acc5f1cecc0181b9358204cbbf0838bea14a54af6699a1031a94aa31b832f2b"
+    },
+    "faceswap": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/faceswap/SKILL.md",
+      "computedHash": "caefcda181d6dddc2c30841238ebabdd7583c0a2fec2e17b521454d015168f28"
+    },
+    "ffmpeg": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/ffmpeg/SKILL.md",
+      "computedHash": "51fa05bc18bb2691e622aefd1d8ec6d4d96a9e9c44cdf599003c9d6003d11a07"
+    },
+    "figma": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/figma/SKILL.md",
+      "computedHash": "ccab3bb1bd8d73d654e025b52baf85eebdaab1032e97db7dc56de2e6678b7a52"
+    },
+    "fish-audio-tts": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/fish-audio-tts/SKILL.md",
+      "computedHash": "eca4d290761773eb398cdf55e564df6726a83d20b62dbd7ee36b9e0863f55995"
+    },
+    "flux-best-practices": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/flux-best-practices/SKILL.md",
+      "computedHash": "a5a348cb8c94264b302b4af24b77c27f6f4332e430fbd6f767caf13c55403d93"
+    },
+    "framer-motion": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/framer-motion/SKILL.md",
+      "computedHash": "562bde7d5264b63f4e8402dc20b199118e97d652d501dc58af3fdf3a29f9a1dd"
+    },
+    "gemini-carousel": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/gemini-carousel/SKILL.md",
+      "computedHash": "1a041fb600b73460f621ce4e808b24ea24aee5ebacf76fa4147c06cac34cc9fa"
+    },
+    "gemini-infographic": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/gemini-infographic/SKILL.md",
+      "computedHash": "9536caef8c8da42e44af96cbf3049e70d90b13b8fc56012139272e2a6bacbe2b"
+    },
+    "gemini-omni": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/gemini-omni/SKILL.md",
+      "computedHash": "eb37343b5d315434c3fb6eb59080c278769ad088cddfc501f344f6796eb20c6e"
+    },
+    "graphic-designer": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/graphic-designer/SKILL.md",
+      "computedHash": "9b7bc85200c475d7c3f1d66992cb17891921beda0cc769674af494520503c2b9"
+    },
+    "grok-media": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/grok-media/SKILL.md",
+      "computedHash": "36cba6db9e7fc2955aecb2cda890b5d602f071538fb2e15e97d9127b8e5ef3ea"
+    },
+    "gsap-core": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/gsap-core/SKILL.md",
+      "computedHash": "c4a01101d9e1aafbf4b49f75d74f9349790d8741981ba0237c990093863035a6"
+    },
+    "gsap-frameworks": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/gsap-frameworks/SKILL.md",
+      "computedHash": "151f82c17668f8568be9ee77a7b6faadc295118fe5ee77e44c6971f59c66c857"
+    },
+    "gsap-performance": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/gsap-performance/SKILL.md",
+      "computedHash": "863842ac2d7aee53fd4f0025c960173d7ad3e658a5715b89b2211fa280213c1f"
+    },
+    "gsap-plugins": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/gsap-plugins/SKILL.md",
+      "computedHash": "83f5517521ddb74264d5227a2f11e58425edd10d20e8c0f1264e10cbcc00e712"
+    },
+    "gsap-react": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/gsap-react/SKILL.md",
+      "computedHash": "7d3b52822681a4158e371f895c58fb7030ecaf33f585a534b7162f9e92c5d893"
+    },
+    "gsap-scrolltrigger": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/gsap-scrolltrigger/SKILL.md",
+      "computedHash": "1cdc5647693783cb7a662d84a5de434c88a051ed56b4d33597c9b5782b5973e6"
+    },
+    "gsap-timeline": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/gsap-timeline/SKILL.md",
+      "computedHash": "54981c2feec5a9c0d57988aeb32315af32bdeadd261550d5e9db7a7b1f08b487"
+    },
+    "gsap-utils": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/gsap-utils/SKILL.md",
+      "computedHash": "1ab2387f6e694718a4f1b5acf2a4ab16e1b884c3428adf5f6b26d830f00826cf"
+    },
+    "heygen": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/heygen/SKILL.md",
+      "computedHash": "e2c5db9c36904294497fcd18ee4f003cdf0f79746d46a57f1cc352d83957018f"
+    },
+    "hook-generator": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/hook-generator/SKILL.md",
+      "computedHash": "86d73461ed837f06a101c69828632ba3a69058305f3fb2af01a345d79a8fc234"
+    },
+    "hyperframes": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "computedHash": "74546cd70df5fe259dd103b04511ecf850e63e0c39da024b42eb1efc622f35bd"
+    },
+    "hyperframes-animation": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/hyperframes-animation/SKILL.md",
+      "computedHash": "7605eed32c9ea3e30cb88ada9ac02c1e9ea2c7fac393427ae96004e5d32445d8"
+    },
+    "hyperframes-cli": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "computedHash": "abd27718e67a25d85a8543cacd186b4b0f7f2caa7923fc8dca89a58fe48be655"
+    },
+    "hyperframes-core": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/hyperframes-core/SKILL.md",
+      "computedHash": "7610a4f082bce99eb1aef8bca00dc94930faa8b8248d97ee6b9100d0a5ac9c44"
+    },
+    "hyperframes-creative": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/hyperframes-creative/SKILL.md",
+      "computedHash": "50a929377c5a7d9b71fdcced4f917f3d6a1808403678f2b619bd0918f7d66339"
+    },
+    "hyperframes-media": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/hyperframes-media/SKILL.md",
+      "computedHash": "e76b045065acd78bc2451a8feafe1dd69d64e62fc385e7352d0f5097357246a0"
+    },
+    "hyperframes-registry": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "computedHash": "d44f877cf9b5eb40984e00ab05bfe74225293e868f588b26c62f19b334f6fa4f"
+    },
+    "kling-official": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/kling-official/SKILL.md",
+      "computedHash": "5d5fe7e34c1bc06110acf0708084e8b36601117bea97c0a15e92fb1daee3efc7"
+    },
+    "lottie-bodymovin": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/lottie-bodymovin/SKILL.md",
+      "computedHash": "0eece518ff73d47a172e8fed4c5e3b5e0113afd573124659021b3209f17289c9"
+    },
+    "ltx2": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/ltx2/SKILL.md",
+      "computedHash": "a3e77d57b2f7ffa9f501d1034ac3119739af1fb7012481f74d650ba3da4b874e"
+    },
+    "lyria": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/lyria/SKILL.md",
+      "computedHash": "fd5416eff1e0d10830e3fa8cb628c389400fcadd3a359aa58591365be2628896"
+    },
+    "manim-composer": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/manim-composer/SKILL.md",
+      "computedHash": "6cd978db31ce962c847783a3c76c099185ed31cad6a37efae591e2a87c50b758"
+    },
+    "manimce-best-practices": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/manimce-best-practices/SKILL.md",
+      "computedHash": "b39acc1024b23c39cfdb187659c2d046277fb030767bbca3a0a3b22bbcf780fb"
+    },
+    "manimgl-best-practices": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/manimgl-best-practices/SKILL.md",
+      "computedHash": "ca058bcb180e7f506396c4e382595713ddceb6eaff3999c6075d14a82ce8da39"
+    },
+    "media-use": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/media-use/SKILL.md",
+      "computedHash": "813700ee766836d788e428dbf252d50ef76912118e4bbcfe7f92250ffa557cad"
+    },
+    "migration": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "migration/SKILL.md",
+      "computedHash": "4a7070ef9dbf17b5a2c831652e5dfcbd9bbea5f23f4a7f532b98d2eeb59abef0"
+    },
+    "minimax-h3": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/minimax-h3/SKILL.md",
+      "computedHash": "09dcc91fc408e67e1c6ae7397ea3b3d607e08fc329991b5e950b0a86d8c5ceaa"
+    },
+    "motion-doctrine": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/motion-doctrine/SKILL.md",
+      "computedHash": "9cde14ecde2871eebd92a6855d3ab7cc6492824e5334fae441404facc4b2da62"
+    },
+    "motion-graphics": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/motion-graphics/SKILL.md",
+      "computedHash": "177cb8fbba96a246124827a03894af9d29d020eb879058f3d4104206e11f0a06"
+    },
+    "music": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "music/SKILL.md",
+      "computedHash": "7bf6bcb4ddbccaa2da189109c18ce43e4943aa68a87864b4ece988c997af754b"
+    },
+    "music-to-video": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/music-to-video/SKILL.md",
+      "computedHash": "e892ec28eeb3f2c4a9416cf3ba8eef9d2d6c2bf9e5fd8825d0dc4a3498be9f1a"
+    },
+    "newsletter-voice": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/newsletter-voice/SKILL.md",
+      "computedHash": "4c341e8b45e1ade7f5c28b5169d451f87955015063920ad513256afec69f5627"
+    },
+    "niche-research": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/niche-research/SKILL.md",
+      "computedHash": "7490d0a7e6db656f646327f8b33ebada4dcdb4b3ccea280d9867876755c800c6"
+    },
+    "onboarding": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "onboarding/SKILL.md",
+      "computedHash": "f59e7244516009554f2ada2248da5fb4bfe6401bf926ca1a3bf25e6f1ce5b08d"
+    },
+    "oversized-cursor": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/oversized-cursor/SKILL.md",
+      "computedHash": "d541421084d97bfc561a9f5038989f9a7f258852c3f2b34e2f21645d178686cb"
+    },
+    "pika-h3-flex": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/pika-h3-flex/SKILL.md",
+      "computedHash": "bda4f7fa520df72b848488bf67b697ec422a9a995bb2e159e1078d28070c724b"
+    },
+    "pinned-comment": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/pinned-comment/SKILL.md",
+      "computedHash": "ee8a4063cbc288236b4c55eb34d414a4e888b21f18a97a1961f44b605806faa1"
+    },
+    "playwright-recording": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/playwright-recording/SKILL.md",
+      "computedHash": "65dd7d4d2097a5ee137ee9a9ab9ced260d98d8728611fa70c6d8ba7d3c21f1e1"
+    },
+    "pose-library-design": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/pose-library-design/SKILL.md",
+      "computedHash": "4fca9f6c9774fcdd4a71293d2745cc5492cce960d8e0947679702aaea9dc6030"
+    },
+    "post-formatter": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/post-formatter/SKILL.md",
+      "computedHash": "1f28615b57da8b3c2e32c507107d4dc1e6b9b2d4e08e7bf4042a72d52f9aa074"
+    },
+    "post-scorer": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/post-scorer/SKILL.md",
+      "computedHash": "93c415d2dce04664679318f48fa2e8bca766e6ab50045999a70aa567b0789c0a"
+    },
+    "post-writer": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/post-writer/SKILL.md",
+      "computedHash": "11be4230589ecb704944d1701a4eb5e214e473d942b2df85e703716ac34856b0"
+    },
+    "profile-optimizer": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/profile-optimizer/SKILL.md",
+      "computedHash": "3add2984260ee9decc7d152f8528eb8fd68016d07d03ec6137fb9dcf67695890"
+    },
+    "provider-model-refresh": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/provider-model-refresh/SKILL.md",
+      "computedHash": "09cc4f8e8cd55372f398077ef013b60588c04496872d3b3443f54e28c18bddd4"
+    },
+    "provider-refresh-oct23": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/provider-refresh-oct23/SKILL.md",
+      "computedHash": "d8e194e564f55d9d95832f3053623b33c7ef7cbc7f9edbfc30f931616faa4586"
+    },
+    "quote-post": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/quote-post/SKILL.md",
+      "computedHash": "43392ac8aa2a1d615fb1efec7a785241237720fea3dec291504cad2ad392d827"
+    },
+    "realtime": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "realtime/SKILL.md",
+      "computedHash": "0f7f1067b86f01bba20e444fca5c9816fafb06143f8bbd6391ec2186d015a62e"
+    },
+    "reels-scripting": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/reels-scripting/SKILL.md",
+      "computedHash": "9969dcc397381300104bb30b6d613b20d739d08cf0cc847ffb92bd70bb491fb8"
+    },
+    "remotion": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/remotion/SKILL.md",
+      "computedHash": "cf7d8bfb94ebe7f8bd1ac0ea312acf3096aa94f5ad34bb426360c34da0c9d33b"
+    },
+    "remotion-best-practices": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/remotion-best-practices/SKILL.md",
+      "computedHash": "481639f4695f5c20b1dedda87ba1ed80bcf153b415adbd0a7b1fb22d0f27d409"
     },
     "remotion-captions": {
       "source": "remotion-dev/skills",
       "sourceType": "github",
       "skillPath": "skills/remotion-captions/SKILL.md",
-      "computedHash": "6bb128ea7c3c167f1873e11ef8e909b66c205603f3ec7f47d897335b9f090725"
+      "computedHash": "1bca387db19c07e0605309201e6afb80c76e0d82f5c535dd801c3bf6a6e42e11"
     },
     "remotion-create": {
       "source": "remotion-dev/skills",
       "sourceType": "github",
       "skillPath": "skills/remotion-create/SKILL.md",
-      "computedHash": "f85091d7475fe53353739ad2489d9df899a3c9771d042eb8a1f4b20f059cd078"
+      "computedHash": "ba0d35f314a00a4e6aab1e5442baa9dbc309159c8d42d8db1ecff8a1864325f1"
+    },
+    "remotion-docs": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-docs/SKILL.md",
+      "computedHash": "0b404ee2243d78e23e654fc62e79a853047115d76fd0211a4bb5a23dca304772"
+    },
+    "remotion-elements": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-elements/SKILL.md",
+      "computedHash": "bda1b871ee47ba4f52fba5b31c939c3650c531d5056d29622f33fd6164a2d6be"
+    },
+    "remotion-interactivity": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-interactivity/SKILL.md",
+      "computedHash": "b0fab5610fdc5d35098f2e7bf28ae6dedac9b2a5be6624c3edb9b94ad908322d"
+    },
+    "remotion-license": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-license/SKILL.md",
+      "computedHash": "17fa0c495a310022dee294407dbd72fc34fa139d7aa0db7ff674491cebb52444"
+    },
+    "remotion-maps": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-maps/SKILL.md",
+      "computedHash": "22260b8b4f24c8d54317acd5e6b52e75e9d91bde78472ef85e67369c04df7585"
+    },
+    "remotion-markup": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-markup/SKILL.md",
+      "computedHash": "49c2f64e790877561f8265b4ed383a0c1d24a784c781f2e29ba80ee463e754a7"
     },
     "remotion-multimedia": {
       "source": "remotion-dev/skills",
       "sourceType": "github",
       "skillPath": "skills/remotion-multimedia/SKILL.md",
-      "computedHash": "29870a35008fcf8bd26ff1992b5cf2075a278da94c41b35c34af20ec5e003d98"
+      "computedHash": "e1948685623fbc7252a044ca136a48c06484372e4e6ec122954ce63a8de2219d"
     },
     "remotion-render": {
       "source": "remotion-dev/skills",
       "sourceType": "github",
       "skillPath": "skills/remotion-render/SKILL.md",
-      "computedHash": "02d2e3245278f34d13465fc562cd730bd2d6efb443417e068800788ee44e2b87"
+      "computedHash": "0b48762f0952b0ff2b042210b33ff5d0ae85730d6e8d8850f1b04ea2c404c163"
+    },
+    "remotion-saas": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-saas/SKILL.md",
+      "computedHash": "290e05169238ba93c0c58528e3b1bebebc5603950b71922d951e7a7d6769809e"
+    },
+    "remotion-studio": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-studio/SKILL.md",
+      "computedHash": "e1870249e13bcf2ae723d754972117b1c10962e9d56cff251906d6f1abfa6aca"
+    },
+    "remotion-to-hyperframes": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
+      "computedHash": "91a904d86b002db1ad499e5ff1ec8be747fe99e40aea41ac7993ae4cbf4ded65"
+    },
+    "remotion-upgrade": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-upgrade/SKILL.md",
+      "computedHash": "9162af754241e2fd97e6939418e317b8f053c067f10952295e8338ba66532c22"
+    },
+    "reverse-any-video": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/reverse-any-video/SKILL.md",
+      "computedHash": "ce117718f96f404151db67eff2727c8649973123bfc6f8d81d17f7fc4db22cc5"
+    },
+    "seam-craft": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/seam-craft/SKILL.md",
+      "computedHash": "804301a553cf69ff45c31e373e882461886f3c8a6bb6e3b85725f9eac77cf559"
+    },
+    "seedance-2-0": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/seedance-2-0/SKILL.md",
+      "computedHash": "9b201d96aabb8bab6ff7a04fdcac2c8ee0580528728584cee48c7a19f1471ccd"
+    },
+    "seedance-2-5": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/seedance-2-5/SKILL.md",
+      "computedHash": "841c2e7ecef6f8bbec99758f5980da891e35118259f0b7493e1723373d1bd6c1"
+    },
+    "setup-api-key": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "setup-api-key/SKILL.md",
+      "computedHash": "83ec9b5bbcf6089d187f0b44c595da6e7a5c3ddb3f0f58c91a0677ff8c88014b"
+    },
+    "slideshow": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/slideshow/SKILL.md",
+      "computedHash": "93758be873eba4884044aa67600ee5ee8d17e47201888cdc1f86a9203ab79a74"
+    },
+    "sound-effects": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "sound-effects/SKILL.md",
+      "computedHash": "d6e7cf7021bd9fc8049dbcf1404b28044ab703d35469899635b3a5dd6c5462fd"
+    },
+    "speech-engine": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "speech-engine/SKILL.md",
+      "computedHash": "ee14b2ad47abf05be6908d4caad1ef090bd47b623c9d5e5a1d4e9894498ff0f0"
+    },
+    "speech-to-text": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "speech-to-text/SKILL.md",
+      "computedHash": "aadbccf093b3e07060f1cd65ee7796c464726ff50a81df998f56d778e9315587"
+    },
+    "style-sampling": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/style-sampling/SKILL.md",
+      "computedHash": "b0f5ee05622547dec9a537f7617aa2dc0d23d2dcfa3db5c035ea954bc505c6f4"
+    },
+    "svg-character-animation": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/svg-character-animation/SKILL.md",
+      "computedHash": "65a17b9ab121f1fb11af63ff1cc8ab36accf96a36ce8decb82660fe26df6fbf0"
+    },
+    "synthetic-screen-recording": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/synthetic-screen-recording/SKILL.md",
+      "computedHash": "e344a8555be7eb30839645a2af0d7bda71bbd61c2aff6e7be0dcf2f8a16ea7f8"
+    },
+    "tailwind-design-system": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/tailwind-design-system/SKILL.md",
+      "computedHash": "7ff2f4650597e98ca4cd8f01231fb432ab4d187d6b12e641485aa871a04448cc"
+    },
+    "text-to-speech": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "text-to-speech/SKILL.md",
+      "computedHash": "8c3d7e7a98cb7d0f5da1df85d62b0c2f6523559a2cd987ff9ef3ec1dd8df81d1"
+    },
+    "threejs-animation": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/threejs-animation/SKILL.md",
+      "computedHash": "8c50b1493812bd88f3ed0637c0c3c5d846afdb322157b67b2ffba4ce8e552835"
+    },
+    "threejs-fundamentals": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/threejs-fundamentals/SKILL.md",
+      "computedHash": "e08d49571071f0f54ef2a76fdfcb96c16673e4fda478067727def4659feb80ca"
+    },
+    "threejs-geometry": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/threejs-geometry/SKILL.md",
+      "computedHash": "4e5757bf80a329810545c237e557e362fa14fd3a3e6a567ec1d75435be6b2dda"
+    },
+    "threejs-interaction": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/threejs-interaction/SKILL.md",
+      "computedHash": "988d235b7ebd85276a584c6f81ce7c801280ebc45b401017b334136dc8a7ec82"
+    },
+    "threejs-lighting": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/threejs-lighting/SKILL.md",
+      "computedHash": "9303d1b8a9704e88415e5a98c98ad7b6e0f654f8029a3606af7947c0efcb86cc"
+    },
+    "threejs-loaders": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/threejs-loaders/SKILL.md",
+      "computedHash": "f2cceed635fd7a2119acf6e5b1a2fcba63a0e52cf2514c1830a69e4744554fcc"
+    },
+    "threejs-materials": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/threejs-materials/SKILL.md",
+      "computedHash": "201cf0f3720c0ea9e415e6376b8ad389aa86b483875e87ca0e51aa2770c856aa"
+    },
+    "threejs-postprocessing": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/threejs-postprocessing/SKILL.md",
+      "computedHash": "48e04ff507582a18e0d509c2738b9d9466881b00e8ca2600727910a0d52abf75"
+    },
+    "threejs-shaders": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/threejs-shaders/SKILL.md",
+      "computedHash": "649ceb058edfb5cfd51e80fb3a6c57aca9bab4a9d3a03f6077aa9502be0c0771"
+    },
+    "threejs-textures": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/threejs-textures/SKILL.md",
+      "computedHash": "772a0bfc1d64cfcbc5347d206584a8fa412983201ad7a2cfb8766097b4936db9"
+    },
+    "threejs-world-generation": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/threejs-world-generation/SKILL.md",
+      "computedHash": "4827d89db49f7b473c6c1d49ec02e3649a690ec9a08cfa15c1356b5555c1e6da"
+    },
+    "update-skills-from-changelog": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/update-skills-from-changelog/SKILL.md",
+      "computedHash": "8b2f16c178a8bd0c78b6427c438d1114845f8eb3317ea975c00e853fc72ac077"
+    },
+    "vercel-composition-patterns": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/vercel-composition-patterns/SKILL.md",
+      "computedHash": "3b8c552707368c0c7b6bebda998776390b5a349961cdff9fdf0af6c1655ce6c1"
+    },
+    "vercel-react-best-practices": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/vercel-react-best-practices/SKILL.md",
+      "computedHash": "98cb0a546a53fe77a8a95592a6cc3f05b7e64a5db90ba47617817c831a7be887"
+    },
+    "video-download": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/video-download/SKILL.md",
+      "computedHash": "07ec3543f6bfeb4a0dce4086c018fbee3ab747ac68b8ba475c87050d3212d31b"
+    },
+    "video-edit": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/video-edit/SKILL.md",
+      "computedHash": "c392bc176158a9d0deed541752fc0fe5bcccd910aa3568beca5741ec2b2827e0"
+    },
+    "video-shotcraft": {
+      "source": "Vincentwei1021/video-shotcraft",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "cd0ad85615275ea1023a0ffde7162ca451da9da11fee07c33811f1dad03e2da4"
+    },
+    "video-toolkit": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/video-toolkit/SKILL.md",
+      "computedHash": "72aa61abd26a02e952f58162c6c20cc43f11aaa4640363dc049cb83529771195"
+    },
+    "video-translate": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/video-translate/SKILL.md",
+      "computedHash": "97b045355d672aec6a2831bd0fb56dbfec67101d238ec5cd3b4ccb9e505a2d09"
+    },
+    "video-understand": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/video-understand/SKILL.md",
+      "computedHash": "098f2e869473b0e03c75fbf85009b0f46e75a2870ab52885faaae16578a211b8"
+    },
+    "visual-style": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/visual-style/SKILL.md",
+      "computedHash": "9b6545b4467ad420a311582abb4070850e24643b15e5856d907190ff5247ae7e"
+    },
+    "voice-builder": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/voice-builder/SKILL.md",
+      "computedHash": "d5f99aa9248057588361b2e332b9e66eb2746a055caf705519640d16cd85c79d"
+    },
+    "voice-changer": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "voice-changer/SKILL.md",
+      "computedHash": "284dbc3cf259460b4c01743bb8d42e8841eb72f659f6a9a79d187ede66247f1b"
+    },
+    "voice-isolator": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "skillPath": "voice-isolator/SKILL.md",
+      "computedHash": "ed190c407eed29b6ac31c2c6cd8ed9e4afc4d6b4c9f4cf7eede025fb7eeed00e"
+    },
+    "web-design-guidelines": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/web-design-guidelines/SKILL.md",
+      "computedHash": "a6a44d5498f7e8f68289902f3dedfc6f38ae0cee1e96527c80724cf27f727c2a"
+    },
+    "website-to-video": {
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/website-to-video/SKILL.md",
+      "computedHash": "cea7dc230a4cb9de0be42af6f7d8a634d2265245f6405b85bc1e076b4a113a1e"
+    },
+    "youtube-thumbnail": {
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/youtube-thumbnail/SKILL.md",
+      "computedHash": "1dd37bd66ce6521a9a1f4eeac24bb296b9fbef5a1aef09253e9ce10aae3364bd"
     }
   }
 }

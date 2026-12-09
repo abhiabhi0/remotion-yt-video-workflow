@@ -1,0 +1,608 @@
+{
+  "video_metadata": {
+    "title": "Caching Strategies Explained for Backend & System Design Interviews",
+    "language": "en",
+    "total_duration": "10:21",
+    "total_duration_seconds": 620.53,
+    "fps": 30,
+    "resolution": "1920x1080",
+    "style": {
+      "name": "Dark-Mode Technical Architecture & Animated System Diagrams",
+      "inspiration": "ByteByteGo architectural clarity + Fireship snappy visual beats + 3Blue1Brown clean motion",
+      "color_palette": {
+        "background": "#0F172A",
+        "surface_card": "#1E293B",
+        "border_subtle": "#334155",
+        "text_primary": "#F8FAFC",
+        "text_secondary": "#94A3B8",
+        "app_node": "#3B82F6",
+        "cache_node": "#F59E0B",
+        "database_node": "#10B981",
+        "hit_success": "#22C55E",
+        "miss_failure_alert": "#EF4444",
+        "highlight_accent": "#8B5CF6"
+      },
+      "typography": {
+        "headings": "Plus Jakarta Sans (Bold)",
+        "body": "Inter (Medium/Regular)",
+        "code_and_metrics": "JetBrains Mono"
+      },
+      "persistent_ui": "Minimal top progress bar with active chapter pill (Intro, Fundamentals, Read Strategies, Write Strategies, Decision Matrix, Invalidation, Interview Framework)"
+    }
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_id": "hook_interview_trap",
+      "scene_title": "The Interview Trap",
+      "chapter": "Introduction",
+      "start_time": "00:00",
+      "end_time": "00:27",
+      "start_seconds": 0,
+      "end_seconds": 27.03,
+      "duration_seconds": 27.03,
+      "narration_summary": "Introduces the common system design interview question on caching strategies and warns against giving a shallow 'just use Redis' answer.",
+      "visuals": {
+        "layout": "Centered kinetic title card transitioning to an interview chat/prompt UI",
+        "on_screen_text": [
+          "Explain different caching strategies & when to use each",
+          "\"I will use Redis to cache frequently accessed data.\"",
+          "Strategies • Trade-offs • Workload Fit"
+        ],
+        "elements": [
+          "Interview question card styled like a clean terminal/whiteboard prompt",
+          "Candidate speech bubble with Redis logo that gets stamped with a red 'INCOMPLETE' badge at 00:14",
+          "Three glowing pillar badges popping in sequentially: Strategies (00:21), Trade-offs (00:23), Workload Fit (00:25)"
+        ],
+        "animations": [
+          "00:00–00:08: Typewriter reveal of the interview question (completes at 00:04.2) with subtle grid background pan",
+          "00:10–00:16: Redis bubble slides in at 00:10.5 ('I will use Redis'), then shakes and dims with red INCOMPLETE / 'Missing the core point' callout at 00:14.3 ('You're missing')",
+          "00:20–00:27: Camera zooms slightly as 3 pillar cards spring up on their exact spoken words: Strategies (00:20.9), Trade-offs (00:22.6), Workload Fit (00:24.8)"
+        ],
+        "transition_out": "Smooth slide-left morph into 3-column comparison"
+      }
+    },
+    {
+      "scene_number": 2,
+      "scene_id": "workload_contrast_and_roadmap",
+      "scene_title": "Workload Contrast & Overview",
+      "chapter": "Introduction",
+      "start_time": "00:27",
+      "end_time": "00:45",
+      "start_seconds": 27.03,
+      "end_seconds": 44.95,
+      "duration_seconds": 17.92,
+      "narration_summary": "Contrasts three distinct workloads (product catalog, payment service, analytics) and previews the video roadmap.",
+      "visuals": {
+        "layout": "3-column card grid followed by a clean 4-step horizontal roadmap",
+        "on_screen_text": [
+          "Product Catalog (Read-Heavy)",
+          "Payment Service (Strict Consistency)",
+          "Analytics System (High Write Throughput)",
+          "1. Strategies  2. How They Work  3. When to Use  4. Interview Answer"
+        ],
+        "elements": [
+          "Three distinct workload cards with vector icons (shopping bag, credit card, bar chart) and mini read/write ratio bars",
+          "Red '≠' symbols appearing between the cards at 'Probably not' (00:33.7)",
+          "Four-node timeline roadmap with subtle glow highlight sweeping left-to-right"
+        ],
+        "animations": [
+          "00:27–00:34: Three workload cards pop in on spoken examples (Product Catalog 00:29.8, Payment Service 00:31.1, Analytics 00:32.2); mismatch '≠' indicators flash at 00:33.7 ('Probably not')",
+          "00:35–00:45: Cards collapse upward into a sleek 4-step agenda bar (00:35.0) sweeping across Strategies (00:36.2), How They Work (00:37.9), When to Use (00:38.8), Interview Answer (00:40.3)"
+        ],
+        "transition_out": "Zoom-in wipe into architecture canvas"
+      }
+    },
+    {
+      "scene_number": 3,
+      "scene_id": "why_caching_matters",
+      "scene_title": "Why We Need Caching",
+      "chapter": "Fundamentals",
+      "start_time": "00:45",
+      "end_time": "01:06",
+      "start_seconds": 44.95,
+      "end_seconds": 66.48,
+      "duration_seconds": 21.53,
+      "narration_summary": "Explains what a cache is (Redis/Memcached) and its three core benefits: lower latency, lower DB load, higher throughput.",
+      "visuals": {
+        "layout": "Left-to-right 3-tier architecture diagram (App -> Cache -> Database) with bottom metric badges",
+        "on_screen_text": [
+          "App Server",
+          "Cache (Redis / Memcached) — ~1ms",
+          "Database — ~50ms",
+          "↓ Latency  |  ↓ DB Load  |  ↑ Throughput"
+        ],
+        "elements": [
+          "Blue App node, Amber Cache node (with Redis/Memcached labels), Emerald Database node",
+          "Animated request packets: slow red-amber path hitting DB vs fast green path returning from Cache",
+          "Three live-animated KPI cards at the bottom showing latency dropping, DB CPU gauge cooling down, and RPS bar rising"
+        ],
+        "animations": [
+          "00:45–00:56: Nodes draw in with SVG stroke animation; slow packets bounce between App and DB (00:53.6–00:56.5)",
+          "00:56.7–01:01: Cache node inserts between App and DB (00:56.7, Redis/Memcached highlighted at 00:59.2); fast packets zip rapidly back from Cache",
+          "01:01–01:06.5: Three KPI cards pop up on spoken benefits: Response Latency (01:01.3), DB Load (01:02.9), Throughput (01:04.4)"
+        ],
+        "transition_out": "Nodes stay anchored while warning overlay fades in"
+      }
+    },
+    {
+      "scene_number": 4,
+      "scene_id": "caching_tradeoffs_core_question",
+      "scene_title": "Caching Trade-Offs & The Core Question",
+      "chapter": "Fundamentals",
+      "start_time": "01:06",
+      "end_time": "01:27",
+      "start_seconds": 66.48,
+      "end_seconds": 86.72,
+      "duration_seconds": 20.24,
+      "narration_summary": "Highlights trade-offs (consistency, expiration, invalidation, failure) and frames the core design question: managing cache-DB interaction.",
+      "visuals": {
+        "layout": "Existing diagram dims slightly as 4 risk tags orbit the Cache node, then zooms into the link between Cache and DB",
+        "on_screen_text": [
+          "Trade-offs: Consistency • Expiration • Invalidation • Cache Failure",
+          "Core Question: How do Cache & Database interact?"
+        ],
+        "elements": [
+          "Warning amber/red pills radiating around the Cache node",
+          "Pulsing dotted bidirectional arrow with a glowing '?' between Cache and Database",
+          "Clean spotlight frame highlighting the Cache <-> Database boundary"
+        ],
+        "animations": [
+          "01:06.5–01:18: Four trade-off pills pop in clockwise on spoken words: Consistency (01:11.6), Expiration (01:12.9), Invalidation (01:13.6), Cache Failure (01:14.6) with red Cache flicker on 'cache fails' (01:15.4)",
+          "01:19–01:26.7: Pills fade out; camera zooms onto the Cache-DB connection with the Core Question banner at 01:19.5 ('The real question is how should we manage...')"
+        ],
+        "transition_out": "Cross-dissolve into Strategy 1 title header"
+      }
+    },
+    {
+      "scene_number": 5,
+      "scene_id": "cache_aside_flow",
+      "scene_title": "Strategy 1: Cache-Aside (How It Works)",
+      "chapter": "Read Strategies",
+      "start_time": "01:27",
+      "end_time": "02:13",
+      "start_seconds": 86.72,
+      "end_seconds": 132.94,
+      "duration_seconds": 46.22,
+      "narration_summary": "Walks through Cache-Aside using e-commerce product ID 101: cache hit vs cache miss, DB fetch, cache population, and application-managed control.",
+      "visuals": {
+        "layout": "Triangular architecture diagram: App (left), Redis Cache (top-right), Database (bottom-right), with step-by-step numbered callouts",
+        "on_screen_text": [
+          "1. Cache-Aside (Lazy Loading)",
+          "GET /products/101",
+          "CACHE HIT → Return immediately",
+          "CACHE MISS → Query DB → SET product:101 → Return",
+          "Key Rule: Application manages the cache"
+        ],
+        "elements": [
+          "E-commerce request badge `GET /products/101` entering App node at 01:37.8",
+          "Green glowing packet path for Cache Hit (App <-> Redis) during 01:41.8–01:49.5",
+          "Red 'MISS' indicator on Redis at 01:51.9, followed by numbered arrows: (1) Check Redis, (2) Query DB (01:53.4), (3) Write to Redis (01:56.4), (4) Return to User (01:58.1)",
+          "Glowing control halo around the App node at 02:05.2 emphasizing 'Application Manages the Cache'"
+        ],
+        "animations": [
+          "01:26.7–01:41: Strategy title banner slides in; triangular diagram builds with `product:101` payload (01:37.8)",
+          "01:41.8–01:49.6: App checks Redis (01:41.8); green 'CACHE HIT' badge flashes (01:46.5) with fast return arrow on 'cache hit' (01:49.0)",
+          "01:50.0–01:59.5: Diagram transitions to 'CACHE MISS'; red MISS flashes on Redis (01:51.9), then packets animate App -> DB (01:53.4) -> App -> Redis SET (01:56.4) -> User 200 OK (01:58.1)",
+          "01:59.9–02:12.9: Next request hits Redis cleanly (01:59.9–02:03.3); App node scales up with 'Controller' halo at 02:05.2 ('application manages the cache')"
+        ],
+        "transition_out": "Diagram shifts left to make room for Use Cases panel"
+      }
+    },
+    {
+      "scene_number": 6,
+      "scene_id": "cache_aside_use_cases",
+      "scene_title": "Strategy 1: Cache-Aside (When to Use & Limits)",
+      "chapter": "Read Strategies",
+      "start_time": "02:13",
+      "end_time": "02:44",
+      "start_seconds": 132.94,
+      "end_seconds": 163.62,
+      "duration_seconds": 30.68,
+      "narration_summary": "Covers ideal read-heavy workloads for Cache-Aside and its limitation: cold start / expiration misses still hit the database.",
+      "visuals": {
+        "layout": "Split screen: Left side compact Cache-Aside mini-diagram; Right side stacked 'Best For' (green) and 'Limitation' (amber) cards",
+        "on_screen_text": [
+          "When to Use Cache-Aside",
+          "✓ Read-heavy workloads",
+          "• Product Details  • User Profiles  • Config Data  • Metadata",
+          "⚠ Limitation: First request & post-expiry miss still hit DB"
+        ],
+        "elements": [
+          "Checklist card with crisp icons for each example",
+          "Animated TTL countdown clock on Redis entry that expires -> turns empty -> triggers a DB read arrow",
+          "Bottom summary pill: 'Simple & Flexible — Doesn't eliminate DB reads'"
+        ],
+        "animations": [
+          "02:13–02:28: Use-case chips stagger in on spoken examples: Product Details (02:20.4), User Profiles (02:21.4), Config Data (02:22.4), Metadata (02:23.5)",
+          "02:28.9–02:38.2: Limitation card slides up at 02:28.9 ('one limitation'); TTL timer accelerates and hits 00:00 at 02:35.1 ('expires'), triggering DB fallthrough arrow (02:36.0–02:38.2)",
+          "02:38.5–02:43.6: Summary takeaway bar illuminates at 02:38.5 ('simple and flexible, but does not eliminate database reads')"
+        ],
+        "transition_out": "Slide-up transition to Strategy 2"
+      }
+    },
+    {
+      "scene_number": 7,
+      "scene_id": "read_through_flow",
+      "scene_title": "Strategy 2: Read-Through (Architecture & Comparison)",
+      "chapter": "Read Strategies",
+      "start_time": "02:44",
+      "end_time": "03:22",
+      "start_seconds": 163.62,
+      "end_seconds": 202.5,
+      "duration_seconds": 38.88,
+      "narration_summary": "Explains Read-Through caching where the cache layer itself fetches missing data from the DB, and directly compares it against Cache-Aside.",
+      "visuals": {
+        "layout": "Linear pipeline (App -> Cache Layer -> DB), then splits top/bottom to compare Cache-Aside vs Read-Through",
+        "on_screen_text": [
+          "2. Read-Through Caching",
+          "App → Cache (Handles Miss) → Database",
+          "Who manages the cache miss?",
+          "Cache-Aside: Application  |  Read-Through: Cache Layer"
+        ],
+        "elements": [
+          "Clean inline flow where App ONLY talks to Cache (no direct App-to-DB arrow)",
+          "Cache node expanded to show an internal 'Loader Abstraction' gear icon querying the DB on miss",
+          "Side-by-side comparison box highlighting the ownership handoff from App to Cache"
+        ],
+        "animations": [
+          "02:43.6–03:01: Cache-Aside triangle morphs into linear pipeline (App -> Cache -> DB), erasing direct App-DB link",
+          "03:01.5–03:11.8: Packet animates App -> Cache (03:01.5) -> miss/Loader DB fetch (03:08.0) -> store in Cache (03:09.5) -> return to App (03:10.4)",
+          "03:12.3–03:22.5: Comparison box slides up at 03:12.3 ('who manages the cache miss?'); pulses Application (03:15.4) then Cache Layer (03:18.5)"
+        ],
+        "transition_out": "Slide left into Read-Through Use Cases"
+      }
+    },
+    {
+      "scene_number": 8,
+      "scene_id": "read_through_use_cases",
+      "scene_title": "Strategy 2: Read-Through (When to Use & Caveat)",
+      "chapter": "Read Strategies",
+      "start_time": "03:22",
+      "end_time": "03:45",
+      "start_seconds": 202.5,
+      "end_seconds": 224.79,
+      "duration_seconds": 22.29,
+      "narration_summary": "Explains when Read-Through shines (shared caching behavior across services, cleaner code) and notes it requires library/infrastructure support.",
+      "visuals": {
+        "layout": "Multi-service diagram (Service A, B, C -> Unified Cache Layer -> DB) paired with a code-cleanup visual and caveat banner",
+        "on_screen_text": [
+          "When to Use Read-Through",
+          "✓ Consistent loading across multiple services",
+          "✓ Cleaner application code (no repeated miss logic)",
+          "⚠ Requires cache library / infrastructure support (not default in every Redis setup)"
+        ],
+        "elements": [
+          "Three microservice boxes all cleanly pointing to one unified Read-Through cache box",
+          "Mini before/after code snippet showing boilerplate `if (miss)` blocks shrinking into a single `cache.get(key)` call",
+          "Amber caveat callout card with Redis icon and wrench symbol"
+        ],
+        "animations": [
+          "03:22.5–03:36: Multiple services connect to unified cache (03:25.2); duplicate boilerplate code lines strike through (03:29.0) and collapse into `cache.Get` at 03:31.8 ('simplify application code')",
+          "03:36.3–03:44.8: Amber infrastructure caveat card slides in from right at 03:36.3 ('requires support from the caching library or infrastructure')"
+        ],
+        "transition_out": "Section divider wipe to Write Strategies"
+      }
+    },
+    {
+      "scene_number": 9,
+      "scene_id": "write_through_flow",
+      "scene_title": "Strategy 3: Write-Through (Synchronous Flow)",
+      "chapter": "Write Strategies",
+      "start_time": "03:45",
+      "end_time": "04:17",
+      "start_seconds": 224.79,
+      "end_seconds": 257.28,
+      "duration_seconds": 32.49,
+      "narration_summary": "Introduces write-focused strategies starting with Write-Through: synchronous write from App -> Cache -> DB using a user profile update example.",
+      "visuals": {
+        "layout": "Brief section card ('Write Strategies') transitioning into a synchronous left-to-right write pipeline",
+        "on_screen_text": [
+          "Write-Focused Caching Strategies",
+          "3. Write-Through Caching",
+          "UPDATE user_profile",
+          "1. Write to Cache → 2. Sync Write to DB → 3. ACK",
+          "Benefit: Cache stays fresh"
+        ],
+        "elements": [
+          "Profile update card (`name: 'Updated'`) traveling sequentially from App -> Cache -> DB",
+          "Synchronized 'SYNC' lock icon between Cache and DB showing App waiting until DB confirms",
+          "Matching green checkmarks glowing simultaneously on both Cache and DB ('Fresh & Consistent')"
+        ],
+        "animations": [
+          "03:44.8–03:49: Chapter card 'Write-Focused Caching Strategies' displays cleanly (03:44.8–03:48.9), resolving to Write-Through diagram at 03:48.9 ('write through caching'); UPDATE pill enters at 03:51.2 ('updates their profile')",
+          "03:55.3–04:06.3: Packet moves App -> Cache (03:55.3) -> Sync DB write (03:58.6) -> ACK returns all the way back (04:02.5–04:06.3)",
+          "04:06.3–04:17.3: Both Cache and DB display identical `v2` tags with green 'FRESH' badge and Benefit banner at 04:06.3 ('cache stays relatively fresh')"
+        ],
+        "transition_out": "Diagram docks left as trade-off panel enters"
+      }
+    },
+    {
+      "scene_number": 10,
+      "scene_id": "write_through_use_cases",
+      "scene_title": "Strategy 3: Write-Through (When to Use & Trade-Off)",
+      "chapter": "Write Strategies",
+      "start_time": "04:17",
+      "end_time": "04:46",
+      "start_seconds": 257.28,
+      "end_seconds": 286.26,
+      "duration_seconds": 28.98,
+      "narration_summary": "Details Write-Through use cases (profiles, config read right after write) and the trade-off of higher write latency.",
+      "visuals": {
+        "layout": "Split screen: Left shows latency bar comparison; Right shows Use Cases & Trade-Off cards",
+        "on_screen_text": [
+          "When to Use Write-Through",
+          "✓ Frequently read right after write",
+          "• User Profiles  • App Configuration",
+          "⚠ Trade-off: Higher write latency (Cache + DB on every write)",
+          "✗ Not ideal for extremely write-heavy workloads"
+        ],
+        "elements": [
+          "Horizontal latency bar stacking `[Cache Write] + [DB Write] = Total Write Latency`",
+          "Use-case cards with checkmarks",
+          "Red warning badge when high write traffic hits the synchronous bottleneck"
+        ],
+        "animations": [
+          "04:17.3–04:30: Use-case pills animate in on spoken examples: User Profiles (04:27.1), App Configuration (04:28.5)",
+          "04:30.2–04:38: Trade-off card and stacked latency bar expand horizontally at 04:30.2–04:37.5 ('trade-off... increase write latency')",
+          "04:38.3–04:46.3: High-volume write congestion queue and red warning badge pop in at 04:42.9 ('not be ideal for extremely write heavy workloads')"
+        ],
+        "transition_out": "Slide transition to Write-Behind"
+      }
+    },
+    {
+      "scene_number": 11,
+      "scene_id": "write_behind_flow",
+      "scene_title": "Strategy 4: Write-Behind / Write-Back (Async & Risk)",
+      "chapter": "Write Strategies",
+      "start_time": "04:46",
+      "end_time": "05:30",
+      "start_seconds": 286.26,
+      "end_seconds": 330.17,
+      "duration_seconds": 43.91,
+      "narration_summary": "Explains Write-Behind: immediate ACK from cache, asynchronous batched writes to DB, and the critical risk of data loss if cache crashes.",
+      "visuals": {
+        "layout": "Two-stage async pipeline: Fast App <-> Cache loop + Dashed Async Batch Queue -> DB, followed by a dramatic Cache Crash simulation",
+        "on_screen_text": [
+          "4. Write-Behind (Write-Back)",
+          "1. Instant Cache Update + ACK",
+          "2. Async Batch Flush → Database",
+          "⚠ RISK: Cache crash before flush = Data Loss!",
+          "Needs: Durability • Retries • Persistence • Recovery"
+        ],
+        "elements": [
+          "Rapid stream of write packets hitting Cache and getting instant green ACKs",
+          "Buffer queue grouping updates into a single 'BATCH' packet sliding asynchronously to DB",
+          "At 05:19.9 ('cache fails'), Cache node flashes red with crash status, followed by 'DATA LOST' alert at 05:22.9 ('lose those updates')",
+          "Four reliability shield pills appearing on exact spoken words: Durability (05:26.6), Retries (05:27.8), Persistence (05:28.3), Recovery (05:29.1)"
+        ],
+        "animations": [
+          "04:46.3–05:01: Fast App <-> Cache loop animates (04:55.8); dashed async arrow extends to DB (04:57.5)",
+          "05:01–05:19: High-frequency packets pack into a batch block and glide asynchronously to DB (05:09.6–05:17.5)",
+          "05:19.9–05:30.2: Red crash overlay triggers at 05:19.9 ('cache fails'), unflushed queue shatters with 'DATA LOST' at 05:22.9, and 4 durability safeguards pop in on 05:26.6, 05:27.8, 05:28.3, 05:29.1"
+        ],
+        "transition_out": "Crash overlay clears into Use Cases vs Avoid split"
+      }
+    },
+    {
+      "scene_number": 12,
+      "scene_id": "write_behind_use_cases",
+      "scene_title": "Strategy 4: Write-Behind (Use Cases vs Avoid)",
+      "chapter": "Write Strategies",
+      "start_time": "05:30",
+      "end_time": "05:51",
+      "start_seconds": 330.17,
+      "end_seconds": 350.99,
+      "duration_seconds": 20.82,
+      "narration_summary": "Contrasts great fits for Write-Behind (analytics, counters, tracking) against strict no-go areas (payments, wallets, financial transactions).",
+      "visuals": {
+        "layout": "High-contrast 2-column 'DO USE' (Green) vs 'AVOID' (Red) split board",
+        "on_screen_text": [
+          "✓ GOOD FIT (Delay Acceptable)",
+          "• Analytics Counters  • Activity Tracking  • High-Volume Aggregation",
+          "✗ AVOID (Zero Data Loss)",
+          "• Financial Transactions  • Wallet Balances  • Payment Records"
+        ],
+        "elements": [
+          "Left emerald-bordered panel with telemetry/counter icons",
+          "Right crimson-bordered panel with bank/wallet/receipt icons crossed with a bold prohibition badge"
+        ],
+        "animations": [
+          "05:30.2–05:43: Left green column slides in; Good Fit cards appear on spoken examples: Analytics Counters (05:38.4), Activity Tracking (05:39.7), High-Volume Aggregation (05:41.1)",
+          "05:43.1–05:51: Right crimson AVOID column slams in at 05:43.1 ('avoid casually using it') with Financial Transactions (05:45.0), Wallet Balances (05:46.4), Payment Records (05:47.4)"
+        ],
+        "transition_out": "Wipe right into Write-Around"
+      }
+    },
+    {
+      "scene_number": 13,
+      "scene_id": "write_around_flow",
+      "scene_title": "Strategy 5: Write-Around (Bypassing the Cache)",
+      "chapter": "Write Strategies",
+      "start_time": "05:51",
+      "end_time": "06:22",
+      "start_seconds": 350.99,
+      "end_seconds": 382.32,
+      "duration_seconds": 31.33,
+      "narration_summary": "Explains Write-Around: writes go straight to DB bypassing cache, preventing cache pollution from rarely-read historical records.",
+      "visuals": {
+        "layout": "Architecture diagram with curved bypass arrow from App directly to DB, plus a memory bar visualization showing cache pollution vs clean hot cache",
+        "on_screen_text": [
+          "5. Write-Around Caching",
+          "Write: App → Database (Bypass Cache)",
+          "Read: Populates Cache on Miss",
+          "Prevents Cache Pollution & Hot Data Eviction"
+        ],
+        "elements": [
+          "Curved blue write arrow arcing around the Cache node straight into the Database",
+          "Visual Cache Memory Meter: first shows 'cold' grey records flooding in and pushing out 'hot' orange blocks (bad), then resets with Write-Around keeping the cache 100% hot"
+        ],
+        "animations": [
+          "05:51–06:04: Write packets bypass Cache directly to DB (05:53.3–05:58.6); later read packet populates Cache on miss (05:59.1–06:03.8)",
+          "06:06.3–06:22.3: Memory bar simulation enters (06:06.3), shows cold records flooding & evicting hot keys (06:12.7–06:20.3), then green Write-Around shield protects hot keys at 06:20.4 ('Write around avoids that problem')"
+        ],
+        "transition_out": "Memory bar shrinks into Use Cases panel"
+      }
+    },
+    {
+      "scene_number": 14,
+      "scene_id": "write_around_use_cases",
+      "scene_title": "Strategy 5: Write-Around (When to Use & Trade-Off)",
+      "chapter": "Write Strategies",
+      "start_time": "06:22",
+      "end_time": "06:43",
+      "start_seconds": 382.32,
+      "end_seconds": 403.31,
+      "duration_seconds": 20.99,
+      "narration_summary": "Covers Write-Around use cases (logs, historical records, ingestion) and the deliberate trade-off of higher first-read latency.",
+      "visuals": {
+        "layout": "Clean 2-row card stack: Best For (top) + Trade-Off Balance Scale (bottom)",
+        "on_screen_text": [
+          "When to Use Write-Around",
+          "• Logging Systems  • Historical Records  • Data Ingestion",
+          "Trade-Off: Sacrifice 1st-Read Latency → Preserve Cache Efficiency"
+        ],
+        "elements": [
+          "Three use-case tiles with log/archive/funnel icons",
+          "Visual seesaw/balance graphic tilting deliberately toward 'Cache Efficiency' while labeling '1st Read = DB Query'"
+        ],
+        "animations": [
+          "06:22.3–06:34: Use-case tiles pop in on spoken examples: Logging Systems (06:29.5), Historical Records (06:30.8), Data Ingestion (06:32.3)",
+          "06:34.3–06:43.3: Trade-off balance scale enters at 06:34.3 ('The trade-off') and tilts smoothly toward Cache Efficiency during 06:38.9–06:43.0 ('deliberately sacrificing first read latency to preserve cache efficiency')"
+        ],
+        "transition_out": "Zoom out to Master Comparison Matrix"
+      }
+    },
+    {
+      "scene_number": 15,
+      "scene_id": "decision_matrix_summary",
+      "scene_title": "Bringing It Together: Workload Decision Matrix",
+      "chapter": "Decision Matrix",
+      "start_time": "06:43",
+      "end_time": "07:34",
+      "start_seconds": 403.31,
+      "end_seconds": 454.32,
+      "duration_seconds": 51.01,
+      "narration_summary": "Synthesizes all 5 strategies into a quick-reference workload table and emphasizes there is no single best strategy.",
+      "visuals": {
+        "layout": "Full-screen sleek dark-mode comparison table building row-by-row, followed by 4 decision factor pills",
+        "on_screen_text": [
+          "Which Caching Strategy Should You Choose?",
+          "Read-Heavy + App Control → Cache-Aside",
+          "Consistent Cache-Managed Misses → Read-Through",
+          "Freshness After Write → Write-Through",
+          "Extreme Write Throughput (Async OK) → Write-Behind",
+          "Write-Once, Rarely Read → Write-Around",
+          "Depends on: Read/Write Ratio • Consistency • Latency • Failure Handling"
+        ],
+        "elements": [
+          "5-row structured table with color-coded strategy badges and concise workload descriptions",
+          "Spotlight highlight moving down each row in sync with narration",
+          "Bottom footer bar with 4 glowing factor chips"
+        ],
+        "animations": [
+          "06:43.3–07:22.9: Each row slides in and illuminates as its strategy is spoken: Cache-Aside (06:50.5), Read-Through (06:58.0), Write-Through (07:03.9), Write-Behind (07:09.9), Write-Around (07:16.1)",
+          "07:23.0–07:34.3: Table dims; 'No Universally Best Strategy' banner pops in at 07:23.0, and 4 factor chips pop in on spoken words: Read/Write Ratio (07:28.3), Consistency (07:29.3), Latency (07:30.8), Failure Handling (07:32.0)"
+        ],
+        "transition_out": "Crisp slide-up to Cache Invalidation"
+      }
+    },
+    {
+      "scene_number": 16,
+      "scene_id": "cache_invalidation_and_ttl",
+      "scene_title": "Cache Invalidation, TTL & Distributed Failures",
+      "chapter": "Invalidation",
+      "start_time": "07:34",
+      "end_time": "08:41",
+      "start_seconds": 454.32,
+      "end_seconds": 521.13,
+      "duration_seconds": 66.81,
+      "narration_summary": "Demonstrates stale data using the ₹1000 -> ₹800 product price example, explains TTL vs explicit invalidation, and addresses distributed failure patterns (retries, events, outbox).",
+      "visuals": {
+        "layout": "Interactive price-card split (DB vs Redis) transitioning into 2-column TTL vs Explicit Invalidation, ending with distributed reliability patterns",
+        "on_screen_text": [
+          "Bonus Interview Concept: Cache Invalidation",
+          "DB Price: ₹1000 → ₹800  |  Redis Cache: ₹1000 (STALE!)",
+          "Approach 1: TTL (e.g., 5 mins) — Simple, slightly stale OK",
+          "Approach 2: Explicit Invalidation — Delete key on DB update",
+          "Distributed Systems: Retries • Reliable Events • Outbox Pattern"
+        ],
+        "elements": [
+          "Product card showing DB flipping from `₹1000` to `₹800` at 07:50.7 while Redis remains stuck at `₹1000` with a pulsing red 'STALE' tag",
+          "Left panel: Animated 5:00 countdown ring expiring at 08:04.0 and refreshing Redis to `₹800`",
+          "Right panel: DB update firing a `DEL product:101` command to Redis (08:15.9–08:18.4), then next read pulling `₹800`",
+          "Red lightning bolt splitting DB write and Cache delete at 08:26.0 ('fail independently'), resolved by 3 architecture pattern badges: Retries (08:29.9), Reliable Events (08:30.6), Outbox Pattern (08:32.5)"
+        ],
+        "animations": [
+          "07:34.3–07:54.5: Price card animates ₹1000 cached (07:44.2), then DB updates to ₹800 at 07:50.7 causing STALE mismatch alert",
+          "07:55.1–08:11.2: TTL approach reveals at 07:55.1; countdown accelerates (07:58.3–08:04.4), expires at 08:04.0, and refreshes to ₹800 (08:05.8)",
+          "08:11.6–08:25.5: Explicit invalidation triggers `DEL product:101` animation on DB update (08:15.9–08:18.4) -> next read pulls ₹800",
+          "08:26.0–08:41.1: Failure bolt breaks invalidation arrow at 08:26.0; 3 distributed reliability badges pop in (08:29.9, 08:30.6, 08:32.5) and final quote appears at 08:35.7 ('not an afterthought')"
+        ],
+        "transition_out": "Fade-through into Interview Answer Blueprint"
+      }
+    },
+    {
+      "scene_number": 17,
+      "scene_id": "structured_interview_answer",
+      "scene_title": "How to Structure Your Interview Answer",
+      "chapter": "Interview Framework",
+      "start_time": "08:41",
+      "end_time": "09:50",
+      "start_seconds": 521.13,
+      "end_seconds": 590.16,
+      "duration_seconds": 69.03,
+      "narration_summary": "Builds a complete, senior-level 3-part interview response: Workload-to-Strategy mapping, Invalidation/TTL/Failure plan, and Production Monitoring metrics.",
+      "visuals": {
+        "layout": "3-tier vertical Interview Blueprint / Scorecard that fills out progressively like a live rubric",
+        "on_screen_text": [
+          "The Complete Interview Answer Framework",
+          "1. Match Strategy to Workload (Cache-Aside, Read-Through, Write-Through, Write-Behind, Write-Around)",
+          "2. Define Lifecycle: Invalidation + TTL + Failure Handling",
+          "3. Monitor in Production: Hit Ratio • Latency • DB Load • Eviction Rate"
+        ],
+        "elements": [
+          "Tier 1 card: Compact 5-pill mini-checklist lighting up sequentially as each strategy is recapped",
+          "Tier 2 card: Three lock/shield icons for Invalidation, TTL, Failure Strategy",
+          "Tier 3 card: Mini Grafana-style dark dashboard with 4 live sparklines (Hit Ratio %, Cache Latency ms, DB CPU %, Eviction Rate/s)"
+        ],
+        "animations": [
+          "08:41.1–09:27: Tier 1 expands; each of the 5 strategy pills illuminates on exact spoken recap: Cache-Aside (08:54.5), Read-Through (09:03.3), Write-Through (09:07.8), Write-Behind (09:12.8), Write-Around (09:19.9)",
+          "09:27.1–09:35.5: Tier 2 slides down at 09:27.1 and checks off Invalidation (09:30.0), TTL (09:32.6), Failure Handling (09:33.9)",
+          "09:35.7–09:50.2: Tier 3 reveals mini Grafana telemetry graphs animating across 09:36.8–09:43.5; green 'STRONG HIRE SIGNAL' stamp appears at 09:44.4"
+        ],
+        "transition_out": "Clean dissolve into Final Takeaway"
+      }
+    },
+    {
+      "scene_number": 18,
+      "scene_id": "final_takeaway_and_outro",
+      "scene_title": "Final Takeaway & Closing Quote",
+      "chapter": "Interview Framework",
+      "start_time": "09:50",
+      "end_time": "10:21",
+      "start_seconds": 590.16,
+      "end_seconds": 620.53,
+      "duration_seconds": 30.37,
+      "narration_summary": "Reinforces choosing by workload rather than hype, recaps the 4 mental checkpoints, and closes with a memorable engineering quote.",
+      "visuals": {
+        "layout": "Minimalist high-impact closing screen: 4 glowing checkpoint pills fading into a centered kinetic quote card",
+        "on_screen_text": [
+          "Don't choose because it's popular — Choose for your workload.",
+          "Who manages misses? • How do writes propagate? • How is stale data handled? • What if cache fails?",
+          "\"A good backend engineer doesn't just make a system faster—they make it faster without compromising correctness and reliability.\""
+        ],
+        "elements": [
+          "Four subtle glowing question cards arranged in a 2x2 grid",
+          "Clean typographic quote block with accent vertical bar and subtle particle drift in the dark slate background"
+        ],
+        "animations": [
+          "09:50.2–09:58.6: Bold opening takeaway line animates word-by-word starting at 09:53.4 ('Don't choose... workload')",
+          "09:59.0–10:11.8: 2x2 checkpoint grid illuminates card-by-card on exact spoken questions: 01 (09:59.0), 02 (10:01.1), 03 (10:02.3), 04 (10:03.9)",
+          "10:12.5–10:20.5: Grid fades out; closing quote reveals at 10:12.5 with 'correctness and reliability' highlighted, holding cleanly to fade-to-black (10:19.8–10:20.53)"
+        ],
+        "transition_out": "Fade to black"
+      }
+    }
+  ]
+}

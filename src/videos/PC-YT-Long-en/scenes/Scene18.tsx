@@ -1,102 +1,263 @@
-// src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene18.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../../design/techTheme';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, FONTS, getSceneByNumber } from './constants';
+import {
+  CLAMP,
+  CanvasBackdrop,
+  interpolateAbs,
+  reachedAbsSec,
+  springAtAbsSec,
+  useLocalSec,
+} from './Shared';
 
-const SCENE_START_SEC = 370;
+const SCENE = getSceneByNumber(18);
 
-export const Scene18: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
+const TAKEAWAY_WORDS = [
+  { word: "Don't", startSec: 593.36 },
+  { word: 'choose', startSec: 593.6 },
+  { word: 'because', startSec: 595.14 },
+  { word: "it's", startSec: 595.48 },
+  { word: 'popular', startSec: 595.82 },
+  { word: '—', startSec: 596.26 },
+  { word: 'Choose', startSec: 596.5 },
+  { word: 'for', startSec: 597.16 },
+  { word: 'your', startSec: 597.64 },
+  { word: 'workload.', startSec: 598.16 },
+];
+
+const CHECKPOINTS = [
+  { num: '01', question: 'Who manages misses?', sub: 'Application vs Cache Layer', color: COLORS.cyanAccent, delay: 599.0 },
+  { num: '02', question: 'How do writes propagate?', sub: 'Sync, Async Batch, or Bypass', color: COLORS.cacheNode, delay: 601.08 },
+  { num: '03', question: 'How is stale data handled?', sub: 'TTL, Explicit DEL, or Outbox', color: COLORS.missFailure, delay: 602.32 },
+  { num: '04', question: 'What if cache fails?', sub: 'Fallback, Durability & Recovery', color: COLORS.hitSuccess, delay: 603.86 },
+];
+
+export const Scene18: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const accent = getAccentForSceneType(scene.type);
-  const dur = Math.max(30, durationInFrames);
+  const sec = useLocalSec();
+  const s0 = SCENE.startSeconds;
 
-  const stageOpacity =
-    interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
-    interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // 593.36..598.62: Word-by-word bold opening takeaway
+  // 599.00..611.80: 2x2 mental checkpoint grid illuminates card-by-card
+  // 612.46..620.53: Grid fades out -> closing quote reveals cleanly -> fade to black at 619.8..620.53s
 
-  // Transcript beats:
-  // 6:10 (370s) Second myth: Go has no runtime
-  // 6:13 (373s) Don't say this -> Impact X
-  // 6:14 (374s) Go absolutely has a runtime -> Binary splits open
-  // 6:16 (376s) Manages GC, goroutine scheduling, stack growth -> 3 gears spin
-  // 6:21 (381s) Avoids requiring a separate JVM-style VM -> bottom note
-  const bMyth = getBeatFrame(370, SCENE_START_SEC, fps, dur);
-  const bX = getBeatFrame(373, SCENE_START_SEC, fps, dur);
-  const bSplit = getBeatFrame(374, SCENE_START_SEC, fps, dur);
-  const bGears = getBeatFrame(376, SCENE_START_SEC, fps, dur);
-  const bVm = getBeatFrame(381, SCENE_START_SEC, fps, dur);
-
-  const mythProg = spring({ frame: frame - bMyth, fps, config: TECH_THEME.springs.snappy });
-  const xProg = spring({ frame: frame - bX, fps, config: TECH_THEME.springs.impact });
-  const splitProg = spring({ frame: frame - bSplit, fps, config: TECH_THEME.springs.smooth });
-  const innerProg = spring({ frame: frame - bGears, fps, config: TECH_THEME.springs.snappy });
-  const vmProg = spring({ frame: frame - bVm, fps, config: TECH_THEME.springs.smooth });
-
-  const splitOffset = interpolate(splitProg, [0, 1], [0, 260], {
-    easing: Easing.out(Easing.cubic),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const gearSpin = frame * 2.2;
+  const gridFadeOut = interpolateAbs(frame, fps, s0, [611.6, 612.46], [1, 0]);
+  const quoteVisible = reachedAbsSec(frame, fps, s0, 612.46);
+  const quoteSpring = springAtAbsSec(frame, fps, s0, 612.46, 14, 120);
+  const fadeToBlack = interpolateAbs(frame, fps, s0, [619.8, 620.53], [0, 1]);
 
   return (
-    <AbsoluteFill style={{ opacity: stageOpacity }}>
-      <svg viewBox="0 0 1920 780" width="1920" height="780">
-        {/* Myth Banner + Impact X */}
-        <g opacity={mythProg}>
-          <rect x={540} y={76} width={840} height={110} rx={18} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={3.5} />
-          <text x={960} y={144} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={38} fontWeight={700}>
-            MYTH 2: NO RUNTIME
-          </text>
-          {frame >= bX && (
-            <g>
-              <line x1={620} y1={96} x2={620 + 680 * xProg} y2={96 + 70 * xProg} stroke={accent} strokeWidth={8} strokeLinecap="round" />
-              <line x1={1300} y1={96} x2={1300 - 680 * xProg} y2={96 + 70 * xProg} stroke={accent} strokeWidth={8} strokeLinecap="round" />
-            </g>
-          )}
-        </g>
+    <AbsoluteFill>
+      <CanvasBackdrop panX={sec * 6} panY={sec * 4} accentColor={COLORS.hitSuccess} />
 
-        {/* Internal Emerald Runtime Engine Revealed */}
-        <g opacity={splitProg}>
-          <rect x={630} y={285} width={660} height={310} rx={22} fill={hexToRgba(TECH_THEME.colors.win, 0.1)} stroke={TECH_THEME.colors.win} strokeWidth={3.5} />
-          <rect x={630} y={285} width={660} height={310} rx={22} fill="none" stroke={TECH_THEME.colors.win} strokeWidth={9.5} opacity={0.18} />
-          <text x={960} y={342} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.sans} fontSize={32} fontWeight={700}>
-            EMBEDDED GO RUNTIME
-          </text>
-
-          {[
-            { cx: 770, label: 'GC' },
-            { cx: 960, label: 'SCHEDULER' },
-            { cx: 1150, label: 'STACKS' },
-          ].map((g, i) => (
-            <g key={g.label} transform={`translate(${g.cx} 460)`} opacity={innerProg}>
-              <circle cx={0} cy={0} r={54} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.win} strokeWidth={4} strokeDasharray="22 10" transform={`rotate(${i % 2 === 0 ? gearSpin : -gearSpin})`} />
-              <text x={0} y={8} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={22} fontWeight={700}>
-                {g.label}
-              </text>
-            </g>
-          ))}
-        </g>
-
-        {/* Outer Cyan Binary Shell Splitting Open */}
-        <g transform={`translate(${-splitOffset} 0)`} opacity={mythProg}>
-          <path d="M 960 260 L 660 260 Q 620 260 620 300 L 620 580 Q 620 620 660 620 L 960 620 Z" fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.go} strokeWidth={4} />
-          <text x={785} y={452} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.mono} fontSize={28} fontWeight={700}>
-            BINARY
-          </text>
-        </g>
-        <g transform={`translate(${splitOffset} 0)`} opacity={mythProg}>
-          <path d="M 960 260 L 1260 260 Q 1300 260 1300 300 L 1300 580 Q 1300 620 1260 620 L 960 620 Z" fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.go} strokeWidth={4} />
-          <text x={1135} y={452} textAnchor="middle" fill={TECH_THEME.colors.go} fontFamily={TECH_THEME.fonts.mono} fontSize={28} fontWeight={700}>
-            SHELL
-          </text>
-        </g>
-
-        <text x={960} y={696} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} opacity={vmProg}>
-          AVOIDS SEPARATE JVM-STYLE VIRTUAL MACHINE
-        </text>
+      {/* Subtle drifting background particles */}
+      <svg width="1920" height="1080" style={{ position: 'absolute', inset: 0, opacity: 0.35 }}>
+        {[
+          { x: 220, y: 260, r: 4, s: 12 },
+          { x: 1680, y: 310, r: 5, s: -10 },
+          { x: 380, y: 820, r: 3.5, s: 14 },
+          { x: 1520, y: 780, r: 4.5, s: -12 },
+          { x: 960, y: 180, r: 3, s: 8 },
+        ].map((p, idx) => (
+          <circle
+            key={idx}
+            cx={p.x + Math.sin(sec * 0.6 + idx) * 24}
+            cy={p.y + sec * p.s * 0.25}
+            r={p.r}
+            fill={idx % 2 === 0 ? COLORS.cyanAccent : COLORS.hitSuccess}
+          />
+        ))}
       </svg>
+
+      {/* Opening Takeaway Line + 2x2 Mental Checkpoint Grid (0..23s) */}
+      {gridFadeOut > 0.01 && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            paddingTop: 115,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 44,
+            opacity: gridFadeOut,
+          }}
+        >
+          {/* Word-by-word Opening Takeaway */}
+          <div
+            style={{
+              maxWidth: 1480,
+              textAlign: 'center',
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: '12px 16px',
+            }}
+          >
+            {TAKEAWAY_WORDS.map((item, idx) => {
+              const wOp = interpolateAbs(frame, fps, s0, [item.startSec, item.startSec + 0.35], [0, 1]);
+              const wY = interpolateAbs(frame, fps, s0, [item.startSec, item.startSec + 0.35], [22, 0]);
+              const isHighlight = idx >= 6;
+              return (
+                <span
+                  key={idx}
+                  style={{
+                    fontFamily: FONTS.heading,
+                    fontSize: 54,
+                    fontWeight: 900,
+                    color: isHighlight ? COLORS.cyanAccent : COLORS.textPrimary,
+                    opacity: wOp,
+                    transform: `translateY(${wY}px)`,
+                    display: 'inline-block',
+                  }}
+                >
+                  {item.word}
+                </span>
+              );
+            })}
+          </div>
+
+          {/* 2x2 Checkpoint Grid */}
+          <div
+            style={{
+              width: 1380,
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: 28,
+            }}
+          >
+            {CHECKPOINTS.map((cp) => {
+              const sp = springAtAbsSec(frame, fps, s0, cp.delay, 13, 145);
+              return (
+                <div
+                  key={cp.num}
+                  style={{
+                    backgroundColor: COLORS.surfaceCard,
+                    border: `2px solid ${cp.color}`,
+                    borderRadius: 20,
+                    padding: '28px 34px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 22,
+                    opacity: interpolate(sp, [0, 0.35], [0, 1], CLAMP),
+                    transform: `translateY(${interpolate(sp, [0, 1], [40, 0], CLAMP)}px)`,
+                  }}
+                >
+                  <div
+                    style={{
+                      width: 58,
+                      height: 58,
+                      borderRadius: 14,
+                      backgroundColor: `${cp.color}24`,
+                      border: `2px solid ${cp.color}`,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontFamily: FONTS.mono,
+                      fontSize: 22,
+                      fontWeight: 900,
+                      color: cp.color,
+                      flexShrink: 0,
+                    }}
+                  >
+                    {cp.num}
+                  </div>
+                  <div>
+                    <div style={{ fontFamily: FONTS.heading, fontSize: 28, fontWeight: 800, color: COLORS.textPrimary }}>
+                      {cp.question}
+                    </div>
+                    <div style={{ fontFamily: FONTS.body, fontSize: 18, color: COLORS.textSecondary, marginTop: 6 }}>
+                      {cp.sub}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Centered Kinetic Closing Quote Card (612.46s..620.53s) */}
+      {quoteVisible && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            paddingTop: 68,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: interpolate(quoteSpring, [0, 0.4], [0, 1], CLAMP),
+            transform: `scale(${interpolate(quoteSpring, [0, 1], [0.94, 1], CLAMP)})`,
+          }}
+        >
+          <div
+            style={{
+              maxWidth: 1360,
+              backgroundColor: COLORS.surfaceCard,
+              border: `2px solid ${COLORS.borderBright}`,
+              borderRadius: 28,
+              padding: '58px 66px',
+              display: 'flex',
+              gap: 36,
+              alignItems: 'stretch',
+            }}
+          >
+            {/* Accent vertical bar */}
+            <div
+              style={{
+                width: 8,
+                borderRadius: 999,
+                background: `linear-gradient(180deg, ${COLORS.cyanAccent}, ${COLORS.hitSuccess})`,
+                flexShrink: 0,
+              }}
+            />
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+              <div
+                style={{
+                  fontFamily: FONTS.mono,
+                  fontSize: 16,
+                  fontWeight: 800,
+                  color: COLORS.cyanAccent,
+                  letterSpacing: '0.1em',
+                }}
+              >
+                FINAL ENGINEERING PRINCIPLE
+              </div>
+
+              <div
+                style={{
+                  fontFamily: FONTS.heading,
+                  fontSize: 46,
+                  fontWeight: 800,
+                  color: COLORS.textPrimary,
+                  lineHeight: 1.35,
+                }}
+              >
+                &ldquo;A good backend engineer doesn&apos;t just make a system faster—they make it faster without compromising{' '}
+                <span style={{ color: COLORS.hitSuccess }}>correctness</span> and{' '}
+                <span style={{ color: COLORS.cyanAccent }}>reliability</span>.&rdquo;
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Clean Fade to Black */}
+      {fadeToBlack > 0.001 && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundColor: '#000000',
+            opacity: fadeToBlack,
+            zIndex: 60,
+          }}
+        />
+      )}
     </AbsoluteFill>
   );
 };

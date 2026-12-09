@@ -1,147 +1,265 @@
-// src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene4.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame } from '../../../design/techTheme';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, FONTS, getSceneByNumber } from './constants';
+import {
+  AnimatedArrow,
+  ArchNode,
+  CLAMP,
+  CanvasBackdrop,
+  SceneHeader,
+  absSecToLocalFrame,
+  brightTextForAccent,
+  interpolateAbs,
+  reachedAbsSec,
+  springAtAbsSec,
+  useLocalSec,
+} from './Shared';
 
-const SCENE_START_SEC = 58;
+const SCENE = getSceneByNumber(4);
 
-export const Scene4: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
+const TRADEOFFS = [
+  { label: 'Consistency', sub: 'Stale vs fresh reads', x: 960, y: 270, delay: 71.62, color: COLORS.cacheNode },
+  { label: 'Expiration', sub: 'Choosing the right TTL', x: 1295, y: 345, delay: 72.92, color: COLORS.cacheNode },
+  { label: 'Invalidation', sub: 'Deleting stale keys on write', x: 960, y: 695, delay: 73.62, color: COLORS.missFailure },
+  { label: 'Cache Failure', sub: 'What when Redis goes down?', x: 625, y: 345, delay: 74.6, color: COLORS.missFailure },
+];
+
+export const Scene4: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const accent = getAccentForSceneType(scene.type);
-  const dur = Math.max(30, durationInFrames);
+  const sec = useLocalSec();
+  const s0 = SCENE.startSeconds;
 
-  const stageOpacity =
-    interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
-    interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // Red flicker on Cache node when 'cache fails' is spoken (75.20s..78.60s)
+  const crashStartF = absSecToLocalFrame(75.2, s0, fps);
+  const crashEndF = absSecToLocalFrame(78.6, s0, fps);
+  const cacheDanger =
+    frame >= crashStartF && frame <= crashEndF
+      ? 0.5 + 0.5 * Math.sin(((frame - crashStartF) / fps) * 18)
+      : 0;
 
-  // Transcript beats:
-  // 0:58 (58s) Core intent: efficient, reliable, maintainable systems without unnecessary complexity
-  // 1:07 (67s) First advantage: simplicity and maintainability -> tree dissolves, right side activates
-  // 1:12 (72s) Small spec, implicit interfaces, composition -> blocks snap in sequentially
-  // 1:17 (77s) Large teams read & maintain effortlessly -> confirmation glow
-  const b1 = getBeatFrame(58, SCENE_START_SEC, fps, dur);
-  const b2 = getBeatFrame(67, SCENE_START_SEC, fps, dur);
-  const b3a = getBeatFrame(72, SCENE_START_SEC, fps, dur);
-  const b3b = getBeatFrame(73.5, SCENE_START_SEC, fps, dur);
-  const b3c = getBeatFrame(75, SCENE_START_SEC, fps, dur);
-  const b4 = getBeatFrame(77, SCENE_START_SEC, fps, dur);
+  // 01:19.48–01:26.72: Pills fade out; camera zooms onto Cache <-> DB link
+  const pillsFadeOut = interpolateAbs(frame, fps, s0, [78.6, 79.4], [1, 0]);
+  const zoomScale = interpolateAbs(frame, fps, s0, [79.2, 80.8], [1, 1.24]);
+  const zoomShiftX = interpolateAbs(frame, fps, s0, [79.2, 80.8], [0, -240]);
+  const zoomShiftY = interpolateAbs(frame, fps, s0, [79.2, 80.8], [0, -20]);
+  const appOpacity = interpolateAbs(frame, fps, s0, [79.2, 80.2], [0.75, 0.18]);
 
-  const leftEnter = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const dissolve = interpolate(frame, [b2, b3a], [1, 0.22], {
-    easing: Easing.inOut(Easing.quad),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const socketProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
-  const block1 = spring({ frame: frame - b3a, fps, config: TECH_THEME.springs.snappy });
-  const block2 = spring({ frame: frame - b3b, fps, config: TECH_THEME.springs.snappy });
-  const block3 = spring({ frame: frame - b3c, fps, config: TECH_THEME.springs.snappy });
-  const glowProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.smooth });
-
-  const treeNodes = [
-    { x: 470, y: 185, label: 'Base' },
-    { x: 310, y: 315, label: 'AbstractA' },
-    { x: 630, y: 315, label: 'AbstractB' },
-    { x: 240, y: 465, label: 'Impl1' },
-    { x: 470, y: 465, label: 'MixinC' },
-    { x: 700, y: 465, label: 'Impl2' },
-  ];
-
-  const blocks = [
-    { y: 215, label: 'Small Spec', prog: block1 },
-    { y: 345, label: 'Implicit Iface', prog: block2 },
-    { y: 475, label: 'Composition', prog: block3 },
-  ];
+  const isQuestionPhase = reachedAbsSec(frame, fps, s0, 79.48);
+  const questionSpring = springAtAbsSec(frame, fps, s0, 79.48, 13, 140);
+  const pulseQ = 1 + Math.sin(sec * 6) * 0.08;
 
   return (
-    <AbsoluteFill style={{ opacity: stageOpacity }}>
-      <svg viewBox="0 0 1920 780" width="1920" height="780">
-        {/* Core Intent Banner */}
-        <g opacity={leftEnter}>
-          <text x={960} y={48} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
-            CORE INTENT: EFFICIENT · RELIABLE · MAINTAINABLE
-          </text>
-        </g>
+    <AbsoluteFill>
+      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.missFailure} />
 
-        {/* Divider */}
-        <line x1={960} y1={110} x2={960} y2={670} stroke={TECH_THEME.colors.border} strokeWidth={3} strokeDasharray="10 10" />
+      <SceneHeader
+        badge="Engineering Reality"
+        badgeColor={COLORS.cacheNode}
+        title="Caching Introduces Real Trade-Offs"
+        subtitle="Speed is never free—every cache adds a second source of state"
+      />
 
-        {/* Left panel: Tangled Inheritance */}
-        <g opacity={leftEnter * dissolve}>
-          <text x={470} y={108} textAnchor="middle" fill={TECH_THEME.colors.danger} fontFamily={TECH_THEME.fonts.sans} fontSize={36} fontWeight={700}>
-            TANGLED INHERITANCE
-          </text>
-          <path d="M 470 218 L 310 282 M 470 218 L 630 282 M 310 348 L 240 432 M 310 348 L 470 432 M 630 348 L 470 432 M 630 348 L 700 432 M 240 465 L 630 315 M 700 465 L 310 315" stroke={TECH_THEME.colors.danger} strokeWidth={3} opacity={0.75} />
-          {treeNodes.map((n) => (
-            <g key={n.label}>
-              <rect x={n.x - 86} y={n.y - 32} width={172} height={64} rx={12} fill={TECH_THEME.colors.surface} stroke={TECH_THEME.colors.danger} strokeWidth={2.5} />
-              <text x={n.x} y={n.y + 8} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
-                {n.label}
-              </text>
-            </g>
-          ))}
-          <text x={470} y={620} textAnchor="middle" fill={TECH_THEME.colors.danger} fontFamily={TECH_THEME.fonts.mono} fontSize={24}>
-            UNNECESSARY COMPLEXITY
-          </text>
-        </g>
-
-        {/* Right panel: Go Composition & Implicit Interfaces */}
-        <g opacity={0.25 + 0.75 * socketProg}>
-          <text x={1410} y={108} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.sans} fontSize={36} fontWeight={700}>
-            SIMPLICITY &amp; COMPOSITION
-          </text>
-
-          {/* Interface socket */}
-          <rect
-            x={1520}
-            y={180}
-            width={220}
-            height={390}
-            rx={20}
-            fill={TECH_THEME.colors.surface}
-            stroke={glowProg > 0.2 ? TECH_THEME.colors.win : accent}
-            strokeWidth={3.5}
+      {/* Zoomable SVG Canvas */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          transform: `translate(${zoomShiftX}px, ${zoomShiftY}px) scale(${zoomScale})`,
+          transformOrigin: 'center center',
+        }}
+      >
+        <svg width="1920" height="1080" style={{ position: 'absolute', inset: 0 }}>
+          {/* App <-> Cache dimmed link */}
+          <AnimatedArrow
+            x1={485}
+            y1={490}
+            x2={815}
+            y2={490}
+            color={COLORS.borderBright}
+            strokeWidth={3}
+            opacity={appOpacity}
+            bidirectional
           />
-          <rect
-            x={1520}
-            y={180}
-            width={220}
-            height={390}
-            rx={20}
-            fill="none"
-            stroke={TECH_THEME.colors.win}
-            strokeWidth={10}
-            opacity={0.18 * glowProg}
-          />
-          <text x={1630} y={365} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
-            INTERFACE
-          </text>
-          <text x={1630} y={405} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={22}>
-            IMPLICIT FIT
-          </text>
 
-          {/* Modular snapping blocks */}
-          {blocks.map((blk) => {
-            const xPos = interpolate(blk.prog, [0, 1], [1030, 1210], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+          {/* Spotlight frame around Cache <-> DB boundary */}
+          {isQuestionPhase && (
+            <rect
+              x={790}
+              y={370}
+              width={940}
+              height={240}
+              rx={28}
+              fill={`${COLORS.highlightAccent}0C`}
+              stroke={COLORS.highlightAccent}
+              strokeWidth={2.5}
+              strokeDasharray="10 8"
+              opacity={interpolateAbs(frame, fps, s0, [79.48, 80.5], [0, 1])}
+            />
+          )}
+
+          {/* Pulsing dotted bidirectional arrow between Cache and DB */}
+          <AnimatedArrow
+            x1={1108}
+            y1={490}
+            x2={1432}
+            y2={490}
+            color={isQuestionPhase ? COLORS.highlightAccent : COLORS.cacheNode}
+            strokeWidth={4.5}
+            dashed
+            dashSpeed={2.2}
+            bidirectional
+          />
+
+          {/* Glowing '?' badge on Cache <-> DB link */}
+          <g
+            transform={`translate(1270, 490) scale(${isQuestionPhase ? pulseQ : 1})`}
+            opacity={interpolateAbs(frame, fps, s0, [79.0, 80.0], [0.85, 1])}
+          >
+            <circle cx={0} cy={0} r={36} fill={COLORS.backgroundDeep} stroke={COLORS.highlightAccent} strokeWidth={3.5} />
+            <text
+              x={0}
+              y={13}
+              textAnchor="middle"
+              fill={COLORS.textPrimary}
+              fontFamily={FONTS.heading}
+              fontSize={38}
+              fontWeight={900}
+            >
+              ?
+            </text>
+          </g>
+
+          {/* Nodes */}
+          <ArchNode
+            x={340}
+            y={490}
+            width={280}
+            height={146}
+            kind="app"
+            title="App Server"
+            subtitle="Requests"
+            opacity={appOpacity}
+          />
+
+          <ArchNode
+            x={960}
+            y={490}
+            width={286}
+            height={146}
+            kind="cache"
+            title="Cache Layer"
+            subtitle="In-Memory State"
+            status={cacheDanger > 0.3 ? 'CRASH' : undefined}
+            dangerFlash={cacheDanger}
+            highlight={isQuestionPhase}
+          />
+
+          <ArchNode
+            x={1580}
+            y={490}
+            width={280}
+            height={146}
+            kind="db"
+            title="Database"
+            subtitle="Source of Truth"
+            highlight={isQuestionPhase}
+          />
+
+          {/* 4 Orbiting Trade-off Pills */}
+          {TRADEOFFS.map((item) => {
+            const sp = springAtAbsSec(frame, fps, s0, item.delay, 12, 160);
+            const op = interpolate(sp, [0, 0.35], [0, 1], CLAMP) * pillsFadeOut;
+            const sc = interpolate(sp, [0, 1], [0.6, 1], CLAMP);
             return (
-              <g key={blk.label} opacity={blk.prog}>
-                <rect x={xPos} y={blk.y} width={250} height={84} rx={14} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={3} />
-                <rect x={xPos} y={blk.y} width={250} height={84} rx={14} fill="none" stroke={accent} strokeWidth={9} opacity={0.18} />
-                <line x1={xPos + 250} y1={blk.y + 42} x2={1520} y2={blk.y + 42} stroke={TECH_THEME.colors.win} strokeWidth={4} opacity={glowProg} />
-                <circle cx={1520} cy={blk.y + 42} r={8} fill={TECH_THEME.colors.win} opacity={glowProg} />
-                <text x={xPos + 125} y={blk.y + 50} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={600}>
-                  {blk.label}
+              <g
+                key={item.label}
+                transform={`translate(${item.x}, ${item.y}) scale(${sc})`}
+                opacity={op}
+              >
+                <rect
+                  x={-148}
+                  y={-36}
+                  width={296}
+                  height={72}
+                  rx={16}
+                  fill={COLORS.backgroundDeep}
+                  stroke={item.color}
+                  strokeWidth={2.6}
+                />
+                <text
+                  x={0}
+                  y={-4}
+                  textAnchor="middle"
+                  fill={brightTextForAccent(item.color)}
+                  fontFamily={FONTS.heading}
+                  fontSize={21}
+                  fontWeight={800}
+                >
+                  ⚠ {item.label}
+                </text>
+                <text
+                  x={0}
+                  y={20}
+                  textAnchor="middle"
+                  fill={COLORS.textSecondary}
+                  fontFamily={FONTS.body}
+                  fontSize={15}
+                  fontWeight={600}
+                >
+                  {item.sub}
                 </text>
               </g>
             );
           })}
+        </svg>
+      </div>
 
-          <text x={1410} y={640} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={24} opacity={glowProg}>
-            READABLE AT TEAM SCALE
-          </text>
-        </g>
-      </svg>
+      {/* Bottom Core Question Banner (12.8s..20s) */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 76,
+          left: 140,
+          right: 140,
+          opacity: interpolate(questionSpring, [0, 0.4], [0, 1], CLAMP),
+          transform: `translateY(${interpolate(questionSpring, [0, 1], [50, 0], CLAMP)}px)`,
+          backgroundColor: COLORS.surfaceCard,
+          border: `2.5px solid ${COLORS.highlightAccent}`,
+          borderRadius: 20,
+          padding: '26px 40px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+          <span
+            style={{
+              padding: '8px 16px',
+              borderRadius: 10,
+              backgroundColor: `${COLORS.highlightAccent}25`,
+              color: '#C4B5FD',
+              fontFamily: FONTS.mono,
+              fontSize: 16,
+              fontWeight: 800,
+              letterSpacing: '0.06em',
+            }}
+          >
+            CORE QUESTION
+          </span>
+          <span
+            style={{
+              fontFamily: FONTS.heading,
+              fontSize: 34,
+              fontWeight: 800,
+              color: COLORS.textPrimary,
+            }}
+          >
+            How do Cache &amp; Database interact on reads and writes?
+          </span>
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };

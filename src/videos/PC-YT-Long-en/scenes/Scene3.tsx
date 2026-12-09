@@ -1,128 +1,249 @@
-// src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene3.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getBeatFrame, hexToRgba } from '../../../design/techTheme';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, getSceneByNumber } from './constants';
+import {
+  AnimatedArrow,
+  ArchNode,
+  CLAMP,
+  CanvasBackdrop,
+  DataPacket,
+  MetricCard,
+  SceneHeader,
+  absSecToLocalFrame,
+  interpolateAbs,
+  reachedAbsSec,
+  springAtAbsSec,
+  useLocalSec,
+} from './Shared';
 
-const SCENE_START_SEC = 43;
+const SCENE = getSceneByNumber(3);
 
-export const Scene3: React.FC<TechSceneProps> = ({ durationInFrames }) => {
+export const Scene3: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const dur = Math.max(30, durationInFrames);
+  const sec = useLocalSec();
+  const s0 = SCENE.startSeconds;
 
-  const stageOpacity =
-    interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
-    interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // 00:45–00:56.7: App and DB draw in; slow packets bounce App <-> DB
+  const nodeDraw = interpolateAbs(frame, fps, s0, [45.2, 47.0], [0, 1]);
+  const slowArrowProg = interpolateAbs(frame, fps, s0, [46.8, 48.2], [0, 1]);
+  const slowPhaseOpacity = interpolateAbs(frame, fps, s0, [56.2, 57.0], [1, 0.25]);
 
-  // Transcript beats:
-  // 0:43 (43s) Not asking to crown a winner -> beam levels
-  // 0:46 (46s) Testing three things -> header appears
-  // 0:48 (48s) Why Go was designed + practical advantages in real systems -> Cards 1 & 2
-  // 0:53 (53s) Architectural maturity to talk honestly about trade-offs -> Card 3
-  const b1 = getBeatFrame(43, SCENE_START_SEC, fps, dur);
-  const b2 = getBeatFrame(46, SCENE_START_SEC, fps, dur);
-  const b3 = getBeatFrame(48, SCENE_START_SEC, fps, dur);
-  const b3b = getBeatFrame(50.5, SCENE_START_SEC, fps, dur);
-  const b4 = getBeatFrame(53, SCENE_START_SEC, fps, dur);
+  // Slow packet cycle (period 3.0s) from 47.8s until Cache inserts at 56.72s
+  const slowStartF = absSecToLocalFrame(47.8, s0, fps);
+  const cacheInsertF = absSecToLocalFrame(56.72, s0, fps);
+  const showSlow = frame >= slowStartF && frame < cacheInsertF;
+  const slowCycle = showSlow ? (((frame - slowStartF) / fps) % 3.0) / 3.0 : 0;
+  const slowGoing = slowCycle < 0.5;
+  const slowT = slowGoing ? slowCycle * 2 : (slowCycle - 0.5) * 2;
 
-  const levelProg = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const headerProg = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
-  const beamAngle = interpolate(levelProg, [0, 1], [-12, 0], {
-    easing: Easing.out(Easing.cubic),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  // 00:56.72–01:01.2: Cache node inserts; fast packets zip App <-> Cache
+  const cacheSpring = springAtAbsSec(frame, fps, s0, 56.72, 12, 150);
+  const cacheScale = interpolate(cacheSpring, [0, 1], [0.4, 1], CLAMP);
+  const cacheOpacity = interpolateAbs(frame, fps, s0, [56.72, 57.3], [0, 1]);
+  const fastArrowProg = interpolateAbs(frame, fps, s0, [57.3, 58.1], [0, 1]);
 
-  const cards = [
-    { x: 420, title: 'DESIGN INTENT', sub: 'WHY GO EXISTS', color: TECH_THEME.colors.go, beat: b3 },
-    { x: 960, title: 'REAL SYSTEMS', sub: 'PRACTICAL GAINS', color: TECH_THEME.colors.win, beat: b3b },
-    { x: 1500, title: 'TRADE-OFFS', sub: 'ARCHITECTURAL MATURITY', color: TECH_THEME.colors.tradeoff, beat: b4 },
-  ];
+  // Fast packet cycle (period 1.1s) starting 58.0s
+  const fastStartF = absSecToLocalFrame(58.0, s0, fps);
+  const showFast = frame >= fastStartF;
+  const fastCycle = showFast ? (((frame - fastStartF) / fps) % 1.1) / 1.1 : 0;
+  const fastGoing = fastCycle < 0.5;
+  const fastT = fastGoing ? fastCycle * 2 : (fastCycle - 0.5) * 2;
 
-  const hexPoints = (cx: number, cy: number, r: number) =>
-    Array.from({ length: 6 })
-      .map((_, i) => {
-        const a = ((60 * i - 30) * Math.PI) / 180;
-        return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
-      })
-      .join(' ');
+  const fastHighlight = reachedAbsSec(frame, fps, s0, 58.0);
+  const hitBadgeActive = reachedAbsSec(frame, fps, s0, 59.26);
 
-  const conn1 = spring({ frame: frame - b3b, fps, config: TECH_THEME.springs.snappy });
-  const conn2 = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.snappy });
+  // 01:01.28–01:06.48: Three KPI cards pop up on spoken benefits
+  const kpiSparkProg = interpolateAbs(frame, fps, s0, [61.3, 65.8], [0.15, 1]);
+  const latencyMs = Math.round(interpolateAbs(frame, fps, s0, [61.3, 64.5], [50, 1]));
+  const dbCpuPct = Math.round(interpolateAbs(frame, fps, s0, [62.88, 65.5], [84, 18]));
+  const rpsK = interpolateAbs(frame, fps, s0, [64.42, 66.1], [2.4, 28.5]).toFixed(1);
 
   return (
-    <AbsoluteFill style={{ opacity: stageOpacity }}>
-      <svg viewBox="0 0 1920 780" width="1920" height="780">
-        {/* Leveling baseline */}
-        <g transform={`rotate(${beamAngle} 960 660)`} opacity={levelProg}>
-          <line x1={220} y1={660} x2={1700} y2={660} stroke={TECH_THEME.colors.border} strokeWidth={5} strokeLinecap="round" />
-          <line x1={220} y1={660} x2={1700} y2={660} stroke={TECH_THEME.colors.go} strokeWidth={11} opacity={0.18} strokeLinecap="round" />
-          <circle cx={960} cy={660} r={10} fill={TECH_THEME.colors.go} />
-        </g>
+    <AbsoluteFill>
+      <CanvasBackdrop panX={sec * 6} accentColor={COLORS.cacheNode} />
 
-        {/* Cyan connector rails between hexagons */}
-        <line x1={610} y1={350} x2={610 + 160 * conn1} y2={350} stroke={TECH_THEME.colors.go} strokeWidth={4} />
-        <line x1={610} y1={350} x2={610 + 160 * conn1} y2={350} stroke={TECH_THEME.colors.go} strokeWidth={10} opacity={0.18} />
-        <line x1={1150} y1={350} x2={1150 + 160 * conn2} y2={350} stroke={TECH_THEME.colors.go} strokeWidth={4} />
-        <line x1={1150} y1={350} x2={1150 + 160 * conn2} y2={350} stroke={TECH_THEME.colors.go} strokeWidth={10} opacity={0.18} />
+      <SceneHeader
+        badge="Fundamentals"
+        badgeColor={COLORS.appNode}
+        title="Why We Need Caching"
+        subtitle="Keep hot data in fast in-memory storage (Redis / Memcached) to shield the database"
+      />
 
-        {cards.map((c, idx) => {
-          const p = spring({ frame: frame - c.beat, fps, config: TECH_THEME.springs.snappy });
-          const dy = interpolate(p, [0, 1], [90, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+      {/* 3-Tier Architecture SVG Canvas */}
+      <svg
+        width="1920"
+        height="1080"
+        style={{ position: 'absolute', inset: 0 }}
+      >
+        {/* Slow direct App <-> DB arc (active 0..10s) */}
+        <AnimatedArrow
+          x1={470}
+          y1={420}
+          x2={1450}
+          y2={420}
+          cx={960}
+          cy={285}
+          color={COLORS.missFailure}
+          strokeWidth={3.5}
+          progress={slowArrowProg}
+          opacity={slowPhaseOpacity}
+          label="Direct DB Query (~50ms)"
+          labelOffsetY={-20}
+          bidirectional
+        />
+
+        {showSlow && (
+          <DataPacket
+            x1={slowGoing ? 470 : 1450}
+            y1={420}
+            x2={slowGoing ? 1450 : 470}
+            y2={420}
+            cx={960}
+            cy={285}
+            t={slowT}
+            label={slowGoing ? 'SELECT *' : '50ms'}
+            color={COLORS.missFailure}
+          />
+        )}
+
+        {/* Fast App <-> Cache arrows (active 10s+) */}
+        <AnimatedArrow
+          x1={485}
+          y1={480}
+          x2={815}
+          y2={480}
+          color={COLORS.hitSuccess}
+          strokeWidth={4}
+          progress={fastArrowProg}
+          label="GET / HIT (~1ms)"
+          labelOffsetY={-26}
+          bidirectional
+        />
+
+        {/* Cache -> DB fallback dotted line */}
+        <AnimatedArrow
+          x1={1105}
+          y1={480}
+          x2={1435}
+          y2={480}
+          color={COLORS.borderBright}
+          strokeWidth={2.5}
+          progress={fastArrowProg}
+          dashed
+          dashSpeed={1.2}
+          label="Fallback on Miss"
+          labelOffsetY={-24}
+        />
+
+        {showFast && (
+          <DataPacket
+            x1={fastGoing ? 495 : 805}
+            y1={480}
+            x2={fastGoing ? 805 : 495}
+            y2={480}
+            t={fastT}
+            label={fastGoing ? 'GET' : '1ms'}
+            color={COLORS.hitSuccess}
+          />
+        )}
+
+        {/* App Server Node */}
+        <ArchNode
+          x={340}
+          y={480}
+          width={280}
+          height={146}
+          kind="app"
+          title="App Server"
+          subtitle="API / Go Service"
+          drawProgress={nodeDraw}
+          highlight={fastHighlight}
+        />
+
+        {/* Cache Node */}
+        <ArchNode
+          x={960}
+          y={480}
+          width={286}
+          height={146}
+          kind="cache"
+          title="Cache Layer"
+          subtitle="Redis / Memcached ~1ms"
+          status={hitBadgeActive ? 'HIT' : undefined}
+          opacity={cacheOpacity}
+          scale={cacheScale}
+          highlight={fastHighlight}
+        />
+
+        {/* Database Node */}
+        <ArchNode
+          x={1580}
+          y={480}
+          width={280}
+          height={146}
+          kind="db"
+          title="Database"
+          subtitle="Disk I/O ~50ms"
+          drawProgress={nodeDraw}
+        />
+      </svg>
+
+      {/* Bottom 3 KPI Metric Cards (15..20s) */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 78,
+          left: 72,
+          right: 72,
+          display: 'flex',
+          justifyContent: 'center',
+          gap: 36,
+        }}
+      >
+        {[
+          {
+            title: 'Response Latency',
+            value: `~${latencyMs} ms`,
+            delta: '↓ 98% Latency',
+            color: COLORS.hitSuccess,
+            spark: [92, 88, 84, 72, 42, 18, 10, 6],
+            delay: 61.28,
+          },
+          {
+            title: 'Database CPU Load',
+            value: `${dbCpuPct}%`,
+            delta: '↓ DB Load',
+            color: COLORS.appNode,
+            spark: [86, 84, 80, 65, 45, 28, 22, 18],
+            delay: 62.88,
+          },
+          {
+            title: 'System Throughput',
+            value: `${rpsK}k RPS`,
+            delta: '↑ Throughput',
+            color: COLORS.cacheNode,
+            spark: [12, 18, 26, 42, 64, 78, 88, 96],
+            delay: 64.42,
+          },
+        ].map((kpi) => {
+          const sp = springAtAbsSec(frame, fps, s0, kpi.delay, 13, 150);
           return (
-            <g key={c.title} transform={`translate(0 ${dy})`} opacity={p}>
-              <polygon
-                points={hexPoints(c.x, 350, 195)}
-                fill={TECH_THEME.colors.surface}
-                stroke={hexToRgba(c.color, 0.7)}
-                strokeWidth={3.5}
-              />
-              <polygon
-                points={hexPoints(c.x, 350, 195)}
-                fill="none"
-                stroke={c.color}
-                strokeWidth={9.5}
-                opacity={0.18}
-              />
-
-              {/* Custom icon per card */}
-              {idx === 0 && (
-                <g transform={`translate(${c.x} 275)`}>
-                  <circle cx={0} cy={0} r={44} fill="none" stroke={c.color} strokeWidth={3} />
-                  <polygon points="0,-32 12,0 0,32 -12,0" fill={hexToRgba(c.color, 0.25)} stroke={c.color} strokeWidth={2.5} />
-                </g>
-              )}
-              {idx === 1 && (
-                <g transform={`translate(${c.x} 275)`}>
-                  <rect x={-48} y={-36} width={96} height={20} rx={5} fill={hexToRgba(c.color, 0.2)} stroke={c.color} strokeWidth={2.5} />
-                  <rect x={-48} y={-8} width={96} height={20} rx={5} fill={hexToRgba(c.color, 0.2)} stroke={c.color} strokeWidth={2.5} />
-                  <rect x={-48} y={20} width={96} height={20} rx={5} fill={hexToRgba(c.color, 0.2)} stroke={c.color} strokeWidth={2.5} />
-                </g>
-              )}
-              {idx === 2 && (
-                <g transform={`translate(${c.x} 275)`}>
-                  <line x1={-48} y1={0} x2={48} y2={0} stroke={c.color} strokeWidth={4} strokeLinecap="round" />
-                  <polygon points="0,4 -16,32 16,32" fill={hexToRgba(c.color, 0.25)} stroke={c.color} strokeWidth={2.5} />
-                  <circle cx={-38} cy={-16} r={10} fill={c.color} />
-                  <circle cx={38} cy={-16} r={10} fill={c.color} />
-                </g>
-              )}
-
-              <text x={c.x} y={388} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={32} fontWeight={700}>
-                {c.title}
-              </text>
-              <text x={c.x} y={428} textAnchor="middle" fill={c.color} fontFamily={TECH_THEME.fonts.mono} fontSize={20} fontWeight={600}>
-                {c.sub}
-              </text>
-            </g>
+            <MetricCard
+              key={kpi.title}
+              title={kpi.title}
+              value={kpi.value}
+              delta={kpi.delta}
+              accentColor={kpi.color}
+              sparkline={kpi.spark}
+              drawProgress={kpiSparkProg}
+              width={460}
+              opacity={interpolate(sp, [0, 0.4], [0, 1], CLAMP)}
+              translateY={interpolate(sp, [0, 1], [50, 0], CLAMP)}
+            />
           );
         })}
-
-        {/* Header */}
-        <text x={960} y={82} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} opacity={headerProg}>
-          TESTING 3 EVALUATION AXES (NOT CROWNING A WINNER)
-        </text>
-      </svg>
+      </div>
     </AbsoluteFill>
   );
 };

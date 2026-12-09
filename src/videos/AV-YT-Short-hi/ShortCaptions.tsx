@@ -8,7 +8,7 @@ export type TranscriptLine = {
   readonly text: string;
 };
 
-type TimedWord = {
+export type TimedWord = {
   readonly text: string;
   readonly start: number;
   readonly end: number;
@@ -224,26 +224,77 @@ export const buildCaptionChunksFromTranscript = (
   return chunks;
 };
 
+const PAUSE_GAP_SEC = 0.4;
+
+/**
+ * Groups exact word-level timestamps into 3-5 word caption chunks,
+ * breaking at natural speech pauses (>= 0.4s) and phrase-ending punctuation.
+ */
+export const buildCaptionChunksFromWords = (
+  words: readonly TimedWord[],
+): CaptionChunk[] => {
+  if (words.length === 0) return [];
+
+  const groups: TimedWord[][] = [];
+  let current: TimedWord[] = [];
+
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
+    current.push(word);
+
+    const next = words[i + 1];
+    const hasPauseAfter = next ? next.start - word.end >= PAUSE_GAP_SEC : true;
+    const endsPhrase = /[।?!—,]$/.test(word.text);
+    const remaining = words.length - 1 - i;
+
+    const shouldSplit =
+      hasPauseAfter ||
+      current.length >= 5 ||
+      (current.length >= 4 && remaining >= 3) ||
+      (current.length >= 3 && endsPhrase && remaining >= 2);
+
+    if (shouldSplit && remaining > 0) {
+      groups.push(current);
+      current = [];
+    }
+  }
+
+  if (current.length > 0) {
+    groups.push(current);
+  }
+
+  return groups.map((group) => ({
+    start: group[0].start,
+    end: group[group.length - 1].end,
+    words: group,
+  }));
+};
+
 type ShortCaptionsProps = {
   readonly transcript: string;
-  readonly audioDurationSec: number;
+  readonly audioDurationSec?: number;
+  readonly wordTimestamps?: readonly TimedWord[];
 };
 
 /**
- * Live synchronized Hindi captions driven by transcript.txt.
+ * Live synchronized Hindi captions driven by exact word-level timestamps
+ * (with transcript.txt fallback).
  * Positioned in the YouTube Shorts safe zone (bottom: 380px, right >= 140px).
  */
 export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
   transcript,
-  audioDurationSec,
+  audioDurationSec = 24,
+  wordTimestamps,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const chunks = useMemo(
-    () => buildCaptionChunksFromTranscript(transcript, audioDurationSec),
-    [transcript, audioDurationSec],
-  );
+  const chunks = useMemo(() => {
+    if (wordTimestamps && wordTimestamps.length > 0) {
+      return buildCaptionChunksFromWords(wordTimestamps);
+    }
+    return buildCaptionChunksFromTranscript(transcript, audioDurationSec);
+  }, [transcript, audioDurationSec, wordTimestamps]);
   const currentSec = frame / fps;
 
   const activeChunk = chunks.find(

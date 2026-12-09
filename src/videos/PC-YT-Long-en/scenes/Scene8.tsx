@@ -1,111 +1,229 @@
-// src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene8.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../../design/techTheme';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, FONTS, getSceneByNumber } from './constants';
+import {
+  AnimatedArrow,
+  ArchNode,
+  CLAMP,
+  CanvasBackdrop,
+  SceneHeader,
+  interpolateAbs,
+  springAtAbsSec,
+  useLocalSec,
+} from './Shared';
 
-const SCENE_START_SEC = 149;
+const SCENE = getSceneByNumber(8);
 
-export const Scene8: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
+export const Scene8: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const accent = getAccentForSceneType(scene.type);
-  const dur = Math.max(30, durationInFrames);
+  const sec = useLocalSec();
+  const s0 = SCENE.startSeconds;
 
-  const stageOpacity =
-    interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
-    interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // 202.5..215.8: Multi-service diagram builds; boilerplate code lines strike through & collapse
+  const svcDraw = interpolateAbs(frame, fps, s0, [203.0, 205.5], [0, 1]);
+  const strikeProg = interpolateAbs(frame, fps, s0, [209.0, 211.2], [0, 1]);
+  const afterSpring = springAtAbsSec(frame, fps, s0, 211.82, 13, 150);
 
-  // Transcript beats:
-  // 2:29 (149s) Built for cloud-native systems from day one
-  // 2:33 (153s) Standard library: HTTP, networking, JSON, concurrency
-  // 2:41 (161s) Compiles into standalone binaries with minimal runtime deps
-  // 2:45 (165s) Packaging and deploying inside lean containers
-  const b1 = getBeatFrame(149, SCENE_START_SEC, fps, dur);
-  const b2 = getBeatFrame(153, SCENE_START_SEC, fps, dur);
-  const b3 = getBeatFrame(161, SCENE_START_SEC, fps, dur);
-  const b4 = getBeatFrame(165, SCENE_START_SEC, fps, dur);
-
-  const headerEnter = spring({ frame: frame - b1, fps, config: TECH_THEME.springs.smooth });
-  const blockEnter = spring({ frame: frame - b2, fps, config: TECH_THEME.springs.snappy });
-  const fuseProg = interpolate(frame, [b3 - 15, b3 + 20], [0, 1], {
-    easing: Easing.inOut(Easing.cubic),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const diamondProg = spring({ frame: frame - b3, fps, config: TECH_THEME.springs.snappy });
-  const dropProg = spring({ frame: frame - b4, fps, config: TECH_THEME.springs.smooth });
-
-  const stdBlocks = [
-    { label: 'net/http', sx: 460, sy: 180 },
-    { label: 'net (TCP/UDP)', sx: 1460, sy: 180 },
-    { label: 'encoding/json', sx: 460, sy: 440 },
-    { label: 'sync / ctx', sx: 1460, sy: 440 },
-  ];
-
-  const diamondY = interpolate(dropProg, [0, 1], [310, 445], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // 216.26..224.79: Amber infrastructure caveat card slides in
+  const caveatSpring = springAtAbsSec(frame, fps, s0, 216.26, 12, 140);
 
   return (
-    <AbsoluteFill style={{ opacity: stageOpacity }}>
-      <svg viewBox="0 0 1920 780" width="1920" height="780">
-        {/* Abstract cloud grid at bottom */}
-        <g opacity={0.55 * headerEnter}>
-          {[320, 560, 800, 1040, 1280, 1520].map((gx) => (
-            <line key={gx} x1={gx} y1={630} x2={gx + 60} y2={710} stroke={TECH_THEME.colors.border} strokeWidth={2.5} />
-          ))}
-          <line x1={240} y1={660} x2={1680} y2={660} stroke={TECH_THEME.colors.border} strokeWidth={2.5} />
-          <line x1={280} y1={700} x2={1640} y2={700} stroke={TECH_THEME.colors.border} strokeWidth={2.5} />
-        </g>
+    <AbsoluteFill>
+      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.cacheNode} />
 
-        {/* Four converging stdlib blocks */}
-        {stdBlocks.map((blk) => {
-          const cx = interpolate(fuseProg, [0, 1], [blk.sx, 960]);
-          const cy = interpolate(fuseProg, [0, 1], [blk.sy, 310]);
-          const op = blockEnter * interpolate(fuseProg, [0.75, 1], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-          return (
-            <g key={blk.label} transform={`translate(${cx} ${cy})`} opacity={op}>
-              <rect x={-140} y={-44} width={280} height={88} rx={16} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={3} />
-              <rect x={-140} y={-44} width={280} height={88} rx={16} fill="none" stroke={accent} strokeWidth={9} opacity={0.18} />
-              <text x={0} y={10} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={700}>
-                {blk.label}
-              </text>
-            </g>
-          );
-        })}
+      <SceneHeader
+        badge="Strategy 2 • Read-Through"
+        badgeColor={COLORS.cyanAccent}
+        title="When to Use Read-Through & The Caveat"
+        subtitle="Uniform caching across microservices with cleaner application code"
+      />
 
-        {/* Lean emerald container outline */}
-        <g opacity={dropProg}>
-          <rect
-            x={730}
-            y={310}
-            width={460}
-            height={270}
-            rx={22}
-            fill={hexToRgba(TECH_THEME.colors.win, 0.08)}
-            stroke={TECH_THEME.colors.win}
-            strokeWidth={3.5}
+      {/* Left Panel: Multi-Service -> Unified Cache -> DB */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 255,
+          left: 72,
+          width: 960,
+          height: 690,
+          backgroundColor: COLORS.surfaceCard,
+          border: `1.5px solid ${COLORS.borderSubtle}`,
+          borderRadius: 22,
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          style={{
+            padding: '18px 26px',
+            borderBottom: `1px solid ${COLORS.borderSubtle}`,
+            fontFamily: FONTS.mono,
+            fontSize: 15,
+            fontWeight: 700,
+            color: COLORS.cyanAccent,
+          }}
+        >
+          ✓ CONSISTENT LOADING ACROSS MULTIPLE SERVICES
+        </div>
+
+        <svg width="960" height="630" style={{ position: 'absolute', top: 60, left: 0 }}>
+          {/* Service A, B, C -> Unified Cache */}
+          <AnimatedArrow x1={260} y1={135} x2={425} y2={280} color={COLORS.cyanAccent} strokeWidth={3.2} progress={svcDraw} />
+          <AnimatedArrow x1={260} y1={315} x2={425} y2={315} color={COLORS.cyanAccent} strokeWidth={3.2} progress={svcDraw} />
+          <AnimatedArrow x1={260} y1={495} x2={425} y2={350} color={COLORS.cyanAccent} strokeWidth={3.2} progress={svcDraw} />
+
+          {/* Unified Cache -> DB */}
+          <AnimatedArrow
+            x1={665}
+            y1={315}
+            x2={745}
+            y2={315}
+            color={COLORS.databaseNode}
+            strokeWidth={3.8}
+            progress={svcDraw}
           />
-          <rect x={730} y={310} width={460} height={270} rx={22} fill="none" stroke={TECH_THEME.colors.win} strokeWidth={9.5} opacity={0.18} />
-          <text x={960} y={626} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
-            LEAN CONTAINER (~15MB)
-          </text>
-        </g>
 
-        {/* Fused Standalone Binary Diamond */}
-        <g transform={`translate(960 ${diamondY}) scale(${diamondProg})`} opacity={diamondProg}>
-          <polygon points="0,-105 150,0 0,105 -150,0" fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={4} />
-          <polygon points="0,-105 150,0 0,105 -150,0" fill="none" stroke={accent} strokeWidth={10} opacity={0.18} />
-          <text x={0} y={-4} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={30} fontWeight={700}>
-            BINARY
-          </text>
-          <text x={0} y={30} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={20}>
-            MINIMAL DEPS
-          </text>
-        </g>
+          <ArchNode x={145} y={135} width={220} height={110} kind="service" title="Service A" subtitle="Orders" drawProgress={svcDraw} />
+          <ArchNode x={145} y={315} width={220} height={110} kind="service" title="Service B" subtitle="Catalog" drawProgress={svcDraw} />
+          <ArchNode x={145} y={495} width={220} height={110} kind="service" title="Service C" subtitle="Search" drawProgress={svcDraw} />
 
-        <text x={960} y={92} textAnchor="middle" fill={TECH_THEME.colors.textSecondary} fontFamily={TECH_THEME.fonts.mono} fontSize={24} opacity={headerEnter}>
-          CLOUD-NATIVE STDLIB → STANDALONE BINARY → CONTAINER
-        </text>
-      </svg>
+          <ArchNode
+            x={545}
+            y={315}
+            width={240}
+            height={160}
+            kind="cache"
+            title="Unified Cache"
+            subtitle="Read-Through"
+            highlight
+            drawProgress={svcDraw}
+          />
+
+          <ArchNode x={845} y={315} width={190} height={135} kind="db" title="DB" subtitle="Shared" drawProgress={svcDraw} />
+        </svg>
+      </div>
+
+      {/* Right Column: Code Cleanup + Redis Caveat */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 255,
+          left: 1068,
+          right: 72,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 24,
+        }}
+      >
+        {/* Code Cleanup Visual */}
+        <div
+          style={{
+            backgroundColor: COLORS.surfaceCard,
+            border: `2px solid ${COLORS.hitSuccess}`,
+            borderRadius: 22,
+            padding: '24px 28px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 16,
+          }}
+        >
+          <div style={{ fontFamily: FONTS.heading, fontSize: 23, fontWeight: 800, color: COLORS.hitSuccess }}>
+            ✓ Cleaner Application Code
+          </div>
+
+          {/* Boilerplate block getting struck through */}
+          <div
+            style={{
+              backgroundColor: COLORS.backgroundDeep,
+              borderRadius: 14,
+              padding: '16px 20px',
+              fontFamily: FONTS.mono,
+              fontSize: 16,
+              lineHeight: 1.65,
+              color: COLORS.textSecondary,
+              position: 'relative',
+              opacity: interpolate(strikeProg, [0, 1], [1, 0.72], CLAMP),
+            }}
+          >
+            <div>val, err := redis.Get(ctx, key)</div>
+            <div>if err == redis.Nil {'{'}</div>
+            <div style={{ paddingLeft: 20 }}>val = db.Query(key)</div>
+            <div style={{ paddingLeft: 20 }}>redis.Set(ctx, key, val, ttl)</div>
+            <div>{'}'}</div>
+            {/* Red strike line */}
+            {strikeProg > 0.05 && (
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 16,
+                  top: '50%',
+                  width: `${strikeProg * 92}%`,
+                  height: 3,
+                  backgroundColor: COLORS.missFailure,
+                }}
+              />
+            )}
+          </div>
+
+          {/* Clean single-line call */}
+          <div
+            style={{
+              backgroundColor: '#052E16',
+              border: `2px solid ${COLORS.hitSuccess}`,
+              borderRadius: 14,
+              padding: '16px 20px',
+              fontFamily: FONTS.mono,
+              fontSize: 20,
+              fontWeight: 700,
+              color: '#86EFAC',
+              opacity: interpolate(afterSpring, [0, 0.4], [0, 1], CLAMP),
+              transform: `translateY(${interpolate(afterSpring, [0, 1], [20, 0], CLAMP)}px)`,
+            }}
+          >
+            val := cache.Get(ctx, key) // miss handled!
+          </div>
+        </div>
+
+        {/* Amber Infrastructure Caveat Card (14s..23s) */}
+        <div
+          style={{
+            backgroundColor: '#291D0A',
+            border: `2.5px solid ${COLORS.cacheNode}`,
+            borderRadius: 22,
+            padding: '26px 28px',
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: 20,
+            opacity: interpolate(caveatSpring, [0, 0.35], [0, 1], CLAMP),
+            transform: `translateX(${interpolate(caveatSpring, [0, 1], [70, 0], CLAMP)}px)`,
+          }}
+        >
+          <div
+            style={{
+              width: 58,
+              height: 58,
+              borderRadius: 14,
+              backgroundColor: `${COLORS.cacheNode}24`,
+              border: `2px solid ${COLORS.cacheNode}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 28,
+              flexShrink: 0,
+            }}
+          >
+            🔧
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ fontFamily: FONTS.heading, fontSize: 23, fontWeight: 800, color: COLORS.cacheNode }}>
+              ⚠ Infrastructure / Library Support Required
+            </div>
+            <div style={{ fontFamily: FONTS.body, fontSize: 19, color: COLORS.textPrimary, lineHeight: 1.45 }}>
+              Not built-in by default in standard Redis setups—requires a caching library (e.g., Caffeine, Ehcache) or a custom proxy/loader layer.
+            </div>
+          </div>
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };
