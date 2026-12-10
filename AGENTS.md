@@ -28,3 +28,5 @@ Whenever a prompt asks to pick the best skill(s) for the content, evaluate the t
 - Use `.agents/skills/video-production/SKILL.md` to orchestrate existing shared skills. Never install separate copies per slot.
 - Prefer local/free resources; verify licenses and provider terms; no paid calls without approval.
 - Preserve supplied narration, unrelated slots and user changes. Stop at preview unless full render is explicitly approved.
+
+- All public/ production inputs and outputs are local-only. On a fresh clone run `node scripts/init-local-video-data.mjs` before type checking; never overwrite existing local data. Replace starter placeholders with real inputs before preview/render. Never force-add private production files.
