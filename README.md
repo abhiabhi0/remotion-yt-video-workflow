@@ -190,3 +190,7 @@ Using the slot conventions and installed skills in the README above, generate:
 Target Slot: <AV-YT-Short-hi | AV-YT-Long-en | PC-YT-Long-en>
 Topic: <Your video topic>
 ```
+
+## Modular production workflows
+
+Start at [Video production guide](docs/workflows/README.md). Use the shared `video-production` skill with the requested slot, narration and voiceover. AV and PC workflows share one skill library. Default to zero-cost resources and stop at Studio preview before full rendering. The PC workflow is proposed, not yet validated. Preserve approved video snapshots using annotated tags after asset and playback verification.
