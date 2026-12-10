@@ -1,20 +1,15 @@
 # AV-YT-Long-en — spiritual documentary
 
-Follow the [shared pipeline](../common/production-pipeline.md). Slot: AV-YT-Long-en; composition: LongBookVideo; 1920×1080. Inputs: approved narration (script.txt or transcript.txt) and voiceover.wav in existing slot paths. Preserve audio and verified timestamps.
+Reuse the existing `LongBookVideo` slot, 1920x1080 and actual local input schema. Follow [shared pipeline](../common/production-pipeline.md) and the **same** universal video skills used by technical videos.
 
 ## Creative direction
-Start with a compelling question or experience, establish personal relevance, introduce primary scripture and context, explain through metaphors, guide contemplative practice when appropriate, and resolve with a meaningful ending. Verify Sanskrit, translation, attribution and traditional interpretation; distinguish spiritual teachings from empirical claims. Do not invent historical portraits, quotations or manuscripts.
 
-Use a hybrid of cinematic imagery, licensed nature footage, historical photography, native explanatory diagrams and restrained typography. Choose palette for the subject; midnight blue, antique gold and muted saffron worked for the VBT reference. Use layered parallax, motivated camera movement, atmospheric depth and natural transitions; avoid repetitive particles, zooms and generic mystical imagery.
+Begin with a meaningful question or lived experience, establish personal relevance, then introduce accurately attributed primary scripture, cultural/historical context and interpretation. Use imagery and metaphors to build intuition, invite reflection where appropriate, and end with a grounded close. Verify Sanskrit, translation, attribution and traditional interpretation. Distinguish historical evidence and scientific claims from spiritual teaching or personal practice; do not fabricate quotations, manuscripts or authentic historical photographs.
 
-## Pacing and sound
-Make first 30–45 seconds especially purposeful; change shots on meaningful narration beats. Use several internal shots per long scene, but allow contemplative sequences to breathe. A 12-minute reference targeted 60–90 beats, not a fixed quota. Use subtle ambient textures, environmental sounds and optional tanpura; duck beneath narration and preserve silence. Keep subtitles optional and uncluttered during practice.
+Choose visual grammar from `visual-explanation-design`: conceptual diagrams, citation cards, timelines, symbolic sequences, cinematic landscapes, careful typography and illustrative reconstructions. For contemplative passages use patient movement and meaningful silence; for explanations let shapes and labels change with narration. Use multiple shot types when justified, not an arbitrary animation count.
 
-## Skill selection
-Use video-shotcraft, visual-style, remotion-best-practices, video-asset-sources, ffmpeg, speech-to-text and video-understand as relevant. Use generation providers only when available and free/approved. Use yt-script, yt-package, yt-chapters and youtube-thumbnail for packaging.
+Favor licensed nature footage, historical photography, native explanatory SVG, careful parallax and unobtrusive ambient sound. Avoid generic mystical filler and repetitive effects. Optional licensed music must duck under spoken voice.
 
-## Run
-Ask the agent: “Use video-production with AV-YT-Long-en. Read this workflow and the shared pipeline; use my supplied narration and voiceover, choose a suitable cinematic style, use zero-cost resources, and stop at preview.”
-For enhancement: preserve approved narration, timing and composition; audit existing shots, improve weak visual/audio beats, keep working fallbacks and stop at preview.
+Read `research-and-verification`, `visual-explanation-design`, `video-shotcraft`, `visual-style`, `remotion-best-practices`, `video-asset-sources`, `ffmpeg` and `production-quality-gates` as needed. Audio and narration are preserved when approved.
 
-Reference: [VBT verses 61–62](../../references/AV-YT-Long-en/VBT-Verses-61-62.md).
+Reference: [VBT verses 61–62](../../references/AV-YT-Long-en/VBT-Verses-61-62.md). Stop at Studio preview and report actual QA before any final render.

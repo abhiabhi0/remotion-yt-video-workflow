@@ -1,13 +1,11 @@
 # PC-YT-Long-en — technical educational video
 
-Status: proposed workflow; not yet validated end-to-end. Follow [shared pipeline](../common/production-pipeline.md). Reuse GolangInterviewVideo and existing slot paths. Do not modify spiritual slots.
+Status: specialized guidance; full pipeline is validated only when a real topic completes QA. Reuse the existing `GolangInterviewVideo` slot and paths. Follow [shared pipeline](../common/production-pipeline.md) and **the same** `video-production`, `research-and-verification`, `instructional-storytelling`, `visual-explanation-design` and `production-quality-gates` skills available to spiritual videos.
 
-Research official docs, specifications, papers and credible engineering sources. Verify code by running tests where feasible; label illustrative pseudocode. Begin with the interview question or real problem, build intuition from first principles, show behavior step by step, explain tradeoffs, failure cases and a concise interview answer. Avoid fabricated benchmarks.
+Open with a real problem or interview question. Verify claims against current official specifications and versioned behavior. Teach from first principles, then show a worked example, failure and recovery, tradeoffs and a concise takeaway. Check executable code where possible and never fabricate benchmarks.
 
-Choose visual medium by concept: animated architecture and sequence diagrams for distributed systems; code walkthrough for implementation; algorithm simulation for DSA; state transitions for circuit breakers; timeline for migrations; packet flow for networking; charts for measured performance. Prefer deterministic SVG/React/Remotion over generated diagrams. Use readable labels, consistent component identity, arrows with direction and clear legends. Synchronize each event with narration. Show failure and recovery, not just static architecture. Use concise on-screen text, syntax highlighting, mobile-readable code and meaningful transitions.
+Choose visuals by idea, not brand: sequence/architecture diagrams for distributed calls; state machine for circuit breakers; database and timelines for migration; code+execution for Go; algorithm traces for DSA; packet visualizations for networking; citations and explicit assumptions for conceptual claims. The reusable visualization skills are not PC-only.
 
-Read [technical visualization guide](technical-visualization.md) and shared capability map. Use existing skills, not separate installations. Use local tools first; optional libraries require dependency and license review before installation.
+Read [technical visualization recipes](technical-visualization.md). Prefer deterministic SVG, React and Remotion; use installed `beautiful-mermaid`, `manim-composer`, `d3-viz`, `motion-graphics`, `synthetic-screen-recording`, `remotion-best-practices` selectively. Optional dependencies must be checked before installing.
 
-QA: verify system behavior, ordering, concurrency, invariants, code, units and chart sources; check visual clarity and audio timing. Preview before full render. Do not claim this workflow is validated until a real technical video passes review.
-
-Invocation: “Use video-production with PC-YT-Long-en, my narration and voiceover. Follow the technical workflow, select relevant visualizations, and stop at preview.”
+Synchronize to supplied real audio. Review consistency, concurrency, diagram arrows, code correctness, data units, device readability, licensing, captions and audio. Stop at preview until approved.

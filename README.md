@@ -1,15 +1,182 @@
-# Multi-Channel Remotion Video Engine
+# Multi-Channel Remotion Video Engine — repository handbook and LLM prompt reference
 
-A programmatic motion-graphics video pipeline built with **Remotion (React + TypeScript)** to produce high-retention **YouTube Shorts (9:16)** and **long-form videos (16:9)** across multiple channels and languages using reusable composition templates.
+This README is deliberately self-contained for a web LLM (Gemini, DeepSeek, ChatGPT) that cannot inspect the repository. Its job is to **generate a content-specific execution prompt for Antigravity**, not to pretend it has executed the project. The local agent has access to the actual code, skills and media and must verify this snapshot before editing.
 
----
+Repository: https://github.com/abhiabhi0/remotion-yt-video-workflow. Inventory: 152 canonical skill directories on the shared-workflow branch, December 2026. All skills are shared across spiritual and technical channels. Skill presence does not guarantee runtime dependencies, credentials or free access.
+
+## Quick instruction for an external LLM
+
+When given this README and a topic or narration, return one ready-to-paste Antigravity prompt. Decide the target slot, audience, creative style, relevant exact skill names, visual grammar, workflow, assets and validation. Explain skill selection inside the prompt; do not simply say "use all skills". If the user supplied voiceover, preserve it. If no audio exists, plan narration first and defer exact timing. Default to free/local assets, 1080p and preview only. Do not ask for details that can be inferred or inspected locally; identify genuinely missing inputs. Do not claim to have inspected files beyond this README. If asked for a new unsupported slot, propose it explicitly rather than inventing an existing composition.
+
+## Snapshot of the actual implementation
+
+| Slot | Composition | Source entry | Current registered scene components | Timing |
+|---|---|---|---|---|
+| AV-YT-Long-en | LongBookVideo | LongComposition.tsx | Scene1–Scene21 | Audio metadata with script fallback; script fps (default 30) |
+| AV-YT-Short-hi | BookShort | BookShort.tsx | Scene01–Scene14 | 30 fps; audio metadata with script fallback; 4-frame visual lead |
+| PC-YT-Long-en | GolangInterviewVideo | TechLongComposition.tsx | Scene1–Scene22 | JSON metadata; scene boundaries derived from next scene start |
+
+All source entries live under src/videos/<slot>/. These scene counts are current implementation details, not target quotas. Update scene registration, chapter metadata and scene-specific helpers together when changing counts. PC maps scenes by array index, so mismatches can break rendering. AV short falls back to Scene01 for unknown IDs, which can conceal mistakes. Root.tsx registers the three compositions; reuse them. Current PC Root default voiceover is MP3 even though constants read audio_path from JSON: reconcile both if changing audio extension. AV short currently defaults to voiceover_2min.wav and enables BGM; verify or disable missing BGM and review its volume. AV long defaults to voiceover.wav and optional BGM off; subtitles off, soundscape on by default.
+
+## Actual data contracts (snapshot, not interchangeable)
+
+All paths below are relative to public/. All timing values are seconds unless explicitly frames. JSON examples are illustrative structural examples, not actual production timing. Do not feed placeholders to render.
+
+### AV-YT-Long-en
+
+```json
+{
+  "title": "Example", "slug": "AV-YT-Long-en", "style": "Cinematic documentary",
+  "bookTitle": "", "reference": "", "fps": 30, "totalDurationSec": 10,
+  "audioSrc": "audio/AV-YT-Long-en/voiceover.wav",
+  "palette": {"background":"#070811","backgroundGlow":"#0F1328","gold":"#D4AF37","saffron":"#FF9933","mist":"#94A3B8"},
+  "scenes": [{"id":1,"phase":"Opening","type":"hook","startSec":0,"endSec":10,
+    "narration":"Example narration","onScreenHighlight":"Key idea","quoteText":null,
+    "visualDescription":"Describe meaningful shots","animationCue":"Describe motion","sfxCue":"Describe sound"}]
+}
+```
+
+Optional script fields: totalDurationFrames, audioSrc; palette ivory; scene durationSec, sanskritText, lineCues. A line cue has line, startSec, endSec, relStartSec, relEndSec, text. data/AV-YT-Long-en/timestamps.json is an array of subtitle cues: [{"sceneId":1,"sceneType":"hook","text":"Example","start":0,"end":1}]. DocumentarySubtitles hides meditation/stillness cues. LongComposition imports script and timestamps statically and Root also fetches them. SoundscapeLayer, DocumentarySubtitles, fonts.ts, scenes/Shared.tsx and CinematicPrimitives.tsx are reusable slot-specific resources.
+
+### AV-YT-Short-hi
+
+```json
+{"title":"Example","aspectRatio":"9:16","scenes":[{"id":1,"start":0,"end":10,"narration":"Example","visual":"Describe the shot","highlight":"Key idea"}]}
+```
+
+Optional top-level description, aspectRatio, style; optional scene highlight. data/AV-YT-Short-hi/word-timestamps.json is an array of {"text":"word","start":0,"end":0.5}. transcript.txt fallback parser expects timestamped lines such as 00:00 Example text (also supports hours and Speaker labels); plain untimed text alone is not sufficient for that parser. Root fetches all three files. ShortCaptions.tsx provides word/chunk highlighting and Devanagari handling. scenes/constants.ts and Shared.tsx contain slot design rules. Verify Hindi/Sanskrit text and caption alignment manually.
+
+### PC-YT-Long-en
+
+```json
+{
+  "video_metadata":{"title":"Example","fps":30,"resolution":{"width":1920,"height":1080},"total_duration_seconds":10,"audio_path":"audio/PC-YT-Long-en/voiceover.mp3"},
+  "scenes":[{"scene_number":1,"scene_id":"opening","scene_title":"Opening","chapter":"Introduction","start_time":"00:00.00","end_time":"00:10.00","start_seconds":0,"end_seconds":10,"duration_seconds":10}]
+}
+```
+
+These are the fields consumed by scenes/constants.ts and the starter initializer. Add narration/visual planning fields only after checking local schema; arbitrary JSON does not automatically generate TSX. ChapterName, CHAPTERS, CHAPTER_COLORS and ChapterProgressBar currently reflect the circuit-breaker reference; adapt to new topic. scenes/Shared.tsx and CircuitDiagram.tsx are reusable examples, not required for every topic. PC duration is not automatically probed by Root; measure audio and set metadata accordingly. Update TechLongComposition's component array to match the scene list. Current PC composition has a chapter HUD and optional BGM; captions are not automatically enabled.
+
+### Timestamp generation and compatibility
+
+scripts/generate_timestamps.py uses faster-whisper on CPU/int8, two threads, default tiny.en; command: python scripts/generate_timestamps.py PC-YT-Long-en base.en. Install faster-whisper in a local Python environment if needed. It currently reads voiceover.mp3, forces English and writes timestamps.json as {"duration":number,"words":[{"word":"text","start":0,"end":0.5}]}. It is not a generic Hindi/WAV transcriber. Adapt or use a suitable multilingual model and actual input extension for Hindi; convert output to each slot's expected schema (text vs word, cue array vs object). Preserve raw timestamps, check proper nouns, align to approved narration and do not overwrite existing timestamp files without review. src/lib/timing.ts also has Mediabunny duration and ElevenLabs caption-alignment helpers; inspect callers before reuse.
+
+## Complete installed skill inventory
+
+Every name below resolves to .agents/skills/<name>/SKILL.md in this snapshot. Group descriptions are routing guidance, not full upstream instructions. Read selected skills locally, including their references and prerequisites. Never assume all providers are installed or enabled. Existing .claude/skills links may not cover newly added skills; canonical files remain the source of truth.
+
+### Universal production (5)
+
+Core planning, verification, teaching, visual direction and QA.
+
+`instructional-storytelling`, `production-quality-gates`, `research-and-verification`, `video-production`, `visual-explanation-design`.
+
+### Remotion (16)
+
+React composition, frame animation, captions, media, Studio, rendering, documentation and migration.
+
+`remotion-best-practices`, `remotion-captions`, `remotion-create`, `remotion-docs`, `remotion-elements`, `remotion-interactivity`, `remotion-license`, `remotion-maps`, `remotion-markup`, `remotion-multimedia`, `remotion-render`, `remotion-saas`, `remotion-studio`, `remotion-to-hyperframes`, `remotion-upgrade`, `remotion`.
+
+### Motion and design (26)
+
+Shot grammar, layout, typography, transitions, character movement and UI motion.
+
+`character-animation-qa`, `figma`, `framer-motion`, `graphic-designer`, `gsap-core`, `gsap-frameworks`, `gsap-performance`, `gsap-plugins`, `gsap-react`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-utils`, `lottie-bodymovin`, `motion-doctrine`, `motion-graphics`, `oversized-cursor`, `pose-library-design`, `seam-craft`, `style-sampling`, `svg-character-animation`, `tailwind-design-system`, `vercel-composition-patterns`, `vercel-react-best-practices`, `video-shotcraft`, `visual-style`, `web-design-guidelines`.
+
+### Diagrams, math, data and 3D (19)
+
+Architecture, sequences, charts, algorithm traces, math and spatial models.
+
+`3d-asset-generation`, `analytics-dashboard`, `beautiful-mermaid`, `d3-viz`, `gemini-infographic`, `manim-composer`, `manimce-best-practices`, `manimgl-best-practices`, `threejs-animation`, `threejs-fundamentals`, `threejs-geometry`, `threejs-interaction`, `threejs-lighting`, `threejs-loaders`, `threejs-materials`, `threejs-postprocessing`, `threejs-shaders`, `threejs-textures`, `threejs-world-generation`.
+
+### HTML and screen demonstrations (10)
+
+Standalone HTML motion and screen capture; isolate experiments.
+
+`hyperframes-animation`, `hyperframes-cli`, `hyperframes-core`, `hyperframes-creative`, `hyperframes-media`, `hyperframes-registry`, `hyperframes`, `playwright-recording`, `synthetic-screen-recording`, `website-to-video`.
+
+### Audio, speech and music (18)
+
+Optional TTS, transcription, dubbing, sound design and captions.
+
+`acestep`, `azure-speech-to-text`, `azure-text-to-speech`, `captions-overlay`, `doubao-tts`, `dubbing`, `elevenlabs`, `fish-audio-tts`, `lyria`, `music-to-video`, `music`, `sound-effects`, `speech-engine`, `speech-to-text`, `text-to-speech`, `voice-builder`, `voice-changer`, `voice-isolator`.
+
+### Generated media and provider integrations (20)
+
+Optional image/video generation and provider workflows; verify credentials, costs and rights.
+
+`ai-video-gen`, `atlas-cloud`, `avatar-video`, `bfl-api`, `comfyui`, `dashscope`, `faceswap`, `flux-best-practices`, `gemini-api-dev`, `gemini-omni-flash-api`, `gemini-omni`, `grok-media`, `heygen`, `kling-official`, `ltx2`, `minimax-h3`, `pika-h3-flex`, `realtime`, `seedance-2-0`, `seedance-2-5`.
+
+### Editing and assets (12)
+
+Media sourcing, inspection, editing, conversion and assembly.
+
+`create-video`, `cut-the-curve`, `ffmpeg`, `media-use`, `reverse-any-video`, `slideshow`, `video-asset-sources`, `video-download`, `video-edit`, `video-toolkit`, `video-translate`, `video-understand`.
+
+### Audience and publishing (19)
+
+Research, hooks, scripts, retention, packaging, chapters and repurposing.
+
+`changelog-video`, `content-matrix`, `gemini-carousel`, `hook-generator`, `newsletter-voice`, `niche-research`, `pinned-comment`, `post-formatter`, `post-scorer`, `post-writer`, `profile-optimizer`, `quote-post`, `reels-scripting`, `youtube-thumbnail`, `yt-chapters`, `yt-edit`, `yt-package`, `yt-retention`, `yt-script`.
+
+### Agent maintenance (7)
+
+Agent setup and provider maintenance, not routine scene creation.
+
+`agents`, `migration`, `onboarding`, `provider-model-refresh`, `provider-refresh-oct23`, `setup-api-key`, `update-skills-from-changelog`.
+
+## Content-to-visual decision matrix
+
+| Content | Recommended style and visual grammar | Specialist skills (in addition to universal orchestration) |
+|---|---|---|
+| Distributed systems, API migration | Animated architecture, request lifelines, overlapping rollout timeline, failure/rollback | beautiful-mermaid, motion-graphics, remotion-best-practices, video-shotcraft |
+| Caching, circuit breakers, concurrency | Moving request tokens, state transitions, parallel lanes, clear hit/miss and recovery | beautiful-mermaid, motion-graphics, remotion-best-practices |
+| Algorithms, DSA, math | Stepwise state mutation, highlighted code, small worked examples | manim-composer, manimce-best-practices, remotion-best-practices |
+| Programming tutorial | Syntax-highlighted code, terminal output, UI demonstrations | synthetic-screen-recording, playwright-recording, remotion-best-practices |
+| Data or benchmarks | Labeled charts with real units, source and scale | d3-viz, motion-graphics |
+| Networking, infrastructure | Packet flow, topology, deployment boundaries, optional spatial depth | beautiful-mermaid, threejs-animation, remotion-best-practices |
+| Scripture and philosophy | Cinematic documentary, primary-source cards, metaphor, conceptual diagrams | video-shotcraft, visual-style, video-asset-sources, remotion-best-practices |
+| Guided meditation | Restrained slow motion, natural textures, silence and minimal typography | visual-style, video-shotcraft, ffmpeg, sound-effects |
+| Mythology/history | Narrative chronology, maps, clearly labeled illustration, licensed archival media | video-shotcraft, video-asset-sources, remotion-maps, motion-graphics |
+| Hindi Shorts | Vertical visual hierarchy, fast meaningful hook, readable Devanagari captions | hook-generator, video-shotcraft, remotion-captions, yt-package |
+| Abstract concepts | Symbolic transformations, before/after, annotated metaphors | motion-graphics, visual-style, remotion-best-practices |
+
+Choose style per topic, not a fixed channel aesthetic. Technical default: crisp editorial motion graphics, navy/neutral background, consistent semantic colors, readable code and labels. Spiritual default: cinematic editorial documentary, subject-appropriate palette, restrained motion, verified quotations. Mix methods when useful; no repetitive SVG-only slides or decorative B-roll for its own sake. Optional 3D, AI imagery and external tools require justification and availability. Do not make a diagram imply false scientific evidence.
+
+## Execution prompt output contract
+
+A web LLM should produce a single prompt containing these sections, filled with topic-specific details:
+1. Goal, topic, audience, language, format, slot and composition ID.
+2. Inputs: narration/audio paths if known, whether already approved, and missing items to inspect.
+3. Exact master and specialist skill names, why each is relevant, and local SKILL.md paths.
+4. Required local reading order and target slot files.
+5. Creative direction: narrative arc, palette, typography, motion, camera, caption and sound choices.
+6. Topic-specific visual plan: explain key concepts through distinct shots, show changes over time, include failure/recovery or reflection as appropriate; identify factual claims to verify.
+7. Audio alignment and slot-specific JSON contract; ask local agent to probe real audio and create compatible data, scenes, helpers and asset manifest.
+8. Free-first media plan and fallback per asset; no paid API without approval.
+9. Implementation boundaries: reuse slot, update scene registry and timing, preserve unrelated files and approved narration.
+10. QA commands, visual/audio checks, honest report and preview-only stop condition.
+
+Example request to web LLM: "Using this README, create an Antigravity prompt for an English technical long-form video explaining zero-downtime API and database migration. Voiceover is already available. Choose the best skills and visual style. Use free resources and stop at preview."
+
+Example expected routing: PC-YT-Long-en / GolangInterviewVideo; video-production, research-and-verification, visual-explanation-design, production-quality-gates, beautiful-mermaid, motion-graphics, video-shotcraft, remotion-best-practices. Use expand/contract timeline, old/new service versions, backward-compatible schema, backfill and rollback gates; distinguish database-specific guarantees. Inspect existing PC script and chapter constants, align actual MP3, implement scenes, type-check, preview. Do not render.
+
+Example spiritual routing: AV-YT-Long-en / LongBookVideo; video-production, research-and-verification, visual-explanation-design, production-quality-gates, video-shotcraft, visual-style, video-asset-sources, remotion-best-practices, ffmpeg. For a scripture-based topic, verify source and translation, use cinematic footage plus explanatory graphics, preserve voiceover and contemplative pauses, verify rights and preview. Add instructional-storytelling only if narration is being written/revised.
+
+## Detailed repository operations and policies
 
 ## 1. Repository Structure
 
 ```text
-spiritual-shorts/
+remotion-yt-video-workflow/
 ├── .agents/
-│   └── skills/                        # Auto-loaded Remotion Agent Skills
+│   └── skills/                        # Canonical shared agent skills
+├── AGENTS.md / CLAUDE.md             # Agent rules and import
+├── .claude/skills/                   # Existing agent links
+├── docs/workflows/                   # Shared and slot-specific guides
+├── docs/references/                  # Reference production history
+├── scripts/                          # Local initializer and timestamp generator
+├── skills-lock.json                  # Skill package provenance
 ├── public/
 │   ├── audio/
 │   │   └── <slug>/                    # e.g., AV-YT-Short-hi/
@@ -34,14 +201,14 @@ spiritual-shorts/
 │   ├── videos/                        # Reusable format templates & active scenes
 │   │   ├── AV-YT-Long-en/
 │   │   │   ├── LongComposition.tsx
-│   │   │   └── scenes/                # Scene1.tsx ... Scene24.tsx
+│   │   │   └── scenes/                # Scene1.tsx ... Scene21.tsx
 │   │   ├── AV-YT-Short-hi/
 │   │   │   ├── BookShort.tsx
 │   │   │   ├── ShortCaptions.tsx
 │   │   │   └── scenes/                # constants.ts, Shared.tsx, Scene01.tsx ... Scene14.tsx
 │   │   └── PC-YT-Long-en/
 │   │       ├── TechLongComposition.tsx
-│   │       └── scenes/                # Scene1.tsx ... Scene24.tsx
+│   │       └── scenes/                # Scene1.tsx ... Scene22.tsx
 │   ├── Root.tsx                       # Registers all Remotion compositions
 │   └── index.ts                       # Remotion entry point
 ├── out/                               # Rendered MP4 exports
@@ -115,7 +282,7 @@ npx tsc --noEmit
 npm run dev -- --force-new --port=3005
 
 # 3. Optional QA test-render the first 15 seconds (450 frames at 30fps)
-npx remotion render <CompositionId> out/<slug>-test.mp4 --frames=0-449 --crf=18
+npx remotion render <CompositionId> out/<slug>-test.mp4 --frames=0-449 --crf=18 --concurrency=2
 
 # 4. After approval: render full 1080p MP4 (use --concurrency=2 on 8 GB RAM machines)
 npx remotion render <CompositionId> out/<slug>-1080p.mp4 --crf=18 --scale=1 --concurrency=2
@@ -146,7 +313,7 @@ npx remotion render <CompositionId> out/<slug>-4K.mp4 --crf=18 --scale=2 --concu
 
 ### Multi-Agent Setup (`Antigravity` & `Claude Code`)
 
-- **Shared Skills:** All project skills live in `.agents/skills/` and are symlinked into `.claude/skills/`, so both **Antigravity** and **Claude Code** see the exact same skill set.
+- **Shared Skills:** All project skills live in `.agents/skills/` and have existing links in `.claude/skills/`; newly added skills may need links or direct canonical reads.
 - **Shared Routing Rules:** `AGENTS.md` defines the canonical slot-reuse, path, type-safety, and skill-routing rules. `CLAUDE.md` imports `@AGENTS.md` so both agents follow identical conventions.
 
 ### Auto-Selection Routing Rules
@@ -157,6 +324,10 @@ When you ask an agent to *"use whichever skill is best"*, it evaluates the task 
 - **Voiceover & Dubbing:** Routed to `elevenlabs` skills -> `public/audio/<slug>/`.
 - **Audio/Format Utilities:** Routed to `ffmpeg` skill.
 - **Standalone UI Demos / External B-Roll:** Isolated inside `experiments/hyperframes/<topic>/` or `experiments/openmontage/<topic>/` (git-ignored via `.gitignore`).
+
+### Universal shared skills (technical + spiritual)
+
+Every video uses the **same** skill catalog, regardless of `AV-*` or `PC-*` channel. `video-production` is the master orchestration skill. Four complementary shared skills have been added: `research-and-verification` (primary sources and claim checking), `instructional-storytelling` (viewer-first teaching), `visual-explanation-design` (diagram/sequence/timeline/cinematic choices), and `production-quality-gates` (accuracy, rights, timing, visuals and audio). All installed visual, Remotion, audio and publishing skills remain available to either channel; only the slot workflow changes creative direction. See [installation & validation](docs/workflows/common/INSTALLATION.md) and [capability routing](docs/workflows/common/skill-selection.md).
 
 ### Agent entry point and workflow routing
 
@@ -171,7 +342,7 @@ When you ask an agent to *"use whichever skill is best"*, it evaluates the task 
 | 3 | `docs/workflows/README.md` | Workflow index |
 | 4 | `docs/workflows/common/production-pipeline.md` | Shared production stages and QA |
 | 5 | `docs/workflows/common/skill-selection.md` | Capability-to-skill routing |
-| 6 | `docs/workflows/<slug>/WORKFLOW.md` | Slot-specific creative direction, if present |
+| 6 | `docs/workflows/<slug>/WORKFLOW.md` | Slot-specific creative direction; all three active slots documented |
 | 7 | `src/Root.tsx`, `src/videos/<slug>/`, `public/data/<slug>/`, `public/audio/<slug>/` | Actual composition, schema, narration and assets |
 | 8 | Selected `.agents/skills/<skill>/SKILL.md` files | Actual execution instructions |
 
@@ -183,7 +354,7 @@ For Claude Code also inspect CLAUDE.md and confirm the shared skill links resolv
 |---|---|---|
 | AV-YT-Long-en | Cinematic spiritual documentary: curiosity hook, scripture context, metaphors, hybrid cinematic footage and native diagrams, contemplative pacing, restrained sound, accurate Sanskrit | [AV workflow](docs/workflows/AV-YT-Long-en/WORKFLOW.md), [VBT reference](docs/references/AV-YT-Long-en/VBT-Verses-61-62.md) |
 | PC-YT-Long-en | Technical educational video: first principles, interview framing, animated system behavior, code, algorithms, architecture, tradeoffs, failure/recovery; verify technical claims | [PC workflow](docs/workflows/PC-YT-Long-en/WORKFLOW.md), [visualization recipes](docs/workflows/PC-YT-Long-en/technical-visualization.md). Proposed, not yet end-to-end validated. |
-| AV-YT-Short-hi | Hindi vertical spiritual storytelling, concise hook, mobile-readable captions, rapid purposeful beats; reuse existing slot | Common workflow and existing BookShort implementation; dedicated guide pending |
+| AV-YT-Short-hi | Hindi vertical spiritual storytelling, accurate sources, mobile-readable captions and purposeful beats | [Hindi Shorts workflow](docs/workflows/AV-YT-Short-hi/WORKFLOW.md) |
 
 ### Shared skill capability summary
 
@@ -252,3 +423,7 @@ Keep main shared across channels. Use temporary feature branches and annotated t
 All `public/` production files are intentionally ignored, including scripts, transcripts, timestamps, voiceovers, stock footage and audio. Source components, skills, workflows and tooling remain tracked. Before pulling the cleanup into an existing workspace, copy the entire `public/` directory outside the repository; Git may remove previously tracked files. Restore the backup after pulling.
 
 From the repository root run `npm ci` and `node scripts/init-local-video-data.mjs`. The initializer creates synthetic schema starter files and directories without overwriting existing data. These are not a playable sample video. Existing scenes are reference code and may require local media and topic-specific timing. Supply actual narration and voiceover and have the agent generate real data and update the target scenes before preview/render. Run `npx tsc --noEmit` after initialization and implementation. Keep private production backups outside Git; public tags alone cannot reproduce videos without local assets. Historical commits may still contain previously tracked data.
+
+## Runtime and maintenance notes
+
+Node engines: ^20.19.0 || ^22.13.0 || >=24; Remotion 4.0.548, React 19.3.1, TypeScript 5.9.3 at this snapshot. Existing dependencies include Remotion captions, ElevenLabs integration, Google fonts, media/media-utils, Whisper WebGPU, Hugging Face transformers and Mediabunny. Optional libraries such as D3, Manim, Three.js and Mermaid are not guaranteed npm/runtime dependencies merely because their skills exist. Check package.json and selected skill instructions. remotion.config.ts uses Rspack, JPEG frame images, overwrite output and two-second default premount. npm run build bundles; npm run lint runs ESLint and tsc. Keep this README inventory, schema examples and routing updated whenever skills, slots or dependencies change. The VBT reference documents an enhanced visual preview, not a confirmed final render; do not claim end-to-end validation for every slot.
