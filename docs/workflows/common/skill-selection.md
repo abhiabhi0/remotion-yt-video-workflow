@@ -1,29 +1,50 @@
-# Shared capability map
+# Shared capability-to-skill routing
 
-The repository already has a large shared skill inventory. Names below are directories observed on main; inspect SKILL.md and dependencies before execution. This map covers the requested capabilities without installing redundant aliases.
+All channels, formats and languages share **one agent skill library** in `.agents/skills/`. Names below are existing installed skill directories or locally authored skills. An agent must read a chosen `SKILL.md` before following it. **Do not install separate AV/PC duplicates or invoke all skills.** Most visual capabilities already exist among the repository's preinstalled skills; a capability does not require its own duplicate skill directory.
 
-| Capability | Existing skill or local workflow |
+## Universal orchestrated skills
+
+| Stage | Canonical entry | Existing specialized skills / techniques |
+|---|---|---|
+| Whole pipeline | `video-production` | Reads workflow, orchestrates selective skills |
+| Claims and attribution | `research-and-verification` | `niche-research`, official/primary sources, runnable examples |
+| Narration and teaching | `instructional-storytelling` | `yt-script`, `hook-generator`, `content-matrix`, `yt-retention` |
+| Visual grammar and storyboard | `visual-explanation-design` | `video-shotcraft`, `visual-style`, `motion-doctrine` |
+| Layout/design systems | `graphic-designer` | `tailwind-design-system`, `web-design-guidelines`, `vercel-react-best-practices` |
+| Animation implementation | `remotion-best-practices` | `motion-graphics`, `remotion-elements`, `remotion-multimedia`, `seam-craft` |
+| Audio | `speech-to-text`, `ffmpeg` | `text-to-speech`, `speech-engine`, `remotion-captions`, `sound-effects`, `music`, `acestep` |
+| Media/stock | `video-asset-sources` | `video-download`, `gemini-api-dev`, `bfl-api`, `comfyui` (optional prerequisites) |
+| Review | `production-quality-gates` | `video-understand`, `video-toolkit`, `playwright-recording` |
+| Publication | `yt-package` | `youtube-thumbnail`, `yt-chapters`, `yt-edit`, `yt-retention`, `analytics-dashboard` |
+
+## Visual methods (usable in both spiritual and technical videos)
+
+| Storytelling requirement | Installed skill(s) | Examples |
+|---|---|---|
+| Architecture / relationships / lineage | `beautiful-mermaid`, `remotion-best-practices` | microservices architecture, philosophical relationships |
+| Sequences / interactions | `beautiful-mermaid`, `motion-graphics` | request flow, ritual steps, historical narration |
+| States / changes / transformations | `remotion-best-practices`, `motion-graphics` | circuit breaker, thought experiment |
+| Data and measurable comparisons | `d3-viz`, `analytics-dashboard` | performance data; date/quantity based history only with sourced numbers |
+| Algorithms / math / spatial models | `manim-composer`, `manimce-best-practices` | algorithm traces, mathematical exposition |
+| Code, terminal and UI demonstrations | `synthetic-screen-recording`, `playwright-recording`, `remotion-best-practices` | code execution, app tutorial, document navigation |
+| Timelines | `motion-graphics`, `beautiful-mermaid` | rollout stages, historical chronology |
+| Memory, concurrency, databases and networking | `remotion-best-practices`, `beautiful-mermaid`, technical recipes | GC, locking, transactions, packet order |
+| Maps / depth / 3D | `threejs-animation`, `threejs-fundamentals`, `remotion-maps` | geography, infrastructure, dimensional concepts |
+| Kinetic text / montage / transitions | `motion-graphics`, `video-shotcraft` | key quotations, definitions, pacing |
+| Illustrations, cinematography, images | `visual-style`, `video-shotcraft`, `video-asset-sources` | atmosphere, source portraits, landscapes |
+
+**Do not treat an optional npm library as an installed agent skill.** React Flow, D3, Shiki, Mermaid, Three.js, and Manim are tools/libraries; confirm dependencies and local availability before use.
+
+## Slot direction, not skill duplication
+
+| Slot | Optional domain reference |
 |---|---|
-| Technical research, fact checking, content review | PC workflow + official sources and executable tests |
-| First principles, instructional design, analogies, interview analysis, code examples | PC workflow + yt-script, hook-generator |
-| Scriptwriting, retention | yt-script, hook-generator, content-matrix, yt-retention |
-| Storyboard, art direction, visual storytelling, cinematography | video-shotcraft, visual-style, motion-doctrine |
-| Graphic design, frontend, React, design system | graphic-designer, tailwind-design-system, vercel-react-best-practices, web-design-guidelines |
-| Image generation | gemini-api-dev, bfl-api, comfyui (provider/model prerequisites) |
-| Stock media and license tracking | video-asset-sources, video-download |
-| Architecture, sequence, state, database, concurrency, network, infrastructure, timeline | technical-visualization guide + beautiful-mermaid, remotion-best-practices |
-| Algorithm, memory, mathematical visualization | technical-visualization guide + manim-composer, manimce-best-practices |
-| Data visualization | d3-viz, analytics-dashboard |
-| Code and terminal animation | technical-visualization guide + remotion-best-practices, synthetic-screen-recording |
-| UI mockups | hyperframes, playwright-recording |
-| SVG, motion, typography, choreography, transitions, compositing | motion-graphics, remotion-best-practices, remotion-elements, remotion-multimedia, seam-craft |
-| 3D | threejs-animation, threejs-fundamentals, threejs-lighting |
-| AI video | ai-video-gen, gemini-omni-flash-api |
-| TTS optimization and synthesis | text-to-speech, speech-engine; preserve approved supplied audio |
-| Transcription, synchronization, subtitles | speech-to-text, remotion-captions, local Whisper and frame timing |
-| Audio engineering, SFX, music | ffmpeg, sound-effects, music, acestep |
-| QA, accessibility, performance, browser preview | video-understand, video-toolkit, playwright-recording, web-design-guidelines, remotion-best-practices |
-| Git, workflow documentation, licensing | shared pipeline and video-asset-sources |
-| Thumbnail, SEO, chapters, repurposing, analytics | youtube-thumbnail, yt-package, yt-chapters, yt-edit, yt-retention, analytics-dashboard |
+| `AV-YT-Long-en` | `docs/workflows/AV-YT-Long-en/WORKFLOW.md` |
+| `AV-YT-Short-hi` | `docs/workflows/AV-YT-Short-hi/WORKFLOW.md` |
+| `PC-YT-Long-en` | `docs/workflows/PC-YT-Long-en/WORKFLOW.md`, `technical-visualization.md` |
 
-Use one common orchestration skill: video-production. Do not invoke every skill. The recipes are local instructions, not claims of separately installed third-party skills. Provider access and commercial-use terms must be verified. No paid API calls without approval.
+If a brand-new channel or format is created, add only a slot-specific workflow guide and composition as necessary. The skill catalog stays common.
+
+## Cost and quality contract
+
+Existing audio is authoritative unless user asks for a new recording. Use local assets, SVG, Remotion, tested snippets, free sources and licensed footage first; no paid API without approval. Do not retry unavailable providers indefinitely. Match all diagrams to the factual claim and mark dramatizations. QA all source claims, timing, rights, accessibility, content, code and audio. Stop before full render until explicit approval.

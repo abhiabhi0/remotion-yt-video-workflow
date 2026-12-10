@@ -1,38 +1,31 @@
 # Shared video production pipeline
 
-Applies to all slots. Use the slot-specific WORKFLOW.md for creative direction. One shared skill library lives in .agents/skills; do not install per-slot copies.
+Use one universal process for **technical, spiritual, educational, historical and creative videos**, at any aspect ratio or language. Slot-specific guides specify creative direction only. The canonical shared skill library is `.agents/skills/`.
 
-## Execution stages
-| Stage | Inputs and actions | Outputs / gate |
+| Gate | What the agent does | Output |
 |---|---|---|
-| 1. Research | Verify source claims, official docs or primary scripture; identify audience and promise | Source notes, verified narration |
-| 2. Audio | Preserve supplied voiceover; ffprobe duration; local Whisper word timestamps; align transcript to actual speech, manually review uncertain terms | transcript.txt, timestamps.json, word-timestamps.json |
-| 3. Direction | Select skills, style, pacing, palette and typography appropriate to slot | Production plan |
-| 4. Storyboard | Map actual narration to scenes and internal shots; specify visual purpose, camera, animation, sound, assets and fallback | script.json compatible with existing slot; storyboard |
-| 5. Assets | Prefer local diagrams and animation, free generation or licensed media as appropriate; record source and rights | asset manifest and optimized local assets |
-| 6. Implementation | Reuse slot and shared components; deterministic frame-driven animation; preserve narration and unrelated slots | Preview-ready composition |
-| 7. Audio mix | Optional licensed music/SFX, fades and ducking; preserve speech clarity and intentional silence | Audio mix and listening checklist |
-| 8. QA | Check timing, clipping, blank frames, text, technical/spiritual accuracy, licensing, asset availability; inspect representative stills and short clips | QA report, unresolved issues |
-| 9. Preview | User reviews Remotion Studio, especially opening and audio | Explicit approval before full render |
-| 10. Publish/archive | Render approved composition; verify output; title, thumbnail, description, chapters; commit and tag approved reference | MP4 outside Git, reproducibility record |
+| 1. Sources | Invoke `research-and-verification` to validate claims/quotes, official specifications or scripture and interpretation | Claim ledger and corrections |
+| 2. Teaching | Invoke `instructional-storytelling` when creating or revising narration; structure the audience's learning journey | Narration + beat outline |
+| 3. Audio | Preserve supplied voiceover. Probe real duration and transcribe/align words (Whisper/local where available); review uncertain terms and names | `transcript.txt`, word/sentence timestamps |
+| 4. Direction | Invoke `visual-explanation-design` to select appropriate visual grammar, art direction and pacing | Visual direction and evidence-linked storyboard |
+| 5. Shots | Use `video-shotcraft` and selected visualization/animation skills; plan assets, camera, motion, sound, timing and fallbacks | Shot plan compatible with inspected `script.json` |
+| 6. Media | Prefer native SVG/React/Remotion, existing files, local media, licensed stock. Verify licenses and attribution | Asset manifest with provenance |
+| 7. Implement | Reuse existing channel/format slot, shared components and frame-based animation. Preserve approved audio and unrelated changes | Preview-ready composition |
+| 8. Review | Invoke `production-quality-gates` for sources, animation, audio, timings, licensing, accessibility, build and sample-frame inspection | Honest QA report |
+| 9. Approval | Preview in Remotion Studio and ask for approval of final version | **Hard gate: stop before full render** |
+| 10. Release | Only after explicit approval: render with reasonable concurrency, verify export, package metadata, archive approved reference | MP4 outside Git; title/chapters/thumbnail; tagged snapshot |
 
-## Commands
-From repository root:
-```sh
-npm ci
-ffprobe -v error -show_format -show_streams public/audio/<slug>/voiceover.wav
-npx tsc --noEmit
-npm run dev -- --force-new --port=3005
-# Only after approval:
-npx remotion render <CompositionId> out/<slug>-1080p.mp4 --crf=18 --scale=1 --concurrency=2
-```
-Use actual audio extension. Derive duration from audio, ceil(seconds × fps); use contiguous frame ranges with no gaps. Inspect existing schema before editing. Do not assume every slot has identical fields.
+## Required operational rules
 
-## Zero-cost and licensing
-Use existing supplied audio, local Whisper/FFmpeg, native SVG/CSS/Remotion, and existing dependencies first. Free external generation is optional; check quota, terms and credentials. On unavailable service, stop repeated retries and use licensed stock, Wikimedia/public-domain assets or native graphics. Never buy credits without approval. Record asset source URL, creator, license, attribution, redistribution permission, local path, checksum and fallback. Commercial video use does not imply redistribution rights. Exclude secrets, caches, renders and restricted raw media from Git; retain retrieval instructions. Do not claim reproducibility until assets are restored and preview tested.
+- Inspect `AGENTS.md`, `README.md`, the requested slot code and `script.json` before editing. The slot schemas can differ.
+- Local-only production data is under `public/`. Never force-add that data, secrets, copyrighted media without redistribution rights, render outputs, or private inputs to Git.
+- Run `npm ci` if required; for fresh clones run `node scripts/init-local-video-data.mjs` without overwriting actual assets. For TS/TSX edits run `npx tsc --noEmit`.
+- Use `ffprobe` for actual audio duration, not word-count estimates; derive contiguous frame ranges with no gaps. Prefer word-level timestamps.
+- Preview: `npm run dev -- --force-new --port=3005`. For approved 1080p output: `npx remotion render <CompositionId> out/<slug>-1080p.mp4 --crf=18 --scale=1 --concurrency=2`.
+- Check opening, transitions, busy frames, longest scenes, end, captions, mobile legibility, pronunciation, audio ducking, silence and local fallback assets.
+- After reviewing failed provider calls, use zero-cost alternatives rather than paid calls or repeated failed requests. Track source URL, author, license, attribution, redistribution rights, file path and fallback.
+- If narration is already approved, preserve it. Propose content corrections separately; don't silently regenerate it.
+- Report what actually passed, failed or was not run. Approval is required before final render, publishing or final-video tagging.
+- Video tags alone cannot reproduce ignored local media; record the asset retrieval/backup instructions.
 
-## Skill routing
-See [capability map](skill-selection.md). Read actual SKILL.md before using a skill; state selection and reasons. Missing provider keys are not missing skills. Keep Hyperframes/OpenMontage experiments isolated per AGENTS.md.
-
-## QA and handoff
-Check opening, all transitions, representative shots, longest scenes and ending at mobile size; listen to dialogue and ducking in real time. Verify captions and asset licenses. Report actual tests, failures, costs and pending checks. Never promise views. Do not render full video or tag a final reference before approval.
+See [skill routing](skill-selection.md) and the common `video-production` skill for detailed orchestration.

@@ -1,17 +1,21 @@
 ---
 name: video-production
-description: Orchestrate shared zero-cost-first Remotion video production for AV and PC slots, from approved narration to preview and QA.
+description: Universal zero-cost-first orchestration for AV and PC videos, Shorts and long-form: verified storytelling, accurate visualization, synchronized Remotion scenes, QA and preview approval.
 ---
 
-# Video production
+# Universal video production
 
-1. Read AGENTS.md and README.md. Identify exact slot; ask only if unclear.
-2. Read docs/workflows/common/production-pipeline.md and skill-selection.md, then docs/workflows/<slug>/WORKFLOW.md. If no workflow exists, use common rules and existing slot conventions; report missing specialization.
-3. Inspect inputs, current composition, dependencies, assets and installed skills. State selected skills and reasons; read their SKILL.md files. Never duplicate skills per channel.
-4. Preserve supplied voiceover; measure duration, align actual narration, plan shots and select content-appropriate visual style.
-5. Use local/free resources first; verify rights and provider availability. Record fallbacks and failures; no paid calls without approval.
-6. Implement only requested slot; reuse shared components and deterministic timing. Preserve unrelated changes.
-7. Validate TypeScript, assets, timing, content, visual and audio quality. Provide preview command and honest production report.
-8. Stop before full render until user approves. Archive only approved reference with asset retrieval instructions; do not tag or push unrelated changes.
+Invoke this skill for **any** video in the repository. All disciplines share the same skills and quality contract. Slots are configuration/creative direction, not separate skill installations.
 
-For technical videos read docs/workflows/PC-YT-Long-en/technical-visualization.md. For spiritual videos follow scripture accuracy and contemplative pacing rules. Use shared skills selectively.
+1. Read `AGENTS.md`, `README.md`, `docs/workflows/README.md`, the shared pipeline and routing map.
+2. Identify requested `<Channel>-<Platform>-<Format>-<Language>` slot and its workflow. Inspect `src/Root.tsx`, target slot composition, actual `public/data/<slug>/script.json` schema and audio availability. Do not invent fields or recreate a slot.
+3. Choose applicable skills; read their `SKILL.md` and state why they were chosen. Always use `research-and-verification` for new claims and `visual-explanation-design` for new scenes; use `instructional-storytelling` only when creating/revising narration.
+4. If voiceover is supplied or previously approved, **preserve it**. Probe its exact duration and align actual transcript/word timestamps, manually checking technical names, Hindi and Sanskrit.
+5. Plan a beat-by-beat visual explanation: concept, evidence, readable labels, changing system/story states, shots, camera, timing, audio and zero-cost asset fallbacks. Use `video-shotcraft` and relevant installed visualization/motion skills. Every domain may use any visual skill when appropriate.
+6. Implement in the target slot using existing shared React components, deterministic frame-based Remotion animation and verified media. Never copy skill folders per channel or modify unrelated slot content.
+7. Use `production-quality-gates`. Run real tests where possible; distinguish passed from not-run; report accuracy/rights/technical/visual/audio/timing issues.
+8. Stop at **Remotion Studio preview**. Full video render, publishing, and approved-video tags occur only after explicit user approval. Provide preview command, changed files, chosen skills and honest validation status.
+
+**Priority:** existing local media and free native graphics -> licensed stock/public domain with provenance -> optional free provider when available -> user-approved paid API. Do not retry provider errors indefinitely. Preserve secrets and keep local production assets out of Git.
+
+For slot direction read `docs/workflows/AV-YT-Long-en/WORKFLOW.md`, `docs/workflows/AV-YT-Short-hi/WORKFLOW.md` or `docs/workflows/PC-YT-Long-en/WORKFLOW.md`. The technical recipes are reference methods, not separate channel-scoped skills.

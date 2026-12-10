@@ -158,6 +158,10 @@ When you ask an agent to *"use whichever skill is best"*, it evaluates the task 
 - **Audio/Format Utilities:** Routed to `ffmpeg` skill.
 - **Standalone UI Demos / External B-Roll:** Isolated inside `experiments/hyperframes/<topic>/` or `experiments/openmontage/<topic>/` (git-ignored via `.gitignore`).
 
+### Universal shared skills (technical + spiritual)
+
+Every video uses the **same** skill catalog, regardless of `AV-*` or `PC-*` channel. `video-production` is the master orchestration skill. Four complementary shared skills have been added: `research-and-verification` (primary sources and claim checking), `instructional-storytelling` (viewer-first teaching), `visual-explanation-design` (diagram/sequence/timeline/cinematic choices), and `production-quality-gates` (accuracy, rights, timing, visuals and audio). All installed visual, Remotion, audio and publishing skills remain available to either channel; only the slot workflow changes creative direction. See [installation & validation](docs/workflows/common/INSTALLATION.md) and [capability routing](docs/workflows/common/skill-selection.md).
+
 ### Agent entry point and workflow routing
 
 **If you are an external LLM reading only this README:** you have enough context to recommend a production approach and generate an execution prompt. You do not have the contents of linked files unless supplied or fetched. Do not invent their schemas, skill instructions, asset availability or test results. Tell the repository-aware agent to inspect them before editing.
@@ -171,7 +175,7 @@ When you ask an agent to *"use whichever skill is best"*, it evaluates the task 
 | 3 | `docs/workflows/README.md` | Workflow index |
 | 4 | `docs/workflows/common/production-pipeline.md` | Shared production stages and QA |
 | 5 | `docs/workflows/common/skill-selection.md` | Capability-to-skill routing |
-| 6 | `docs/workflows/<slug>/WORKFLOW.md` | Slot-specific creative direction, if present |
+| 6 | `docs/workflows/<slug>/WORKFLOW.md` | Slot-specific creative direction; all three active slots documented |
 | 7 | `src/Root.tsx`, `src/videos/<slug>/`, `public/data/<slug>/`, `public/audio/<slug>/` | Actual composition, schema, narration and assets |
 | 8 | Selected `.agents/skills/<skill>/SKILL.md` files | Actual execution instructions |
 
@@ -183,7 +187,7 @@ For Claude Code also inspect CLAUDE.md and confirm the shared skill links resolv
 |---|---|---|
 | AV-YT-Long-en | Cinematic spiritual documentary: curiosity hook, scripture context, metaphors, hybrid cinematic footage and native diagrams, contemplative pacing, restrained sound, accurate Sanskrit | [AV workflow](docs/workflows/AV-YT-Long-en/WORKFLOW.md), [VBT reference](docs/references/AV-YT-Long-en/VBT-Verses-61-62.md) |
 | PC-YT-Long-en | Technical educational video: first principles, interview framing, animated system behavior, code, algorithms, architecture, tradeoffs, failure/recovery; verify technical claims | [PC workflow](docs/workflows/PC-YT-Long-en/WORKFLOW.md), [visualization recipes](docs/workflows/PC-YT-Long-en/technical-visualization.md). Proposed, not yet end-to-end validated. |
-| AV-YT-Short-hi | Hindi vertical spiritual storytelling, concise hook, mobile-readable captions, rapid purposeful beats; reuse existing slot | Common workflow and existing BookShort implementation; dedicated guide pending |
+| AV-YT-Short-hi | Hindi vertical spiritual storytelling, accurate sources, mobile-readable captions and purposeful beats | [Hindi Shorts workflow](docs/workflows/AV-YT-Short-hi/WORKFLOW.md) |
 
 ### Shared skill capability summary
 
