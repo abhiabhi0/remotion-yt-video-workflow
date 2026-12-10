@@ -6,6 +6,12 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 .venv-whisper/
-public
+# Local production inputs, generated data and media
+/public/
 
 experiments/
+
+.env.*
+!.env.example
+__pycache__/
+*.pyc
