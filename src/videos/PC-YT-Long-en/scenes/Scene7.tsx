@@ -2,16 +2,12 @@ import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONTS, getSceneByNumber } from './constants';
 import {
-  AnimatedArrow,
-  ArchNode,
   CLAMP,
   CanvasBackdrop,
-  DataPacket,
+  KeywordOverlay,
   SceneHeader,
-  absSecToLocalFrame,
   interpolateAbs,
   reachedAbsSec,
-  springAtAbsSec,
   useLocalSec,
 } from './Shared';
 
@@ -23,265 +19,212 @@ export const Scene7: React.FC = () => {
   const sec = useLocalSec();
   const s0 = SCENE.startSeconds;
 
-  // 163.62..181.0: Direct App->DB link fades out, linear pipeline App -> Cache Layer -> DB forms
-  const oldLinkOpacity = interpolateAbs(frame, fps, s0, [166.0, 169.0], [0.85, 0]);
-  const pipelineProg = interpolateAbs(frame, fps, s0, [166.5, 170.0], [0, 1]);
+  // Surge builds 96.74 -> 98.8s, breaker snaps open at 98.9s
+  const surgeRatio = interpolateAbs(frame, fps, s0, [96.6, 98.8], [0, 1]);
+  const tripped = reachedAbsSec(frame, fps, s0, 98.9);
+  const armOpen = interpolateAbs(frame, fps, s0, [98.9, 99.4], [0, 1]);
+  const protectedOp = interpolateAbs(frame, fps, s0, [100.48, 101.1], [0, 1]);
 
-  // 181.56..191.84: Full Read-Through miss flow
-  const reqAppToCache = interpolateAbs(frame, fps, s0, [181.56, 184.0], [0, 1]);
-  const cacheToDbReq = interpolateAbs(frame, fps, s0, [188.0, 189.4], [0, 1]);
-  const dbToCacheRes = interpolateAbs(frame, fps, s0, [189.5, 190.4], [0, 1]);
-  const cacheToAppRes = interpolateAbs(frame, fps, s0, [190.4, 191.84], [0, 1]);
-
-  const isLoadingGear = reachedAbsSec(frame, fps, s0, 186.6) && !reachedAbsSec(frame, fps, s0, 190.6);
-  const gearStartF = absSecToLocalFrame(186.6, s0, fps);
-  const gearAngle = isLoadingGear ? ((frame - gearStartF) / fps) * 160 : sec * 25;
-
-  // 192.28..202.5: Side-by-side comparison box slides up
-  const compareSpring = springAtAbsSec(frame, fps, s0, 192.28, 13, 140);
-  const diagramShiftY = interpolate(compareSpring, [0, 1], [0, -70], CLAMP);
-  const leftActive = reachedAbsSec(frame, fps, s0, 195.44) && !reachedAbsSec(frame, fps, s0, 198.52);
-  const rightActive = reachedAbsSec(frame, fps, s0, 198.52);
-  const pulseLeft = leftActive ? 1.03 : 1;
-  const pulseRight = rightActive ? 1.03 : 1;
-
-  const cacheStatus = reachedAbsSec(frame, fps, s0, 189.8)
-    ? 'FRESH'
-    : reachedAbsSec(frame, fps, s0, 186.6)
-      ? 'MISS'
-      : undefined;
-
-  const showP1 = reachedAbsSec(frame, fps, s0, 181.56) && !reachedAbsSec(frame, fps, s0, 184.2);
-  const showP2 = reachedAbsSec(frame, fps, s0, 188.0) && !reachedAbsSec(frame, fps, s0, 189.5);
-  const showP3 = reachedAbsSec(frame, fps, s0, 189.5) && !reachedAbsSec(frame, fps, s0, 190.5);
-  const showP4 = reachedAbsSec(frame, fps, s0, 190.4) && !reachedAbsSec(frame, fps, s0, 192.0);
-  const dbActive = reachedAbsSec(frame, fps, s0, 188.0) && !reachedAbsSec(frame, fps, s0, 190.5);
-  const cacheActive = reachedAbsSec(frame, fps, s0, 186.6) && !reachedAbsSec(frame, fps, s0, 191.5);
+  const currentAmps = tripped
+    ? 0
+    : Math.round(interpolate(surgeRatio, [0, 1], [12, 48], CLAMP));
+  const wireColor = tripped
+    ? COLORS.borderBright
+    : surgeRatio > 0.55
+      ? COLORS.failureRed
+      : surgeRatio > 0.2
+        ? COLORS.warningAmber
+        : COLORS.requestCyan;
 
   return (
     <AbsoluteFill>
-      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.cyanAccent} />
-
-      <SceneHeader
-        badge="Strategy 2 • Read Pattern"
-        badgeColor={COLORS.cyanAccent}
-        title="2. Read-Through Caching"
-        subtitle="Application talks ONLY to the cache — the cache layer handles misses & DB loading"
+      <CanvasBackdrop
+        panX={sec * 4}
+        panY={sec * 3}
+        accentColor={tripped ? COLORS.successGreen : COLORS.warningAmber}
       />
 
-      {/* Linear Pipeline Diagram */}
-      <div style={{ position: 'absolute', inset: 0, transform: `translateY(${diagramShiftY}px)` }}>
-        <svg width="1920" height="1080" style={{ position: 'absolute', inset: 0 }}>
-          {/* Erased old direct App -> DB link */}
-          {oldLinkOpacity > 0.01 && (
-            <g opacity={oldLinkOpacity}>
-              <AnimatedArrow
-                x1={450}
-                y1={560}
-                x2={1470}
-                y2={560}
-                cx={960}
-                cy={710}
-                color={COLORS.missFailure}
-                strokeWidth={3}
-                dashed
-                label="No Direct App → DB Call"
-                labelOffsetY={24}
+      <SceneHeader
+        badge="Physical Analogy"
+        badgeColor={COLORS.requestCyan}
+        title="The Electrical Circuit Breaker"
+        subtitle="When excess current surges, a breaker trips open to protect downstream wiring"
+      />
+
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+        {/* Circuit loop */}
+        {/* Left source -> breaker */}
+        <path
+          d="M 380 490 L 380 390 L 790 390"
+          fill="none"
+          stroke={tripped ? COLORS.warningAmber : wireColor}
+          strokeWidth={6}
+          strokeLinecap="round"
+        />
+        {/* Breaker -> Load */}
+        <path
+          d="M 1110 390 L 1540 390 L 1540 490"
+          fill="none"
+          stroke={tripped ? COLORS.borderSubtle : wireColor}
+          strokeWidth={6}
+          strokeLinecap="round"
+        />
+        {/* Return ground path */}
+        <path
+          d="M 1540 620 L 1540 710 L 380 710 L 380 620"
+          fill="none"
+          stroke={tripped ? COLORS.borderSubtle : COLORS.healthyBlue}
+          strokeWidth={5}
+          strokeLinecap="round"
+          strokeDasharray="12 8"
+        />
+
+        {/* Current flow dots when circuit is closed */}
+        {!tripped &&
+          [0, 0.25, 0.5, 0.75].map((off, idx) => {
+            const speed = 0.35 + surgeRatio * 0.6;
+            const t = (sec * speed + off) % 1;
+            const px = 420 + t * 1080;
+            return (
+              <circle
+                key={idx}
+                cx={px}
+                cy={390}
+                r={8 + surgeRatio * 4}
+                fill={wireColor}
               />
-            </g>
-          )}
+            );
+          })}
 
-          {/* App <-> Cache Layer */}
-          <AnimatedArrow
-            x1={475}
-            y1={470}
-            x2={795}
-            y2={470}
-            color={COLORS.appNode}
-            strokeWidth={4}
-            progress={pipelineProg}
-            label="cache.get(key)"
-            labelOffsetY={-26}
-            bidirectional
+        {/* Power Source Box */}
+        <g transform="translate(380, 555)">
+          <rect
+            x={-130}
+            y={-65}
+            width={260}
+            height={130}
+            rx={18}
+            fill={COLORS.surfaceCard}
+            stroke={surgeRatio > 0.5 && !tripped ? COLORS.failureRed : COLORS.warningAmber}
+            strokeWidth={2.5}
           />
+          <text
+            x={0}
+            y={-18}
+            textAnchor="middle"
+            fill={COLORS.textSecondary}
+            fontFamily={FONTS.mono}
+            fontSize={13}
+            fontWeight={700}
+          >
+            POWER SOURCE
+          </text>
+          <text
+            x={0}
+            y={18}
+            textAnchor="middle"
+            fill={tripped ? COLORS.warningAmber : wireColor}
+            fontFamily={FONTS.mono}
+            fontSize={28}
+            fontWeight={800}
+          >
+            {tripped ? 'SURGE HALTED' : `${currentAmps}A LOAD`}
+          </text>
+        </g>
 
-          {/* Cache Layer <-> Database */}
-          <AnimatedArrow
-            x1={1125}
-            y1={470}
-            x2={1445}
-            y2={470}
-            color={dbActive ? COLORS.databaseNode : COLORS.cacheNode}
-            strokeWidth={4}
-            progress={pipelineProg}
-            label="Loader Fetch on Miss"
-            labelOffsetY={-26}
-            bidirectional
+        {/* Mechanical Breaker Switch in Center */}
+        <g transform="translate(950, 390)">
+          <rect
+            x={-160}
+            y={-95}
+            width={320}
+            height={190}
+            rx={22}
+            fill={COLORS.backgroundDeep}
+            stroke={tripped ? COLORS.failureRed : COLORS.requestCyan}
+            strokeWidth={3}
           />
-
-          {/* Animated Packets (181.56..191.84s) */}
-          {showP1 && (
-            <DataPacket x1={475} y1={470} x2={795} y2={470} t={reqAppToCache} label="GET key" color={COLORS.appNode} />
-          )}
-          {showP2 && (
-            <DataPacket x1={1125} y1={470} x2={1445} y2={470} t={cacheToDbReq} label="LOAD DB" color={COLORS.cacheNode} />
-          )}
-          {showP3 && (
-            <DataPacket x1={1445} y1={470} x2={1125} y2={470} t={dbToCacheRes} label="STORE" color={COLORS.databaseNode} />
-          )}
-          {showP4 && (
-            <DataPacket x1={795} y1={470} x2={475} y2={470} t={cacheToAppRes} label="RETURN ✓" color={COLORS.hitSuccess} />
-          )}
-
-          {/* Nodes */}
-          <ArchNode
-            x={335}
-            y={470}
-            width={275}
-            height={148}
-            kind="app"
-            title="App Server"
-            subtitle="Only calls Cache"
-          />
-
-          {/* Expanded Cache Layer with Loader Gear */}
-          <ArchNode
-            x={960}
-            y={470}
-            width={325}
-            height={164}
-            kind="cache"
-            title="Cache Layer"
-            subtitle="Built-in Loader"
-            status={cacheStatus}
-            highlight={cacheActive}
-          />
-
-          {/* Rotating Loader Abstraction Gear badge inside Cache Layer */}
-          <g transform={`translate(1082, 514) rotate(${gearAngle})`}>
-            <circle cx={0} cy={0} r={14} fill="none" stroke={COLORS.cacheNode} strokeWidth={3} strokeDasharray="5 3" />
-            <circle cx={0} cy={0} r={5} fill={COLORS.cacheNode} />
+          <text
+            x={0}
+            y={-58}
+            textAnchor="middle"
+            fill={COLORS.textSecondary}
+            fontFamily={FONTS.mono}
+            fontSize={14}
+            fontWeight={700}
+            letterSpacing="0.06em"
+          >
+            ELECTRICAL BREAKER
+          </text>
+          <circle cx={-85} cy={10} r={10} fill={COLORS.surfaceElevated} stroke={COLORS.textPrimary} strokeWidth={3} />
+          <circle cx={85} cy={10} r={10} fill={COLORS.surfaceElevated} stroke={COLORS.textPrimary} strokeWidth={3} />
+          <g transform={`translate(-85, 10) rotate(${-armOpen * 44})`}>
+            <line
+              x1={0}
+              y1={0}
+              x2={170}
+              y2={0}
+              stroke={tripped ? COLORS.failureRed : wireColor}
+              strokeWidth={7}
+              strokeLinecap="round"
+            />
           </g>
+          <text
+            x={0}
+            y={68}
+            textAnchor="middle"
+            fill={tripped ? COLORS.failureRed : COLORS.requestCyan}
+            fontFamily={FONTS.mono}
+            fontSize={16}
+            fontWeight={800}
+          >
+            {tripped ? 'TRIPPED — FLOW INTERRUPTED' : surgeRatio > 0.4 ? 'OVERCURRENT!' : 'NORMAL FLOW'}
+          </text>
+        </g>
 
-          <ArchNode
-            x={1585}
-            y={470}
-            width={275}
-            height={148}
-            kind="db"
-            title="Database"
-            subtitle="Source of Truth"
-            highlight={dbActive}
+        {/* Protected Downstream System */}
+        <g transform="translate(1540, 555)">
+          <rect
+            x={-145}
+            y={-65}
+            width={290}
+            height={130}
+            rx={18}
+            fill={COLORS.surfaceCard}
+            stroke={tripped ? COLORS.successGreen : COLORS.healthyBlue}
+            strokeWidth={2.8}
           />
-        </svg>
-      </div>
-
-      {/* Bottom Side-by-Side Comparison Box (28.5s..38s) */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 62,
-          left: 110,
-          right: 110,
-          opacity: interpolate(compareSpring, [0, 0.35], [0, 1], CLAMP),
-          transform: `translateY(${interpolate(compareSpring, [0, 1], [70, 0], CLAMP)}px)`,
-          backgroundColor: COLORS.surfaceCard,
-          border: `2px solid ${COLORS.borderBright}`,
-          borderRadius: 22,
-          padding: '26px 34px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 18,
-        }}
-      >
-        <div
-          style={{
-            textAlign: 'center',
-            fontFamily: FONTS.heading,
-            fontSize: 24,
-            fontWeight: 800,
-            color: COLORS.textPrimary,
-          }}
-        >
-          Key Difference: Who manages the cache miss?
-        </div>
-
-        <div style={{ display: 'flex', gap: 28 }}>
-          {/* Cache-Aside Box */}
-          <div
-            style={{
-              flex: 1,
-              backgroundColor: COLORS.backgroundDeep,
-              border: `2.5px solid ${leftActive ? COLORS.appNode : COLORS.borderSubtle}`,
-              borderRadius: 16,
-              padding: '20px 26px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              transform: `scale(${pulseLeft})`,
-            }}
+          <text
+            x={0}
+            y={-18}
+            textAnchor="middle"
+            fill={COLORS.textSecondary}
+            fontFamily={FONTS.mono}
+            fontSize={13}
+            fontWeight={700}
           >
-            <div>
-              <div style={{ fontFamily: FONTS.mono, fontSize: 15, color: COLORS.textSecondary, fontWeight: 700 }}>
-                CACHE-ASIDE
-              </div>
-              <div style={{ fontFamily: FONTS.heading, fontSize: 28, fontWeight: 800, color: COLORS.appNode, marginTop: 4 }}>
-                Application Code
-              </div>
-            </div>
-            <span
-              style={{
-                fontFamily: FONTS.mono,
-                fontSize: 15,
-                color: COLORS.textPrimary,
-                backgroundColor: COLORS.surfaceElevated,
-                border: `1px solid ${COLORS.borderBright}`,
-                padding: '8px 14px',
-                borderRadius: 10,
-              }}
-            >
-              Manual DB fallback
-            </span>
-          </div>
-
-          {/* Read-Through Box */}
-          <div
-            style={{
-              flex: 1,
-              backgroundColor: COLORS.backgroundDeep,
-              border: `2.5px solid ${rightActive ? COLORS.cacheNode : COLORS.borderSubtle}`,
-              borderRadius: 16,
-              padding: '20px 26px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              transform: `scale(${pulseRight})`,
-            }}
+            DOWNSTREAM SYSTEM
+          </text>
+          <text
+            x={0}
+            y={18}
+            textAnchor="middle"
+            fill={tripped ? COLORS.successGreen : COLORS.textPrimary}
+            fontFamily={FONTS.heading}
+            fontSize={24}
+            fontWeight={800}
           >
-            <div>
-              <div style={{ fontFamily: FONTS.mono, fontSize: 15, color: COLORS.textSecondary, fontWeight: 700 }}>
-                READ-THROUGH
-              </div>
-              <div style={{ fontFamily: FONTS.heading, fontSize: 28, fontWeight: 800, color: COLORS.cacheNode, marginTop: 4 }}>
-                Cache Layer
-              </div>
-            </div>
-            <span
-              style={{
-                fontFamily: FONTS.mono,
-                fontSize: 15,
-                color: COLORS.textPrimary,
-                backgroundColor: COLORS.surfaceElevated,
-                border: `1px solid ${COLORS.borderBright}`,
-                padding: '8px 14px',
-                borderRadius: 10,
-              }}
-            >
-              Loader abstraction
-            </span>
-          </div>
-        </div>
-      </div>
+            {tripped ? 'PROTECTED ✓' : 'Receiving Power'}
+          </text>
+        </g>
+      </svg>
+
+      <KeywordOverlay
+        text="INTERRUPT FLOW TO PROTECT THE SYSTEM"
+        subtext="Same principle — applied to distributed microservice calls"
+        color={COLORS.successGreen}
+        opacity={protectedOp}
+      />
     </AbsoluteFill>
   );
 };

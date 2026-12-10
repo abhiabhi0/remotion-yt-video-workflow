@@ -6,9 +6,8 @@ import {
   ArchNode,
   CLAMP,
   CanvasBackdrop,
-  DataPacket,
+  KeywordOverlay,
   SceneHeader,
-  TTLCountdown,
   interpolateAbs,
   reachedAbsSec,
   springAtAbsSec,
@@ -17,328 +16,271 @@ import {
 
 const SCENE = getSceneByNumber(6);
 
-const USE_CASES = [
-  { title: 'Product Details', desc: 'High read-to-write catalog pages', glyph: 'PG', color: COLORS.cyanAccent, cueSec: 140.38 },
-  { title: 'User Profiles', desc: 'Frequently viewed account info', glyph: 'ID', color: COLORS.appNode, cueSec: 141.38 },
-  { title: 'Config Data', desc: 'Feature flags & app settings', glyph: '{}', color: COLORS.cacheNode, cueSec: 142.44 },
-  { title: 'Metadata', desc: 'Tags, categories, lookup tables', glyph: '#', color: COLORS.hitSuccess, cueSec: 143.48 },
-];
-
 export const Scene6: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const sec = useLocalSec();
   const s0 = SCENE.startSeconds;
 
-  // 02:28.94 abs: Limitation card slides up; TTL hits 00:00 at 02:35.1 ('expires') and falls through to DB
-  const ttlRatio = interpolateAbs(frame, fps, s0, [150.0, 155.1], [1, 0]);
-  const ttlExpired = reachedAbsSec(frame, fps, s0, 155.1);
-  const showFallbackPacket = ttlExpired && !reachedAbsSec(frame, fps, s0, 158.4);
-  const fallbackT = interpolateAbs(frame, fps, s0, [156.0, 158.2], [0, 1]);
+  // Zoom out smoothly to show dependent services
+  const zoomOut = interpolateAbs(frame, fps, s0, [81.6, 83.2], [1.1, 1], EASE_OUT_QUAD);
+  const depAppear = interpolateAbs(frame, fps, s0, [81.7, 82.8], [0, 1]);
 
-  const limitSpring = springAtAbsSec(frame, fps, s0, 148.94, 13, 140);
-  const summarySpring = springAtAbsSec(frame, fps, s0, 158.52, 13, 150);
+  // Red failure propagation waves
+  const spreadWave1 = interpolateAbs(frame, fps, s0, [82.8, 84.5], [0, 1]);
+  const spreadWave2 = interpolateAbs(frame, fps, s0, [84.2, 86.0], [0, 1]);
+
+  const gatewayDegraded = reachedAbsSec(frame, fps, s0, 84.5);
+  const upstreamDegraded = reachedAbsSec(frame, fps, s0, 85.8);
+  const cascadeBanner = reachedAbsSec(frame, fps, s0, 86.8);
+
+  const bannerSpring = springAtAbsSec(frame, fps, s0, 86.8, 12, 200);
+  const bannerOp = interpolateAbs(frame, fps, s0, [86.8, 87.3], [0, 1]);
 
   return (
     <AbsoluteFill>
-      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.hitSuccess} />
+      <CanvasBackdrop panX={sec * 3} panY={sec * 2} accentColor={COLORS.failureRed} />
 
       <SceneHeader
-        badge="Strategy 1 • Cache-Aside"
-        badgeColor={COLORS.cyanAccent}
-        title="When to Use Cache-Aside & Its Limitation"
-        subtitle="The default workhorse for read-heavy backend systems"
+        badge="System-Wide Impact"
+        badgeColor={COLORS.failureRed}
+        title="Cascading Failure Across Dependent Services"
+        subtitle="One unhealthy dependency propagates overload up the entire call graph"
       />
 
-      {/* Left Mini-Diagram Panel with TTL Expiry Fallthrough */}
       <div
         style={{
           position: 'absolute',
-          top: 255,
-          left: 72,
-          width: 780,
-          height: 640,
-          backgroundColor: COLORS.surfaceCard,
-          border: `1.5px solid ${COLORS.borderSubtle}`,
-          borderRadius: 22,
-          overflow: 'hidden',
+          inset: 0,
+          transform: `scale(${zoomOut})`,
+          transformOrigin: '60% 52%',
         }}
       >
-        <div
-          style={{
-            padding: '18px 26px',
-            borderBottom: `1px solid ${COLORS.borderSubtle}`,
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <span style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 700, color: COLORS.textSecondary }}>
-            CACHE-ASIDE LIFECYCLE
-          </span>
-          <span
-            style={{
-              fontFamily: FONTS.mono,
-              fontSize: 14,
-              fontWeight: 700,
-              color: ttlExpired ? COLORS.missFailure : COLORS.hitSuccess,
-            }}
-          >
-            {ttlExpired ? 'TTL EXPIRED → DB HIT' : 'HOT IN REDIS'}
-          </span>
-        </div>
+        <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+          {/* Upstream Dependent Services -> Order Service */}
+          <g opacity={depAppear}>
+            <AnimatedArrow
+              x1={380}
+              y1={360}
+              x2={700}
+              y2={495}
+              color={gatewayDegraded ? COLORS.failureRed : COLORS.healthyBlue}
+              progress={1}
+              dashed
+              dashSpeed={1.2}
+              label={gatewayDegraded ? 'TIMEOUTS' : undefined}
+            />
+            <AnimatedArrow
+              x1={380}
+              y1={545}
+              x2={700}
+              y2={530}
+              color={upstreamDegraded ? COLORS.failureRed : COLORS.healthyBlue}
+              progress={1}
+              dashed
+              dashSpeed={1.2}
+            />
+            <AnimatedArrow
+              x1={380}
+              y1={730}
+              x2={700}
+              y2={565}
+              color={upstreamDegraded ? COLORS.failureRed : COLORS.healthyBlue}
+              progress={1}
+              dashed
+              dashSpeed={1.2}
+            />
+          </g>
 
-        <svg width="780" height="580" style={{ position: 'absolute', top: 60, left: 0 }}>
-          {/* App -> Redis */}
+          {/* Order -> Payment -> DB */}
           <AnimatedArrow
-            x1={245}
-            y1={230}
-            x2={455}
-            y2={145}
-            color={ttlExpired ? COLORS.missFailure : COLORS.hitSuccess}
-            strokeWidth={3.5}
-            label={ttlExpired ? 'MISS' : 'HIT'}
-            labelOffsetY={-20}
+            x1={970}
+            y1={530}
+            x2={1220}
+            y2={530}
+            color={COLORS.failureRed}
+            strokeWidth={4.5}
+            progress={1}
+            dashed
+            dashSpeed={0.6}
+            label="BLOCKED"
+          />
+          <AnimatedArrow
+            x1={1490}
+            y1={530}
+            x2={1610}
+            y2={530}
+            color={COLORS.failureRed}
+            progress={1}
+            dashed
+            dashSpeed={0.4}
           />
 
-          {/* App -> DB fallback */}
-          <AnimatedArrow
-            x1={245}
-            y1={295}
-            x2={455}
-            y2={425}
-            color={ttlExpired ? COLORS.databaseNode : COLORS.borderSubtle}
-            strokeWidth={ttlExpired ? 4 : 2.5}
-            dashed={!ttlExpired}
-            label="DB Fallback Query"
-            labelOffsetY={24}
-          />
-
-          {/* Falling-through packet after TTL expiry */}
-          {showFallbackPacket && (
-            <DataPacket
-              x1={245}
-              y1={295}
-              x2={455}
-              y2={425}
-              t={fallbackT}
-              label="SELECT"
-              color={COLORS.cacheNode}
+          {/* Red Failure Propagation Pulses moving RIGHT-TO-LEFT */}
+          {spreadWave1 > 0.02 && spreadWave1 < 0.98 && (
+            <circle
+              cx={700 - 320 * spreadWave1}
+              cy={495 - 135 * spreadWave1}
+              r={11}
+              fill={COLORS.failureRed}
             />
           )}
+          {spreadWave2 > 0.02 && spreadWave2 < 0.98 && (
+            <>
+              <circle
+                cx={700 - 320 * spreadWave2}
+                cy={530 + 15 * spreadWave2}
+                r={11}
+                fill={COLORS.failureRed}
+              />
+              <circle
+                cx={700 - 320 * spreadWave2}
+                cy={565 + 165 * spreadWave2}
+                r={11}
+                fill={COLORS.failureRed}
+              />
+            </>
+          )}
 
+          {/* Dependent Services (Left Column) */}
+          <g opacity={depAppear}>
+            <ArchNode
+              x={250}
+              y={360}
+              width={260}
+              height={120}
+              kind="gateway"
+              title="API Gateway"
+              subtitle="504 Gateway Timeout"
+              status={gatewayDegraded ? 'FAILING' : 'HEALTHY'}
+              dangerFlash={gatewayDegraded ? 0.9 : 0}
+            />
+            <ArchNode
+              x={250}
+              y={545}
+              width={260}
+              height={120}
+              kind="service"
+              title="Checkout UI"
+              subtitle="Requests Queued"
+              status={upstreamDegraded ? 'DEGRADED' : 'HEALTHY'}
+              warningFlash={upstreamDegraded ? 0.85 : 0}
+            />
+            <ArchNode
+              x={250}
+              y={730}
+              width={260}
+              height={120}
+              kind="service"
+              title="Notification Svc"
+              subtitle="Event Backlog"
+              status={upstreamDegraded ? 'DEGRADED' : 'HEALTHY'}
+              warningFlash={upstreamDegraded ? 0.85 : 0}
+            />
+          </g>
+
+          {/* Core Backbone */}
           <ArchNode
-            x={145}
-            y={265}
-            width={205}
-            height={128}
-            kind="app"
-            title="App"
-            subtitle="Service"
+            x={835}
+            y={530}
+            width={270}
+            height={140}
+            kind="order"
+            title="Order Service"
+            subtitle="Threads Exhausted"
+            status="OVERLOADED"
+            dangerFlash={1}
           />
-
           <ArchNode
-            x={585}
-            y={135}
-            width={255}
-            height={132}
-            kind="cache"
-            title="Redis"
-            subtitle={ttlExpired ? '(empty / evicted)' : 'product:101'}
-            status={ttlExpired ? 'MISS' : 'HIT'}
+            x={1355}
+            y={530}
+            width={270}
+            height={140}
+            kind="payment"
+            title="Payment Service"
+            subtitle="Root Failure"
+            status="FAILING"
+            dangerFlash={1}
           />
-
           <ArchNode
-            x={585}
-            y={435}
-            width={255}
-            height={132}
+            x={1735}
+            y={530}
+            width={250}
+            height={136}
             kind="db"
-            title="Database"
-            subtitle="Source of Truth"
-            highlight={ttlExpired}
-          />
-
-          {/* Animated TTL Countdown Clock attached to Redis */}
-          <TTLCountdown
-            x={420}
-            y={265}
-            radius={46}
-            remainingRatio={ttlRatio}
-            totalSeconds={300}
-            label="TTL"
+            title="Payment DB"
+            subtitle="Overloaded"
+            status="FAILING"
+            dangerFlash={0.9}
           />
         </svg>
       </div>
 
-      {/* Right Panel: Best For (Green) + Limitation (Amber) */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 255,
-          left: 888,
-          right: 72,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 24,
-        }}
-      >
-        {/* Best For Card */}
+      {/* Prominent "CASCADING FAILURE" Moment */}
+      {cascadeBanner && (
         <div
           style={{
-            backgroundColor: COLORS.surfaceCard,
-            border: `2px solid ${COLORS.hitSuccess}`,
-            borderRadius: 22,
-            padding: '26px 30px',
+            position: 'absolute',
+            top: 235,
+            left: 0,
+            right: 0,
             display: 'flex',
-            flexDirection: 'column',
-            gap: 18,
+            justifyContent: 'center',
+            opacity: bannerOp,
+            transform: `scale(${interpolate(bannerSpring, [0, 1], [0.88, 1], CLAMP)})`,
+            zIndex: 20,
           }}
         >
           <div
             style={{
+              padding: '14px 38px',
+              borderRadius: 16,
+              backgroundColor: 'rgba(127, 29, 29, 0.92)',
+              border: `2.5px solid ${COLORS.failureRed}`,
+              boxShadow: '0 16px 40px rgba(239, 68, 68, 0.35)',
               display: 'flex',
               alignItems: 'center',
-              gap: 12,
-              fontFamily: FONTS.heading,
-              fontSize: 26,
-              fontWeight: 800,
-              color: COLORS.hitSuccess,
+              gap: 18,
             }}
           >
-            <span>✓</span>
-            <span>Best For: Read-Heavy Workloads</span>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-            {USE_CASES.map((uc) => {
-              const sp = springAtAbsSec(frame, fps, s0, uc.cueSec, 13, 150);
-              return (
-                <div
-                  key={uc.title}
-                  style={{
-                    backgroundColor: COLORS.backgroundDeep,
-                    border: `1.5px solid ${COLORS.borderSubtle}`,
-                    borderRadius: 14,
-                    padding: '16px 18px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 14,
-                    opacity: interpolate(sp, [0, 0.35], [0, 1], CLAMP),
-                    transform: `translateY(${interpolate(sp, [0, 1], [24, 0], CLAMP)}px)`,
-                  }}
-                >
-                  <span
-                    style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: 12,
-                      backgroundColor: `${uc.color}22`,
-                      border: `1.5px solid ${uc.color}`,
-                      color: uc.color,
-                      fontFamily: FONTS.mono,
-                      fontSize: 18,
-                      fontWeight: 900,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    {uc.glyph}
-                  </span>
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: FONTS.heading,
-                        fontSize: 20,
-                        fontWeight: 700,
-                        color: COLORS.textPrimary,
-                      }}
-                    >
-                      {uc.title}
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: FONTS.body,
-                        fontSize: 14,
-                        color: COLORS.textSecondary,
-                      }}
-                    >
-                      {uc.desc}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            <span
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 30,
+                fontWeight: 800,
+                letterSpacing: '0.08em',
+                color: COLORS.textPrimary,
+              }}
+            >
+              CASCADING FAILURE
+            </span>
+            <span
+              style={{
+                fontFamily: FONTS.body,
+                fontSize: 19,
+                fontWeight: 600,
+                color: '#FECACA',
+                borderLeft: `1px solid ${COLORS.failureRed}`,
+                paddingLeft: 18,
+              }}
+            >
+              1 Unhealthy Dependency → Entire Service Chain Unhealthy
+            </span>
           </div>
         </div>
+      )}
 
-        {/* Limitation Card (slides up at 15s) */}
-        <div
-          style={{
-            backgroundColor: '#291D0A',
-            border: `2px solid ${COLORS.cacheNode}`,
-            borderRadius: 22,
-            padding: '26px 30px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 10,
-            opacity: interpolate(limitSpring, [0, 0.35], [0, 1], CLAMP),
-            transform: `translateY(${interpolate(limitSpring, [0, 1], [40, 0], CLAMP)}px)`,
-          }}
-        >
-          <div
-            style={{
-              fontFamily: FONTS.heading,
-              fontSize: 24,
-              fontWeight: 800,
-              color: COLORS.cacheNode,
-            }}
-          >
-            ⚠ Limitation: Cold Start &amp; Post-Expiry Misses
-          </div>
-          <div
-            style={{
-              fontFamily: FONTS.body,
-              fontSize: 20,
-              color: COLORS.textPrimary,
-              lineHeight: 1.45,
-            }}
-          >
-            The very first request for a key—and every request right after TTL expiration—still hits the database directly.
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Summary Pill (26s..31s) */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 58,
-          left: 72,
-          right: 72,
-          display: 'flex',
-          justifyContent: 'center',
-          opacity: interpolate(summarySpring, [0, 0.4], [0, 1], CLAMP),
-          transform: `translateY(${interpolate(summarySpring, [0, 1], [30, 0], CLAMP)}px)`,
-        }}
-      >
-        <div
-          style={{
-            backgroundColor: COLORS.surfaceElevated,
-            border: `2px solid ${COLORS.cyanAccent}`,
-            borderRadius: 999,
-            padding: '14px 36px',
-            fontFamily: FONTS.heading,
-            fontSize: 24,
-            fontWeight: 800,
-            color: COLORS.textPrimary,
-          }}
-        >
-          Simple &amp; Flexible — Doesn&apos;t eliminate DB reads
-        </div>
-      </div>
+      <KeywordOverlay
+        text="BLAST RADIUS: ENTIRE SYSTEM"
+        subtext="Without isolation, local latency becomes a global outage"
+        color={COLORS.failureRed}
+        opacity={interpolateAbs(frame, fps, s0, [89.5, 90.2], [0, 1])}
+      />
     </AbsoluteFill>
   );
 };
+
+// Local smooth ease helper matching Remotion Easing
+function EASE_OUT_QUAD(t: number): number {
+  return 1 - (1 - t) * (1 - t);
+}

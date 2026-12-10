@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, DEVANAGARI_FONT_FAMILY, SAFE_ZONE } from "./scenes/constants";
+import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { CLAMP, COLORS, DEVANAGARI_FONT_FAMILY, SAFE_ZONE } from "./scenes/constants";
 
 export type TranscriptLine = {
   readonly startSec: number;
@@ -20,8 +20,41 @@ type CaptionChunk = {
   readonly words: readonly TimedWord[];
 };
 
-const LINE_RE = /^(?:(\d+)\s*:\s*)?(\d+)\s*:\s*(\d{2})\s+(?:Speaker\s+\d+\s*:\s*)?(.+)$/i;
+const LINE_RE =
+  /^(?:(\d+)\s*:\s*)?(\d+)\s*:\s*(\d{2})\s+(?:Speaker\s+\d+\s*:\s*)?(.+)$/i;
 const ORPHAN_PUNCTUATION_RE = /^[—–\-|।,?!.]+$/;
+
+// Philosophical keywords highlighted in muted saffron (#D8B879)
+const KEYWORD_STEMS = [
+  "ब्रह्म",
+  "ब्रह्मांड",
+  "आत्मा",
+  "आत्मज्ञान",
+  "अद्वैत",
+  "नाम",
+  "रूप",
+  "अहंकार",
+  "सत्ता",
+  "चेतना",
+  "जगत",
+  "संसार",
+  "सोना",
+  "सोने",
+  "कंगन",
+  "लहर",
+  "जल",
+  "शांति",
+  "आनंद",
+  "आसक्ति",
+  "वशिष्ठ",
+  "श्रीराम",
+  "सत्य",
+];
+
+const isHighlightKeyword = (word: string): boolean => {
+  const clean = word.replace(/[।,?!.—–\-"'()]/g, "");
+  return KEYWORD_STEMS.some((stem) => clean.includes(stem));
+};
 
 const tokenizeText = (rawText: string): string[] => {
   const parts = rawText.trim().split(/\s+/).filter(Boolean);
@@ -45,12 +78,6 @@ const weightForWord = (word: string): number => {
   return base + (hasSentencePause ? 2.2 : hasClausePause ? 1.1 : 0);
 };
 
-/**
- * Parses transcript.txt lines (`MM:SS` / `H:MM:SS`, stripping `Speaker N:`)
- * and derives `[startSec, endSec]` per line from the next timestamp or audio end.
- * Consecutive lines sharing an identical block timestamp are distributed
- * proportionally by character length across that block's window.
- */
 export const parseTranscriptTxt = (
   rawTranscript: string,
   audioDurationSec: number,
@@ -79,7 +106,6 @@ export const parseTranscriptTxt = (
     return [];
   }
 
-  // Group entries with identical timestamps so shared-timestamp blocks distribute proportionally.
   const blocks: Array<{
     readonly blockStart: number;
     readonly items: Array<{ readonly text: string }>;
@@ -135,10 +161,6 @@ export const parseTranscriptTxt = (
   return resolved;
 };
 
-/**
- * Splits transcript lines > 6 words into 3-5 word sub-chunks distributed
- * proportionally by character length across the line's `[startSec, endSec]`.
- */
 export const buildCaptionChunksFromTranscript = (
   rawTranscript: string,
   audioDurationSec: number,
@@ -175,7 +197,6 @@ export const buildCaptionChunksFromTranscript = (
       continue;
     }
 
-    // Group lines > 6 words into punchy 3-5 word sub-chunks.
     const groups: TimedWord[][] = [];
     let current: TimedWord[] = [];
 
@@ -224,11 +245,11 @@ export const buildCaptionChunksFromTranscript = (
   return chunks;
 };
 
-const PAUSE_GAP_SEC = 0.4;
+const PAUSE_GAP_SEC = 0.22;
 
 /**
- * Groups exact word-level timestamps into 3-5 word caption chunks,
- * breaking at natural speech pauses (>= 0.4s) and phrase-ending punctuation.
+ * Groups exact word-level timestamps into 3-5 word caption chunks
+ * (maximum 2 lines), breaking at natural pauses and punctuation.
  */
 export const buildCaptionChunksFromWords = (
   words: readonly TimedWord[],
@@ -277,13 +298,15 @@ type ShortCaptionsProps = {
 };
 
 /**
- * Live synchronized Hindi captions driven by exact word-level timestamps
- * (with transcript.txt fallback).
- * Positioned in the YouTube Shorts safe zone (bottom: 380px, right >= 140px).
+ * Contemplative Devanagari captions for Cinematic Illustrated Advaita Storytelling.
+ * - Mukta SemiBold + Noto Sans Devanagari fallback
+ * - Ivory (#F1E8D7) text with Muted Saffron (#D8B879) philosophical keywords
+ * - Smooth word-group reveal (no per-word bounce)
+ * - Positioned strictly within Y = 1120–1480 px, left: 80px, right: 150px
  */
 export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
   transcript,
-  audioDurationSec = 24,
+  audioDurationSec = 157.8,
   wordTimestamps,
 }) => {
   const frame = useCurrentFrame();
@@ -295,6 +318,7 @@ export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
     }
     return buildCaptionChunksFromTranscript(transcript, audioDurationSec);
   }, [transcript, audioDurationSec, wordTimestamps]);
+
   const currentSec = frame / fps;
 
   const activeChunk = chunks.find(
@@ -306,25 +330,29 @@ export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
   }
 
   const chunkStartFrame = Math.floor(activeChunk.start * fps);
+  const chunkEndFrame = Math.ceil(activeChunk.end * fps);
   const elapsedFrames = Math.max(0, frame - chunkStartFrame);
-  const entrance = spring({
-    frame: elapsedFrames,
-    fps,
-    config: { damping: 20, stiffness: 240, mass: 0.55 },
-  });
+  const remainingFrames = Math.max(0, chunkEndFrame - frame);
 
-  const opacity = interpolate(elapsedFrames, [0, 4], [0.45, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
+  const fadeIn = interpolate(elapsedFrames, [0, 5], [0, 1], {
+    ...CLAMP,
+    easing: Easing.out(Easing.cubic),
   });
-  const translateY = interpolate(entrance, [0, 1], [10, 0]);
+  const fadeOut = interpolate(remainingFrames, [0, 4], [0, 1], CLAMP);
+  const opacity = Math.min(fadeIn, fadeOut);
+
+  const translateY = interpolate(elapsedFrames, [0, 5], [6, 0], {
+    ...CLAMP,
+    easing: Easing.out(Easing.cubic),
+  });
 
   return (
     <div
       style={{
         position: "absolute",
+        top: SAFE_ZONE.captionTop,
         bottom: SAFE_ZONE.captionBottom,
-        left: 80,
+        left: SAFE_ZONE.left,
         right: SAFE_ZONE.right,
         display: "flex",
         justifyContent: "center",
@@ -336,11 +364,11 @@ export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
       <div
         style={{
           maxWidth: SAFE_ZONE.captionMaxWidth,
-          padding: "16px 28px",
-          borderRadius: 20,
-          backgroundColor: "rgba(11, 15, 26, 0.78)",
-          border: "1px solid rgba(244, 162, 97, 0.24)",
-          boxShadow: "0 12px 32px rgba(0, 0, 0, 0.55)",
+          padding: "18px 30px",
+          borderRadius: 16,
+          backgroundColor: COLORS.captionBg,
+          border: `1px solid ${COLORS.borderGold}`,
+          boxShadow: `0 14px 36px ${COLORS.captionShadow}`,
           textAlign: "center",
           opacity,
           transform: `translateY(${translateY}px)`,
@@ -349,44 +377,35 @@ export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
         <div
           style={{
             fontFamily: DEVANAGARI_FONT_FAMILY,
-            fontWeight: 700,
-            fontSize: 44,
-            lineHeight: 1.48,
+            fontWeight: 600,
+            fontSize: 42,
+            lineHeight: 1.46,
             display: "flex",
             flexWrap: "wrap",
             justifyContent: "center",
             alignItems: "baseline",
-            gap: "4px 14px",
+            gap: "4px 13px",
           }}
         >
           {activeChunk.words.map((word, idx) => {
-            const isActive = currentSec >= word.start && currentSec <= word.end;
-            const hasSpoken = currentSec > word.end;
+            const isKeyword = isHighlightKeyword(word.text);
+            const isSpokenOrCurrent = currentSec >= word.start;
 
-            const wordElapsedFrames = Math.max(0, frame - word.start * fps);
-            const pop = isActive
-              ? spring({
-                  frame: wordElapsedFrames,
-                  fps,
-                  config: { damping: 14, stiffness: 260, mass: 0.5 },
-                })
-              : 0;
-            const scale = isActive ? interpolate(pop, [0, 1], [1, 1.07]) : 1;
+            const wordColor = isKeyword
+              ? COLORS.saffron
+              : isSpokenOrCurrent
+                ? COLORS.text
+                : "rgba(241, 232, 215, 0.78)";
 
             return (
               <span
                 key={`${word.start}-${idx}`}
                 style={{
                   display: "inline-block",
-                  color: isActive
-                    ? COLORS.primary
-                    : hasSpoken
-                      ? COLORS.text
-                      : "rgba(248, 241, 227, 0.8)",
-                  transform: `scale(${scale})`,
-                  textShadow: isActive
-                    ? "0 0 22px rgba(244, 162, 97, 0.65), 0 2px 10px rgba(0, 0, 0, 0.9)"
-                    : "0 2px 10px rgba(0, 0, 0, 0.85)",
+                  color: wordColor,
+                  textShadow: isKeyword
+                    ? `0 0 18px rgba(216, 184, 121, 0.32), 0 2px 10px ${COLORS.captionShadow}`
+                    : `0 2px 10px ${COLORS.captionShadow}`,
                 }}
               >
                 {word.text}

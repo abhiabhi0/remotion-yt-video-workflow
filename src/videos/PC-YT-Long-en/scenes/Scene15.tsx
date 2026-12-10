@@ -6,7 +6,6 @@ import {
   CanvasBackdrop,
   PillBadge,
   SceneHeader,
-  brightTextForAccent,
   interpolateAbs,
   reachedAbsSec,
   springAtAbsSec,
@@ -15,59 +14,34 @@ import {
 
 const SCENE = getSceneByNumber(15);
 
-const MATRIX_ROWS = [
+const PHRASES = [
   {
-    workload: 'Read-Heavy + App Control',
-    strategy: 'Cache-Aside',
-    behavior: 'App checks cache, loads DB on miss',
-    watchout: 'Cold start / TTL misses hit DB',
-    color: COLORS.cyanAccent,
-    startSec: 410.5,
-    endSec: 418.0,
+    tag: '01 • CORE DEFINITION',
+    phrase: 'Resilience Pattern',
+    detail: 'Built for Distributed Systems',
+    color: COLORS.healthyBlue,
+    cue: 226.5,
   },
   {
-    workload: 'Consistent Cache-Managed Misses',
-    strategy: 'Read-Through',
-    behavior: 'Cache layer loads DB transparently',
-    watchout: 'Needs cache library / loader infra',
-    color: COLORS.appNode,
-    startSec: 418.0,
-    endSec: 423.85,
+    tag: '02 • PRIMARY GOAL',
+    phrase: 'Prevent Cascading Failures',
+    detail: 'Isolate repeated remote dependency faults',
+    color: COLORS.failureRed,
+    cue: 230.2,
   },
   {
-    workload: 'Freshness Right After Write',
-    strategy: 'Write-Through',
-    behavior: 'Sync write to Cache + DB together',
-    watchout: 'Higher write latency on every write',
-    color: COLORS.hitSuccess,
-    startSec: 423.85,
-    endSec: 429.86,
-  },
-  {
-    workload: 'Extreme Write Throughput (Async OK)',
-    strategy: 'Write-Behind',
-    behavior: 'Instant cache ACK + async DB batch',
-    watchout: 'Data loss risk if cache crashes',
-    color: COLORS.cacheNode,
-    startSec: 429.86,
-    endSec: 436.05,
-  },
-  {
-    workload: 'Write-Once, Rarely Read',
-    strategy: 'Write-Around',
-    behavior: 'Writes bypass cache straight to DB',
-    watchout: 'Higher 1st-read latency on miss',
-    color: COLORS.highlightAccent,
-    startSec: 436.05,
-    endSec: 442.98,
+    tag: '03 • MECHANISM',
+    phrase: 'Monitor Dependency Calls',
+    detail: 'Track errors & latency across a finite state machine',
+    color: COLORS.requestCyan,
+    cue: 235.0,
   },
 ];
 
-const FACTORS = [
-  { label: 'Read / Write Ratio', cueSec: 448.28 },
-  { label: 'Consistency', cueSec: 449.3 },
-  { label: 'Latency', cueSec: 450.8 },
-  { label: 'Failure Handling', cueSec: 452.0 },
+const MINI_STATES = [
+  { label: 'CLOSED', color: COLORS.successGreen, cue: 239.4 },
+  { label: 'OPEN', color: COLORS.failureRed, cue: 240.16 },
+  { label: 'HALF-OPEN', color: COLORS.warningAmber, cue: 240.96 },
 ];
 
 export const Scene15: React.FC = () => {
@@ -76,150 +50,129 @@ export const Scene15: React.FC = () => {
   const sec = useLocalSec();
   const s0 = SCENE.startSeconds;
 
-  // 442.98..454.32: Table dims slightly; bold banner + 4 factor chips pop in on exact spoken words
-  const summaryPhase = reachedAbsSec(frame, fps, s0, 442.98);
-  const tableOpacity = interpolateAbs(frame, fps, s0, [442.98, 444.1], [1, 0.72]);
-  const bannerSpring = springAtAbsSec(frame, fps, s0, 442.98, 13, 150);
+  const cardSpring = springAtAbsSec(frame, fps, s0, 221.8, 16, 150);
+  const cardScale = interpolate(cardSpring, [0, 1], [0.95, 1], CLAMP);
 
   return (
     <AbsoluteFill>
-      <CanvasBackdrop panX={sec * 4} accentColor={COLORS.databaseNode} />
+      <CanvasBackdrop panX={sec * 5} panY={sec * 3} accentColor={COLORS.healthyBlue} />
 
       <SceneHeader
-        badge="Decision Matrix"
-        badgeColor={COLORS.databaseNode}
-        title="Which Caching Strategy Should You Choose?"
-        subtitle="Map your workload characteristics directly to the right caching pattern"
+        badge="Interview Answer"
+        badgeColor={COLORS.healthyBlue}
+        title="Circuit Breaker Pattern: Core Definition"
+        subtitle="Resilience pattern for distributed systems operating across three states"
       />
 
-      {/* 5-Row Decision Matrix Table */}
+      {/* Interview Answer Card */}
       <div
         style={{
           position: 'absolute',
-          top: 252,
-          left: 72,
-          right: 72,
-          opacity: tableOpacity,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 12,
+          top: 245,
+          left: 110,
+          right: 110,
+          backgroundColor: COLORS.surfaceCard,
+          border: `2px solid ${COLORS.healthyBlue}88`,
+          borderRadius: 24,
+          overflow: 'hidden',
+          boxShadow: '0 28px 70px rgba(0,0,0,0.48)',
+          transform: `scale(${cardScale})`,
         }}
       >
-        {/* Table Header */}
         <div
           style={{
-            display: 'grid',
-            gridTemplateColumns: '1.35fr 0.85fr 1.35fr 1.25fr',
-            gap: 16,
-            padding: '12px 26px',
-            fontFamily: FONTS.mono,
-            fontSize: 15,
-            fontWeight: 700,
-            color: COLORS.textSecondary,
-            textTransform: 'uppercase',
-            letterSpacing: '0.06em',
+            height: 54,
+            backgroundColor: COLORS.backgroundDeep,
+            borderBottom: `1px solid ${COLORS.borderSubtle}`,
+            padding: '0 30px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
           }}
         >
-          <span>Workload Pattern</span>
-          <span>Strategy</span>
-          <span>How It Works</span>
-          <span>Key Trade-Off</span>
+          <span style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 700, color: '#93C5FD' }}>
+            INTERVIEW ANSWER CARD • DEFINITION & ARCHITECTURE
+          </span>
+          <span style={{ fontFamily: FONTS.mono, fontSize: 13.5, color: COLORS.textSecondary }}>
+            “What is the Circuit Breaker Pattern?”
+          </span>
         </div>
 
-        {/* Rows */}
-        {MATRIX_ROWS.map((row) => {
-          const sp = springAtAbsSec(frame, fps, s0, row.startSec, 14, 150);
-          const isSpotlight =
-            !summaryPhase &&
-            reachedAbsSec(frame, fps, s0, row.startSec) &&
-            !reachedAbsSec(frame, fps, s0, row.endSec);
-
-          return (
-            <div
-              key={row.strategy}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1.35fr 0.85fr 1.35fr 1.25fr',
-                gap: 16,
-                alignItems: 'center',
-                backgroundColor: isSpotlight ? `${row.color}1C` : COLORS.surfaceCard,
-                border: `2px solid ${isSpotlight ? row.color : COLORS.borderSubtle}`,
-                borderRadius: 16,
-                padding: '20px 26px',
-                opacity: interpolate(sp, [0, 0.35], [0, 1], CLAMP),
-                transform: `translateX(${interpolate(sp, [0, 1], [-45, 0], CLAMP)}px) scale(${isSpotlight ? 1.015 : 1})`,
-              }}
-            >
-              <div style={{ fontFamily: FONTS.heading, fontSize: 22, fontWeight: 800, color: COLORS.textPrimary }}>
-                {row.workload}
-              </div>
-
-              <div>
-                <span
+        <div style={{ padding: '36px 42px', display: 'flex', flexDirection: 'column', gap: 28 }}>
+          {/* 3 Highlighted Spoken Concept Rows */}
+          <div style={{ display: 'flex', gap: 24 }}>
+            {PHRASES.map((item) => {
+              const active = reachedAbsSec(frame, fps, s0, item.cue);
+              const op = interpolateAbs(frame, fps, s0, [item.cue, item.cue + 0.35], [0.2, 1]);
+              const sp = springAtAbsSec(frame, fps, s0, item.cue, 15, 170);
+              return (
+                <div
+                  key={item.phrase}
                   style={{
-                    display: 'inline-block',
-                    padding: '7px 16px',
-                    borderRadius: 999,
-                    backgroundColor: `${row.color}26`,
-                    border: `1.8px solid ${row.color}`,
-                    color: brightTextForAccent(row.color),
-                    fontFamily: FONTS.mono,
-                    fontSize: 16,
-                    fontWeight: 800,
+                    flex: 1,
+                    backgroundColor: COLORS.backgroundDeep,
+                    border: `2px solid ${active ? item.color : COLORS.borderSubtle}`,
+                    borderTop: `5px solid ${item.color}`,
+                    borderRadius: 18,
+                    padding: '24px 26px',
+                    opacity: op,
+                    transform: `translateY(${interpolate(sp, [0, 1], [16, 0], CLAMP)}px)`,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 10,
                   }}
                 >
-                  {row.strategy}
-                </span>
-              </div>
+                  <span style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 700, color: item.color }}>
+                    {item.tag}
+                  </span>
+                  <div style={{ fontFamily: FONTS.heading, fontSize: 28, fontWeight: 800, color: COLORS.textPrimary }}>
+                    {item.phrase}
+                  </div>
+                  <div style={{ fontFamily: FONTS.body, fontSize: 18, color: COLORS.textSecondary, lineHeight: 1.4 }}>
+                    {item.detail}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
 
-              <div style={{ fontFamily: FONTS.body, fontSize: 19, color: COLORS.textPrimary }}>
-                {row.behavior}
-              </div>
+          {/* Three States Highlight Bar (238.08s -> 241.44s) */}
+          <div
+            style={{
+              backgroundColor: COLORS.surfaceElevated,
+              borderRadius: 16,
+              padding: '24px 32px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              border: `1px solid ${COLORS.borderBright}`,
+            }}
+          >
+            <span style={{ fontFamily: FONTS.heading, fontSize: 23, fontWeight: 700, color: COLORS.textPrimary }}>
+              Operates in Three States:
+            </span>
 
-              <div style={{ fontFamily: FONTS.body, fontSize: 18, color: COLORS.textSecondary }}>
-                {row.watchout}
-              </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+              {MINI_STATES.map((st, idx) => {
+                const sp = springAtAbsSec(frame, fps, s0, st.cue, 14, 190);
+                const op = interpolateAbs(frame, fps, s0, [st.cue, st.cue + 0.25], [0.2, 1]);
+                return (
+                  <React.Fragment key={st.label}>
+                    <PillBadge
+                      text={st.label}
+                      color={st.color}
+                      icon="●"
+                      opacity={op}
+                      scale={interpolate(sp, [0, 1], [0.85, 1], CLAMP)}
+                    />
+                    {idx < 2 && (
+                      <span style={{ fontFamily: FONTS.mono, fontSize: 22, color: COLORS.textSecondary }}>→</span>
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </div>
-          );
-        })}
-      </div>
-
-      {/* Bottom 'No Universally Best Strategy' Banner + 4 Decision Factor Chips (39..50s) */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 56,
-          left: 72,
-          right: 72,
-          opacity: interpolate(bannerSpring, [0, 0.35], [0, 1], CLAMP),
-          transform: `translateY(${interpolate(bannerSpring, [0, 1], [45, 0], CLAMP)}px)`,
-          backgroundColor: COLORS.backgroundDeep,
-          border: `2.5px solid ${COLORS.databaseNode}`,
-          borderRadius: 20,
-          padding: '22px 32px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 24,
-        }}
-      >
-        <div style={{ fontFamily: FONTS.heading, fontSize: 25, fontWeight: 900, color: COLORS.textPrimary }}>
-          No Universally Best Strategy — Depends On:
-        </div>
-
-        <div style={{ display: 'flex', gap: 14 }}>
-          {FACTORS.map((f) => {
-            const fsp = springAtAbsSec(frame, fps, s0, f.cueSec, 12, 160);
-            return (
-              <PillBadge
-                key={f.label}
-                text={f.label}
-                color={COLORS.databaseNode}
-                opacity={interpolate(fsp, [0, 0.35], [0, 1], CLAMP)}
-                scale={interpolate(fsp, [0, 1], [0.8, 1], CLAMP)}
-              />
-            );
-          })}
+          </div>
         </div>
       </div>
     </AbsoluteFill>

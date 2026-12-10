@@ -1,13 +1,32 @@
+import { loadFont as loadPlusJakarta } from '@remotion/google-fonts/PlusJakartaSans';
+import { loadFont as loadInter } from '@remotion/google-fonts/Inter';
+import { loadFont as loadJetBrainsMono } from '@remotion/google-fonts/JetBrainsMono';
 import scriptData from '../../../../public/data/PC-YT-Long-en/script.json';
 
+const jakartaFont = loadPlusJakarta('normal', {
+  weights: ['600', '700', '800'],
+  subsets: ['latin'],
+});
+
+const interFont = loadInter('normal', {
+  weights: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+});
+
+const monoFont = loadJetBrainsMono('normal', {
+  weights: ['500', '600', '700', '800'],
+  subsets: ['latin'],
+});
+
 export const FPS = scriptData.video_metadata.fps;
-export const VIDEO_WIDTH = 1920;
-export const VIDEO_HEIGHT = 1080;
+export const VIDEO_WIDTH = scriptData.video_metadata.resolution.width;
+export const VIDEO_HEIGHT = scriptData.video_metadata.resolution.height;
 export const TOTAL_DURATION_SECONDS = scriptData.video_metadata.total_duration_seconds;
 export const TOTAL_DURATION_FRAMES = Math.ceil(TOTAL_DURATION_SECONDS * FPS);
 
 export const COMPOSITION_ID = 'GolangInterviewVideo';
 export const VIDEO_SLUG = 'PC-YT-Long-en';
+export const AUDIO_SRC = scriptData.video_metadata.audio_path;
 
 export const COLORS = {
   background: '#0F172A',
@@ -16,51 +35,59 @@ export const COLORS = {
   surfaceElevated: '#162033',
   borderSubtle: '#334155',
   borderBright: '#475569',
-  textPrimary: '#FFFFFF',
-  textSecondary: '#E2E8F0',
+  textPrimary: '#F8FAFC',
+  textBody: '#E2E8F0',
+  textSecondary: '#94A3B8',
   textMuted: '#94A3B8',
+  healthyBlue: '#3B82F6',
+  requestCyan: '#06B6D4',
+  successGreen: '#22C55E',
+  failureRed: '#EF4444',
+  warningAmber: '#F59E0B',
+  conceptPurple: '#8B5CF6',
+  // Semantic aliases matching existing conventions
   appNode: '#3B82F6',
-  cacheNode: '#F59E0B',
-  databaseNode: '#10B981',
-  hitSuccess: '#22C55E',
-  missFailure: '#EF4444',
-  highlightAccent: '#8B5CF6',
   cyanAccent: '#06B6D4',
+  hitSuccess: '#22C55E',
+  databaseNode: '#10B981',
+  missFailure: '#EF4444',
+  cacheNode: '#F59E0B',
+  highlightAccent: '#8B5CF6',
 } as const;
 
 export const FONTS = {
-  heading: "'Plus Jakarta Sans', 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif",
-  body: "'Inter', system-ui, -apple-system, sans-serif",
-  mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  heading: `${jakartaFont.fontFamily}, system-ui, -apple-system, sans-serif`,
+  body: `${interFont.fontFamily}, system-ui, -apple-system, sans-serif`,
+  mono: `${monoFont.fontFamily}, ui-monospace, SFMono-Regular, monospace`,
 } as const;
 
 export type ChapterName =
   | 'Introduction'
-  | 'Fundamentals'
-  | 'Read Strategies'
-  | 'Write Strategies'
-  | 'Decision Matrix'
-  | 'Invalidation'
-  | 'Interview Framework';
+  | 'The Production Problem'
+  | 'Circuit Breaker Concept'
+  | 'Three States'
+  | 'Interview Answer'
+  | 'Retries & Resilience'
+  | 'Summary';
 
 export const CHAPTERS: readonly ChapterName[] = [
   'Introduction',
-  'Fundamentals',
-  'Read Strategies',
-  'Write Strategies',
-  'Decision Matrix',
-  'Invalidation',
-  'Interview Framework',
+  'The Production Problem',
+  'Circuit Breaker Concept',
+  'Three States',
+  'Interview Answer',
+  'Retries & Resilience',
+  'Summary',
 ] as const;
 
 export const CHAPTER_COLORS: Record<ChapterName, string> = {
-  Introduction: COLORS.highlightAccent,
-  Fundamentals: COLORS.appNode,
-  'Read Strategies': COLORS.cyanAccent,
-  'Write Strategies': COLORS.cacheNode,
-  'Decision Matrix': COLORS.databaseNode,
-  Invalidation: COLORS.missFailure,
-  'Interview Framework': COLORS.hitSuccess,
+  Introduction: COLORS.conceptPurple,
+  'The Production Problem': COLORS.failureRed,
+  'Circuit Breaker Concept': COLORS.requestCyan,
+  'Three States': COLORS.warningAmber,
+  'Interview Answer': COLORS.healthyBlue,
+  'Retries & Resilience': COLORS.databaseNode,
+  Summary: COLORS.successGreen,
 };
 
 export interface SceneMeta {

@@ -1,27 +1,28 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONTS, getSceneByNumber } from './constants';
+import { BACKBONE_X_WITH_BREAKER, CircuitBreakerSwitch } from './CircuitDiagram';
 import {
+  AnimatedArrow,
+  ArchNode,
   CLAMP,
   CanvasBackdrop,
+  DataPacket,
+  KeywordOverlay,
   SceneHeader,
-  absSecToLocalFrame,
+  interpolateAbs,
+  reachedAbsSec,
   springAtAbsSec,
   useLocalSec,
 } from './Shared';
 
 const SCENE = getSceneByNumber(12);
+const BACKBONE_Y = 385;
 
-const GOOD_FITS = [
-  { title: 'Analytics Counters', desc: 'Page views, likes, impressions aggregated in batches', icon: '📊', cueSec: 338.36 },
-  { title: 'Activity Tracking', desc: 'Clickstreams, telemetry, user engagement events', icon: '⚡', cueSec: 339.66 },
-  { title: 'High-Volume Aggregation', desc: 'IoT metrics & leaderboard score updates', icon: '📈', cueSec: 341.14 },
-];
-
-const AVOID_LIST = [
-  { title: 'Financial Transactions', desc: 'Bank transfers & ledger postings require strict durability', icon: '🏦', cueSec: 344.96 },
-  { title: 'Wallet Balances', desc: 'Cannot lose a single acknowledged credit or debit', icon: '💳', cueSec: 346.4 },
-  { title: 'Payment Records', desc: 'Zero tolerance for lost orders or double-spends', icon: '🧾', cueSec: 347.36 },
+const GRACEFUL_OPTIONS = [
+  { title: 'Structured Error', desc: 'Return HTTP 503 immediately with Retry-After', color: COLORS.failureRed, cue: 169.5 },
+  { title: 'Safe Fallback', desc: 'Serve cached quote or queued payment mode', color: COLORS.warningAmber, cue: 171.8 },
+  { title: 'Graceful Handling', desc: 'Degrade checkout without crashing Order Service', color: COLORS.requestCyan, cue: 173.6 },
 ];
 
 export const Scene12: React.FC = () => {
@@ -30,194 +31,220 @@ export const Scene12: React.FC = () => {
   const sec = useLocalSec();
   const s0 = SCENE.startSeconds;
 
-  // 330.5s: Left green column slides in
-  const leftSpring = springAtAbsSec(frame, fps, s0, 330.5, 13, 140);
+  const armOpen = interpolateAbs(frame, fps, s0, [157.46, 158.2], [0.15, 1]);
+  const failFastActive = reachedAbsSec(frame, fps, s0, 164.0);
 
-  // 343.06s: Right red column slams in with subtle shake ('But I would avoid casually using it...')
-  const rightSpring = springAtAbsSec(frame, fps, s0, 343.06, 10, 210);
-  const shakeStartF = absSecToLocalFrame(343.2, s0, fps);
-  const shakeEndF = absSecToLocalFrame(343.8, s0, fps);
-  const rightShake =
-    frame >= shakeStartF && frame <= shakeEndF
-      ? Math.sin(((frame - shakeStartF) / fps) * 52) *
-        10 *
-        interpolate(frame, [shakeStartF, shakeEndF], [1, 0], CLAMP)
-      : 0;
+  // Request hits breaker and bounces straight back as fast error
+  const cycle = (sec * 0.6) % 1;
+  const bounceT = cycle < 0.48 ? cycle / 0.48 : 1 - (cycle - 0.48) / 0.52;
+  const isReturning = cycle >= 0.48;
 
   return (
     <AbsoluteFill>
-      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.hitSuccess} />
+      <CanvasBackdrop panX={sec * 4} panY={sec * 2} accentColor={COLORS.failureRed} />
 
       <SceneHeader
-        badge="Strategy 4 • Write-Behind"
-        badgeColor={COLORS.cacheNode}
-        title="Write-Behind: Where It Shines vs Where to Avoid"
-        subtitle="Choose based on whether minor data loss on a crash is acceptable"
+        badge="State 2 of 3 • OPEN"
+        badgeColor={COLORS.failureRed}
+        title="Open State: Short-Circuit & Fail Fast"
+        subtitle="Software 'Open' means the path is interrupted — zero calls reach Payment Service"
       />
 
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.user + 124}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.order - 134}
+          y2={BACKBONE_Y}
+          color={COLORS.healthyBlue}
+          progress={1}
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.order + 134}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.breaker - 114}
+          y2={BACKBONE_Y}
+          color={COLORS.failureRed}
+          progress={1}
+        />
+        {/* Disconnected path to Payment Service */}
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.breaker + 114}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.payment - 134}
+          y2={BACKBONE_Y}
+          color={COLORS.borderSubtle}
+          progress={1}
+          dashed
+          opacity={0.3}
+          label="NO TRAFFIC"
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.payment + 134}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.db - 122}
+          y2={BACKBONE_Y}
+          color={COLORS.borderSubtle}
+          progress={1}
+          dashed
+          opacity={0.35}
+        />
+
+        {/* Fast-Rejected Packet */}
+        <DataPacket
+          x1={BACKBONE_X_WITH_BREAKER.order + 134}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.breaker - 114}
+          y2={BACKBONE_Y}
+          t={bounceT}
+          label={isReturning ? 'FAIL FAST' : 'REQ'}
+          color={isReturning ? COLORS.failureRed : COLORS.requestCyan}
+        />
+
+        <ArchNode
+          x={BACKBONE_X_WITH_BREAKER.user}
+          y={BACKBONE_Y}
+          width={238}
+          height={132}
+          kind="client"
+          title="User"
+          subtitle="Instant feedback"
+          status="OK"
+        />
+        <ArchNode
+          x={BACKBONE_X_WITH_BREAKER.order}
+          y={BACKBONE_Y}
+          width={260}
+          height={136}
+          kind="order"
+          title="Order Service"
+          subtitle="0s timeout wait saved"
+          status="PROTECTED"
+          loadRatio={0.16}
+          highlight
+        />
+
+        <CircuitBreakerSwitch
+          x={BACKBONE_X_WITH_BREAKER.breaker}
+          y={BACKBONE_Y}
+          state="OPEN"
+          armOpenRatio={armOpen}
+          subtitle="PATH BLOCKED"
+        />
+
+        <ArchNode
+          x={BACKBONE_X_WITH_BREAKER.payment}
+          y={BACKBONE_Y}
+          width={260}
+          height={132}
+          kind="payment"
+          title="Payment Service"
+          subtitle="Spared new load"
+          status="RECOVERING"
+          opacity={0.75}
+        />
+        <ArchNode
+          x={BACKBONE_X_WITH_BREAKER.db}
+          y={BACKBONE_Y}
+          width={236}
+          height={132}
+          kind="db"
+          title="Payment DB"
+          subtitle="Idle / Healing"
+          status="RECOVERING"
+          opacity={0.75}
+        />
+      </svg>
+
+      {/* Latency Savings Callout Strip */}
       <div
         style={{
           position: 'absolute',
-          top: 265,
-          left: 72,
-          right: 72,
-          bottom: 76,
+          top: 545,
+          left: 240,
+          right: 240,
           display: 'flex',
-          gap: 40,
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          padding: '16px 28px',
+          borderRadius: 16,
+          backgroundColor: COLORS.surfaceCard,
+          border: `1.5px solid ${COLORS.borderBright}`,
+          opacity: interpolateAbs(frame, fps, s0, [164.0, 165.0], [0, 1]),
         }}
       >
-        {/* Left Emerald Column: GOOD FIT */}
-        <div
-          style={{
-            flex: 1,
-            backgroundColor: '#052E1688',
-            border: `3px solid ${COLORS.hitSuccess}`,
-            borderRadius: 24,
-            padding: '32px 36px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 22,
-            opacity: interpolate(leftSpring, [0, 0.35], [0, 1], CLAMP),
-            transform: `translateX(${interpolate(leftSpring, [0, 1], [-60, 0], CLAMP)}px)`,
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ fontFamily: FONTS.heading, fontSize: 32, fontWeight: 900, color: COLORS.hitSuccess }}>
-              ✓ GOOD FIT
-            </div>
-            <span
-              style={{
-                fontFamily: FONTS.mono,
-                fontSize: 15,
-                fontWeight: 800,
-                color: '#86EFAC',
-                backgroundColor: '#14532D',
-                padding: '6px 14px',
-                borderRadius: 999,
-              }}
-            >
-              DELAY ACCEPTABLE
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, flex: 1, justifyContent: 'center' }}>
-            {GOOD_FITS.map((item) => {
-              const sp = springAtAbsSec(frame, fps, s0, item.cueSec, 13, 150);
-              return (
-                <div
-                  key={item.title}
-                  style={{
-                    backgroundColor: COLORS.surfaceCard,
-                    border: `1.5px solid ${COLORS.hitSuccess}66`,
-                    borderRadius: 16,
-                    padding: '22px 24px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 18,
-                    opacity: interpolate(sp, [0, 0.35], [0, 1], CLAMP),
-                    transform: `translateY(${interpolate(sp, [0, 1], [24, 0], CLAMP)}px)`,
-                  }}
-                >
-                  <span style={{ fontSize: 34 }}>{item.icon}</span>
-                  <div>
-                    <div style={{ fontFamily: FONTS.heading, fontSize: 24, fontWeight: 800, color: COLORS.textPrimary }}>
-                      {item.title}
-                    </div>
-                    <div style={{ fontFamily: FONTS.body, fontSize: 17, color: COLORS.textSecondary, marginTop: 4 }}>
-                      {item.desc}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <span
+            style={{
+              padding: '6px 14px',
+              borderRadius: 10,
+              backgroundColor: `${COLORS.failureRed}26`,
+              border: `1px solid ${COLORS.failureRed}`,
+              fontFamily: FONTS.mono,
+              fontSize: 16,
+              fontWeight: 800,
+              color: '#FCA5A5',
+            }}
+          >
+            FAIL FAST: &lt; 1ms
+          </span>
+          <span style={{ fontFamily: FONTS.body, fontSize: 19, color: COLORS.textBody }}>
+            Avoids wasting <strong style={{ color: COLORS.warningAmber }}>5,000ms</strong> per request waiting on timeouts
+          </span>
         </div>
-
-        {/* Right Crimson Column: AVOID */}
-        <div
-          style={{
-            flex: 1,
-            backgroundColor: '#450A0A88',
-            border: `3px solid ${COLORS.missFailure}`,
-            borderRadius: 24,
-            padding: '32px 36px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 22,
-            opacity: interpolate(rightSpring, [0, 0.3], [0, 1], CLAMP),
-            transform: `translateX(${interpolate(rightSpring, [0, 1], [70, 0], CLAMP) + rightShake}px)`,
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ fontFamily: FONTS.heading, fontSize: 32, fontWeight: 900, color: COLORS.missFailure }}>
-              ✗ AVOID
-            </div>
-            <span
-              style={{
-                fontFamily: FONTS.mono,
-                fontSize: 15,
-                fontWeight: 800,
-                color: '#FECACA',
-                backgroundColor: '#7F1D1D',
-                padding: '6px 14px',
-                borderRadius: 999,
-              }}
-            >
-              ZERO DATA LOSS
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, flex: 1, justifyContent: 'center' }}>
-            {AVOID_LIST.map((item) => {
-              const sp = springAtAbsSec(frame, fps, s0, item.cueSec, 12, 160);
-              return (
-                <div
-                  key={item.title}
-                  style={{
-                    backgroundColor: COLORS.surfaceCard,
-                    border: `1.5px solid ${COLORS.missFailure}88`,
-                    borderRadius: 16,
-                    padding: '22px 24px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 18,
-                    opacity: interpolate(sp, [0, 0.35], [0, 1], CLAMP),
-                    transform: `translateY(${interpolate(sp, [0, 1], [24, 0], CLAMP)}px)`,
-                  }}
-                >
-                  <span style={{ fontSize: 34 }}>{item.icon}</span>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontFamily: FONTS.heading, fontSize: 24, fontWeight: 800, color: COLORS.textPrimary }}>
-                      {item.title}
-                    </div>
-                    <div style={{ fontFamily: FONTS.body, fontSize: 17, color: COLORS.textSecondary, marginTop: 4 }}>
-                      {item.desc}
-                    </div>
-                  </div>
-                  <span
-                    style={{
-                      width: 38,
-                      height: 38,
-                      borderRadius: '50%',
-                      backgroundColor: '#7F1D1D',
-                      border: `2px solid ${COLORS.missFailure}`,
-                      color: '#FECACA',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontFamily: FONTS.mono,
-                      fontWeight: 900,
-                      fontSize: 18,
-                    }}
-                  >
-                    ✕
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <span style={{ fontFamily: FONTS.mono, fontSize: 13.5, color: COLORS.textSecondary }}>
+          Software OPEN = Circuit Interrupted
+        </span>
       </div>
+
+      {/* Three Graceful Handling Cards (169.14s -> 175.12s) */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 645,
+          left: 110,
+          right: 110,
+          display: 'flex',
+          gap: 28,
+        }}
+      >
+        {GRACEFUL_OPTIONS.map((opt) => {
+          const sp = springAtAbsSec(frame, fps, s0, opt.cue, 15, 170);
+          const op = interpolateAbs(frame, fps, s0, [opt.cue, opt.cue + 0.3], [0, 1]);
+          return (
+            <div
+              key={opt.title}
+              style={{
+                flex: 1,
+                backgroundColor: COLORS.surfaceCard,
+                border: `1.5px solid ${opt.color}88`,
+                borderTop: `4px solid ${opt.color}`,
+                borderRadius: 16,
+                padding: '22px 26px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 8,
+                opacity: op,
+                transform: `scale(${interpolate(sp, [0, 1], [0.92, 1], CLAMP)})`,
+              }}
+            >
+              <span style={{ fontFamily: FONTS.heading, fontSize: 22, fontWeight: 800, color: COLORS.textPrimary }}>
+                {opt.title}
+              </span>
+              <span style={{ fontFamily: FONTS.body, fontSize: 17.5, color: COLORS.textSecondary, lineHeight: 1.4 }}>
+                {opt.desc}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      <KeywordOverlay
+        text="FAIL FAST • ZERO DOWNSTREAM LOAD"
+        subtext="Threads & connections remain free for healthy traffic"
+        color={COLORS.failureRed}
+        opacity={failFastActive ? 1 : 0}
+      />
     </AbsoluteFill>
   );
 };

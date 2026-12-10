@@ -1,77 +1,118 @@
-// src/scenes/Scene18.tsx
-import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import React from 'react';
+import { Easing, useCurrentFrame, useVideoConfig } from 'remotion';
+import type { SceneComponentProps } from '../LongComposition';
+import {
+  AtmosphericVideo,
+  CinematicImage,
+  DocumentaryCaptionBadge,
+  VolumetricLightShaft,
+} from './CinematicPrimitives';
+import {
+  CANVAS,
+  DocumentaryStage,
+  PALETTE,
+  clampInterpolate,
+  cueWindow,
+  useBreath,
+  useSceneFade,
+} from './Shared';
 
-const COLORS = {
-  bg: "#0F0E17",
-  saffron: "#FF9933",
-  gold: "#D4AF37",
-  offWhite: "#F5F3EE",
-};
-
-const STARS = Array.from({ length: 32 }).map((_, i) => ({
-  x: 240 + ((i * 197) % 1440),
-  y: 190 + ((i * 131) % 620),
-  r: 2 + (i % 3) * 1.4,
-  fadeAt: 0.15 + (i / 32) * 0.7,
-}));
-
-export const Scene18: React.FC<{ durationInFrames: number; scene: any }> = ({
-  durationInFrames,
-}) => {
+/**
+ * Scene 18 (578.28s–596.84s): Śūnya — The Open Interval.
+ * Replaces bleak conceptions of "the void" with expansive, luminous unobstructed openness.
+ */
+const Scene18: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
   const frame = useCurrentFrame();
-  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const fadeOut = interpolate(frame, [durationInFrames - 15, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
 
-  const progress = interpolate(frame, [0, durationInFrames], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const pullBack = interpolate(progress, [0, 1], [1.08, 0.76]);
+  const fadeOpacity = useSceneFade(durationInFrames, 20, 24);
+  const breath = useBreath(8);
+
+  const valleyOp = clampInterpolate(t, [0.4, 2.8, 12.5, 16.0], [0.2, 0.85, 0.72, 0.35]);
+  const moonHaloOp = clampInterpolate(t, [10.0, 13.5, 18.56], [0, 0.55, 0.45]);
+  const ringExpand = clampInterpolate(t, [0.5, 16.0], [110, 440], Easing.out(Easing.cubic));
+
+  const badgeSunya = cueWindow(t, 0.4, 7.8, 0.6, 0.6);
+  const badgeOpen = cueWindow(t, 8.2, 17.8, 0.7, 0.7);
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
-      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ width: "100%", height: "100%" }}>
-        <defs>
-          <linearGradient id="s18-horizon" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor={COLORS.saffron} stopOpacity="0" />
-            <stop offset="50%" stopColor={COLORS.saffron} stopOpacity="0.45" />
-            <stop offset="100%" stopColor={COLORS.saffron} stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
-        <g transform={`translate(960, 540) scale(${pullBack}) translate(-960, -540)`}>
-          {STARS.map((s, i) => {
-            const op = interpolate(progress, [s.fadeAt - 0.12, s.fadeAt + 0.1], [0.85, 0], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            });
-            return <circle key={i} cx={s.x} cy={s.y} r={s.r} fill={COLORS.gold} opacity={op} />;
-          })}
-
-          {/* Two spiral galaxies dimming */}
-          {[
-            { cx: 580, cy: 360, fade: 0.45 },
-            { cx: 1360, cy: 420, fade: 0.65 },
-          ].map((g, idx) => {
-            const op = interpolate(progress, [0.1, g.fade], [0.75, 0], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            });
-            return (
-              <g key={idx} transform={`translate(${g.cx}, ${g.cy}) rotate(${frame * 0.25})`} opacity={op}>
-                <ellipse cx={0} cy={0} rx={75} ry={28} fill="none" stroke={COLORS.gold} strokeWidth={1.6} />
-                <ellipse cx={0} cy={0} rx={42} ry={16} fill="none" stroke={COLORS.offWhite} strokeWidth={1.2} />
-              </g>
-            );
-          })}
-        </g>
-
-        <rect x={200} y={840} width={1520} height={4} fill="url(#s18-horizon)" />
-      </svg>
-    </AbsoluteFill>
+    <DocumentaryStage
+      scenePrefix="s18"
+      fadeOpacity={fadeOpacity}
+      bgGlowOpacity={0.8}
+      backdrop={
+        <>
+          <CinematicImage
+            src="images/AV-YT-Long-en/himalayas_misty_lake.jpg"
+            opacity={valleyOp}
+            scaleFrom={1.12}
+            scaleTo={1.0}
+            grade="midnight"
+            windowSec={[0, 16]}
+          />
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/dark_smoke.mp4"
+            opacity={0.35 * (1 - clampInterpolate(t, [3, 12], [0, 0.75]))}
+            playbackRate={0.6}
+            grade="silver-moon"
+            mixBlendMode="screen"
+          />
+          <CinematicImage
+            src="images/AV-YT-Long-en/moon_halo_clouds.jpg"
+            opacity={moonHaloOp}
+            scaleFrom={1.05}
+            scaleTo={1.0}
+            grade="silver-moon"
+            mixBlendMode="screen"
+          />
+          <VolumetricLightShaft
+            opacity={0.22 + 0.1 * breath}
+            angleDeg={0}
+            xPercent={50}
+            widthPercent={52}
+            color={PALETTE.ivory}
+          />
+        </>
+      }
+      overlay={
+        <>
+          <DocumentaryCaptionBadge
+            kicker="शून्य · Śūnya"
+            headline="Not Nothingness — Radiant Openness"
+            opacity={badgeSunya}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            kicker="Unoccupied Space"
+            headline="An Opening Into Consciousness Itself"
+            opacity={badgeOpen}
+            position="bottom-center"
+          />
+        </>
+      }
+    >
+      <circle
+        cx={CANVAS.centerX}
+        cy={CANVAS.centerY}
+        r={ringExpand + 18 * breath}
+        fill="none"
+        stroke={PALETTE.goldSoft}
+        strokeWidth={1.3}
+        opacity={0.48}
+      />
+      <circle
+        cx={CANVAS.centerX}
+        cy={CANVAS.centerY}
+        r={ringExpand * 0.55}
+        fill="none"
+        stroke={PALETTE.ivory}
+        strokeWidth={1.0}
+        strokeDasharray="6 10"
+        opacity={0.32}
+      />
+    </DocumentaryStage>
   );
 };
+
+export default Scene18;

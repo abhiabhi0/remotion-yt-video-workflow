@@ -1,61 +1,110 @@
-// src/scenes/Scene15.tsx
-import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import React from 'react';
+import { Easing, useCurrentFrame, useVideoConfig } from 'remotion';
+import type { SceneComponentProps } from '../LongComposition';
+import {
+  AtmosphericVideo,
+  CinematicImage,
+  DocumentaryCaptionBadge,
+} from './CinematicPrimitives';
+import {
+  CANVAS,
+  DocumentaryStage,
+  PALETTE,
+  clampInterpolate,
+  cueWindow,
+  useBreath,
+  useSceneFade,
+} from './Shared';
 
-const COLORS = {
-  bg: "#0F0E17",
-  saffron: "#FF9933",
-  gold: "#D4AF37",
-  offWhite: "#F5F3EE",
-};
-
-export const Scene15: React.FC<{ durationInFrames: number; scene: any }> = ({
-  durationInFrames,
-}) => {
+/**
+ * Scene 15 (419.99s–473.45s): Guided Experiential Practice (Dhāraṇā 39).
+ * Deep intentional visual simplicity: spacious nocturnal void, one gentle disappearing
+ * ember representing a single thought fading naturally without replacement.
+ */
+const Scene15: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
   const frame = useCurrentFrame();
-  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const fadeOut = interpolate(frame, [durationInFrames - 15, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
 
-  // 4s expand, 4s contract (8s = 240 frames at 30fps)
-  const breath = 0.85 + 0.15 * (0.5 - 0.5 * Math.cos((frame / 240) * Math.PI * 2));
+  const fadeOpacity = useSceneFade(durationInFrames, 26, 28);
+  const breath = useBreath(9.2);
+
+  // One solitary fragile thought-spark arises around 14.3s ("Now allow a thought to arise") and fades cleanly by 25.0s
+  const singleEmberOp = clampInterpolate(
+    t,
+    [14.0, 16.5, 22.0, 25.0],
+    [0, 0.82, 0.65, 0],
+    Easing.inOut(Easing.sin),
+  );
+  const singleEmberY = clampInterpolate(t, [14.0, 25.0], [CANVAS.centerY + 40, CANVAS.centerY - 45]);
+
+  // Subtle horizon whisper late in stillness
+  const dawnHintOp = clampInterpolate(t, [44.0, 49.0, 53.46], [0, 0.16, 0.24]);
+  const smokeSubtle = clampInterpolate(t, [0, 8, 26, 40], [0.08, 0.16, 0.1, 0.04]);
+
+  // Restraint: only one whispered anchor line during deepest quiet
+  const awareWhisper = cueWindow(t, 34.0, 38.2, 0.8, 0.8);
+
+  const haloR = 135 + 32 * breath;
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
-      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ width: "100%", height: "100%" }}>
-        <defs>
-          <radialGradient id="s15-aura" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={COLORS.saffron} stopOpacity="0.52" />
-            <stop offset="60%" stopColor={COLORS.saffron} stopOpacity="0.14" />
-            <stop offset="100%" stopColor={COLORS.bg} stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        <g transform="translate(960, 560)">
-          <circle cx={0} cy={0} r={260 * breath} fill="url(#s15-aura)" />
-          <circle cx={0} cy={0} r={300 * breath} fill="none" stroke={COLORS.gold} strokeWidth={2.5} opacity={0.8} />
-          <circle
-            cx={0}
-            cy={0}
-            r={345 * breath}
-            fill="none"
-            stroke={COLORS.gold}
-            strokeWidth={1.2}
-            strokeDasharray="8 10"
-            opacity={0.45}
+    <DocumentaryStage
+      scenePrefix="s15"
+      fadeOpacity={fadeOpacity}
+      bgGlowOpacity={0.42}
+      backdrop={
+        <>
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/dark_smoke.mp4"
+            opacity={smokeSubtle}
+            playbackRate={0.55}
+            grade="silver-moon"
+            mixBlendMode="screen"
           />
-
-          <circle cx={0} cy={-95} r={30} fill="#121020" stroke={COLORS.offWhite} strokeWidth={2.4} />
-          <path
-            d="M -22,-65 C -52,-56 -74,-22 -80,26 L -102,84 C -126,94 -134,118 -118,134 C -100,148 -46,146 0,146 C 46,146 100,148 118,134 C 134,118 126,94 102,84 L 80,26 C 74,-22 52,-56 22,-65 Z"
-            fill="#121020"
-            stroke={COLORS.offWhite}
-            strokeWidth={2.5}
+          <CinematicImage
+            src="images/AV-YT-Long-en/himalayas_misty_lake.jpg"
+            opacity={dawnHintOp}
+            scaleFrom={1.0}
+            scaleTo={1.03}
+            grade="midnight"
           />
+        </>
+      }
+      defs={
+        <radialGradient id="s15-breath" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor={PALETTE.goldSoft} stopOpacity={0.22} />
+          <stop offset="100%" stopColor={PALETTE.bgDeep} stopOpacity={0} />
+        </radialGradient>
+      }
+      overlay={
+        <DocumentaryCaptionBadge
+          headline="Simply Be Aware"
+          opacity={awareWhisper}
+          position="bottom-center"
+        />
+      }
+    >
+      {/* Ultra-subtle breathing presence halo */}
+      <circle cx={CANVAS.centerX} cy={CANVAS.centerY} r={haloR * 1.4} fill="url(#s15-breath)" />
+      <circle
+        cx={CANVAS.centerX}
+        cy={CANVAS.centerY}
+        r={haloR}
+        fill="none"
+        stroke={PALETTE.goldSoft}
+        strokeWidth={1.0}
+        opacity={0.22 + 0.12 * breath}
+      />
+
+      {/* Solitary thought rising softly & fading without force (14s–25s) */}
+      {singleEmberOp > 0.01 && (
+        <g transform={`translate(${CANVAS.centerX}, ${singleEmberY})`} opacity={singleEmberOp}>
+          <circle r={26} fill="rgba(255, 153, 51, 0.14)" stroke={PALETTE.goldSoft} strokeWidth={1.2} />
+          <circle r={6} fill={PALETTE.ivory} />
         </g>
-      </svg>
-    </AbsoluteFill>
+      )}
+    </DocumentaryStage>
   );
 };
+
+export default Scene15;

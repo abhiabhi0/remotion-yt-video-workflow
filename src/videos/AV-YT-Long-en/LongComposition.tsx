@@ -1,7 +1,7 @@
 import React from 'react';
+import { Audio } from '@remotion/media';
 import {
   AbsoluteFill,
-  Audio,
   Easing,
   Sequence,
   interpolate,
@@ -10,6 +10,14 @@ import {
   useVideoConfig,
 } from 'remotion';
 import scriptData from '../../../public/data/AV-YT-Long-en/script.json';
+import timestampsData from '../../../public/data/AV-YT-Long-en/timestamps.json';
+import {
+  DocumentarySubtitles,
+  type SubtitleCue,
+} from './DocumentarySubtitles';
+import { DOC_FONTS } from './fonts';
+import { PALETTE } from './scenes/Shared';
+import { SoundscapeLayer } from './SoundscapeLayer';
 import Scene1 from './scenes/Scene1';
 import Scene2 from './scenes/Scene2';
 import Scene3 from './scenes/Scene3';
@@ -22,13 +30,32 @@ import Scene9 from './scenes/Scene9';
 import Scene10 from './scenes/Scene10';
 import Scene11 from './scenes/Scene11';
 import Scene12 from './scenes/Scene12';
+import Scene13 from './scenes/Scene13';
+import Scene14 from './scenes/Scene14';
+import Scene15 from './scenes/Scene15';
+import Scene16 from './scenes/Scene16';
+import Scene17 from './scenes/Scene17';
+import Scene18 from './scenes/Scene18';
+import Scene19 from './scenes/Scene19';
+import Scene20 from './scenes/Scene20';
+import Scene21 from './scenes/Scene21';
 
 export interface ScriptPalette {
   background: string;
   backgroundGlow: string;
   gold: string;
   saffron: string;
+  ivory?: string;
   mist: string;
+}
+
+export interface LineCue {
+  line: number;
+  startSec: number;
+  endSec: number;
+  relStartSec: number;
+  relEndSec: number;
+  text: string;
 }
 
 export interface SceneData {
@@ -37,12 +64,15 @@ export interface SceneData {
   type: string;
   startSec: number;
   endSec: number;
+  durationSec?: number;
   narration: string;
   onScreenHighlight: string;
+  sanskritText?: string | null;
   quoteText: string | null;
   visualDescription: string;
   animationCue: string;
   sfxCue: string;
+  lineCues?: LineCue[];
 }
 
 export interface ScriptData {
@@ -53,6 +83,8 @@ export interface ScriptData {
   reference: string;
   fps: number;
   totalDurationSec: number;
+  totalDurationFrames?: number;
+  audioSrc?: string;
   palette: ScriptPalette;
   scenes: SceneData[];
 }
@@ -66,12 +98,16 @@ export interface SceneComponentProps {
 
 export interface LongCompositionProps {
   script?: ScriptData;
+  timestamps?: SubtitleCue[];
   audioSrc?: string;
   hasBgm?: boolean;
   bgmSrc?: string;
+  enableSoundscape?: boolean;
+  showSubtitles?: boolean;
 }
 
 const typedScript = scriptData as ScriptData;
+const typedTimestamps = timestampsData as SubtitleCue[];
 
 const SCENE_COMPONENTS: Record<number, React.FC<SceneComponentProps>> = {
   1: Scene1,
@@ -86,89 +122,91 @@ const SCENE_COMPONENTS: Record<number, React.FC<SceneComponentProps>> = {
   10: Scene10,
   11: Scene11,
   12: Scene12,
+  13: Scene13,
+  14: Scene14,
+  15: Scene15,
+  16: Scene16,
+  17: Scene17,
+  18: Scene18,
+  19: Scene19,
+  20: Scene20,
+  21: Scene21,
 };
 
+export const LONG_COMPOSITION_ID = 'LongBookVideo';
 export const LONG_COMPOSITION_FPS = typedScript.fps || 30;
-export const LONG_COMPOSITION_DURATION_IN_FRAMES = Math.round(
+export const LONG_COMPOSITION_DURATION_IN_FRAMES = Math.ceil(
   typedScript.totalDurationSec * LONG_COMPOSITION_FPS
 );
+export const LONG_AUDIO_SRC =
+  typedScript.audioSrc || 'audio/AV-YT-Long-en/voiceover.wav';
 
-interface HighlightBadgeProps {
+interface ChapterTagProps {
   scene: SceneData;
   durationInFrames: number;
 }
 
-const HighlightBadge: React.FC<HighlightBadgeProps> = ({
-  scene,
-  durationInFrames,
-}) => {
+/**
+ * Restrained top-left documentary chapter cue; suppressed during cold open hook,
+ * guided meditation, and final silence so contemplation stays uncluttered.
+ */
+const ChapterTag: React.FC<ChapterTagProps> = ({ scene, durationInFrames }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
-  if (!scene.onScreenHighlight) {
+  if (
+    !scene.onScreenHighlight ||
+    scene.type === 'hook' ||
+    scene.type === 'meditation' ||
+    scene.type === 'stillness'
+  ) {
     return null;
   }
 
-  const fadeInStart = 18;
-  const fadeInEnd = 54;
-  const isStillness = scene.type === 'stillness' || scene.id === 11;
-  // Scene 11 animationCue: "On-screen badge fades out completely after 5 seconds"
-  const fadeOutEnd = isStillness
-    ? Math.min(durationInFrames, Math.round(5 * fps))
-    : scene.id === 12
-      ? Math.max(fadeInEnd + 30, durationInFrames - 120)
-      : Math.max(fadeInEnd + 30, durationInFrames - 45);
-  const fadeOutStart = Math.max(fadeInEnd + 15, fadeOutEnd - 36);
-
-  const fadeIn = interpolate(frame, [fadeInStart, fadeInEnd], [0, 1], {
+  const fadeIn = interpolate(frame, [18, 48], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.inOut(Easing.sin),
   });
-  const fadeOut = interpolate(frame, [fadeOutStart, fadeOutEnd], [1, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.inOut(Easing.sin),
-  });
-  const opacity = Math.min(fadeIn, fadeOut);
-  const translateY = interpolate(frame, [fadeInStart, fadeInEnd], [6, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.cubic),
-  });
+  const fadeOut = interpolate(
+    frame,
+    [Math.max(48, durationInFrames - 45), durationInFrames],
+    [1, 0],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.inOut(Easing.sin),
+    }
+  );
+  const opacity = Math.min(fadeIn, fadeOut) * 0.85;
 
   return (
     <div
       style={{
         position: 'absolute',
-        top: 52,
-        left: 64,
+        top: 44,
+        left: 60,
         opacity,
-        transform: `translateY(${translateY}px)`,
         display: 'flex',
         alignItems: 'center',
-        gap: 12,
-        padding: '10px 20px',
-        borderRadius: 999,
-        backgroundColor: 'rgba(15, 14, 23, 0.55)',
-        border: '1px solid rgba(212, 175, 55, 0.28)',
+        gap: 10,
         pointerEvents: 'none',
       }}
     >
       <div
         style={{
-          width: 7,
-          height: 7,
+          width: 6,
+          height: 6,
           borderRadius: '50%',
-          backgroundColor: '#FF9933',
-          boxShadow: '0 0 10px rgba(255, 153, 51, 0.7)',
+          backgroundColor: PALETTE.saffron,
+          boxShadow: '0 0 8px rgba(255, 153, 51, 0.65)',
         }}
       />
       <span
         style={{
-          fontFamily: '"Cormorant Garamond", "Georgia", serif',
-          fontSize: 22,
-          letterSpacing: '0.08em',
+          fontFamily: DOC_FONTS.sans,
+          fontSize: 18,
+          letterSpacing: '0.14em',
+          textTransform: 'uppercase',
           color: 'rgba(212, 175, 55, 0.85)',
           fontWeight: 500,
         }}
@@ -181,21 +219,52 @@ const HighlightBadge: React.FC<HighlightBadgeProps> = ({
 
 export const LongComposition: React.FC<LongCompositionProps> = ({
   script,
-  audioSrc = 'audio/AV-YT-Long-en/voiceover.mp3',
+  timestamps,
+  audioSrc = LONG_AUDIO_SRC,
   hasBgm = false,
   bgmSrc = 'audio/AV-YT-Long-en/bgm.mp3',
+  enableSoundscape = true,
+  showSubtitles = false,
 }) => {
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames: compositionFrames } = useVideoConfig();
   const activeScript = script?.scenes?.length ? script : typedScript;
+  const activeTimestamps = timestamps?.length ? timestamps : typedTimestamps;
+
+  // Duck optional BGM softly during introspective guided-meditation & silence scenes
+  const bgmVolumeCallback = React.useCallback(
+    (f: number) => {
+      const sec = f / fps;
+      const inQuietScene = activeScript.scenes.some(
+        (sc) =>
+          (sc.type === 'meditation' || sc.type === 'stillness') &&
+          sec >= sc.startSec &&
+          sec <= sc.endSec
+      );
+      const fadeEnd = interpolate(
+        f,
+        [Math.max(0, compositionFrames - 150), compositionFrames],
+        [1, 0],
+        { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+      );
+      return (inQuietScene ? 0.04 : 0.1) * fadeEnd;
+    },
+    [activeScript.scenes, compositionFrames, fps]
+  );
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#080912' }}>
+    <AbsoluteFill style={{ backgroundColor: PALETTE.bg, colorScheme: 'dark' }}>
       <Audio src={staticFile(audioSrc)} volume={1} />
-      {hasBgm ? <Audio src={staticFile(bgmSrc)} volume={0.12} loop /> : null}
+      <SoundscapeLayer enabled={enableSoundscape} />
+      {hasBgm && bgmSrc ? (
+        <Audio src={staticFile(bgmSrc)} volume={bgmVolumeCallback} loop />
+      ) : null}
 
-      {activeScript.scenes.map((scene) => {
-        const from = Math.round(scene.startSec * fps);
-        const end = Math.round(scene.endSec * fps);
+      {activeScript.scenes.map((scene, index) => {
+        const isLast = index === activeScript.scenes.length - 1;
+        const from = index === 0 ? 0 : Math.round(scene.startSec * fps);
+        const end = isLast
+          ? compositionFrames
+          : Math.round(scene.endSec * fps);
         const durationInFrames = Math.max(1, end - from);
         const SceneComponent = SCENE_COMPONENTS[scene.id];
 
@@ -208,19 +277,16 @@ export const LongComposition: React.FC<LongCompositionProps> = ({
             key={scene.id}
             from={from}
             durationInFrames={durationInFrames}
+            premountFor={15}
             name={`Scene ${scene.id}: ${scene.phase}`}
           >
-            <SceneComponent
-              durationInFrames={durationInFrames}
-              scene={scene}
-            />
-            <HighlightBadge
-              scene={scene}
-              durationInFrames={durationInFrames}
-            />
+            <SceneComponent durationInFrames={durationInFrames} scene={scene} />
+            <ChapterTag scene={scene} durationInFrames={durationInFrames} />
           </Sequence>
         );
       })}
+
+      {showSubtitles ? <DocumentarySubtitles cues={activeTimestamps} /> : null}
     </AbsoluteFill>
   );
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import {
   CHAPTER_COLORS,
   COLORS,
@@ -13,6 +13,9 @@ export const CLAMP = {
   extrapolateLeft: 'clamp' as const,
   extrapolateRight: 'clamp' as const,
 };
+
+export const EASE_SMOOTH = Easing.inOut(Easing.quad);
+export const EASE_OUT = Easing.out(Easing.cubic);
 
 export function useLocalSec(): number {
   const frame = useCurrentFrame();
@@ -39,8 +42,8 @@ export function springAtSec(
   frame: number,
   fps: number,
   startSec: number,
-  damping = 14,
-  stiffness = 140
+  damping = 18,
+  stiffness = 160
 ): number {
   const delayFrames = Math.round(startSec * fps);
   if (frame < delayFrames) return 0;
@@ -51,10 +54,6 @@ export function springAtSec(
   });
 }
 
-/**
- * Converts an absolute video timestamp (seconds) into a scene-local frame index
- * using exact rounding to eliminate fractional-second drift.
- */
 export function absSecToLocalFrame(
   cueAbsSec: number,
   sceneStartSeconds: number,
@@ -63,9 +62,6 @@ export function absSecToLocalFrame(
   return Math.round((cueAbsSec - sceneStartSeconds) * fps);
 }
 
-/**
- * Checks whether the current local frame has reached or passed an absolute video cue second.
- */
 export function reachedAbsSec(
   frame: number,
   fps: number,
@@ -75,35 +71,32 @@ export function reachedAbsSec(
   return frame >= absSecToLocalFrame(cueAbsSec, sceneStartSeconds, fps);
 }
 
-/**
- * Interpolates against local frame using strictly monotonic frame breakpoints
- * derived from absolute video timestamps (in seconds).
- */
 export function interpolateAbs(
   frame: number,
   fps: number,
   sceneStartSeconds: number,
   absSecondsRange: readonly number[],
-  outputRange: readonly number[]
+  outputRange: readonly number[],
+  easing?: (t: number) => number
 ): number {
   const frameRange: number[] = [];
   for (let i = 0; i < absSecondsRange.length; i++) {
     const f = absSecToLocalFrame(absSecondsRange[i], sceneStartSeconds, fps);
     frameRange.push(i > 0 && f <= frameRange[i - 1] ? frameRange[i - 1] + 1 : f);
   }
-  return interpolate(frame, frameRange, outputRange, CLAMP);
+  return interpolate(frame, frameRange, outputRange, {
+    ...CLAMP,
+    easing,
+  });
 }
 
-/**
- * Triggers a deterministic spring animation at an absolute video timestamp (in seconds).
- */
 export function springAtAbsSec(
   frame: number,
   fps: number,
   sceneStartSeconds: number,
   cueAbsSec: number,
-  damping = 14,
-  stiffness = 140
+  damping = 18,
+  stiffness = 160
 ): number {
   const delayFrames = absSecToLocalFrame(cueAbsSec, sceneStartSeconds, fps);
   if (frame < delayFrames) return 0;
@@ -114,38 +107,32 @@ export function springAtAbsSec(
   });
 }
 
-/**
- * Returns a high-contrast light tint for text rendered inside dark tinted badges/cards.
- */
 export function brightTextForAccent(accentColor: string): string {
   switch (accentColor) {
-    case COLORS.appNode:
+    case COLORS.healthyBlue:
       return '#93C5FD';
-    case COLORS.highlightAccent:
+    case COLORS.conceptPurple:
       return '#C4B5FD';
     case COLORS.databaseNode:
       return '#6EE7B7';
-    case COLORS.hitSuccess:
+    case COLORS.successGreen:
       return '#86EFAC';
-    case COLORS.cacheNode:
+    case COLORS.warningAmber:
       return '#FCD34D';
-    case COLORS.cyanAccent:
+    case COLORS.requestCyan:
       return '#67E8F9';
-    case COLORS.missFailure:
+    case COLORS.failureRed:
       return '#FCA5A5';
     default:
       return COLORS.textPrimary;
   }
 }
 
-/**
- * Architectural dark-mode background with subtle dot/line grid.
- */
 export const CanvasBackdrop: React.FC<{
   panX?: number;
   panY?: number;
   accentColor?: string;
-}> = ({ panX = 0, panY = 0, accentColor = COLORS.appNode }) => {
+}> = ({ panX = 0, panY = 0, accentColor = COLORS.healthyBlue }) => {
   return (
     <div
       style={{
@@ -159,17 +146,17 @@ export const CanvasBackdrop: React.FC<{
         style={{
           position: 'absolute',
           inset: 0,
-          background: `radial-gradient(circle at 18% 18%, ${accentColor}16 0%, transparent 45%), radial-gradient(circle at 82% 84%, ${COLORS.highlightAccent}14 0%, transparent 48%)`,
+          background: `radial-gradient(circle at 18% 18%, ${accentColor}16 0%, transparent 45%), radial-gradient(circle at 82% 84%, ${COLORS.conceptPurple}12 0%, transparent 48%)`,
         }}
       />
       <svg
         width="1920"
         height="1080"
-        style={{ position: 'absolute', inset: 0, opacity: 0.22 }}
+        style={{ position: 'absolute', inset: 0, opacity: 0.2 }}
       >
         <defs>
           <pattern
-            id="arch-grid"
+            id="arch-grid-cb"
             width="48"
             height="48"
             patternUnits="userSpaceOnUse"
@@ -184,15 +171,12 @@ export const CanvasBackdrop: React.FC<{
             <circle cx="0" cy="0" r="1.5" fill={COLORS.borderBright} />
           </pattern>
         </defs>
-        <rect width="1920" height="1080" fill="url(#arch-grid)" />
+        <rect width="1920" height="1080" fill="url(#arch-grid-cb)" />
       </svg>
     </div>
   );
 };
 
-/**
- * Persistent top HUD with overall progress bar, active chapter pill, and scene counter.
- */
 export const ChapterProgressBar: React.FC = () => {
   const frame = useCurrentFrame();
   const scene = getSceneAtFrame(frame);
@@ -207,15 +191,14 @@ export const ChapterProgressBar: React.FC = () => {
         top: 0,
         left: 0,
         right: 0,
-        height: 68,
+        height: 64,
         zIndex: 50,
         display: 'flex',
         flexDirection: 'column',
-        backgroundColor: 'rgba(15, 23, 42, 0.92)',
+        backgroundColor: 'rgba(9, 15, 30, 0.92)',
         borderBottom: `1px solid ${COLORS.borderSubtle}`,
       }}
     >
-      {/* Overall top progress bar */}
       <div
         style={{
           width: '100%',
@@ -228,12 +211,11 @@ export const ChapterProgressBar: React.FC = () => {
           style={{
             width: `${progressPct}%`,
             height: '100%',
-            background: `linear-gradient(90deg, ${COLORS.appNode}, ${chapterColor})`,
+            background: `linear-gradient(90deg, ${COLORS.healthyBlue}, ${chapterColor})`,
           }}
         />
       </div>
 
-      {/* HUD content row */}
       <div
         style={{
           flex: 1,
@@ -244,19 +226,18 @@ export const ChapterProgressBar: React.FC = () => {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          {/* Active Chapter Pill */}
           <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
-              padding: '6px 16px',
+              padding: '5px 15px',
               borderRadius: 999,
-              backgroundColor: `${chapterColor}22`,
+              backgroundColor: `${chapterColor}20`,
               border: `1.5px solid ${chapterColor}`,
               color: COLORS.textPrimary,
               fontFamily: FONTS.heading,
-              fontSize: 15,
+              fontSize: 14,
               fontWeight: 700,
               letterSpacing: '0.02em',
             }}
@@ -275,7 +256,7 @@ export const ChapterProgressBar: React.FC = () => {
 
           <span
             style={{
-              color: COLORS.textSecondary,
+              color: COLORS.textBody,
               fontFamily: FONTS.body,
               fontSize: 16,
               fontWeight: 500,
@@ -285,8 +266,7 @@ export const ChapterProgressBar: React.FC = () => {
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-          {/* Scene dots */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
             {SCENES.map((s) => {
               const isCurrent = s.sceneNumber === scene.sceneNumber;
@@ -312,12 +292,12 @@ export const ChapterProgressBar: React.FC = () => {
           <div
             style={{
               fontFamily: FONTS.mono,
-              fontSize: 16,
+              fontSize: 15,
               fontWeight: 600,
               color: COLORS.textPrimary,
               backgroundColor: COLORS.surfaceCard,
               border: `1px solid ${COLORS.borderSubtle}`,
-              padding: '5px 12px',
+              padding: '4px 12px',
               borderRadius: 8,
             }}
           >
@@ -329,9 +309,6 @@ export const ChapterProgressBar: React.FC = () => {
   );
 };
 
-/**
- * Standard Scene Title Banner positioned below the top HUD.
- */
 export const SceneHeader: React.FC<{
   badge?: string;
   badgeColor?: string;
@@ -341,7 +318,7 @@ export const SceneHeader: React.FC<{
   translateY?: number;
 }> = ({
   badge,
-  badgeColor = COLORS.appNode,
+  badgeColor = COLORS.healthyBlue,
   title,
   subtitle,
   opacity = 1,
@@ -350,7 +327,7 @@ export const SceneHeader: React.FC<{
   <div
     style={{
       position: 'absolute',
-      top: 96,
+      top: 90,
       left: 72,
       right: 72,
       display: 'flex',
@@ -370,12 +347,12 @@ export const SceneHeader: React.FC<{
             borderRadius: 999,
             backgroundColor: `${badgeColor}20`,
             border: `1px solid ${badgeColor}88`,
-            color: badgeColor,
+            color: brightTextForAccent(badgeColor),
             fontFamily: FONTS.mono,
-            fontSize: 15,
+            fontSize: 14,
             fontWeight: 700,
             textTransform: 'uppercase',
-            letterSpacing: '0.06em',
+            letterSpacing: '0.07em',
           }}
         >
           {badge}
@@ -386,7 +363,7 @@ export const SceneHeader: React.FC<{
       style={{
         margin: 0,
         fontFamily: FONTS.heading,
-        fontSize: 46,
+        fontSize: 44,
         fontWeight: 800,
         color: COLORS.textPrimary,
         letterSpacing: '-0.02em',
@@ -400,7 +377,7 @@ export const SceneHeader: React.FC<{
         style={{
           margin: 0,
           fontFamily: FONTS.body,
-          fontSize: 22,
+          fontSize: 21,
           fontWeight: 500,
           color: COLORS.textSecondary,
         }}
@@ -411,43 +388,48 @@ export const SceneHeader: React.FC<{
   </div>
 );
 
-export type NodeKind = 'app' | 'cache' | 'db' | 'service' | 'client';
-export type NodeStatus = 'HIT' | 'MISS' | 'FRESH' | 'STALE' | 'CRASH' | 'SYNC';
+export type NodeKind = 'client' | 'order' | 'payment' | 'db' | 'breaker' | 'gateway' | 'service';
+export type NodeStatus =
+  | 'HEALTHY'
+  | 'OK'
+  | 'SLOW'
+  | 'OVERLOADED'
+  | 'FAILING'
+  | 'DEGRADED'
+  | 'PROTECTED'
+  | 'CLOSED'
+  | 'OPEN'
+  | 'HALF-OPEN'
+  | 'RECOVERING'
+  | 'STRUGGLING';
 
 const NODE_KIND_COLORS: Record<NodeKind, string> = {
-  app: COLORS.appNode,
-  cache: COLORS.cacheNode,
+  client: COLORS.conceptPurple,
+  order: COLORS.healthyBlue,
+  payment: COLORS.healthyBlue,
   db: COLORS.databaseNode,
-  service: COLORS.cyanAccent,
-  client: COLORS.highlightAccent,
+  breaker: COLORS.requestCyan,
+  gateway: COLORS.requestCyan,
+  service: COLORS.healthyBlue,
 };
 
 const STATUS_COLORS: Record<NodeStatus, { bg: string; border: string; text: string }> = {
-  HIT: { bg: '#14532D', border: COLORS.hitSuccess, text: '#86EFAC' },
-  MISS: { bg: '#7F1D1D', border: COLORS.missFailure, text: '#FCA5A5' },
-  FRESH: { bg: '#14532D', border: COLORS.hitSuccess, text: '#86EFAC' },
-  STALE: { bg: '#7F1D1D', border: COLORS.missFailure, text: '#FCA5A5' },
-  CRASH: { bg: '#7F1D1D', border: COLORS.missFailure, text: '#FECACA' },
-  SYNC: { bg: '#3B0764', border: COLORS.highlightAccent, text: '#DDD6FE' },
+  HEALTHY: { bg: '#14532D', border: COLORS.successGreen, text: '#86EFAC' },
+  OK: { bg: '#14532D', border: COLORS.successGreen, text: '#86EFAC' },
+  PROTECTED: { bg: '#0C4A6E', border: COLORS.requestCyan, text: '#67E8F9' },
+  CLOSED: { bg: '#14532D', border: COLORS.successGreen, text: '#86EFAC' },
+  RECOVERING: { bg: '#064E3B', border: COLORS.databaseNode, text: '#6EE7B7' },
+  SLOW: { bg: '#78350F', border: COLORS.warningAmber, text: '#FCD34D' },
+  'HALF-OPEN': { bg: '#78350F', border: COLORS.warningAmber, text: '#FCD34D' },
+  DEGRADED: { bg: '#78350F', border: COLORS.warningAmber, text: '#FCD34D' },
+  OVERLOADED: { bg: '#7F1D1D', border: COLORS.failureRed, text: '#FCA5A5' },
+  FAILING: { bg: '#7F1D1D', border: COLORS.failureRed, text: '#FCA5A5' },
+  STRUGGLING: { bg: '#7F1D1D', border: COLORS.failureRed, text: '#FECACA' },
+  OPEN: { bg: '#7F1D1D', border: COLORS.failureRed, text: '#FCA5A5' },
 };
 
 const NodeIcon: React.FC<{ kind: NodeKind; color: string }> = ({ kind, color }) => {
-  if (kind === 'cache') {
-    // Lightning / fast memory stack
-    return (
-      <g transform="translate(-18, -18)">
-        <polygon
-          points="20,2 6,20 17,20 14,34 30,15 19,15"
-          fill={`${color}33`}
-          stroke={color}
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
-      </g>
-    );
-  }
   if (kind === 'db') {
-    // Classic cylinder DB
     return (
       <g transform="translate(-18, -18)">
         <ellipse cx="18" cy="8" rx="14" ry="5" fill={`${color}33`} stroke={color} strokeWidth="2.2" />
@@ -467,7 +449,6 @@ const NodeIcon: React.FC<{ kind: NodeKind; color: string }> = ({ kind, color }) 
     );
   }
   if (kind === 'client') {
-    // User / Browser window
     return (
       <g transform="translate(-18, -18)">
         <circle cx="18" cy="12" r="6" fill={`${color}33`} stroke={color} strokeWidth="2.2" />
@@ -481,29 +462,34 @@ const NodeIcon: React.FC<{ kind: NodeKind; color: string }> = ({ kind, color }) 
       </g>
     );
   }
-  // App / Service server box
+  if (kind === 'breaker') {
+    return (
+      <g transform="translate(-18, -18)">
+        <circle cx="8" cy="18" r="4" fill={color} />
+        <circle cx="28" cy="18" r="4" fill={color} />
+        <line x1="11" y1="16" x2="26" y2="9" stroke={color} strokeWidth="3" strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (kind === 'gateway') {
+    return (
+      <g transform="translate(-18, -18)">
+        <polygon
+          points="18,3 33,11 33,25 18,33 3,25 3,11"
+          fill={`${color}26`}
+          stroke={color}
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <circle cx="18" cy="18" r="4.5" fill={color} />
+      </g>
+    );
+  }
+  // Microservice server icon
   return (
     <g transform="translate(-18, -18)">
-      <rect
-        x="4"
-        y="5"
-        width="28"
-        height="11"
-        rx="3"
-        fill={`${color}33`}
-        stroke={color}
-        strokeWidth="2.2"
-      />
-      <rect
-        x="4"
-        y="20"
-        width="28"
-        height="11"
-        rx="3"
-        fill={`${color}22`}
-        stroke={color}
-        strokeWidth="2.2"
-      />
+      <rect x="4" y="5" width="28" height="11" rx="3" fill={`${color}33`} stroke={color} strokeWidth="2.2" />
+      <rect x="4" y="20" width="28" height="11" rx="3" fill={`${color}22`} stroke={color} strokeWidth="2.2" />
       <circle cx="10" cy="10.5" r="1.8" fill={color} />
       <circle cx="10" cy="25.5" r="1.8" fill={color} />
       <line x1="16" y1="10.5" x2="26" y2="10.5" stroke={color} strokeWidth="2" strokeLinecap="round" />
@@ -521,46 +507,49 @@ export interface ArchNodeProps {
   title: string;
   subtitle?: string;
   status?: NodeStatus;
-  versionTag?: string;
+  accentOverride?: string;
   highlight?: boolean;
   dangerFlash?: number; // 0..1
+  warningFlash?: number; // 0..1
+  loadRatio?: number; // 0..1 optional mini load bar at bottom of card
   opacity?: number;
   scale?: number;
-  drawProgress?: number; // 0..1
+  drawProgress?: number;
 }
 
-/**
- * SVG Architecture Node (App / Cache / DB / Service / Client) with status badges and version tags.
- */
 export const ArchNode: React.FC<ArchNodeProps> = ({
   x,
   y,
-  width = 250,
-  height = 136,
+  width = 276,
+  height = 140,
   kind,
   title,
   subtitle,
   status,
-  versionTag,
+  accentOverride,
   highlight = false,
   dangerFlash = 0,
+  warningFlash = 0,
+  loadRatio,
   opacity = 1,
   scale = 1,
   drawProgress = 1,
 }) => {
-  const baseColor = dangerFlash > 0.25 ? COLORS.missFailure : NODE_KIND_COLORS[kind];
+  const baseColor =
+    dangerFlash > 0.25
+      ? COLORS.failureRed
+      : warningFlash > 0.25
+        ? COLORS.warningAmber
+        : accentOverride ?? NODE_KIND_COLORS[kind];
   const rx = 18;
   const perimeter = 2 * (width + height);
   const dashOffset = perimeter * (1 - Math.max(0, Math.min(1, drawProgress)));
   const statusStyle = status ? STATUS_COLORS[status] : null;
+  const badgeWidth = status ? Math.max(88, status.length * 9 + 28) : 0;
 
   return (
-    <g
-      transform={`translate(${x}, ${y}) scale(${scale})`}
-      opacity={opacity}
-    >
-      {/* Subtle outer halo when highlighted */}
-      {(highlight || dangerFlash > 0.25) && (
+    <g transform={`translate(${x}, ${y}) scale(${scale})`} opacity={opacity}>
+      {(highlight || dangerFlash > 0.25 || warningFlash > 0.25) && (
         <rect
           x={-width / 2 - 10}
           y={-height / 2 - 10}
@@ -575,21 +564,25 @@ export const ArchNode: React.FC<ArchNodeProps> = ({
         />
       )}
 
-      {/* Card body */}
       <rect
         x={-width / 2}
         y={-height / 2}
         width={width}
         height={height}
         rx={rx}
-        fill={dangerFlash > 0.25 ? '#2A1215' : COLORS.surfaceCard}
+        fill={
+          dangerFlash > 0.25
+            ? '#2A1215'
+            : warningFlash > 0.25
+              ? '#241B0D'
+              : COLORS.surfaceCard
+        }
         stroke={baseColor}
         strokeWidth={highlight ? 3.2 : 2.2}
         strokeDasharray={drawProgress < 1 ? perimeter : undefined}
         strokeDashoffset={drawProgress < 1 ? dashOffset : undefined}
       />
 
-      {/* Top accent strip */}
       <rect
         x={-width / 2 + 16}
         y={-height / 2}
@@ -599,19 +592,17 @@ export const ArchNode: React.FC<ArchNodeProps> = ({
         fill={baseColor}
       />
 
-      {/* Icon */}
-      <g transform={`translate(${-width / 2 + 44}, 0)`}>
-        <circle cx="0" cy="0" r="28" fill={`${baseColor}18`} stroke={`${baseColor}55`} strokeWidth="1.5" />
+      <g transform={`translate(${-width / 2 + 44}, ${loadRatio !== undefined ? -6 : 0})`}>
+        <circle cx="0" cy="0" r="27" fill={`${baseColor}18`} stroke={`${baseColor}55`} strokeWidth="1.5" />
         <NodeIcon kind={kind} color={baseColor} />
       </g>
 
-      {/* Title & Subtitle */}
       <text
         x={-width / 2 + 86}
-        y={subtitle ? -8 : 6}
+        y={subtitle ? (loadRatio !== undefined ? -14 : -8) : 6}
         fill={COLORS.textPrimary}
         fontFamily={FONTS.heading}
-        fontSize={22}
+        fontSize={21}
         fontWeight={700}
       >
         {title}
@@ -619,50 +610,50 @@ export const ArchNode: React.FC<ArchNodeProps> = ({
       {subtitle && (
         <text
           x={-width / 2 + 86}
-          y={20}
+          y={loadRatio !== undefined ? 12 : 19}
           fill={COLORS.textSecondary}
           fontFamily={FONTS.mono}
-          fontSize={15}
+          fontSize={14}
           fontWeight={600}
         >
           {subtitle}
         </text>
       )}
 
-      {/* Version tag (top-left) */}
-      {versionTag && (
-        <g transform={`translate(${-width / 2 + 16}, ${-height / 2 - 14})`}>
+      {/* Optional inline resource load bar */}
+      {loadRatio !== undefined && (
+        <g transform={`translate(${-width / 2 + 20}, ${height / 2 - 24})`}>
           <rect
             x={0}
-            y={-12}
-            width={Math.max(46, versionTag.length * 10 + 18)}
-            height={26}
-            rx={13}
+            y={0}
+            width={width - 40}
+            height={8}
+            rx={4}
             fill={COLORS.surfaceElevated}
-            stroke={COLORS.cyanAccent}
-            strokeWidth={1.6}
           />
-          <text
-            x={Math.max(46, versionTag.length * 10 + 18) / 2}
-            y={5}
-            textAnchor="middle"
-            fill={COLORS.cyanAccent}
-            fontFamily={FONTS.mono}
-            fontSize={13}
-            fontWeight={700}
-          >
-            {versionTag}
-          </text>
+          <rect
+            x={0}
+            y={0}
+            width={Math.max(0, Math.min(1, loadRatio)) * (width - 40)}
+            height={8}
+            rx={4}
+            fill={
+              loadRatio > 0.8
+                ? COLORS.failureRed
+                : loadRatio > 0.55
+                  ? COLORS.warningAmber
+                  : COLORS.successGreen
+            }
+          />
         </g>
       )}
 
-      {/* Status badge (top-right) */}
       {status && statusStyle && (
         <g transform={`translate(${width / 2 - 10}, ${-height / 2 - 14})`}>
           <rect
-            x={-84}
+            x={-badgeWidth}
             y={-13}
-            width={84}
+            width={badgeWidth}
             height={28}
             rx={14}
             fill={statusStyle.bg}
@@ -670,14 +661,14 @@ export const ArchNode: React.FC<ArchNodeProps> = ({
             strokeWidth={2}
           />
           <text
-            x={-42}
+            x={-badgeWidth / 2}
             y={5}
             textAnchor="middle"
             fill={statusStyle.text}
             fontFamily={FONTS.mono}
-            fontSize={13}
+            fontSize={12.5}
             fontWeight={800}
-            letterSpacing="0.06em"
+            letterSpacing="0.05em"
           >
             {status}
           </text>
@@ -692,13 +683,13 @@ export interface AnimatedArrowProps {
   y1: number;
   x2: number;
   y2: number;
-  cx?: number; // optional quadratic curve control point X
-  cy?: number; // optional quadratic curve control point Y
+  cx?: number;
+  cy?: number;
   color?: string;
   strokeWidth?: number;
-  progress?: number; // 0..1 draw-in
+  progress?: number;
   dashed?: boolean;
-  dashSpeed?: number; // animated dash flow when dashed=true
+  dashSpeed?: number;
   label?: string;
   labelOffsetY?: number;
   stepNumber?: number;
@@ -706,10 +697,6 @@ export interface AnimatedArrowProps {
   bidirectional?: boolean;
 }
 
-/**
- * SVG Animated Arrow with stroke draw-in, optional quadratic curve, dashed async mode,
- * directional arrowheads, step badge, and midpoint label.
- */
 export const AnimatedArrow: React.FC<AnimatedArrowProps> = ({
   x1,
   y1,
@@ -723,7 +710,7 @@ export const AnimatedArrow: React.FC<AnimatedArrowProps> = ({
   dashed = false,
   dashSpeed = 0,
   label,
-  labelOffsetY = -16,
+  labelOffsetY = -18,
   stepNumber,
   opacity = 1,
   bidirectional = false,
@@ -733,35 +720,26 @@ export const AnimatedArrow: React.FC<AnimatedArrowProps> = ({
   if (clamped <= 0.001 || opacity <= 0.001) return null;
 
   const isCurved = cx !== undefined && cy !== undefined;
-  const pathD = isCurved
-    ? `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`
-    : `M ${x1} ${y1} L ${x2} ${y2}`;
+  const pathD = isCurved ? `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}` : `M ${x1} ${y1} L ${x2} ${y2}`;
 
-  // Approximate path length
   const straightLen = Math.hypot(x2 - x1, y2 - y1);
   const pathLen = isCurved
     ? (Math.hypot(cx - x1, cy - y1) + Math.hypot(x2 - cx, y2 - cy) + straightLen) / 2
     : straightLen;
 
-  // Tangent at end for arrowhead
   const endDx = isCurved ? x2 - cx : x2 - x1;
   const endDy = isCurved ? y2 - cy : y2 - y1;
   const endAngle = (Math.atan2(endDy, endDx) * 180) / Math.PI;
 
-  // Tangent at start for bidirectional arrowhead
   const startDx = isCurved ? x1 - cx : x1 - x2;
   const startDy = isCurved ? y1 - cy : y1 - y2;
   const startAngle = (Math.atan2(startDy, startDx) * 180) / Math.PI;
 
-  // Midpoint for label
   const midX = isCurved ? 0.25 * x1 + 0.5 * cx + 0.25 * x2 : (x1 + x2) / 2;
   const midY = isCurved ? 0.25 * y1 + 0.5 * cy + 0.25 * y2 : (y1 + y2) / 2;
 
-  const dashOffset = dashed
-    ? -(frame * dashSpeed)
-    : pathLen * (1 - clamped);
-
-  const labelWidth = label ? Math.max(76, label.length * 9 + 24) : 0;
+  const dashOffset = dashed ? -(frame * dashSpeed) : pathLen * (1 - clamped);
+  const labelWidth = label ? Math.max(76, label.length * 8.6 + 24) : 0;
 
   return (
     <g opacity={opacity}>
@@ -776,29 +754,26 @@ export const AnimatedArrow: React.FC<AnimatedArrowProps> = ({
         opacity={dashed ? clamped : 1}
       />
 
-      {/* End arrowhead */}
       {clamped > 0.85 && (
         <g transform={`translate(${x2}, ${y2}) rotate(${endAngle})`}>
           <polygon points="0,0 -14,-7 -11,0 -14,7" fill={color} />
         </g>
       )}
 
-      {/* Optional start arrowhead */}
       {bidirectional && clamped > 0.85 && (
         <g transform={`translate(${x1}, ${y1}) rotate(${startAngle})`}>
           <polygon points="0,0 -14,-7 -11,0 -14,7" fill={color} />
         </g>
       )}
 
-      {/* Optional midpoint label pill */}
       {label && clamped > 0.45 && (
         <g transform={`translate(${midX}, ${midY + labelOffsetY})`}>
           <rect
             x={-labelWidth / 2}
-            y={-15}
+            y={-14}
             width={labelWidth}
-            height={30}
-            rx={15}
+            height={28}
+            rx={14}
             fill={COLORS.backgroundDeep}
             stroke={color}
             strokeWidth={1.6}
@@ -809,7 +784,7 @@ export const AnimatedArrow: React.FC<AnimatedArrowProps> = ({
             textAnchor="middle"
             fill={COLORS.textPrimary}
             fontFamily={FONTS.mono}
-            fontSize={13}
+            fontSize={12.5}
             fontWeight={600}
           >
             {label}
@@ -817,17 +792,16 @@ export const AnimatedArrow: React.FC<AnimatedArrowProps> = ({
         </g>
       )}
 
-      {/* Optional numbered step badge */}
       {stepNumber !== undefined && clamped > 0.3 && (
         <g transform={`translate(${midX - (label ? labelWidth / 2 + 18 : 0)}, ${midY + labelOffsetY})`}>
-          <circle cx={0} cy={0} r={14} fill={color} />
+          <circle cx={0} cy={0} r={13} fill={color} />
           <text
             x={0}
             y={5}
             textAnchor="middle"
             fill={COLORS.backgroundDeep}
             fontFamily={FONTS.mono}
-            fontSize={14}
+            fontSize={13}
             fontWeight={800}
           >
             {stepNumber}
@@ -845,15 +819,12 @@ export interface DataPacketProps {
   y2: number;
   cx?: number;
   cy?: number;
-  t: number; // 0..1 position along path
+  t: number;
   label?: string;
   color?: string;
   visible?: boolean;
 }
 
-/**
- * Animated payload pill traveling along a straight or quadratic Bezier path.
- */
 export const DataPacket: React.FC<DataPacketProps> = ({
   x1,
   y1,
@@ -863,7 +834,7 @@ export const DataPacket: React.FC<DataPacketProps> = ({
   cy,
   t,
   label,
-  color = COLORS.hitSuccess,
+  color = COLORS.requestCyan,
   visible = true,
 }) => {
   if (!visible || t < 0 || t > 1) return null;
@@ -882,7 +853,7 @@ export const DataPacket: React.FC<DataPacketProps> = ({
     interpolate(clamped, [0.92, 1], [1, 0], CLAMP)
   );
 
-  const pillW = label ? Math.max(58, label.length * 8.6 + 22) : 22;
+  const pillW = label ? Math.max(60, label.length * 8.4 + 22) : 22;
 
   return (
     <g transform={`translate(${px}, ${py})`} opacity={edgeOpacity}>
@@ -890,22 +861,22 @@ export const DataPacket: React.FC<DataPacketProps> = ({
         <>
           <rect
             x={-pillW / 2}
-            y={-15}
+            y={-14}
             width={pillW}
-            height={30}
-            rx={15}
+            height={28}
+            rx={14}
             fill={COLORS.backgroundDeep}
             stroke={color}
-            strokeWidth={2.4}
+            strokeWidth={2.2}
           />
           <circle cx={-pillW / 2 + 12} cy={0} r={4} fill={color} />
           <text
             x={6}
-            y={5}
+            y={4.5}
             textAnchor="middle"
             fill={COLORS.textPrimary}
             fontFamily={FONTS.mono}
-            fontSize={13}
+            fontSize={12.5}
             fontWeight={700}
           >
             {label}
@@ -914,7 +885,7 @@ export const DataPacket: React.FC<DataPacketProps> = ({
       ) : (
         <>
           <circle cx={0} cy={0} r={11} fill={`${color}38`} />
-          <circle cx={0} cy={0} r={6.5} fill={color} />
+          <circle cx={0} cy={0} r={6} fill={color} />
         </>
       )}
     </g>
@@ -926,16 +897,13 @@ export interface MetricCardProps {
   value: string;
   delta?: string;
   accentColor: string;
-  sparkline: number[]; // values 0..100
+  sparkline: number[];
   drawProgress?: number;
   width?: number;
   opacity?: number;
   translateY?: number;
 }
 
-/**
- * KPI & animated sparkline card (HTML/SVG hybrid).
- */
 export const MetricCard: React.FC<MetricCardProps> = ({
   title,
   value,
@@ -948,7 +916,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   translateY = 0,
 }) => {
   const sparkW = width - 48;
-  const sparkH = 44;
+  const sparkH = 40;
   const count = Math.max(2, sparkline.length);
   const visibleCount = Math.max(2, Math.round(count * Math.max(0.1, Math.min(1, drawProgress))));
   const pts = sparkline.slice(0, visibleCount).map((val, idx) => {
@@ -965,10 +933,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         border: `1.5px solid ${COLORS.borderSubtle}`,
         borderTop: `4px solid ${accentColor}`,
         borderRadius: 16,
-        padding: '18px 24px',
+        padding: '16px 24px',
         display: 'flex',
         flexDirection: 'column',
-        gap: 10,
+        gap: 8,
         opacity,
         transform: `translateY(${translateY}px)`,
         boxSizing: 'border-box',
@@ -978,7 +946,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         <span
           style={{
             fontFamily: FONTS.body,
-            fontSize: 15,
+            fontSize: 14,
             fontWeight: 600,
             color: COLORS.textSecondary,
             textTransform: 'uppercase',
@@ -991,7 +959,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
           <span
             style={{
               fontFamily: FONTS.mono,
-              fontSize: 14,
+              fontSize: 13,
               fontWeight: 700,
               color: brightTextForAccent(accentColor),
               backgroundColor: `${accentColor}26`,
@@ -1008,7 +976,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       <div
         style={{
           fontFamily: FONTS.mono,
-          fontSize: 32,
+          fontSize: 30,
           fontWeight: 800,
           color: COLORS.textPrimary,
           lineHeight: 1.1,
@@ -1031,64 +999,48 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   );
 };
 
-export interface TTLCountdownProps {
+export interface CountdownRingProps {
   x: number;
   y: number;
   radius?: number;
-  remainingRatio: number; // 1 -> 0
-  totalSeconds?: number;
-  label?: string;
+  progress: number; // 0 -> 1 elapsed
+  displayValue: string;
+  label: string;
+  color: string;
+  opacity?: number;
 }
 
-/**
- * Animated circular TTL countdown timer in SVG.
- */
-export const TTLCountdown: React.FC<TTLCountdownProps> = ({
+export const CountdownRing: React.FC<CountdownRingProps> = ({
   x,
   y,
-  radius = 44,
-  remainingRatio,
-  totalSeconds = 300,
-  label = 'TTL',
+  radius = 46,
+  progress,
+  displayValue,
+  label,
+  color,
+  opacity = 1,
 }) => {
-  const ratio = Math.max(0, Math.min(1, remainingRatio));
+  const clamped = Math.max(0, Math.min(1, progress));
   const circ = 2 * Math.PI * radius;
-  const dashOffset = circ * (1 - ratio);
-  const secsLeft = Math.ceil(totalSeconds * ratio);
-  const mins = Math.floor(secsLeft / 60);
-  const secs = secsLeft % 60;
-  const timeText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-  const isExpired = ratio <= 0.01;
-  const ringColor = isExpired
-    ? COLORS.missFailure
-    : ratio < 0.3
-      ? COLORS.cacheNode
-      : COLORS.hitSuccess;
+  const dashOffset = circ * (1 - clamped);
 
   return (
-    <g transform={`translate(${x}, ${y})`}>
+    <g transform={`translate(${x}, ${y})`} opacity={opacity}>
       <circle
         cx={0}
         cy={0}
-        r={radius + 6}
+        r={radius + 7}
         fill={COLORS.backgroundDeep}
         stroke={COLORS.borderSubtle}
         strokeWidth={1.5}
       />
+      <circle cx={0} cy={0} r={radius} fill="none" stroke={COLORS.surfaceElevated} strokeWidth={7} />
       <circle
         cx={0}
         cy={0}
         r={radius}
         fill="none"
-        stroke={COLORS.surfaceElevated}
-        strokeWidth={7}
-      />
-      <circle
-        cx={0}
-        cy={0}
-        r={radius}
-        fill="none"
-        stroke={ringColor}
+        stroke={color}
         strokeWidth={7}
         strokeLinecap="round"
         strokeDasharray={circ}
@@ -1097,25 +1049,25 @@ export const TTLCountdown: React.FC<TTLCountdownProps> = ({
       />
       <text
         x={0}
-        y={-6}
+        y={-8}
         textAnchor="middle"
         fill={COLORS.textSecondary}
         fontFamily={FONTS.mono}
-        fontSize={12}
+        fontSize={11.5}
         fontWeight={800}
       >
         {label}
       </text>
       <text
         x={0}
-        y={14}
+        y={15}
         textAnchor="middle"
-        fill={isExpired ? COLORS.missFailure : COLORS.textPrimary}
+        fill={color}
         fontFamily={FONTS.mono}
-        fontSize={18}
+        fontSize={19}
         fontWeight={800}
       >
-        {timeText}
+        {displayValue}
       </text>
     </g>
   );
@@ -1139,7 +1091,7 @@ export const PillBadge: React.FC<{
       border: `1.8px solid ${color}`,
       color: COLORS.textPrimary,
       fontFamily: FONTS.heading,
-      fontSize: 19,
+      fontSize: 18,
       fontWeight: 700,
       opacity,
       transform: `scale(${scale})`,
@@ -1150,3 +1102,80 @@ export const PillBadge: React.FC<{
     <span>{text}</span>
   </div>
 );
+
+/**
+ * High-contrast synchronized keyword callout placed cleanly outside diagram connections.
+ */
+export const KeywordOverlay: React.FC<{
+  text: string;
+  subtext?: string;
+  color: string;
+  opacity: number;
+  scale?: number;
+  top?: number;
+}> = ({ text, subtext, color, opacity, scale = 1, top = 918 }) => {
+  if (opacity <= 0.01) return null;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top,
+        left: 72,
+        right: 72,
+        display: 'flex',
+        justifyContent: 'center',
+        pointerEvents: 'none',
+        zIndex: 25,
+        opacity,
+        transform: `scale(${scale})`,
+      }}
+    >
+      <div
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 16,
+          padding: '12px 28px',
+          borderRadius: 16,
+          backgroundColor: 'rgba(9, 15, 30, 0.94)',
+          border: `2px solid ${color}`,
+          boxShadow: `0 12px 32px rgba(0, 0, 0, 0.45)`,
+        }}
+      >
+        <span
+          style={{
+            width: 10,
+            height: 10,
+            borderRadius: '50%',
+            backgroundColor: color,
+          }}
+        />
+        <span
+          style={{
+            fontFamily: FONTS.mono,
+            fontSize: 23,
+            fontWeight: 800,
+            letterSpacing: '0.06em',
+            color: brightTextForAccent(color),
+          }}
+        >
+          {text}
+        </span>
+        {subtext && (
+          <span
+            style={{
+              fontFamily: FONTS.body,
+              fontSize: 18,
+              fontWeight: 500,
+              color: COLORS.textBody,
+              borderLeft: `1px solid ${COLORS.borderSubtle}`,
+              paddingLeft: 16,
+            }}
+          >
+            {subtext}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+};

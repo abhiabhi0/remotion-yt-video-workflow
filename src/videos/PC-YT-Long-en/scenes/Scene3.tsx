@@ -1,15 +1,15 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, getSceneByNumber } from './constants';
+import { COLORS, FONTS, getSceneByNumber } from './constants';
+import { BACKBONE_X_NO_BREAKER } from './CircuitDiagram';
 import {
   AnimatedArrow,
   ArchNode,
   CLAMP,
   CanvasBackdrop,
   DataPacket,
-  MetricCard,
+  KeywordOverlay,
   SceneHeader,
-  absSecToLocalFrame,
   interpolateAbs,
   reachedAbsSec,
   springAtAbsSec,
@@ -17,6 +17,7 @@ import {
 } from './Shared';
 
 const SCENE = getSceneByNumber(3);
+const BACKBONE_Y = 500;
 
 export const Scene3: React.FC = () => {
   const frame = useCurrentFrame();
@@ -24,226 +25,294 @@ export const Scene3: React.FC = () => {
   const sec = useLocalSec();
   const s0 = SCENE.startSeconds;
 
-  // 00:45–00:56.7: App and DB draw in; slow packets bounce App <-> DB
-  const nodeDraw = interpolateAbs(frame, fps, s0, [45.2, 47.0], [0, 1]);
-  const slowArrowProg = interpolateAbs(frame, fps, s0, [46.8, 48.2], [0, 1]);
-  const slowPhaseOpacity = interpolateAbs(frame, fps, s0, [56.2, 57.0], [1, 0.25]);
+  const userSp = springAtAbsSec(frame, fps, s0, 28.4, 16, 150);
+  const orderSp = springAtAbsSec(frame, fps, s0, 31.2, 16, 150);
+  const paymentSp = springAtAbsSec(frame, fps, s0, 34.4, 16, 150);
+  const dbSp = springAtAbsSec(frame, fps, s0, 35.6, 16, 150);
 
-  // Slow packet cycle (period 3.0s) from 47.8s until Cache inserts at 56.72s
-  const slowStartF = absSecToLocalFrame(47.8, s0, fps);
-  const cacheInsertF = absSecToLocalFrame(56.72, s0, fps);
-  const showSlow = frame >= slowStartF && frame < cacheInsertF;
-  const slowCycle = showSlow ? (((frame - slowStartF) / fps) % 3.0) / 3.0 : 0;
-  const slowGoing = slowCycle < 0.5;
-  const slowT = slowGoing ? slowCycle * 2 : (slowCycle - 0.5) * 2;
+  const arrow1Prog = interpolateAbs(frame, fps, s0, [31.0, 32.2], [0, 1]);
+  const arrow2Prog = interpolateAbs(frame, fps, s0, [34.4, 35.6], [0, 1]);
+  const arrow3Prog = interpolateAbs(frame, fps, s0, [35.6, 36.8], [0, 1]);
 
-  // 00:56.72–01:01.2: Cache node inserts; fast packets zip App <-> Cache
-  const cacheSpring = springAtAbsSec(frame, fps, s0, 56.72, 12, 150);
-  const cacheScale = interpolate(cacheSpring, [0, 1], [0.4, 1], CLAMP);
-  const cacheOpacity = interpolateAbs(frame, fps, s0, [56.72, 57.3], [0, 1]);
-  const fastArrowProg = interpolateAbs(frame, fps, s0, [57.3, 58.1], [0, 1]);
+  // Continuous healthy pulse at 37.3s+
+  const healthyActive = reachedAbsSec(frame, fps, s0, 37.34);
 
-  // Fast packet cycle (period 1.1s) starting 58.0s
-  const fastStartF = absSecToLocalFrame(58.0, s0, fps);
-  const showFast = frame >= fastStartF;
-  const fastCycle = showFast ? (((frame - fastStartF) / fps) % 1.1) / 1.1 : 0;
-  const fastGoing = fastCycle < 0.5;
-  const fastT = fastGoing ? fastCycle * 2 : (fastCycle - 0.5) * 2;
+  // Spoken request flow:
+  // 40.26s: Order sends request -> Payment -> DB
+  const req1T = interpolateAbs(frame, fps, s0, [40.26, 41.35], [0, 1]);
+  const req2T = interpolateAbs(frame, fps, s0, [41.35, 42.1], [0, 1]);
+  const showReq1 = reachedAbsSec(frame, fps, s0, 40.26) && !reachedAbsSec(frame, fps, s0, 41.4);
+  const showReq2 = reachedAbsSec(frame, fps, s0, 41.35) && !reachedAbsSec(frame, fps, s0, 42.15);
 
-  const fastHighlight = reachedAbsSec(frame, fps, s0, 58.0);
-  const hitBadgeActive = reachedAbsSec(frame, fps, s0, 59.26);
+  // 42.18s: Payment responds -> Order -> User
+  const res1T = interpolateAbs(frame, fps, s0, [42.18, 42.85], [0, 1]);
+  const res2T = interpolateAbs(frame, fps, s0, [42.85, 43.75], [0, 1]);
+  const res3T = interpolateAbs(frame, fps, s0, [43.75, 44.55], [0, 1]);
+  const showRes1 = reachedAbsSec(frame, fps, s0, 42.18) && !reachedAbsSec(frame, fps, s0, 42.9);
+  const showRes2 = reachedAbsSec(frame, fps, s0, 42.85) && !reachedAbsSec(frame, fps, s0, 43.8);
+  const showRes3 = reachedAbsSec(frame, fps, s0, 43.75) && !reachedAbsSec(frame, fps, s0, 44.6);
 
-  // 01:01.28–01:06.48: Three KPI cards pop up on spoken benefits
-  const kpiSparkProg = interpolateAbs(frame, fps, s0, [61.3, 65.8], [0.15, 1]);
-  const latencyMs = Math.round(interpolateAbs(frame, fps, s0, [61.3, 64.5], [50, 1]));
-  const dbCpuPct = Math.round(interpolateAbs(frame, fps, s0, [62.88, 65.5], [84, 18]));
-  const rpsK = interpolateAbs(frame, fps, s0, [64.42, 66.1], [2.4, 28.5]).toFixed(1);
+  // Earlier initial user order packet at 30.92s
+  const initOrderT = interpolateAbs(frame, fps, s0, [30.92, 32.5], [0, 1]);
+  const showInitOrder = reachedAbsSec(frame, fps, s0, 30.92) && !reachedAbsSec(frame, fps, s0, 32.6);
+
+  const processedOp = interpolateAbs(frame, fps, s0, [43.8, 44.3], [0, 1]);
 
   return (
     <AbsoluteFill>
-      <CanvasBackdrop panX={sec * 6} accentColor={COLORS.cacheNode} />
+      <CanvasBackdrop panX={sec * 5} panY={sec * 3} accentColor={COLORS.successGreen} />
 
       <SceneHeader
-        badge="Fundamentals"
-        badgeColor={COLORS.appNode}
-        title="Why We Need Caching"
-        subtitle="Keep hot data in fast in-memory storage (Redis / Memcached) to shield the database"
+        badge="Healthy Baseline"
+        badgeColor={COLORS.successGreen}
+        title="E-Commerce Microservices Architecture"
+        subtitle="Under normal conditions, requests flow smoothly end-to-end with low latency"
       />
 
-      {/* 3-Tier Architecture SVG Canvas */}
-      <svg
-        width="1920"
-        height="1080"
-        style={{ position: 'absolute', inset: 0 }}
-      >
-        {/* Slow direct App <-> DB arc (active 0..10s) */}
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+        {/* Request Arrows (top track y = 472) */}
         <AnimatedArrow
-          x1={470}
-          y1={420}
-          x2={1450}
-          y2={420}
-          cx={960}
-          cy={285}
-          color={COLORS.missFailure}
-          strokeWidth={3.5}
-          progress={slowArrowProg}
-          opacity={slowPhaseOpacity}
-          label="Direct DB Query (~50ms)"
-          labelOffsetY={-20}
-          bidirectional
+          x1={BACKBONE_X_NO_BREAKER.user + 138}
+          y1={BACKBONE_Y - 24}
+          x2={BACKBONE_X_NO_BREAKER.order - 144}
+          y2={BACKBONE_Y - 24}
+          color={COLORS.requestCyan}
+          progress={arrow1Prog}
+          label="POST /orders"
+          labelOffsetY={-24}
         />
-
-        {showSlow && (
-          <DataPacket
-            x1={slowGoing ? 470 : 1450}
-            y1={420}
-            x2={slowGoing ? 1450 : 470}
-            y2={420}
-            cx={960}
-            cy={285}
-            t={slowT}
-            label={slowGoing ? 'SELECT *' : '50ms'}
-            color={COLORS.missFailure}
-          />
-        )}
-
-        {/* Fast App <-> Cache arrows (active 10s+) */}
         <AnimatedArrow
-          x1={485}
-          y1={480}
-          x2={815}
-          y2={480}
-          color={COLORS.hitSuccess}
-          strokeWidth={4}
-          progress={fastArrowProg}
-          label="GET / HIT (~1ms)"
-          labelOffsetY={-26}
-          bidirectional
+          x1={BACKBONE_X_NO_BREAKER.order + 144}
+          y1={BACKBONE_Y - 24}
+          x2={BACKBONE_X_NO_BREAKER.payment - 144}
+          y2={BACKBONE_Y - 24}
+          color={COLORS.requestCyan}
+          progress={arrow2Prog}
+          label="POST /charge"
+          labelOffsetY={-24}
         />
-
-        {/* Cache -> DB fallback dotted line */}
         <AnimatedArrow
-          x1={1105}
-          y1={480}
-          x2={1435}
-          y2={480}
-          color={COLORS.borderBright}
-          strokeWidth={2.5}
-          progress={fastArrowProg}
-          dashed
-          dashSpeed={1.2}
-          label="Fallback on Miss"
+          x1={BACKBONE_X_NO_BREAKER.payment + 144}
+          y1={BACKBONE_Y - 24}
+          x2={BACKBONE_X_NO_BREAKER.db - 140}
+          y2={BACKBONE_Y - 24}
+          color={COLORS.requestCyan}
+          progress={arrow3Prog}
+          label="COMMIT TX"
           labelOffsetY={-24}
         />
 
-        {showFast && (
-          <DataPacket
-            x1={fastGoing ? 495 : 805}
-            y1={480}
-            x2={fastGoing ? 805 : 495}
-            y2={480}
-            t={fastT}
-            label={fastGoing ? 'GET' : '1ms'}
-            color={COLORS.hitSuccess}
-          />
-        )}
-
-        {/* App Server Node */}
-        <ArchNode
-          x={340}
-          y={480}
-          width={280}
-          height={146}
-          kind="app"
-          title="App Server"
-          subtitle="API / Go Service"
-          drawProgress={nodeDraw}
-          highlight={fastHighlight}
+        {/* Response Arrows (bottom track y = 528) */}
+        <AnimatedArrow
+          x1={BACKBONE_X_NO_BREAKER.db - 140}
+          y1={BACKBONE_Y + 26}
+          x2={BACKBONE_X_NO_BREAKER.payment + 144}
+          y2={BACKBONE_Y + 26}
+          color={COLORS.successGreen}
+          progress={arrow3Prog}
+          dashed
+          dashSpeed={1.6}
+          label="ROW OK"
+          labelOffsetY={28}
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_NO_BREAKER.payment - 144}
+          y1={BACKBONE_Y + 26}
+          x2={BACKBONE_X_NO_BREAKER.order + 144}
+          y2={BACKBONE_Y + 26}
+          color={COLORS.successGreen}
+          progress={arrow2Prog}
+          dashed
+          dashSpeed={1.6}
+          label="200 Paid"
+          labelOffsetY={28}
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_NO_BREAKER.order - 144}
+          y1={BACKBONE_Y + 26}
+          x2={BACKBONE_X_NO_BREAKER.user + 138}
+          y2={BACKBONE_Y + 26}
+          color={COLORS.successGreen}
+          progress={arrow1Prog}
+          dashed
+          dashSpeed={1.6}
+          label="201 Created"
+          labelOffsetY={28}
         />
 
-        {/* Cache Node */}
-        <ArchNode
-          x={960}
-          y={480}
-          width={286}
-          height={146}
-          kind="cache"
-          title="Cache Layer"
-          subtitle="Redis / Memcached ~1ms"
-          status={hitBadgeActive ? 'HIT' : undefined}
-          opacity={cacheOpacity}
-          scale={cacheScale}
-          highlight={fastHighlight}
+        {/* Animated Request & Response Packets */}
+        <DataPacket
+          x1={BACKBONE_X_NO_BREAKER.user + 138}
+          y1={BACKBONE_Y - 24}
+          x2={BACKBONE_X_NO_BREAKER.order - 144}
+          y2={BACKBONE_Y - 24}
+          t={initOrderT}
+          label="Order"
+          color={COLORS.requestCyan}
+          visible={showInitOrder}
+        />
+        <DataPacket
+          x1={BACKBONE_X_NO_BREAKER.order + 144}
+          y1={BACKBONE_Y - 24}
+          x2={BACKBONE_X_NO_BREAKER.payment - 144}
+          y2={BACKBONE_Y - 24}
+          t={req1T}
+          label="REQ"
+          color={COLORS.requestCyan}
+          visible={showReq1}
+        />
+        <DataPacket
+          x1={BACKBONE_X_NO_BREAKER.payment + 144}
+          y1={BACKBONE_Y - 24}
+          x2={BACKBONE_X_NO_BREAKER.db - 140}
+          y2={BACKBONE_Y - 24}
+          t={req2T}
+          label="SQL"
+          color={COLORS.requestCyan}
+          visible={showReq2}
         />
 
-        {/* Database Node */}
+        <DataPacket
+          x1={BACKBONE_X_NO_BREAKER.db - 140}
+          y1={BACKBONE_Y + 26}
+          x2={BACKBONE_X_NO_BREAKER.payment + 144}
+          y2={BACKBONE_Y + 26}
+          t={res1T}
+          label="OK"
+          color={COLORS.successGreen}
+          visible={showRes1}
+        />
+        <DataPacket
+          x1={BACKBONE_X_NO_BREAKER.payment - 144}
+          y1={BACKBONE_Y + 26}
+          x2={BACKBONE_X_NO_BREAKER.order + 144}
+          y2={BACKBONE_Y + 26}
+          t={res2T}
+          label="200 OK"
+          color={COLORS.successGreen}
+          visible={showRes2}
+        />
+        <DataPacket
+          x1={BACKBONE_X_NO_BREAKER.order - 144}
+          y1={BACKBONE_Y + 26}
+          x2={BACKBONE_X_NO_BREAKER.user + 138}
+          y2={BACKBONE_Y + 26}
+          t={res3T}
+          label="CONFIRMED"
+          color={COLORS.successGreen}
+          visible={showRes3}
+        />
+
+        {/* Backbone Nodes */}
         <ArchNode
-          x={1580}
-          y={480}
+          x={BACKBONE_X_NO_BREAKER.user}
+          y={BACKBONE_Y}
+          width={260}
+          height={142}
+          kind="client"
+          title="User"
+          subtitle="Web / Mobile App"
+          status={healthyActive ? 'OK' : undefined}
+          opacity={interpolate(userSp, [0, 1], [0, 1], CLAMP)}
+          scale={interpolate(userSp, [0, 1], [0.9, 1], CLAMP)}
+        />
+        <ArchNode
+          x={BACKBONE_X_NO_BREAKER.order}
+          y={BACKBONE_Y}
           width={280}
-          height={146}
+          height={142}
+          kind="order"
+          title="Order Service"
+          subtitle="Go • HTTP/gRPC"
+          status={healthyActive ? 'HEALTHY' : undefined}
+          loadRatio={healthyActive ? 0.22 : undefined}
+          opacity={interpolate(orderSp, [0, 1], [0, 1], CLAMP)}
+          scale={interpolate(orderSp, [0, 1], [0.9, 1], CLAMP)}
+        />
+        <ArchNode
+          x={BACKBONE_X_NO_BREAKER.payment}
+          y={BACKBONE_Y}
+          width={280}
+          height={142}
+          kind="payment"
+          title="Payment Service"
+          subtitle="Stripe / Ledger"
+          status={healthyActive ? 'HEALTHY' : undefined}
+          loadRatio={healthyActive ? 0.28 : undefined}
+          opacity={interpolate(paymentSp, [0, 1], [0, 1], CLAMP)}
+          scale={interpolate(paymentSp, [0, 1], [0.9, 1], CLAMP)}
+        />
+        <ArchNode
+          x={BACKBONE_X_NO_BREAKER.db}
+          y={BACKBONE_Y}
+          width={268}
+          height={142}
           kind="db"
-          title="Database"
-          subtitle="Disk I/O ~50ms"
-          drawProgress={nodeDraw}
+          title="Payment DB"
+          subtitle="PostgreSQL"
+          status={healthyActive ? 'OK' : undefined}
+          opacity={interpolate(dbSp, [0, 1], [0, 1], CLAMP)}
+          scale={interpolate(dbSp, [0, 1], [0.9, 1], CLAMP)}
         />
       </svg>
 
-      {/* Bottom 3 KPI Metric Cards (15..20s) */}
+      {/* Legend clarifying Request vs Response */}
       <div
         style={{
           position: 'absolute',
-          bottom: 78,
-          left: 72,
-          right: 72,
+          top: 710,
+          left: 0,
+          right: 0,
           display: 'flex',
           justifyContent: 'center',
           gap: 36,
+          opacity: interpolateAbs(frame, fps, s0, [37.4, 38.2], [0, 1]),
         }}
       >
-        {[
-          {
-            title: 'Response Latency',
-            value: `~${latencyMs} ms`,
-            delta: '↓ 98% Latency',
-            color: COLORS.hitSuccess,
-            spark: [92, 88, 84, 72, 42, 18, 10, 6],
-            delay: 61.28,
-          },
-          {
-            title: 'Database CPU Load',
-            value: `${dbCpuPct}%`,
-            delta: '↓ DB Load',
-            color: COLORS.appNode,
-            spark: [86, 84, 80, 65, 45, 28, 22, 18],
-            delay: 62.88,
-          },
-          {
-            title: 'System Throughput',
-            value: `${rpsK}k RPS`,
-            delta: '↑ Throughput',
-            color: COLORS.cacheNode,
-            spark: [12, 18, 26, 42, 64, 78, 88, 96],
-            delay: 64.42,
-          },
-        ].map((kpi) => {
-          const sp = springAtAbsSec(frame, fps, s0, kpi.delay, 13, 150);
-          return (
-            <MetricCard
-              key={kpi.title}
-              title={kpi.title}
-              value={kpi.value}
-              delta={kpi.delta}
-              accentColor={kpi.color}
-              sparkline={kpi.spark}
-              drawProgress={kpiSparkProg}
-              width={460}
-              opacity={interpolate(sp, [0, 0.4], [0, 1], CLAMP)}
-              translateY={interpolate(sp, [0, 1], [50, 0], CLAMP)}
-            />
-          );
-        })}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            padding: '10px 22px',
+            borderRadius: 12,
+            backgroundColor: COLORS.surfaceCard,
+            border: `1px solid ${COLORS.requestCyan}66`,
+            fontFamily: FONTS.mono,
+            fontSize: 16,
+            fontWeight: 700,
+            color: '#67E8F9',
+          }}
+        >
+          <span style={{ width: 14, height: 4, backgroundColor: COLORS.requestCyan, borderRadius: 2 }} />
+          OUTBOUND REQUESTS (20ms avg)
+        </div>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            padding: '10px 22px',
+            borderRadius: 12,
+            backgroundColor: COLORS.surfaceCard,
+            border: `1px solid ${COLORS.successGreen}66`,
+            fontFamily: FONTS.mono,
+            fontSize: 16,
+            fontWeight: 700,
+            color: '#86EFAC',
+          }}
+        >
+          <span style={{ width: 14, height: 4, backgroundColor: COLORS.successGreen, borderRadius: 2 }} />
+          SUCCESSFUL RESPONSES (200 OK)
+        </div>
       </div>
+
+      <KeywordOverlay
+        text="ORDER PROCESSED • 28ms"
+        subtext="Healthy baseline before dependency degradation"
+        color={COLORS.successGreen}
+        opacity={processedOp}
+      />
     </AbsoluteFill>
   );
 };

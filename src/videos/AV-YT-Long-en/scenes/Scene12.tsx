@@ -2,231 +2,186 @@ import React from 'react';
 import { Easing, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { SceneComponentProps } from '../LongComposition';
 import {
+  AtmosphericVideo,
+  CinematicImage,
+  DocumentaryCaptionBadge,
+  VolumetricLightShaft,
+} from './CinematicPrimitives';
+import {
   CANVAS,
-  MEDITATOR_PATHS,
-  MeditatorLinework,
-  NocturneCanvas,
+  DocumentaryStage,
   PALETTE,
-  ROOM_CUBE_SEGMENTS,
   clampInterpolate,
-  generateParticles,
-  particleColor,
+  cueWindow,
   useBreath,
   useSceneFade,
 } from './Shared';
 
-const DAWN_MOTES = generateParticles(32, 1212, {
-  xMin: 220,
-  xMax: 1700,
-  yMin: 220,
-  yMax: 740,
-});
-
 /**
- * Scene 12: Gentle Return (266.0s–314.0s, 1440 frames)
- * The central golden (#D4AF37) bindu gently blooms into a warm saffron
- * (#FF9933) horizon dawn, softly outlining the meditating silhouette and a
- * spacious geometric frame before a slow 4-second (120-frame) fade to #080912.
+ * Scene 12 (323.34s–350.69s): Niralamba Bhavana & Unmesha.
+ * Demonstrates releasing mental supports (image, sound, sensation, idea) followed by
+ * the restrained dawn-opening of Unmesha.
  */
 const Scene12: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
 
-  // Scene 12 fades in over 45 frames and fades out slowly over 120 frames (4.0s)
-  const fadeOpacity = useSceneFade(durationInFrames, 45, 120);
-  const breath = useBreath(8);
+  const fadeOpacity = useSceneFade(durationInFrames, 20, 24);
+  const breath = useBreath(7);
 
-  // Stage 1 (0s–14s): Central bindu blooms into warm saffron radiance
-  const bloom = clampInterpolate(
-    t,
-    [0.8, 15.0],
-    [0, 1],
-    Easing.inOut(Easing.sin)
-  );
+  // Supports retract cleanly synced to lineCues: Image (10.0s), Sound (10.9s), Sensation (11.7s), Idea (12.7s)
+  const propsRetract = clampInterpolate(t, [13.5, 19.8], [0, 1], Easing.inOut(Easing.cubic));
+  const unmeshaOpen = clampInterpolate(t, [20.2, 26.2], [0, 1], Easing.out(Easing.cubic));
 
-  // Stage 2 (8s–24s): Warm saffron horizon dawn unfolds along y = 740
-  const dawnProgress = clampInterpolate(
-    t,
-    [7.5, 24.0],
-    [0, 1],
-    Easing.inOut(Easing.sin)
-  );
+  const propItems = [
+    { label: 'IMAGE', angleDeg: -135, appearSec: 9.8 },
+    { label: 'SOUND', angleDeg: -45, appearSec: 10.7 },
+    { label: 'SENSATION', angleDeg: 45, appearSec: 11.5 },
+    { label: 'IDEA', angleDeg: 135, appearSec: 12.4 },
+  ];
 
-  // Stage 3 (14s–30s): Meditating silhouette softly emerges in antique gold
-  const silhouetteOpacity = clampInterpolate(
-    t,
-    [13.5, 29.0],
-    [0, 0.72],
-    Easing.inOut(Easing.sin)
-  );
-
-  // Stage 4 (20s–36s): Spacious geometric room frame returns gently at low opacity
-  const roomFrameOpacity = clampInterpolate(
-    t,
-    [19.5, 35.5],
-    [0, 0.34],
-    Easing.inOut(Easing.sin)
-  );
-
-  // Bindu shrinks/melts smoothly into the heart of the emerging dawn
-  const binduOpacity = clampInterpolate(t, [0, 9.0, 18.0], [0.78, 0.65, 0.15]);
-  const binduRadius = 3.8 + bloom * 5.2 + breath * 1.1;
-
-  // Horizon line widens gently from center
-  const horizonHalfWidth = clampInterpolate(
-    dawnProgress,
-    [0, 1],
-    [40, 820],
-    Easing.out(Easing.cubic)
-  );
+  const badgeNiralamba = cueWindow(t, 0.5, 7.2, 0.6, 0.6);
+  const badgeObjectless = cueWindow(t, 13.8, 20.0, 0.6, 0.6);
+  const badgeUnmesha = cueWindow(t, 20.4, 26.9, 0.6, 0.6);
 
   return (
-    <NocturneCanvas
+    <DocumentaryStage
       scenePrefix="s12"
       fadeOpacity={fadeOpacity}
-      bgGlowCenterY="62%"
-      bgGlowRadius="68%"
-      defs={
+      bgGlowOpacity={0.7 + 0.25 * unmeshaOpen}
+      backdrop={
         <>
-          <radialGradient id="s12-bloom-grad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={PALETTE.saffron} stopOpacity={0.5} />
-            <stop offset="38%" stopColor={PALETTE.gold} stopOpacity={0.22} />
-            <stop offset="72%" stopColor={PALETTE.saffron} stopOpacity={0.05} />
-            <stop offset="100%" stopColor={PALETTE.bg} stopOpacity={0} />
-          </radialGradient>
-
-          <radialGradient id="s12-dawn-horizon" cx="50%" cy="100%" r="72%">
-            <stop offset="0%" stopColor={PALETTE.saffron} stopOpacity={0.42} />
-            <stop offset="45%" stopColor={PALETTE.gold} stopOpacity={0.16} />
-            <stop offset="100%" stopColor={PALETTE.bg} stopOpacity={0} />
-          </radialGradient>
-
-          <linearGradient id="s12-horizon-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor={PALETTE.gold} stopOpacity={0} />
-            <stop offset="22%" stopColor={PALETTE.saffron} stopOpacity={0.48} />
-            <stop offset="50%" stopColor={PALETTE.gold} stopOpacity={0.82} />
-            <stop offset="78%" stopColor={PALETTE.saffron} stopOpacity={0.48} />
-            <stop offset="100%" stopColor={PALETTE.gold} stopOpacity={0} />
-          </linearGradient>
-
-          <filter id="s12-dawn-blur" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="28" />
-          </filter>
-
-          <filter id="s12-line-glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/dark_smoke.mp4"
+            opacity={0.32 * (1 - 0.5 * unmeshaOpen)}
+            playbackRate={0.65}
+            grade="silver-moon"
+            mixBlendMode="screen"
+          />
+          <CinematicImage
+            src="images/AV-YT-Long-en/shaiva_temple_sanctum.jpg"
+            opacity={0.72 * unmeshaOpen}
+            scaleFrom={1.08}
+            scaleTo={1.0}
+            grade="temple-amber"
+            windowSec={[20, 27.35]}
+          />
+          <VolumetricLightShaft
+            opacity={0.08 + 0.32 * unmeshaOpen}
+            angleDeg={0}
+            xPercent={50}
+            widthPercent={22 + 28 * unmeshaOpen}
+            color={PALETTE.goldSoft}
+          />
+        </>
+      }
+      defs={
+        <radialGradient id="s12-core" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor={PALETTE.ivory} stopOpacity={1} />
+          <stop offset="32%" stopColor={PALETTE.goldSoft} stopOpacity={0.58} />
+          <stop offset="100%" stopColor={PALETTE.bgDeep} stopOpacity={0} />
+        </radialGradient>
+      }
+      overlay={
+        <>
+          <DocumentaryCaptionBadge
+            kicker="निरालम्ब भावना · Nirālamba Bhāvanā"
+            headline="Contemplation Without Any Object of Support"
+            opacity={badgeNiralamba}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            headline="Resting Without Holding Onto Anything"
+            opacity={badgeObjectless}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            kicker="उन्मेष · Unmeṣa"
+            headline="The Sudden Opening Into Recognition of Reality"
+            opacity={badgeUnmesha}
+            position="bottom-center"
+          />
         </>
       }
     >
-      {/* Warm saffron horizon dawn rising behind the horizon line */}
-      <ellipse
-        cx={CANVAS.cx}
-        cy={740}
-        rx={260 + dawnProgress * 660 + breath * 26}
-        ry={120 + dawnProgress * 280 + breath * 14}
-        fill="url(#s12-dawn-horizon)"
-        opacity={dawnProgress * (0.85 + 0.15 * breath)}
-        filter="url(#s12-dawn-blur)"
-      />
+      {/* Four Radial Prop Anchors retracting away */}
+      {propItems.map((item) => {
+        const rad = (item.angleDeg * Math.PI) / 180;
+        const enterOp = clampInterpolate(t, [item.appearSec - 0.5, item.appearSec + 0.4], [0, 1]);
+        const leaveOp = 1 - propsRetract;
+        const dist = 230 + 180 * propsRetract;
+        const px = CANVAS.centerX + Math.cos(rad) * dist;
+        const py = CANVAS.centerY + Math.sin(rad) * dist;
+        const visibleOp = Math.max(0.15 * (1 - propsRetract), enterOp * leaveOp);
 
-      {/* Central golden bindu blooming outward */}
-      <circle
-        cx={CANVAS.cx}
-        cy={CANVAS.cy + dawnProgress * 40}
-        r={45 + bloom * 340 + breath * 18}
-        fill="url(#s12-bloom-grad)"
-        opacity={(0.32 + bloom * 0.48) * (0.9 + 0.1 * breath)}
-      />
-
-      {/* Subtle warm dawn dust motes */}
-      <g opacity={dawnProgress * 0.7}>
-        {DAWN_MOTES.map((p) => {
-          const px = p.x + Math.sin(t * 0.22 * p.speed + p.phase) * 18;
-          const py = p.y - ((t * 5 * p.speed) % 90);
-          const twinkle = 0.5 + 0.5 * Math.sin(t * 0.55 * p.speed + p.phase);
-          return (
-            <circle
-              key={p.id}
-              cx={px}
-              cy={py}
-              r={p.r * 0.75}
-              fill={particleColor(p.tone)}
-              opacity={p.opacity * 0.45 * twinkle}
+        if (visibleOp <= 0.02) {
+          return null;
+        }
+        return (
+          <g key={item.label} opacity={visibleOp}>
+            <line
+              x1={CANVAS.centerX + Math.cos(rad) * 68}
+              y1={CANVAS.centerY + Math.sin(rad) * 68}
+              x2={px}
+              y2={py}
+              stroke={PALETTE.silver}
+              strokeWidth={1.2}
+              strokeDasharray="4 6"
+              opacity={0.55}
             />
-          );
-        })}
-      </g>
+            <g transform={`translate(${px}, ${py})`}>
+              <rect
+                x={-84}
+                y={-26}
+                width={168}
+                height={52}
+                rx={8}
+                fill="rgba(7, 8, 17, 0.82)"
+                stroke={PALETTE.silver}
+                strokeWidth={1.3}
+              />
+              <text
+                y={6}
+                textAnchor="middle"
+                fill={PALETTE.silver}
+                fontSize={18}
+                letterSpacing="0.18em"
+              >
+                {item.label}
+              </text>
+            </g>
+          </g>
+        );
+      })}
 
-      {/* Spacious geometric room frame returning softly */}
-      {roomFrameOpacity > 0.002 && (
-        <g>
-          {ROOM_CUBE_SEGMENTS.map((seg) => {
-            const groupMult =
-              seg.group === 'back' ? 1 : seg.group === 'corner' ? 0.72 : 0.42;
+      {/* Unmesha 12-petal iris unfolding around center consciousness point */}
+      <g transform={`translate(${CANVAS.centerX}, ${CANVAS.centerY})`}>
+        {unmeshaOpen > 0.02 &&
+          Array.from({ length: 12 }).map((_, i) => {
+            const ang = (i * 30 * Math.PI) / 180;
+            const radius = 50 + 210 * unmeshaOpen;
+            const petalLen = 50 + 95 * unmeshaOpen;
             return (
-              <line
-                key={seg.id}
-                x1={seg.x1}
-                y1={seg.y1}
-                x2={seg.x2}
-                y2={seg.y2}
-                stroke={PALETTE.gold}
-                strokeWidth={seg.weight * 0.9}
-                strokeOpacity={roomFrameOpacity * groupMult}
+              <ellipse
+                key={i}
+                cx={Math.cos(ang) * (radius * 0.5)}
+                cy={Math.sin(ang) * (radius * 0.5)}
+                rx={petalLen}
+                ry={22 * unmeshaOpen}
+                transform={`rotate(${i * 30})`}
+                fill="none"
+                stroke={PALETTE.goldSoft}
+                strokeWidth={1.3}
+                opacity={0.58 * unmeshaOpen}
               />
             );
           })}
-        </g>
-      )}
-
-      {/* Warm saffron-gold horizon line */}
-      {dawnProgress > 0.002 && (
-        <line
-          x1={CANVAS.cx - horizonHalfWidth}
-          y1={740}
-          x2={CANVAS.cx + horizonHalfWidth}
-          y2={740}
-          stroke="url(#s12-horizon-stroke)"
-          strokeWidth={1.7}
-          opacity={dawnProgress * 0.88}
-        />
-      )}
-
-      {/* Meditating silhouette softly outlined in antique gold */}
-      {silhouetteOpacity > 0.002 && (
-        <g transform={`translate(0, ${(-2 * breath).toFixed(2)})`}>
-          <path
-            d={MEDITATOR_PATHS.closedBody}
-            fill={PALETTE.saffron}
-            fillOpacity={silhouetteOpacity * 0.1}
-            filter="url(#s12-dawn-blur)"
-          />
-          <MeditatorLinework
-            stroke={PALETTE.gold}
-            strokeWidth={2.0}
-            opacity={silhouetteOpacity}
-            fill={PALETTE.bg}
-            fillOpacity={0.28 * silhouetteOpacity}
-            filter="url(#s12-line-glow)"
-          />
-        </g>
-      )}
-
-      {/* Lingering central golden bindu anchoring the transition from Scene 11 */}
-      <circle
-        cx={CANVAS.cx}
-        cy={CANVAS.cy}
-        r={binduRadius}
-        fill={PALETTE.gold}
-        opacity={binduOpacity}
-      />
-    </NocturneCanvas>
+        <circle r={85 + 75 * unmeshaOpen + 14 * breath} fill="url(#s12-core)" />
+        <circle r={42 + 40 * unmeshaOpen} fill="none" stroke={PALETTE.ivory} strokeWidth={1.6} opacity={0.85} />
+        <circle r={12 + 8 * unmeshaOpen} fill={PALETTE.ivory} />
+      </g>
+    </DocumentaryStage>
   );
 };
 

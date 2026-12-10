@@ -1,6 +1,7 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, staticFile } from 'remotion';
-import { COLORS, SCENES } from './scenes/constants';
+import { Audio } from '@remotion/media';
+import { AbsoluteFill, Sequence, staticFile } from 'remotion';
+import { AUDIO_SRC, COLORS, SCENES, TOTAL_DURATION_FRAMES } from './scenes/constants';
 import { ChapterProgressBar } from './scenes/Shared';
 import { Scene1 } from './scenes/Scene1';
 import { Scene2 } from './scenes/Scene2';
@@ -20,13 +21,17 @@ import { Scene15 } from './scenes/Scene15';
 import { Scene16 } from './scenes/Scene16';
 import { Scene17 } from './scenes/Scene17';
 import { Scene18 } from './scenes/Scene18';
+import { Scene19 } from './scenes/Scene19';
+import { Scene20 } from './scenes/Scene20';
+import { Scene21 } from './scenes/Scene21';
+import { Scene22 } from './scenes/Scene22';
 
 export type TechLongCompositionProps = {
-  /** Toggle main voiceover audio track (set false when previewing before recording). */
+  /** Toggle main voiceover audio track. */
   enableVoiceover?: boolean;
   /** Path relative to public/ — supports .m4a, .mp3, or .wav. */
   voiceoverPath?: string;
-  /** Optional background music toggle. */
+  /** Optional background music toggle (disabled by default). */
   enableBgm?: boolean;
   /** Path relative to public/ for optional BGM track. */
   bgmPath?: string;
@@ -53,28 +58,32 @@ const SCENE_COMPONENTS: readonly React.FC[] = [
   Scene16,
   Scene17,
   Scene18,
+  Scene19,
+  Scene20,
+  Scene21,
+  Scene22,
 ];
 
 export const TechLongComposition: React.FC<TechLongCompositionProps> = ({
   enableVoiceover = true,
-  voiceoverPath = 'audio/PC-YT-Long-en/voiceover.wav',
+  voiceoverPath = AUDIO_SRC,
   enableBgm = false,
   bgmPath = 'audio/PC-YT-Long-en/bgm.mp3',
   bgmVolume = 0.08,
 }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.background, colorScheme: 'dark' }}>
-      {/* Optional Voiceover Audio Track */}
+      {/* Final Narration Voiceover Track */}
       {enableVoiceover && voiceoverPath ? (
         <Audio src={staticFile(voiceoverPath)} />
       ) : null}
 
-      {/* Optional Background Music Track */}
+      {/* Optional Background Music Track (disabled by default) */}
       {enableBgm && bgmPath ? (
         <Audio src={staticFile(bgmPath)} volume={bgmVolume} loop />
       ) : null}
 
-      {/* 18 Frame-Exact Scene Sequences (00:00 -> 10:21, 18,616 frames, zero gaps) */}
+      {/* 22 Frame-Exact Scene Sequences (00:00 -> 05:42.91, 10,288 frames, zero gaps) */}
       {SCENES.map((scene, index) => {
         const SceneComponent = SCENE_COMPONENTS[index];
         return (
@@ -83,6 +92,7 @@ export const TechLongComposition: React.FC<TechLongCompositionProps> = ({
             name={`S${String(scene.sceneNumber).padStart(2, '0')} - ${scene.sceneTitle}`}
             from={scene.startFrame}
             durationInFrames={scene.durationInFrames}
+            premountFor={15}
           >
             <SceneComponent />
           </Sequence>
@@ -94,3 +104,6 @@ export const TechLongComposition: React.FC<TechLongCompositionProps> = ({
     </AbsoluteFill>
   );
 };
+
+// Re-export duration constant for verification clarity
+export const COMPOSITION_FRAMES = TOTAL_DURATION_FRAMES;

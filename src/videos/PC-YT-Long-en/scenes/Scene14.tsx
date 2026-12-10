@@ -1,40 +1,17 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONTS, getSceneByNumber } from './constants';
 import {
-  CLAMP,
+  AnimatedArrow,
   CanvasBackdrop,
+  DataPacket,
   SceneHeader,
   interpolateAbs,
-  springAtAbsSec,
+  reachedAbsSec,
   useLocalSec,
 } from './Shared';
 
 const SCENE = getSceneByNumber(14);
-
-const USE_CASES = [
-  {
-    title: 'Logging Systems',
-    desc: 'High-volume audit & application logs written once, rarely queried',
-    icon: 'LOG',
-    color: COLORS.appNode,
-    cueSec: 389.48,
-  },
-  {
-    title: 'Historical Records',
-    desc: 'Archived orders, compliance snapshots, cold ledger history',
-    icon: 'ARC',
-    color: COLORS.cyanAccent,
-    cueSec: 390.78,
-  },
-  {
-    title: 'Data Ingestion',
-    desc: 'Bulk ETL pipelines & event streams imported into storage',
-    icon: 'ETL',
-    color: COLORS.databaseNode,
-    cueSec: 392.3,
-  },
-];
 
 export const Scene14: React.FC = () => {
   const frame = useCurrentFrame();
@@ -42,158 +19,260 @@ export const Scene14: React.FC = () => {
   const sec = useLocalSec();
   const s0 = SCENE.startSeconds;
 
-  // 394.26..403.31: Trade-off balance scale enters ('The trade-off') and tilts toward 'Cache Efficiency' (398.96..402.5)
-  const scaleSpring = springAtAbsSec(frame, fps, s0, 394.26, 12, 130);
-  const tiltDeg = interpolateAbs(frame, fps, s0, [398.96, 402.5], [0, 11]);
+  const closedHighlight = reachedAbsSec(frame, fps, s0, 207.48) && !reachedAbsSec(frame, fps, s0, 210.0);
+  const openHighlight = reachedAbsSec(frame, fps, s0, 210.1) && !reachedAbsSec(frame, fps, s0, 212.3);
+  const halfHighlight = reachedAbsSec(frame, fps, s0, 212.36) && !reachedAbsSec(frame, fps, s0, 216.2);
+  const returnPhase = reachedAbsSec(frame, fps, s0, 216.24);
+
+  const token1T = interpolateAbs(frame, fps, s0, [209.0, 210.3], [0, 1]);
+  const token2T = interpolateAbs(frame, fps, s0, [211.4, 212.6], [0, 1]);
+  const tokenBackOkT = interpolateAbs(frame, fps, s0, [216.0, 217.4], [0, 1]);
+  const tokenBackFailT = interpolateAbs(frame, fps, s0, [217.2, 218.5], [0, 1]);
 
   return (
     <AbsoluteFill>
-      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.databaseNode} />
+      <CanvasBackdrop panX={sec * 5} panY={sec * 3} accentColor={COLORS.warningAmber} />
 
       <SceneHeader
-        badge="Strategy 5 • Write-Around"
-        badgeColor={COLORS.cacheNode}
-        title="When to Use Write-Around & The Deliberate Trade-Off"
-        subtitle="Protect precious RAM for genuinely hot data"
+        badge="Complete Lifecycle"
+        badgeColor={COLORS.warningAmber}
+        title="The Complete Circuit Breaker State Machine"
+        subtitle="Three states working together to detect faults, shed load, and test recovery"
       />
 
-      {/* Top Row: 3 Use-Case Tiles (0..12s) */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 265,
-          left: 72,
-          right: 72,
-          display: 'flex',
-          gap: 30,
-        }}
-      >
-        {USE_CASES.map((uc) => {
-          const sp = springAtAbsSec(frame, fps, s0, uc.cueSec, 12, 150);
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+        {/* CLOSED -> OPEN */}
+        <AnimatedArrow
+          x1={520}
+          y1={420}
+          x2={790}
+          y2={420}
+          color={COLORS.failureRed}
+          strokeWidth={4}
+          progress={1}
+          label="Threshold Exceeded"
+          labelOffsetY={-28}
+        />
+
+        {/* OPEN -> HALF-OPEN */}
+        <AnimatedArrow
+          x1={1130}
+          y1={420}
+          x2={1400}
+          y2={420}
+          color={COLORS.warningAmber}
+          strokeWidth={4}
+          progress={1}
+          label="Cooldown Elapsed"
+          labelOffsetY={-28}
+        />
+
+        {/* HALF-OPEN -> CLOSED (Top arc) */}
+        <AnimatedArrow
+          x1={1570}
+          y1={325}
+          x2={350}
+          y2={325}
+          cx={960}
+          cy={175}
+          color={COLORS.successGreen}
+          strokeWidth={3.8}
+          progress={1}
+          label="Test Probes Succeed → Close"
+          labelOffsetY={-22}
+        />
+
+        {/* HALF-OPEN -> OPEN (Bottom arc) */}
+        <AnimatedArrow
+          x1={1510}
+          y1={535}
+          x2={960}
+          y2={535}
+          cx={1235}
+          cy={685}
+          color={COLORS.failureRed}
+          strokeWidth={3.8}
+          progress={1}
+          dashed
+          dashSpeed={1.2}
+          label="Test Probes Fail → Re-Open"
+          labelOffsetY={32}
+        />
+
+        {/* Traveling state transition tokens */}
+        <DataPacket
+          x1={520}
+          y1={420}
+          x2={790}
+          y2={420}
+          t={token1T}
+          color={COLORS.failureRed}
+          visible={token1T > 0.02 && token1T < 0.98}
+        />
+        <DataPacket
+          x1={1130}
+          y1={420}
+          x2={1400}
+          y2={420}
+          t={token2T}
+          color={COLORS.warningAmber}
+          visible={token2T > 0.02 && token2T < 0.98}
+        />
+        <DataPacket
+          x1={1570}
+          y1={325}
+          x2={350}
+          y2={325}
+          cx={960}
+          cy={175}
+          t={tokenBackOkT}
+          label="RECOVERED"
+          color={COLORS.successGreen}
+          visible={tokenBackOkT > 0.02 && tokenBackOkT < 0.98}
+        />
+        <DataPacket
+          x1={1510}
+          y1={535}
+          x2={960}
+          y2={535}
+          cx={1235}
+          cy={685}
+          t={tokenBackFailT}
+          label="FAILED"
+          color={COLORS.failureRed}
+          visible={tokenBackFailT > 0.02 && tokenBackFailT < 0.98}
+        />
+
+        {/* State Nodes */}
+        {[
+          {
+            x: 350,
+            title: 'CLOSED',
+            sub: 'Allow requests',
+            detail: 'Monitor failure rate',
+            color: COLORS.successGreen,
+            active: closedHighlight || returnPhase,
+          },
+          {
+            x: 960,
+            title: 'OPEN',
+            sub: 'Fail fast',
+            detail: 'Block calls & protect resources',
+            color: COLORS.failureRed,
+            active: openHighlight || returnPhase,
+          },
+          {
+            x: 1570,
+            title: 'HALF-OPEN',
+            sub: 'Test recovery',
+            detail: 'Allow limited probe traffic',
+            color: COLORS.warningAmber,
+            active: halfHighlight,
+          },
+        ].map((node) => {
+          const sc = node.active ? 1.05 : 1;
           return (
-            <div
-              key={uc.title}
-              style={{
-                flex: 1,
-                backgroundColor: COLORS.surfaceCard,
-                border: `2px solid ${uc.color}`,
-                borderRadius: 20,
-                padding: '28px 30px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 14,
-                opacity: interpolate(sp, [0, 0.35], [0, 1], CLAMP),
-                transform: `translateY(${interpolate(sp, [0, 1], [45, 0], CLAMP)}px)`,
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <span
-                  style={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: 14,
-                    backgroundColor: `${uc.color}22`,
-                    border: `1.5px solid ${uc.color}`,
-                    color: uc.color,
-                    fontFamily: FONTS.mono,
-                    fontSize: 16,
-                    fontWeight: 900,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  {uc.icon}
-                </span>
-                <span style={{ fontFamily: FONTS.heading, fontSize: 26, fontWeight: 800, color: COLORS.textPrimary }}>
-                  {uc.title}
-                </span>
-              </div>
-              <div style={{ fontFamily: FONTS.body, fontSize: 19, color: COLORS.textSecondary, lineHeight: 1.45 }}>
-                {uc.desc}
-              </div>
-            </div>
+            <g key={node.title} transform={`translate(${node.x}, 430) scale(${sc})`}>
+              {node.active && (
+                <rect
+                  x={-182}
+                  y={-112}
+                  width={364}
+                  height={224}
+                  rx={26}
+                  fill="none"
+                  stroke={node.color}
+                  strokeWidth={3}
+                  strokeOpacity={0.6}
+                />
+              )}
+              <rect
+                x={-170}
+                y={-100}
+                width={340}
+                height={200}
+                rx={22}
+                fill={COLORS.surfaceCard}
+                stroke={node.color}
+                strokeWidth={node.active ? 3.5 : 2.4}
+              />
+              <rect x={-140} y={-100} width={280} height={6} rx={3} fill={node.color} />
+              <text
+                x={0}
+                y={-30}
+                textAnchor="middle"
+                fill={node.color}
+                fontFamily={FONTS.mono}
+                fontSize={34}
+                fontWeight={800}
+              >
+                {node.title}
+              </text>
+              <text
+                x={0}
+                y={22}
+                textAnchor="middle"
+                fill={COLORS.textPrimary}
+                fontFamily={FONTS.heading}
+                fontSize={24}
+                fontWeight={700}
+              >
+                {node.sub}
+              </text>
+              <text
+                x={0}
+                y={60}
+                textAnchor="middle"
+                fill={COLORS.textSecondary}
+                fontFamily={FONTS.body}
+                fontSize={16.5}
+              >
+                {node.detail}
+              </text>
+            </g>
           );
         })}
-      </div>
+      </svg>
 
-      {/* Bottom Row: Animated Trade-Off Balance Scale (12.8s..22s) */}
+      {/* Bottom Summary Strip */}
       <div
         style={{
           position: 'absolute',
-          bottom: 72,
-          left: 140,
-          right: 140,
-          height: 360,
-          backgroundColor: COLORS.surfaceCard,
-          border: `2px solid ${COLORS.borderBright}`,
-          borderRadius: 24,
-          opacity: interpolate(scaleSpring, [0, 0.35], [0, 1], CLAMP),
-          transform: `translateY(${interpolate(scaleSpring, [0, 1], [50, 0], CLAMP)}px)`,
+          top: 790,
+          left: 160,
+          right: 160,
           display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '26px 40px',
-          boxSizing: 'border-box',
+          gap: 24,
+          justifyContent: 'center',
         }}
       >
-        <div style={{ fontFamily: FONTS.heading, fontSize: 26, fontWeight: 800, color: COLORS.textPrimary }}>
-          Deliberate Trade-Off:{' '}
-          <span style={{ color: COLORS.cacheNode }}>Sacrifice 1st-Read Latency</span> →{' '}
-          <span style={{ color: COLORS.hitSuccess }}>Preserve Cache Efficiency</span>
-        </div>
-
-        <svg width="1100" height="230" viewBox="0 0 1100 230">
-          {/* Fulcrum triangle */}
-          <polygon points="550,150 515,212 585,212" fill={COLORS.surfaceElevated} stroke={COLORS.borderBright} strokeWidth="3" />
-          <circle cx="550" cy="142" r="11" fill={COLORS.highlightAccent} />
-
-          {/* Tilting beam */}
-          <g transform={`translate(550, 142) rotate(${tiltDeg})`}>
-            <rect x="-360" y="-6" width="720" height="12" rx="6" fill={COLORS.borderBright} />
-
-            {/* Left pan: 1st Read = DB Query (higher) */}
-            <g transform="translate(-310, -48)">
-              <rect
-                x="-145"
-                y="-34"
-                width="290"
-                height="68"
-                rx="14"
-                fill="#291D0A"
-                stroke={COLORS.cacheNode}
-                strokeWidth="2.5"
-              />
-              <text x="0" y="-4" textAnchor="middle" fill={COLORS.cacheNode} fontFamily={FONTS.mono} fontSize="18" fontWeight="800">
-                1st Read = DB Query
-              </text>
-              <text x="0" y="20" textAnchor="middle" fill="#FDE68A" fontFamily={FONTS.body} fontSize="14">
-                Acceptable cold-miss cost
-              </text>
-            </g>
-
-            {/* Right pan: Cache Efficiency (heavier / prioritized) */}
-            <g transform="translate(310, -48)">
-              <rect
-                x="-155"
-                y="-34"
-                width="310"
-                height="68"
-                rx="14"
-                fill="#052E16"
-                stroke={COLORS.hitSuccess}
-                strokeWidth="3"
-              />
-              <text x="0" y="-4" textAnchor="middle" fill={COLORS.hitSuccess} fontFamily={FONTS.mono} fontSize="18" fontWeight="800">
-                ★ Cache Efficiency
-              </text>
-              <text x="0" y="20" textAnchor="middle" fill="#BBF7D0" fontFamily={FONTS.body} fontSize="14">
-                Zero pollution • Higher hit ratio
-              </text>
-            </g>
-          </g>
-        </svg>
+        {[
+          { k: 'Closed', v: 'Allow requests', c: COLORS.successGreen, active: reachedAbsSec(frame, fps, s0, 207.48) },
+          { k: 'Open', v: 'Fail fast', c: COLORS.failureRed, active: reachedAbsSec(frame, fps, s0, 210.1) },
+          { k: 'Half-Open', v: 'Test recovery', c: COLORS.warningAmber, active: reachedAbsSec(frame, fps, s0, 212.36) },
+        ].map((item) => (
+          <div
+            key={item.k}
+            style={{
+              flex: 1,
+              padding: '16px 24px',
+              borderRadius: 14,
+              backgroundColor: COLORS.surfaceCard,
+              border: `1.5px solid ${item.active ? item.c : COLORS.borderSubtle}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              opacity: item.active ? 1 : 0.4,
+            }}
+          >
+            <span style={{ fontFamily: FONTS.mono, fontSize: 18, fontWeight: 800, color: item.c }}>
+              {item.k}
+            </span>
+            <span style={{ fontFamily: FONTS.body, fontSize: 18, fontWeight: 600, color: COLORS.textPrimary }}>
+              {item.v}
+            </span>
+          </div>
+        ))}
       </div>
     </AbsoluteFill>
   );

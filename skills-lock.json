@@ -175,6 +175,12 @@
       "skillPath": ".agents/skills/framer-motion/SKILL.md",
       "computedHash": "562bde7d5264b63f4e8402dc20b199118e97d652d501dc58af3fdf3a29f9a1dd"
     },
+    "gemini-api-dev": {
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github",
+      "skillPath": "skills/gemini-api-dev/SKILL.md",
+      "computedHash": "a37ea856827e3f9139d1154c7c7a139020adfe655856dca48ec0e6e297bfb552"
+    },
     "gemini-carousel": {
       "source": "charlie947/social-media-skills",
       "sourceType": "github",
@@ -192,6 +198,12 @@
       "sourceType": "github",
       "skillPath": ".agents/skills/gemini-omni/SKILL.md",
       "computedHash": "eb37343b5d315434c3fb6eb59080c278769ad088cddfc501f344f6796eb20c6e"
+    },
+    "gemini-omni-flash-api": {
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github",
+      "skillPath": "skills/gemini-omni-flash-api/SKILL.md",
+      "computedHash": "1c8fcc9a666e0138babfdfabfa2f219785eac5062834f67d8c90cc659ef251c1"
     },
     "graphic-designer": {
       "source": "charlie947/social-media-skills",
@@ -757,6 +769,12 @@
       "skillPath": ".agents/skills/vercel-react-best-practices/SKILL.md",
       "computedHash": "98cb0a546a53fe77a8a95592a6cc3f05b7e64a5db90ba47617817c831a7be887"
     },
+    "video-asset-sources": {
+      "source": "vargHQ/skills",
+      "sourceType": "github",
+      "skillPath": "video-asset-sources/SKILL.md",
+      "computedHash": "6110a84477075a17648f3d5fa7d9e7f05e993fa1f0d6409886409f2545d96f36"
+    },
     "video-download": {
       "source": "OpenMontageInc/OpenMontage",
       "sourceType": "github",
@@ -834,6 +852,36 @@
       "sourceType": "github",
       "skillPath": "skills/youtube-thumbnail/SKILL.md",
       "computedHash": "1dd37bd66ce6521a9a1f4eeac24bb296b9fbef5a1aef09253e9ce10aae3364bd"
+    },
+    "yt-chapters": {
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github",
+      "skillPath": "skills/yt-chapters/SKILL.md",
+      "computedHash": "8c491f9e8612793e8bcf7a4870579ffac7de1b8393bf439dd3bc16bb52fbfd12"
+    },
+    "yt-edit": {
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github",
+      "skillPath": "skills/yt-edit/SKILL.md",
+      "computedHash": "391dd911a6cd10bc90ca3bbe1a4cf9b7534e6e4dca8ae35eb4f28688a001618a"
+    },
+    "yt-package": {
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github",
+      "skillPath": "skills/yt-package/SKILL.md",
+      "computedHash": "01e78cc706f634a5c3fc29977052dedc4b2faaa1c4def215880c2cbc3e425a56"
+    },
+    "yt-retention": {
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github",
+      "skillPath": "skills/yt-retention/SKILL.md",
+      "computedHash": "a837b77a96f4a2ad509f3536d57f728b59f6cf249670b1441de81dcc9b1ddb02"
+    },
+    "yt-script": {
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github",
+      "skillPath": "skills/yt-script/SKILL.md",
+      "computedHash": "df7667fe06ccef0ff270a8414e06e8e248b7036d5088abb84ed2d8d101c0cb59"
     }
   }
 }

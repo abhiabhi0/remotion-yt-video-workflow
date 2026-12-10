@@ -1,50 +1,119 @@
 {
-  "title": "भगवान मिलता नहीं, प्रकट होता है",
-  "description": "बीज और वृक्ष का रूपक — भगवान बाहर नहीं मिलता, भीतर प्रकट होता है।",
+  "title": "योग वशिष्ठ: अद्वैत सिद्धांत — ब्रह्म और जगत",
   "aspectRatio": "9:16",
-  "style": "Minimalist Sacred-Organic Motion",
+  "style": "Cinematic Illustrated Advaita Storytelling",
   "scenes": [
     {
       "id": 1,
-      "start": 0,
-      "end": 2,
-      "narration": "भगवान मिलेगा नहीं।",
-      "visual": "Minimalist glowing outline of searching hands reaching upward into deep cosmic indigo space; a soft golden ripple dissolves the outward search."
+      "start": 0.0,
+      "end": 6.54,
+      "narration": "यदि यह पूरा संसार ब्रह्म से ही बना है, तो फिर हमें संसार और ब्रह्म दो अलग-अलग चीजें क्यों दिखाई देते हैं?",
+      "highlight": "ब्रह्म और जगत?",
+      "visual": "Two luminous cosmic forms in deep indigo Pahari-miniature cosmos connected by emerging golden filament."
     },
     {
       "id": 2,
-      "start": 2,
-      "end": 6,
-      "narration": "देखो, बीज को वृक्ष मिलता नहीं।",
-      "visual": "A single luminous golden seed rests at center. A faint ghost silhouette of a tree hovers separately above it and gently fades out, illustrating that the tree does not arrive from outside."
+      "start": 6.54,
+      "end": 14.7,
+      "narration": "हम स्वयं को अलग मानते हैं। दूसरों को अलग मानते हैं। पेड़, पर्वत, नदियां और यह पूरा ब्रह्मांड हमें अपने से अलग दिखाई देता है।",
+      "highlight": "अलग-अलग नाम और रूप",
+      "visual": "Illustrated Indian miniature landscapes: solitary figures, trees, mountains, flowing river, vast sky."
     },
     {
       "id": 3,
-      "start": 6,
-      "end": 10,
-      "narration": "बीज से वृक्ष निकलता है।",
-      "visual": "During the 6-8s musical pause, the golden seed cracks open with a warm saffron glow. From 8-10s, glowing roots extend downward and a tree trunk and branches draw upward using SVG strokeDashoffset."
+      "start": 14.7,
+      "end": 17.71,
+      "narration": "लेकिन क्या वास्तव में इन सबकी सत्ता अलग-अलग है?",
+      "highlight": "क्या सत्ता भी अलग है?",
+      "visual": "Separate landscape elements begin dissolving into unified antique-gold light and manuscript border."
     },
     {
       "id": 4,
-      "start": 10,
-      "end": 14,
-      "narration": "भगवान मिलता नहीं, भगवान तुम में प्रकट होता है।",
-      "visual": "The glowing tree transitions smoothly into a serene meditative silhouette. A radiant golden lotus/mandala blooms outward from the heart center."
+      "start": 17.71,
+      "end": 26.64,
+      "narration": "योग वशिष्ठ के उत्पत्ति प्रकरण में श्रीराम यही प्रश्न महर्षि वशिष्ठ से पूछते हैं। इसके उत्तर में महर्षि वशिष्ठ एक अत्यंत गहरा अद्वैत सिद्धांत समझाते हैं।",
+      "highlight": "महर्षि वशिष्ठ का अद्वैत ज्ञान",
+      "visual": "Traditional Indian miniature painting of Sage Vasishtha teaching Prince Rama in forest hermitage."
     },
     {
       "id": 5,
-      "start": 14,
-      "end": 18,
-      "narration": "तुम भगवान हो सकते हो, पा नहीं सकते।",
-      "visual": "Visual contrast: 'पाना' (grasping outward) dissolves into drifting dust particles, while 'होना' (being) illuminates the meditative silhouette in steady golden-saffron radiance."
+      "start": 26.64,
+      "end": 37.61,
+      "narration": "वे कहते हैं कि जिस प्रकार सोने से बना कंगन सोने से अलग नहीं होता, और जल में उठने वाली लहर जल से अलग नहीं होती, उसी प्रकार यह संपूर्ण जगत ब्रह्म से अलग नहीं है।",
+      "highlight": "सोना और कंगन • जल और लहर",
+      "visual": "Split painterly composition: ornate gold bangle on left, stylized miniature ocean wave on right, linked by golden motif."
     },
     {
       "id": 6,
-      "start": 18,
-      "end": 24,
-      "narration": "पर भगवान के पाने के लालच में, हो सकता है भीतर कुछ निकल पड़े।",
-      "visual": "During the 18-20s pause, cosmic dust particles drift inward toward the heart. From 20-24s, a tiny, brilliant saffron sprout emerges and unfolds inside the glowing silhouette, ending on a calm fade."
+      "start": 37.61,
+      "end": 43.84,
+      "narration": "ज़रा इस बात को गहराई से समझिए। जब हम सोने का कंगन देखते हैं, तो हमें कंगन का एक अलग आकार दिखाई देता है।",
+      "highlight": "नाम और आकार",
+      "visual": "Detailed macro close-up of traditional Indian gold kangan bangle with warm directional golden light on midnight indigo."
+    },
+    {
+      "id": 7,
+      "start": 43.84,
+      "end": 46.86,
+      "narration": "लेकिन वास्तव में उसकी मूल सत्ता सोना ही है।",
+      "highlight": "मूल सत्ता — सोना",
+      "visual": "Ornate bangle transitions gracefully into a glowing mass of molten antique gold."
+    },
+    {
+      "id": 8,
+      "start": 46.86,
+      "end": 52.75,
+      "narration": "कंगन का नाम बदल सकता है। उसका आकार बदल सकता है। उसे पिघलाकर कोई दूसरा आभूषण बनाया जा सकता है।",
+      "highlight": "रूप बदलता है",
+      "visual": "Sequential golden morph: kangan bangle -> molten gold -> ornate traditional necklace/kundal."
+    },
+    {
+      "id": 9,
+      "start": 52.75,
+      "end": 55.79,
+      "narration": "लेकिन सोना अपनी मूल सत्ता में वही रहता है।",
+      "highlight": "सत्ता वही रहती है",
+      "visual": "Multiple golden ornaments appear together, their outlines softening into unified radiant gold."
+    },
+    {
+      "id": 10,
+      "start": 55.79,
+      "end": 64.75,
+      "narration": "इसी प्रकार महर्षि वशिष्ठ समझाते हैं कि यह संसार ब्रह्म से अलग कोई स्वतंत्र सत्ता नहीं है। ब्रह्म ही इस विविध जगत के रूप में प्रकट दिखाई देता है।",
+      "highlight": "ब्रह्म ही परम आधार है",
+      "visual": "Cosmic environment from Scene 01; mountains, rivers, beings, celestial forms as manifestations in one luminous field."
+    },
+    {
+      "id": 11,
+      "start": 64.75,
+      "end": 74.74,
+      "narration": "हमारी सबसे बड़ी भूल यह है कि हम इन अलग-अलग नामों और रूपों को ही अंतिम सत्य मान लेते हैं और उस एक परम चेतना को नहीं पहचान पाते, जिसमें यह सब दिखाई दे रहा है।",
+      "highlight": "नाम और रूप • एक परम चेतना",
+      "visual": "Dense manifold patterns and forms gradually simplify into one continuous luminous background."
+    },
+    {
+      "id": 12,
+      "start": 74.74,
+      "end": 80.88,
+      "narration": "लेकिन इस ज्ञान का अर्थ संसार से भाग जाना नहीं है। महर्षि वशिष्ठ आगे एक और महत्वपूर्ण बात बताते हैं।",
+      "highlight": "ज्ञान का अर्थ पलायन नहीं",
+      "visual": "Peaceful Indian forest hermitage with a meditating seeker seated serenely within living nature."
+    },
+    {
+      "id": 13,
+      "start": 80.88,
+      "end": 99.43,
+      "narration": "जब मनुष्य की इच्छाएं, आसक्ति और राग-द्वेष शांत होने लगते हैं, जब वह अपने अहंकार और अलग व्यक्तित्व के मोह से मुक्त होने लगता है, तब वह आत्मा के परम आनंद को जानने की दिशा में आगे बढ़ता है। और जो मन संसार की इच्छाओं और आसक्तियों में उलझा रहता है, वह निरंतर अशांति में भटकता रहता है।",
+      "highlight": "आसक्ति से शांति • अहंकार से मुक्ति",
+      "visual": "Transformation from fragmented restless silhouette with tangled patterns to serene golden meditative stillness."
+    },
+    {
+      "id": 14,
+      "start": 99.43,
+      "end": 118.596,
+      "narration": "तो इस अध्याय का सबसे गहरा संदेश क्या है? जिस संसार को हम ब्रह्म से अलग समझ रहे हैं, उसकी मूल सत्ता ब्रह्म ही है। अलग-अलग दिखाई देने वाले नाम और रूप अनेक हो सकते हैं, लेकिन परम सत्य एक ही है। यही अद्वैत है। अनेकता में एक को देखना और अपने वास्तविक स्वरूप को पहचानना ही आत्मज्ञान की दिशा है।",
+      "highlight": "यही अद्वैत है • अनेकता में एक",
+      "visual": "Return to Scene 01 cosmic field; all forms resolve into antique-gold sacred geometry on midnight indigo."
     }
   ]
 }

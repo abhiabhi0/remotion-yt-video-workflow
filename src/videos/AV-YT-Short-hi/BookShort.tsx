@@ -9,6 +9,14 @@ import { Scene03 } from "./scenes/Scene03";
 import { Scene04 } from "./scenes/Scene04";
 import { Scene05 } from "./scenes/Scene05";
 import { Scene06 } from "./scenes/Scene06";
+import { Scene07 } from "./scenes/Scene07";
+import { Scene08 } from "./scenes/Scene08";
+import { Scene09 } from "./scenes/Scene09";
+import { Scene10 } from "./scenes/Scene10";
+import { Scene11 } from "./scenes/Scene11";
+import { Scene12 } from "./scenes/Scene12";
+import { Scene13 } from "./scenes/Scene13";
+import { Scene14 } from "./scenes/Scene14";
 
 export interface AVScriptScene {
   readonly id: number;
@@ -16,6 +24,7 @@ export interface AVScriptScene {
   readonly end: number;
   readonly narration: string;
   readonly visual: string;
+  readonly highlight?: string;
 }
 
 export interface AVScriptData {
@@ -45,6 +54,14 @@ const SCENE_COMPONENTS: Readonly<Record<number, React.FC<SceneComponentProps>>> 
   4: Scene04,
   5: Scene05,
   6: Scene06,
+  7: Scene07,
+  8: Scene08,
+  9: Scene09,
+  10: Scene10,
+  11: Scene11,
+  12: Scene12,
+  13: Scene13,
+  14: Scene14,
 };
 
 export const BookShort: React.FC<AVShortProps> = ({
@@ -52,14 +69,14 @@ export const BookShort: React.FC<AVShortProps> = ({
   transcript,
   wordTimestamps,
   audioDurationSec,
-  audioSrc = "audio/AV-YT-Short-hi/voiceover.wav",
-  hasBgm = false,
-  bgmSrc,
+  audioSrc = "audio/AV-YT-Short-hi/voiceover_2min.wav",
+  hasBgm = true,
+  bgmSrc = "audio/AV-YT-Short-hi/bgm.mp3",
 }) => {
   const { fps, durationInFrames: compositionFrames } = useVideoConfig();
   const totalFrames = Math.max(
     compositionFrames,
-    Math.round(audioDurationSec * fps)
+    Math.round(audioDurationSec * fps),
   );
 
   const sceneTimings = React.useMemo(() => {
@@ -78,7 +95,7 @@ export const BookShort: React.FC<AVShortProps> = ({
         ? totalFrames
         : Math.max(
             startFrame + 1,
-            Math.round((nextScene?.start ?? scene.end) * fps) - VISUAL_LEAD_FRAMES
+            Math.round((nextScene?.start ?? scene.end) * fps) - VISUAL_LEAD_FRAMES,
           );
 
       return {
@@ -89,7 +106,7 @@ export const BookShort: React.FC<AVShortProps> = ({
   }, [script.scenes, fps, totalFrames]);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.background }}>
+    <AbsoluteFill style={{ backgroundColor: COLORS.backgroundDeep }}>
       <Series>
         {sceneTimings.map(({ scene, durationInFrames }) => {
           const SceneComponent = SCENE_COMPONENTS[scene.id] ?? Scene01;
@@ -112,7 +129,7 @@ export const BookShort: React.FC<AVShortProps> = ({
 
       {audioSrc ? <Audio src={staticFile(audioSrc)} volume={1} /> : null}
       {hasBgm && bgmSrc ? (
-        <Audio src={staticFile(bgmSrc)} volume={0.14} loop />
+        <Audio src={staticFile(bgmSrc)} volume={1} />
       ) : null}
     </AbsoluteFill>
   );

@@ -1,21 +1,22 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONTS, getSceneByNumber } from './constants';
+import { BACKBONE_X_WITH_BREAKER, BreakerState, CircuitBreakerSwitch } from './CircuitDiagram';
 import {
   AnimatedArrow,
   ArchNode,
-  CLAMP,
   CanvasBackdrop,
+  CountdownRing,
   DataPacket,
+  KeywordOverlay,
   SceneHeader,
-  absSecToLocalFrame,
   interpolateAbs,
   reachedAbsSec,
-  springAtAbsSec,
   useLocalSec,
 } from './Shared';
 
 const SCENE = getSceneByNumber(13);
+const BACKBONE_Y = 365;
 
 export const Scene13: React.FC = () => {
   const frame = useCurrentFrame();
@@ -23,206 +24,331 @@ export const Scene13: React.FC = () => {
   const sec = useLocalSec();
   const s0 = SCENE.startSeconds;
 
-  // 351.8..363.8: Write bypasses Cache straight to DB; later read misses and populates Cache
-  const bypassProg = interpolateAbs(frame, fps, s0, [351.8, 354.0], [0, 1]);
-  const writeStartF = absSecToLocalFrame(353.3, s0, fps);
-  const writeEndF = absSecToLocalFrame(358.8, s0, fps);
-  const showWritePacket = frame >= writeStartF && frame < writeEndF;
-  const writePacketT = showWritePacket ? (((frame - writeStartF) / fps) % 2.75) / 2.75 : 0;
+  // Timeline phases inside Half-Open scene:
+  // 175.37..182.42: Cooldown countdown -> switches OPEN -> HALF-OPEN
+  // 182.42..192.42: Limited test probes pass through
+  // 192.42..198.80: Branch 1 (Success -> CLOSED)
+  // 198.80..204.88: Branch 2 (Failure -> OPEN)
+  const cooldownProgress = interpolateAbs(frame, fps, s0, [179.0, 182.3], [0, 1]);
+  const cooldownRemSec = Math.max(0, Math.ceil((1 - cooldownProgress) * 30));
 
-  const showReadMiss = reachedAbsSec(frame, fps, s0, 359.1) && !reachedAbsSec(frame, fps, s0, 363.8);
-  const readMissT = interpolateAbs(frame, fps, s0, [359.1, 363.4], [0, 1]);
+  const isHalfOpen = reachedAbsSec(frame, fps, s0, 182.42);
+  const branchSuccess = reachedAbsSec(frame, fps, s0, 192.42) && !reachedAbsSec(frame, fps, s0, 199.08);
+  const closedAgain = reachedAbsSec(frame, fps, s0, 196.2) && !reachedAbsSec(frame, fps, s0, 199.08);
+  const branchFail = reachedAbsSec(frame, fps, s0, 199.08);
+  const reopened = reachedAbsSec(frame, fps, s0, 201.4);
 
-  // 366.3..382.32: Memory meter enters (366.3s), shows pollution (372.7..380.4s) then Write-Around protection (380.4s+)
-  const meterSpring = springAtAbsSec(frame, fps, s0, 366.3, 13, 140);
-  const isPollutedPhase = reachedAbsSec(frame, fps, s0, 372.7) && !reachedAbsSec(frame, fps, s0, 380.4);
-  const isProtectedPhase = reachedAbsSec(frame, fps, s0, 380.4);
+  const breakerState: BreakerState = reopened
+    ? 'OPEN'
+    : closedAgain
+      ? 'CLOSED'
+      : isHalfOpen
+        ? 'HALF-OPEN'
+        : 'OPEN';
 
-  const coldFillCount = isPollutedPhase
-    ? Math.floor(interpolateAbs(frame, fps, s0, [373.0, 379.8], [0, 7]))
-    : 0;
+  const armOpenRatio =
+    breakerState === 'CLOSED' ? 0 : breakerState === 'HALF-OPEN' ? 0.42 : 1;
+
+  // Limited test probe animation (187.42 -> 192.4s)
+  const probing = reachedAbsSec(frame, fps, s0, 187.42) && !closedAgain && !branchFail;
+  const probeT = interpolateAbs(frame, fps, s0, [188.2, 191.5], [0, 1]);
+
+  // Success traffic resuming
+  const resumeT = ((sec * 0.7) % 1);
 
   return (
     <AbsoluteFill>
-      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.appNode} />
-
-      <SceneHeader
-        badge="Strategy 5 • Write Pattern"
-        badgeColor={COLORS.cacheNode}
-        title="5. Write-Around Caching"
-        subtitle="Writes go directly to the database, bypassing the cache to prevent cache pollution"
+      <CanvasBackdrop
+        panX={sec * 4}
+        panY={sec * 2}
+        accentColor={
+          breakerState === 'CLOSED'
+            ? COLORS.successGreen
+            : breakerState === 'HALF-OPEN'
+              ? COLORS.warningAmber
+              : COLORS.failureRed
+        }
       />
 
-      {/* Top Architecture Diagram */}
-      <svg width="1920" height="1080" style={{ position: 'absolute', inset: 0 }}>
-        {/* Curved bypass write arrow arcing BELOW the Cache straight from App to DB */}
+      <SceneHeader
+        badge="State 3 of 3 • HALF-OPEN"
+        badgeColor={COLORS.warningAmber}
+        title="Half-Open State: Controlled Recovery Probes"
+        subtitle="After a cooldown period, allow a few test requests — then close or re-open based on results"
+      />
+
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
         <AnimatedArrow
-          x1={460}
-          y1={460}
-          x2={1455}
-          y2={460}
-          cx={960}
-          cy={650}
-          color={COLORS.appNode}
-          strokeWidth={4.5}
-          progress={bypassProg}
-          label="WRITE: App → Database (Bypass Cache)"
-          labelOffsetY={26}
+          x1={BACKBONE_X_WITH_BREAKER.user + 124}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.order - 134}
+          y2={BACKBONE_Y}
+          color={COLORS.healthyBlue}
+          progress={1}
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.order + 134}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.breaker - 114}
+          y2={BACKBONE_Y}
+          color={
+            breakerState === 'CLOSED'
+              ? COLORS.successGreen
+              : breakerState === 'HALF-OPEN'
+                ? COLORS.warningAmber
+                : COLORS.failureRed
+          }
+          progress={1}
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.breaker + 114}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.payment - 134}
+          y2={BACKBONE_Y}
+          color={
+            breakerState === 'CLOSED'
+              ? COLORS.successGreen
+              : breakerState === 'HALF-OPEN'
+                ? COLORS.warningAmber
+                : COLORS.borderSubtle
+          }
+          progress={1}
+          dashed={breakerState !== 'CLOSED'}
+          opacity={breakerState === 'OPEN' ? 0.32 : 1}
+          label={
+            breakerState === 'HALF-OPEN'
+              ? '3 TEST PROBES'
+              : breakerState === 'CLOSED'
+                ? 'FULL TRAFFIC'
+                : 'BLOCKED'
+          }
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.payment + 134}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.db - 122}
+          y2={BACKBONE_Y}
+          color={branchFail ? COLORS.failureRed : COLORS.databaseNode}
+          progress={1}
         />
 
-        {/* Read path App -> Cache (populates on miss) */}
-        <AnimatedArrow
-          x1={470}
-          y1={405}
-          x2={815}
-          y2={405}
-          color={reachedAbsSec(frame, fps, s0, 359.1) ? COLORS.hitSuccess : COLORS.borderBright}
-          strokeWidth={3}
-          dashed
-          dashSpeed={1.4}
-          label="Read populates on miss"
-          labelOffsetY={-22}
-          bidirectional
-        />
-
-        {/* Animated Write Bypass Packet */}
-        {showWritePacket && (
-          <DataPacket
-            x1={460}
-            y1={460}
-            x2={1455}
-            y2={460}
-            cx={960}
-            cy={650}
-            t={writePacketT}
-            label="LOG / RECORD"
-            color={COLORS.appNode}
+        {/* Cooldown Countdown Ring beside Circuit Breaker before Half-Open */}
+        {!isHalfOpen && (
+          <CountdownRing
+            x={BACKBONE_X_WITH_BREAKER.breaker}
+            y={BACKBONE_Y + 135}
+            radius={44}
+            progress={cooldownProgress}
+            displayValue={`${cooldownRemSec}s`}
+            label="COOLDOWN"
+            color={COLORS.warningAmber}
           />
         )}
 
-        {/* Later Read Packet populating Cache */}
-        {showReadMiss && (
+        {/* Test Probe Packet */}
+        {probing && (
           <DataPacket
-            x1={470}
-            y1={405}
-            x2={815}
-            y2={405}
-            t={readMissT}
-            label="READ → CACHE"
-            color={COLORS.hitSuccess}
+            x1={BACKBONE_X_WITH_BREAKER.order + 134}
+            y1={BACKBONE_Y}
+            x2={BACKBONE_X_WITH_BREAKER.payment - 134}
+            y2={BACKBONE_Y}
+            t={probeT}
+            label="PROBE 1/3"
+            color={COLORS.warningAmber}
+          />
+        )}
+
+        {/* Resumed Green Packet on Success */}
+        {closedAgain && (
+          <DataPacket
+            x1={BACKBONE_X_WITH_BREAKER.order + 134}
+            y1={BACKBONE_Y}
+            x2={BACKBONE_X_WITH_BREAKER.payment - 134}
+            y2={BACKBONE_Y}
+            t={resumeT}
+            label="200 OK"
+            color={COLORS.successGreen}
+          />
+        )}
+
+        {/* Failed Probe Packet returning on Failure Branch */}
+        {branchFail && !reopened && (
+          <DataPacket
+            x1={BACKBONE_X_WITH_BREAKER.payment - 134}
+            y1={BACKBONE_Y}
+            x2={BACKBONE_X_WITH_BREAKER.breaker + 114}
+            y2={BACKBONE_Y}
+            t={interpolateAbs(frame, fps, s0, [199.4, 201.2], [0, 1])}
+            label="503 FAIL"
+            color={COLORS.failureRed}
           />
         )}
 
         <ArchNode
-          x={330}
-          y={420}
-          width={270}
-          height={142}
-          kind="app"
-          title="App Server"
-          subtitle="Writes Direct to DB"
+          x={BACKBONE_X_WITH_BREAKER.user}
+          y={BACKBONE_Y}
+          width={238}
+          height={132}
+          kind="client"
+          title="User"
+          subtitle="Checkout"
+          status="OK"
+        />
+        <ArchNode
+          x={BACKBONE_X_WITH_BREAKER.order}
+          y={BACKBONE_Y}
+          width={260}
+          height={132}
+          kind="order"
+          title="Order Service"
+          subtitle={probing ? 'Sending 3 probes' : closedAgain ? 'Normal traffic' : 'Protected'}
+          status={closedAgain ? 'HEALTHY' : 'PROTECTED'}
+        />
+
+        <CircuitBreakerSwitch
+          x={BACKBONE_X_WITH_BREAKER.breaker}
+          y={BACKBONE_Y}
+          state={breakerState}
+          armOpenRatio={armOpenRatio}
         />
 
         <ArchNode
-          x={960}
-          y={405}
-          width={280}
-          height={142}
-          kind="cache"
-          title="Redis Cache"
-          subtitle={isProtectedPhase ? '100% Hot Keys Preserved' : 'Bypassed on Write'}
-          status={isProtectedPhase ? 'FRESH' : undefined}
-          highlight={isProtectedPhase}
+          x={BACKBONE_X_WITH_BREAKER.payment}
+          y={BACKBONE_Y}
+          width={260}
+          height={132}
+          kind="payment"
+          title="Payment Service"
+          subtitle={branchFail ? 'Still failing' : closedAgain ? 'Recovered' : 'Probed'}
+          status={branchFail ? 'FAILING' : closedAgain ? 'HEALTHY' : 'RECOVERING'}
+          dangerFlash={branchFail ? 0.9 : 0}
         />
-
         <ArchNode
-          x={1590}
-          y={420}
-          width={270}
-          height={142}
+          x={BACKBONE_X_WITH_BREAKER.db}
+          y={BACKBONE_Y}
+          width={236}
+          height={132}
           kind="db"
-          title="Database"
-          subtitle="Primary Write Target"
-          highlight={showWritePacket}
+          title="Payment DB"
+          subtitle="PostgreSQL"
+          status={branchFail ? 'OVERLOADED' : 'OK'}
+          dangerFlash={branchFail ? 0.8 : 0}
         />
       </svg>
 
-      {/* Bottom Cache Memory Meter Simulation (14s..31s) */}
+      {/* Two-Outcome Animated Branch Panel */}
       <div
         style={{
           position: 'absolute',
-          bottom: 70,
-          left: 140,
-          right: 140,
-          opacity: interpolate(meterSpring, [0, 0.35], [0, 1], CLAMP),
-          transform: `translateY(${interpolate(meterSpring, [0, 1], [55, 0], CLAMP)}px)`,
-          backgroundColor: COLORS.surfaceCard,
-          border: `2.5px solid ${isProtectedPhase ? COLORS.hitSuccess : COLORS.missFailure}`,
-          borderRadius: 22,
-          padding: '26px 34px',
+          top: 565,
+          left: 110,
+          right: 110,
           display: 'flex',
-          flexDirection: 'column',
-          gap: 18,
+          gap: 36,
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        {/* Outcome A: Probes Succeed -> CLOSED */}
+        <div
+          style={{
+            flex: 1,
+            backgroundColor: branchSuccess ? '#0B2419' : COLORS.surfaceCard,
+            border: `2.5px solid ${branchSuccess ? COLORS.successGreen : COLORS.borderSubtle}`,
+            borderRadius: 20,
+            padding: '26px 32px',
+            opacity: branchSuccess ? 1 : branchFail ? 0.42 : 0.72,
+            transform: `scale(${branchSuccess ? 1.02 : 1})`,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 12,
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 800, color: COLORS.successGreen }}>
+              BRANCH A • PROBES SUCCEED
+            </span>
             <span
               style={{
-                fontFamily: FONTS.mono,
-                fontSize: 16,
-                fontWeight: 800,
-                color: isProtectedPhase ? COLORS.hitSuccess : COLORS.missFailure,
-                backgroundColor: isProtectedPhase ? '#14532D' : '#7F1D1D',
-                padding: '6px 14px',
+                padding: '4px 12px',
                 borderRadius: 999,
+                backgroundColor: '#14532D',
+                border: `1px solid ${COLORS.successGreen}`,
+                fontFamily: FONTS.mono,
+                fontSize: 13,
+                fontWeight: 800,
+                color: '#86EFAC',
               }}
             >
-              {isProtectedPhase ? '🛡 WRITE-AROUND ENABLED' : '⚠ WITHOUT WRITE-AROUND'}
-            </span>
-            <span style={{ fontFamily: FONTS.heading, fontSize: 24, fontWeight: 800, color: COLORS.textPrimary }}>
-              {isProtectedPhase
-                ? 'Prevents Cache Pollution & Hot Data Eviction'
-                : 'Cold Write-Once Records Flood Cache & Evict Hot Keys'}
+              HALF-OPEN → CLOSED
             </span>
           </div>
-          <span style={{ fontFamily: FONTS.mono, fontSize: 16, color: COLORS.textSecondary }}>
-            CACHE MEMORY SLOTS (10/10)
-          </span>
+          <div style={{ fontFamily: FONTS.heading, fontSize: 25, fontWeight: 800, color: COLORS.textPrimary }}>
+            Dependency recovered — resume normal traffic
+          </div>
+          <div style={{ fontFamily: FONTS.body, fontSize: 18, color: COLORS.textSecondary }}>
+            Failure counters reset and full traffic is safely restored across the bridge.
+          </div>
         </div>
 
-        {/* 10 Memory Slots */}
-        <div style={{ display: 'flex', gap: 12 }}>
-          {Array.from({ length: 10 }).map((_, idx) => {
-            const isCold = isPollutedPhase && idx < coldFillCount;
-            return (
-              <div
-                key={idx}
-                style={{
-                  flex: 1,
-                  height: 58,
-                  borderRadius: 12,
-                  backgroundColor: isCold ? '#1E293B' : '#291D0A',
-                  border: `2px solid ${isCold ? COLORS.missFailure : COLORS.cacheNode}`,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontFamily: FONTS.mono,
-                  fontSize: 13,
-                  fontWeight: 800,
-                  color: isCold ? '#FCA5A5' : '#FCD34D',
-                }}
-              >
-                <span>{isCold ? 'COLD' : 'HOT 🔥'}</span>
-                <span style={{ fontSize: 12, color: isCold ? '#E2E8F0' : '#FDE68A' }}>
-                  {isCold ? `log:${idx + 1}` : `prod:${idx + 1}`}
-                </span>
-              </div>
-            );
-          })}
+        {/* Outcome B: Probes Fail -> OPEN */}
+        <div
+          style={{
+            flex: 1,
+            backgroundColor: branchFail ? '#281115' : COLORS.surfaceCard,
+            border: `2.5px solid ${branchFail ? COLORS.failureRed : COLORS.borderSubtle}`,
+            borderRadius: 20,
+            padding: '26px 32px',
+            opacity: branchFail ? 1 : branchSuccess ? 0.42 : 0.72,
+            transform: `scale(${branchFail ? 1.02 : 1})`,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 12,
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 800, color: COLORS.failureRed }}>
+              BRANCH B • PROBES FAIL
+            </span>
+            <span
+              style={{
+                padding: '4px 12px',
+                borderRadius: 999,
+                backgroundColor: '#7F1D1D',
+                border: `1px solid ${COLORS.failureRed}`,
+                fontFamily: FONTS.mono,
+                fontSize: 13,
+                fontWeight: 800,
+                color: '#FCA5A5',
+              }}
+            >
+              HALF-OPEN → OPEN
+            </span>
+          </div>
+          <div style={{ fontFamily: FONTS.heading, fontSize: 25, fontWeight: 800, color: COLORS.textPrimary }}>
+            Still unhealthy — trip back to Open
+          </div>
+          <div style={{ fontFamily: FONTS.body, fontSize: 18, color: COLORS.textSecondary }}>
+            Cooldown timer restarts immediately, giving Payment Service more recovery time.
+          </div>
         </div>
       </div>
+
+      <KeywordOverlay
+        text={
+          reopened
+            ? 'RE-OPENED • MORE RECOVERY TIME'
+            : closedAgain
+              ? 'RECOVERY CONFIRMED • CLOSED'
+              : 'HALF-OPEN • LIMITED TEST REQUESTS'
+        }
+        color={
+          reopened
+            ? COLORS.failureRed
+            : closedAgain
+              ? COLORS.successGreen
+              : COLORS.warningAmber
+        }
+        opacity={isHalfOpen ? 1 : 0}
+      />
     </AbsoluteFill>
   );
 };

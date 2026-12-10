@@ -1,188 +1,253 @@
 import React from 'react';
-import { Easing, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Video } from '@remotion/media';
+import { staticFile } from 'remotion';
 import type { SceneComponentProps } from '../LongComposition';
 import {
-  CANVAS,
-  MEDITATOR_PATHS,
-  MeditatorLinework,
-  NocturneCanvas,
-  PALETTE,
-  clampInterpolate,
-  generateParticles,
-  particleColor,
-  useBreath,
-  useSceneFade,
-} from './Shared';
-
-const COSMIC_DUST = generateParticles(36, 707, {
-  xMin: 140,
-  xMax: 1780,
-  yMin: 90,
-  yMax: 990,
-});
+  AtmosphericVideo,
+  DocumentaryCaptionBadge,
+  VolumetricLightShaft,
+} from './CinematicPrimitives';
+import { DOC_FONTS } from '../fonts';
+import { PALETTE, clampInterpolate, cueWindow, useBreath, useSceneFade } from './Shared';
 
 /**
- * Scene 7: Weightlessness (127.5s–147.5s, 600 frames)
- * Bottom horizon line fades away completely; the softly glowing silhouette
- * floats weightlessly at center with an imperceptible slow vertical drift
- * (±8px amplitude over 12 seconds) and warm saffron-gold radial halo.
+ * Scene 7 (129.87s–174.91s): The Cinema Screen Analogy.
+ * Real vintage film projector casting shifting footage (mountains, fire, ocean waves)
+ * inside a crisp cinema frame, then stripping the images away to expose the unburned,
+ * unwetted screen itself as a metaphor for Consciousness.
  */
 const Scene7: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
 
-  const fadeOpacity = useSceneFade(durationInFrames, 45, 45);
-  const breath = useBreath(9);
+  const fadeOpacity = useSceneFade(durationInFrames, 20, 24);
+  const breath = useBreath(8);
 
-  // Bottom horizon line fades out smoothly over the first 6.5 seconds
-  const horizonOpacity = clampInterpolate(
-    frame,
-    [15, 195],
-    [0.34, 0],
-    Easing.inOut(Easing.sin)
+  // Beat timings mapped cleanly to narration timestamps
+  // 0–8.5s: Projector + mountains/city inside screen
+  // 8.5–13.0s: Fire ("does not burn")
+  // 13.0–16.7s: Ocean ("does not become wet")
+  // 16.7–39.2s: Blank illuminated linen screen ("consciousness is like that screen")
+  // 39.2–45.04s: Screen dissolves into inquiry ("how do we recognise the screen?")
+  const projVisible = clampInterpolate(t, [0.1, 1.0, 21.0, 24.5], [0, 0.88, 0.88, 0]);
+  const mountainOp = clampInterpolate(t, [2.0, 3.0, 5.2, 6.2], [0, 1, 1, 0]);
+  const cityOp = clampInterpolate(t, [5.4, 6.2, 8.1, 8.8], [0, 1, 1, 0]);
+  const fireOp = clampInterpolate(t, [8.4, 9.1, 12.4, 13.2], [0, 1, 1, 0]);
+  const oceanOp = clampInterpolate(t, [12.7, 13.4, 16.2, 17.0], [0, 1, 1, 0]);
+
+  const screenPush = clampInterpolate(
+    t,
+    [17.0, 28.0],
+    [1, 1.14],
+    Easing.inOut(Easing.sin),
   );
-  const horizonDropY = clampInterpolate(
-    frame,
-    [15, 195],
-    [740, 785],
-    Easing.inOut(Easing.sin)
+  const auditoriumFade = clampInterpolate(t, [28.0, 40.0], [1, 0.45]);
+
+  // Screen frame coordinates transition cleanly from right-side theatre view to centered wide hold
+  const screenX = interpolate(
+    clampInterpolate(t, [18.0, 24.0], [0, 1], Easing.inOut(Easing.sin)),
+    [0, 1],
+    [450, 310],
+  );
+  const screenW = interpolate(
+    clampInterpolate(t, [18.0, 24.0], [0, 1], Easing.inOut(Easing.sin)),
+    [0, 1],
+    [1310, 1300],
   );
 
-  // Almost imperceptible weightless vertical drift: ±8px over a 12-second cycle
-  // Plus a gentle initial upward lift (-16px) as floor support dissolves
-  const liftOffset = clampInterpolate(
-    frame,
-    [30, 270],
-    [0, -18],
-    Easing.inOut(Easing.sin)
-  );
-  const verticalDrift = liftOffset + Math.sin((t / 12) * Math.PI * 2) * 8;
+  const badgeScreen = cueWindow(t, 0.4, 3.2, 0.4, 0.4);
+  const badgeFire = cueWindow(t, 8.8, 12.8, 0.4, 0.4);
+  const badgeOcean = cueWindow(t, 13.1, 16.4, 0.4, 0.4);
+  const badgePure = cueWindow(t, 21.5, 29.0, 0.7, 0.7);
+  const badgeForgot = cueWindow(t, 38.8, 44.5, 0.6, 0.6);
 
   return (
-    <NocturneCanvas
-      scenePrefix="s7"
-      fadeOpacity={fadeOpacity}
-      bgGlowCenterY="50%"
-      bgGlowRadius="64%"
-      defs={
-        <>
-          <radialGradient id="s7-halo-outer" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={PALETTE.saffron} stopOpacity={0.44} />
-            <stop offset="38%" stopColor={PALETTE.gold} stopOpacity={0.18} />
-            <stop offset="72%" stopColor={PALETTE.gold} stopOpacity={0.04} />
-            <stop offset="100%" stopColor={PALETTE.bg} stopOpacity={0} />
-          </radialGradient>
-
-          <linearGradient id="s7-horizon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor={PALETTE.gold} stopOpacity={0} />
-            <stop offset="25%" stopColor={PALETTE.gold} stopOpacity={0.5} />
-            <stop offset="50%" stopColor={PALETTE.gold} stopOpacity={0.9} />
-            <stop offset="75%" stopColor={PALETTE.gold} stopOpacity={0.5} />
-            <stop offset="100%" stopColor={PALETTE.gold} stopOpacity={0} />
-          </linearGradient>
-
-          <filter id="s7-halo-blur" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="24" />
-          </filter>
-
-          <filter id="s7-body-glow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="9" />
-          </filter>
-
-          <filter id="s7-line-glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </>
-      }
+    <AbsoluteFill
+      style={{
+        backgroundColor: PALETTE.bgDeep,
+        opacity: fadeOpacity,
+        overflow: 'hidden',
+      }}
     >
-      {/* Sparse weightless deep-space motes */}
-      <g>
-        {COSMIC_DUST.map((p) => {
-          const px = p.x + Math.sin(t * 0.18 * p.speed + p.phase) * 18;
-          const py = p.y + Math.cos(t * 0.16 * p.speed + p.phase) * 14;
-          const twinkle = 0.5 + 0.5 * Math.sin(t * 0.55 * p.speed + p.phase);
-          return (
-            <circle
-              key={p.id}
-              cx={px}
-              cy={py}
-              r={p.r * 0.72}
-              fill={particleColor(p.tone)}
-              opacity={p.opacity * 0.42 * twinkle}
-            />
-          );
-        })}
-      </g>
-
-      {/* Bottom floor / horizon line dissolving into open cosmos */}
-      {horizonOpacity > 0.002 && (
-        <line
-          x1={420}
-          y1={horizonDropY}
-          x2={1500}
-          y2={horizonDropY}
-          stroke="url(#s7-horizon-grad)"
-          strokeWidth={1.5}
-          opacity={horizonOpacity}
-        />
+      {/* Left Projector Beam Zone */}
+      {projVisible > 0.01 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 295,
+            left: 28,
+            width: 390,
+            height: 360,
+            opacity: projVisible,
+            borderRadius: '50%',
+            overflow: 'hidden',
+          }}
+        >
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/film_projector.mp4"
+            opacity={1}
+            playbackRate={0.9}
+            grade="temple-amber"
+            vignette={0.92}
+          />
+        </div>
       )}
 
-      {/* Weightless floating silhouette & warm saffron-gold radial halo */}
-      <g transform={`translate(0, ${verticalDrift.toFixed(2)})`}>
-        <circle
-          cx={CANVAS.cx}
-          cy={570}
-          r={300 + 22 * breath}
-          fill="url(#s7-halo-outer)"
-          opacity={0.82 + 0.18 * breath}
-          filter="url(#s7-halo-blur)"
-        />
+      {/* Volumetric projection dust cone */}
+      <VolumetricLightShaft
+        opacity={0.08 + 0.16 * projVisible + 0.05 * breath}
+        angleDeg={-4}
+        xPercent={44}
+        widthPercent={48}
+        color={PALETTE.ivory}
+      />
 
-        {/* Delicate concentric openness rings */}
-        <circle
-          cx={CANVAS.cx}
-          cy={570}
-          r={245 + 10 * breath}
-          fill="none"
-          stroke={PALETTE.gold}
-          strokeWidth={0.9}
-          strokeOpacity={0.22 + 0.06 * breath}
-        />
-        <circle
-          cx={CANVAS.cx}
-          cy={570}
-          r={315 + 14 * breath}
-          fill="none"
-          stroke={PALETTE.mist}
-          strokeWidth={0.8}
-          strokeOpacity={0.14}
-          strokeDasharray="3 14"
-        />
+      {/* Luminous Cinema Screen Canvas */}
+      <div
+        style={{
+          position: 'absolute',
+          left: screenX,
+          top: 155,
+          width: screenW,
+          height: 730,
+          borderRadius: 6,
+          overflow: 'hidden',
+          border: `2px solid rgba(245, 241, 230, ${0.42 + 0.28 * (1 - fireOp)})`,
+          boxShadow: `0 0 90px rgba(245, 241, 230, ${0.12 + 0.1 * auditoriumFade})`,
+          background:
+            'radial-gradient(circle at 50% 48%, rgba(245, 241, 230, 0.24) 0%, rgba(212, 175, 55, 0.10) 55%, rgba(15, 19, 40, 0.92) 100%)',
+          transform: `scale(${screenPush.toFixed(4)})`,
+          transformOrigin: 'center center',
+        }}
+      >
+        {/* Inside-Screen Projected Imagery — strictly masked so borders never burn or get wet */}
+        {mountainOp > 0.01 && (
+          <Video
+            src={staticFile('video/AV-YT-Long-en/snowy_mountain_fog.mp4')}
+            muted
+            loop
+            objectFit="cover"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              opacity: mountainOp,
+              filter: 'contrast(1.06) brightness(0.86)',
+            }}
+          />
+        )}
+        {cityOp > 0.01 && (
+          <Video
+            src={staticFile('video/AV-YT-Long-en/city_night.mp4')}
+            muted
+            loop
+            objectFit="cover"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              opacity: cityOp,
+              filter: 'contrast(1.1) brightness(0.88)',
+            }}
+          />
+        )}
+        {fireOp > 0.01 && (
+          <Video
+            src={staticFile('video/AV-YT-Long-en/bonfire.mp4')}
+            muted
+            loop
+            objectFit="cover"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              opacity: fireOp,
+              filter: 'contrast(1.14) saturate(1.08)',
+            }}
+          />
+        )}
+        {oceanOp > 0.01 && (
+          <Video
+            src={staticFile('video/AV-YT-Long-en/ocean_waves.mp4')}
+            muted
+            loop
+            objectFit="cover"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              opacity: oceanOp,
+              filter: 'contrast(1.08) brightness(0.86)',
+            }}
+          />
+        )}
 
-        {/* Soft luminous body aura */}
-        <path
-          d={MEDITATOR_PATHS.closedBody}
-          fill={PALETTE.saffron}
-          fillOpacity={0.16 + 0.05 * breath}
-          filter="url(#s7-body-glow)"
-        />
+        {/* Exposed Pure Canvas Label after imagery disappears */}
+        {badgePure > 0.01 && (
+          <AbsoluteFill
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              opacity: badgePure,
+            }}
+          >
+            <div
+              style={{
+                fontFamily: DOC_FONTS.sans,
+                fontSize: 18,
+                letterSpacing: '0.26em',
+                color: PALETTE.gold,
+                textTransform: 'uppercase',
+                marginBottom: 14,
+              }}
+            >
+              Shaiva Insight
+            </div>
+            <div
+              style={{
+                fontFamily: DOC_FONTS.serif,
+                fontSize: 54,
+                color: PALETTE.ivory,
+                textShadow: '0 4px 22px rgba(0,0,0,0.8)',
+              }}
+            >
+              Consciousness Is the Screen
+            </div>
+          </AbsoluteFill>
+        )}
+      </div>
 
-        {/* Refined gold-saffron floating silhouette */}
-        <MeditatorLinework
-          stroke={PALETTE.gold}
-          strokeWidth={2.0}
-          opacity={0.75}
-          fill={PALETTE.saffron}
-          fillOpacity={0.08}
-          filter="url(#s7-line-glow)"
-        />
-      </g>
-    </NocturneCanvas>
+      {/* Editorial Labels */}
+      <DocumentaryCaptionBadge
+        headline="Imagine a Cinema Screen"
+        opacity={badgeScreen}
+        position="bottom-center"
+      />
+      <DocumentaryCaptionBadge
+        headline="A Fire Appears — The Screen Does Not Burn"
+        opacity={badgeFire}
+        position="bottom-center"
+      />
+      <DocumentaryCaptionBadge
+        headline="An Ocean Appears — The Screen Remains Dry"
+        opacity={badgeOcean}
+        position="bottom-center"
+      />
+      <DocumentaryCaptionBadge
+        kicker="The Question"
+        headline="How Do We Recognise the Screen?"
+        opacity={badgeForgot}
+        position="bottom-center"
+      />
+    </AbsoluteFill>
   );
 };
 

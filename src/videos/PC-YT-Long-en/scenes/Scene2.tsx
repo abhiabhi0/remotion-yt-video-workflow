@@ -2,94 +2,19 @@ import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONTS, getSceneByNumber } from './constants';
 import {
+  AnimatedArrow,
+  ArchNode,
   CLAMP,
   CanvasBackdrop,
+  KeywordOverlay,
   SceneHeader,
-  absSecToLocalFrame,
   interpolateAbs,
+  reachedAbsSec,
   springAtAbsSec,
   useLocalSec,
 } from './Shared';
 
 const SCENE = getSceneByNumber(2);
-
-const WORKLOADS = [
-  {
-    title: 'Product Catalog',
-    tag: 'Read-Heavy',
-    color: COLORS.appNode,
-    readPct: 95,
-    writePct: 5,
-    note: 'Millions of reads, occasional updates',
-    cueSec: 29.8,
-    icon: (
-      <svg width="44" height="44" viewBox="0 0 48 48">
-        <path
-          d="M12 16h24l-2 24H14l-2-24z"
-          fill="#3B82F628"
-          stroke="#3B82F6"
-          strokeWidth="2.8"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M18 16v-4a6 6 0 0 1 12 0v4"
-          fill="none"
-          stroke="#3B82F6"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    title: 'Payment Service',
-    tag: 'Strict Consistency',
-    color: COLORS.missFailure,
-    readPct: 50,
-    writePct: 50,
-    note: 'Zero tolerance for stale balances or data loss',
-    cueSec: 31.1,
-    icon: (
-      <svg width="44" height="44" viewBox="0 0 48 48">
-        <rect
-          x="6"
-          y="12"
-          width="36"
-          height="24"
-          rx="4"
-          fill="#EF444428"
-          stroke="#EF4444"
-          strokeWidth="2.8"
-        />
-        <line x1="6" y1="20" x2="42" y2="20" stroke="#EF4444" strokeWidth="2.8" />
-        <rect x="12" y="26" width="10" height="4" rx="1" fill="#EF4444" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Analytics System',
-    tag: 'High Write Throughput',
-    color: COLORS.cacheNode,
-    readPct: 12,
-    writePct: 88,
-    note: 'Massive event stream, eventual consistency OK',
-    cueSec: 32.2,
-    icon: (
-      <svg width="44" height="44" viewBox="0 0 48 48">
-        <rect x="8" y="26" width="8" height="14" rx="2" fill="#F59E0B44" stroke="#F59E0B" strokeWidth="2.4" />
-        <rect x="20" y="18" width="8" height="22" rx="2" fill="#F59E0B66" stroke="#F59E0B" strokeWidth="2.4" />
-        <rect x="32" y="10" width="8" height="30" rx="2" fill="#F59E0B88" stroke="#F59E0B" strokeWidth="2.4" />
-      </svg>
-    ),
-  },
-];
-
-const ROADMAP = [
-  { num: '1', label: 'Strategies', sub: '5 core patterns', color: COLORS.appNode, startSec: 36.2, endSec: 37.9 },
-  { num: '2', label: 'How They Work', sub: 'Read & write flows', color: COLORS.cyanAccent, startSec: 37.9, endSec: 38.8 },
-  { num: '3', label: 'When to Use', sub: 'Trade-offs & limits', color: COLORS.cacheNode, startSec: 38.8, endSec: 40.3 },
-  { num: '4', label: 'Interview Answer', sub: 'Senior rubric', color: COLORS.hitSuccess, startSec: 40.3, endSec: 44.95 },
-];
 
 export const Scene2: React.FC = () => {
   const frame = useCurrentFrame();
@@ -97,208 +22,138 @@ export const Scene2: React.FC = () => {
   const sec = useLocalSec();
   const s0 = SCENE.startSeconds;
 
-  // 00:33.7 abs: red != symbols flash on 'Probably not'
-  const mismatchOpacity = interpolateAbs(frame, fps, s0, [33.6, 33.9, 34.8, 35.2], [0, 1, 1, 0]);
-  const mismatchPulse = 1 + Math.sin(sec * 16) * 0.08;
+  // Textbook card fades/crosses out at 14.18..16.5s
+  const textbookDim = interpolateAbs(frame, fps, s0, [14.6, 15.8], [1, 0.38]);
+  const slashProgress = interpolateAbs(frame, fps, s0, [14.8, 15.6], [0, 1]);
 
-  // 00:34.9 abs: Cards collapse upward and roadmap appears
-  const cardsScale = interpolateAbs(frame, fps, s0, [34.8, 35.8], [1, 0.78]);
-  const cardsY = interpolateAbs(frame, fps, s0, [34.8, 35.8], [0, -110]);
-  const cardsOpacity = interpolateAbs(frame, fps, s0, [34.8, 35.8], [1, 0.45]);
+  // System mesh appears at 17.6s
+  const meshSpring = springAtAbsSec(frame, fps, s0, 17.6, 16, 150);
+  const meshOpacity = interpolateAbs(frame, fps, s0, [17.6, 18.4], [0, 1]);
+  const meshScale = interpolate(meshSpring, [0, 1], [0.94, 1], CLAMP);
 
-  const roadmapSpring = springAtAbsSec(frame, fps, s0, 35.0, 14, 130);
-  const roadmapY = interpolate(roadmapSpring, [0, 1], [80, 0], CLAMP);
-  const roadmapOpacity = interpolateAbs(frame, fps, s0, [35.0, 35.7], [0, 1]);
+  // One service fails at 21.30s -> spreads to upstream at 22.3s & 23.2s
+  const failingActive = reachedAbsSec(frame, fps, s0, 21.1);
+  const wave1 = interpolateAbs(frame, fps, s0, [21.6, 22.6], [0, 1]);
+  const wave2 = interpolateAbs(frame, fps, s0, [22.6, 23.6], [0, 1]);
+  const systemOverload = reachedAbsSec(frame, fps, s0, 23.2);
+
+  // Production scenario banner at 25.08s
+  const scenarioOp = interpolateAbs(frame, fps, s0, [25.08, 25.6], [0, 1]);
+  const scenarioScale = interpolate(
+    springAtAbsSec(frame, fps, s0, 25.08, 16, 170),
+    [0, 1],
+    [0.92, 1],
+    CLAMP
+  );
 
   return (
     <AbsoluteFill>
-      <CanvasBackdrop panX={sec * 8} accentColor={COLORS.appNode} />
-
-      <SceneHeader
-        badge="One Size Does Not Fit All"
-        badgeColor={COLORS.highlightAccent}
-        title="Different Workloads Need Different Caching"
-        subtitle="Would you use the same caching strategy for all three?"
+      <CanvasBackdrop
+        panX={sec * 6}
+        panY={sec * 4}
+        accentColor={failingActive ? COLORS.failureRed : COLORS.conceptPurple}
       />
 
-      {/* 3-Column Workload Contrast */}
+      <SceneHeader
+        badge="Why It Matters"
+        badgeColor={COLORS.conceptPurple}
+        title="What Interviewers Really Want to Know"
+        subtitle="Beyond textbook definitions — how to prevent one failing service from taking down the system"
+      />
+
+      {/* Left: Dismissed Textbook Card */}
       <div
         style={{
           position: 'absolute',
-          top: 295,
-          left: 72,
-          right: 72,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 28,
-          transform: `translateY(${cardsY}px) scale(${cardsScale})`,
-          opacity: cardsOpacity,
-        }}
-      >
-        {WORKLOADS.map((w, idx) => {
-          const sp = springAtAbsSec(frame, fps, s0, w.cueSec, 13, 140);
-          const op = interpolate(sp, [0, 0.35], [0, 1], CLAMP);
-          const ty = interpolate(sp, [0, 1], [50, 0], CLAMP);
-
-          return (
-            <React.Fragment key={w.title}>
-              <div
-                style={{
-                  width: 495,
-                  backgroundColor: COLORS.surfaceCard,
-                  border: `2px solid ${w.color}`,
-                  borderRadius: 20,
-                  padding: '28px 30px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 18,
-                  opacity: op,
-                  transform: `translateY(${ty}px)`,
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                  <div
-                    style={{
-                      width: 64,
-                      height: 64,
-                      borderRadius: 14,
-                      backgroundColor: `${w.color}1C`,
-                      border: `1.5px solid ${w.color}`,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    {w.icon}
-                  </div>
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: FONTS.heading,
-                        fontSize: 26,
-                        fontWeight: 800,
-                        color: COLORS.textPrimary,
-                      }}
-                    >
-                      {w.title}
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: FONTS.mono,
-                        fontSize: 15,
-                        fontWeight: 700,
-                        color: w.color,
-                        marginTop: 4,
-                      }}
-                    >
-                      {w.tag}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Read / Write Ratio Bar */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      fontFamily: FONTS.mono,
-                      fontSize: 14,
-                      color: COLORS.textSecondary,
-                    }}
-                  >
-                    <span>READ {w.readPct}%</span>
-                    <span>WRITE {w.writePct}%</span>
-                  </div>
-                  <div
-                    style={{
-                      width: '100%',
-                      height: 12,
-                      borderRadius: 999,
-                      backgroundColor: COLORS.backgroundDeep,
-                      overflow: 'hidden',
-                      display: 'flex',
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: `${w.readPct * sp}%`,
-                        height: '100%',
-                        backgroundColor: COLORS.cyanAccent,
-                      }}
-                    />
-                    <div
-                      style={{
-                        width: `${w.writePct * sp}%`,
-                        height: '100%',
-                        backgroundColor: COLORS.cacheNode,
-                      }}
-                    />
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    fontFamily: FONTS.body,
-                    fontSize: 18,
-                    color: COLORS.textSecondary,
-                    lineHeight: 1.4,
-                  }}
-                >
-                  {w.note}
-                </div>
-              </div>
-
-              {/* Red != mismatch indicator between cards */}
-              {idx < 2 && (
-                <div
-                  style={{
-                    opacity: mismatchOpacity,
-                    transform: `scale(${mismatchPulse})`,
-                    width: 66,
-                    height: 66,
-                    borderRadius: '50%',
-                    backgroundColor: '#7F1D1D',
-                    border: `3px solid ${COLORS.missFailure}`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontFamily: FONTS.mono,
-                    fontSize: 32,
-                    fontWeight: 900,
-                    color: '#FECACA',
-                    flexShrink: 0,
-                  }}
-                >
-                  ≠
-                </div>
-              )}
-            </React.Fragment>
-          );
-        })}
-      </div>
-
-      {/* 4-Step Horizontal Roadmap (00:34–00:45 -> local 9–20s) */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 108,
-          left: 72,
-          right: 72,
-          opacity: roadmapOpacity,
-          transform: `translateY(${roadmapY}px)`,
+          top: 290,
+          left: 84,
+          width: 470,
+          padding: 32,
+          borderRadius: 20,
           backgroundColor: COLORS.surfaceCard,
-          border: `2px solid ${COLORS.borderBright}`,
-          borderRadius: 24,
-          padding: '32px 40px',
+          border: `1.5px solid ${COLORS.borderSubtle}`,
+          opacity: textbookDim,
           display: 'flex',
           flexDirection: 'column',
-          gap: 24,
+          gap: 18,
         }}
       >
         <div
           style={{
+            fontFamily: FONTS.mono,
+            fontSize: 14,
+            fontWeight: 700,
+            color: COLORS.textSecondary,
+            letterSpacing: '0.06em',
+          }}
+        >
+          TEXTBOOK ANSWER
+        </div>
+        <div
+          style={{
+            fontFamily: FONTS.body,
+            fontSize: 22,
+            lineHeight: 1.5,
+            color: COLORS.textBody,
+          }}
+        >
+          “A state machine wrapper with Closed, Open, and Half-Open states…”
+        </div>
+        <div
+          style={{
+            padding: '10px 16px',
+            borderRadius: 10,
+            backgroundColor: `${COLORS.failureRed}1C`,
+            border: `1px solid ${COLORS.failureRed}88`,
+            color: '#FCA5A5',
+            fontFamily: FONTS.mono,
+            fontSize: 14,
+            fontWeight: 700,
+          }}
+        >
+          ✕ Missing Production Context
+        </div>
+
+        {/* Animated diagonal strike */}
+        <svg
+          width={470}
+          height={250}
+          style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
+        >
+          <line
+            x1={24}
+            y1={220}
+            x2={24 + 422 * slashProgress}
+            y2={220 - 190 * slashProgress}
+            stroke={COLORS.failureRed}
+            strokeWidth={4}
+            strokeLinecap="round"
+            opacity={slashProgress > 0.05 ? 0.75 : 0}
+          />
+        </svg>
+      </div>
+
+      {/* Right: Failing Microservices Preview */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 245,
+          left: 600,
+          right: 72,
+          height: 620,
+          borderRadius: 22,
+          backgroundColor: COLORS.surfaceCard,
+          border: `2px solid ${failingActive ? COLORS.failureRed : COLORS.borderBright}`,
+          opacity: meshOpacity,
+          transform: `scale(${meshScale})`,
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          style={{
+            padding: '18px 28px',
+            backgroundColor: COLORS.backgroundDeep,
+            borderBottom: `1px solid ${COLORS.borderSubtle}`,
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -307,103 +162,141 @@ export const Scene2: React.FC = () => {
           <span
             style={{
               fontFamily: FONTS.mono,
-              fontSize: 16,
+              fontSize: 15,
               fontWeight: 700,
-              color: COLORS.cyanAccent,
-              letterSpacing: '0.08em',
+              color: failingActive ? '#FCA5A5' : COLORS.textBody,
             }}
           >
-            VIDEO ROADMAP
+            {failingActive ? '⚠ FAILURE PROPAGATION PREVIEW' : 'PRODUCTION MICROSERVICES'}
           </span>
           <span
             style={{
-              fontFamily: FONTS.body,
-              fontSize: 18,
-              color: COLORS.textSecondary,
-              fontWeight: 600,
+              fontFamily: FONTS.mono,
+              fontSize: 13.5,
+              fontWeight: 700,
+              color: systemOverload ? COLORS.failureRed : COLORS.healthyBlue,
             }}
           >
-            From core intuition to senior interview structure
+            {systemOverload ? 'BLAST RADIUS: SYSTEM-WIDE' : 'BLAST RADIUS: CONTAINED'}
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18 }}>
-          {ROADMAP.map((step, idx) => {
-            const startF = absSecToLocalFrame(step.startSec, s0, fps);
-            const endF = absSecToLocalFrame(step.endSec, s0, fps);
-            const isActive = frame >= startF && frame < endF;
-            return (
-              <React.Fragment key={step.num}>
-                <div
-                  style={{
-                    flex: 1,
-                    backgroundColor: isActive ? `${step.color}20` : COLORS.backgroundDeep,
-                    border: `2px solid ${isActive ? step.color : COLORS.borderSubtle}`,
-                    borderRadius: 16,
-                    padding: '20px 22px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 16,
-                    transform: `scale(${isActive ? 1.03 : 1})`,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: 12,
-                      backgroundColor: step.color,
-                      color: COLORS.backgroundDeep,
-                      fontFamily: FONTS.mono,
-                      fontSize: 22,
-                      fontWeight: 900,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    {step.num}
-                  </div>
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: FONTS.heading,
-                        fontSize: 22,
-                        fontWeight: 800,
-                        color: COLORS.textPrimary,
-                      }}
-                    >
-                      {step.label}
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: FONTS.body,
-                        fontSize: 15,
-                        color: COLORS.textSecondary,
-                      }}
-                    >
-                      {step.sub}
-                    </div>
-                  </div>
-                </div>
-                {idx < ROADMAP.length - 1 && (
-                  <div
-                    style={{
-                      fontFamily: FONTS.mono,
-                      fontSize: 26,
-                      color: COLORS.borderBright,
-                      fontWeight: 800,
-                    }}
-                  >
-                    →
-                  </div>
-                )}
-              </React.Fragment>
-            );
-          })}
-        </div>
+        <svg width={1248} height={550}>
+          <AnimatedArrow
+            x1={290}
+            y1={275}
+            x2={510}
+            y2={170}
+            color={systemOverload ? COLORS.failureRed : COLORS.healthyBlue}
+            progress={1}
+            dashed
+            dashSpeed={systemOverload ? 1.5 : 2.2}
+          />
+          <AnimatedArrow
+            x1={290}
+            y1={275}
+            x2={510}
+            y2={390}
+            color={systemOverload ? COLORS.failureRed : COLORS.healthyBlue}
+            progress={1}
+            dashed
+            dashSpeed={systemOverload ? 1.5 : 2.2}
+          />
+          <AnimatedArrow
+            x1={760}
+            y1={170}
+            x2={935}
+            y2={275}
+            color={failingActive ? COLORS.failureRed : COLORS.requestCyan}
+            progress={1}
+            dashed
+            dashSpeed={failingActive ? 1.2 : 2.4}
+          />
+          <AnimatedArrow
+            x1={760}
+            y1={390}
+            x2={935}
+            y2={275}
+            color={wave1 > 0.3 ? COLORS.failureRed : COLORS.requestCyan}
+            progress={1}
+            dashed
+            dashSpeed={wave1 > 0.3 ? 1.2 : 2.4}
+          />
+
+          {/* Reverse failure wave indicators */}
+          {failingActive && (
+            <>
+              <circle
+                cx={1045 - 240 * wave1}
+                cy={275 - 105 * wave1}
+                r={9}
+                fill={COLORS.failureRed}
+                opacity={1 - wave1 * 0.4}
+              />
+              <circle
+                cx={635 - 340 * wave2}
+                cy={170 + 105 * wave2}
+                r={9}
+                fill={COLORS.failureRed}
+                opacity={wave2 > 0.05 ? 1 - wave2 * 0.4 : 0}
+              />
+            </>
+          )}
+
+          <ArchNode
+            x={175}
+            y={275}
+            width={230}
+            height={118}
+            kind="gateway"
+            title="API Gateway"
+            subtitle="Edge Router"
+            status={systemOverload ? 'OVERLOADED' : 'HEALTHY'}
+            dangerFlash={systemOverload ? 0.8 : 0}
+          />
+          <ArchNode
+            x={635}
+            y={170}
+            width={248}
+            height={118}
+            kind="order"
+            title="Order Service"
+            subtitle="Checkout API"
+            status={wave1 > 0.6 ? 'OVERLOADED' : 'HEALTHY'}
+            dangerFlash={wave1 > 0.6 ? 0.9 : 0}
+          />
+          <ArchNode
+            x={635}
+            y={390}
+            width={248}
+            height={118}
+            kind="service"
+            title="Cart Service"
+            subtitle="Session State"
+            status={systemOverload ? 'DEGRADED' : 'HEALTHY'}
+            warningFlash={systemOverload ? 0.7 : 0}
+          />
+          <ArchNode
+            x={1060}
+            y={275}
+            width={256}
+            height={122}
+            kind="payment"
+            title="Payment Svc"
+            subtitle="Downstream"
+            status={failingActive ? 'FAILING' : 'HEALTHY'}
+            dangerFlash={failingActive ? 1 : 0}
+          />
+        </svg>
       </div>
+
+      <KeywordOverlay
+        text="REAL PRODUCTION SCENARIO"
+        subtext="An e-commerce microservices example"
+        color={COLORS.requestCyan}
+        opacity={scenarioOp}
+        scale={scenarioScale}
+      />
     </AbsoluteFill>
   );
 };

@@ -1,27 +1,36 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONTS, getSceneByNumber } from './constants';
+import { BACKBONE_X_WITH_BREAKER, CircuitBreakerSwitch } from './CircuitDiagram';
 import {
   AnimatedArrow,
   ArchNode,
-  CLAMP,
   CanvasBackdrop,
   DataPacket,
-  PillBadge,
+  KeywordOverlay,
   SceneHeader,
-  absSecToLocalFrame,
   interpolateAbs,
   reachedAbsSec,
-  springAtAbsSec,
   useLocalSec,
 } from './Shared';
 
 const SCENE = getSceneByNumber(11);
-const SAFEGUARDS = [
-  { label: 'Durability', cueSec: 326.64 },
-  { label: 'Retries', cueSec: 327.82 },
-  { label: 'Persistence', cueSec: 328.32 },
-  { label: 'Recovery', cueSec: 329.12 },
+const BACKBONE_Y = 365;
+
+// 12 sample requests in a 10s illustrative rolling window
+const WINDOW_SAMPLES = [
+  { ok: true, cue: 147.2 },
+  { ok: true, cue: 147.9 },
+  { ok: true, cue: 148.6 },
+  { ok: false, cue: 149.4 },
+  { ok: true, cue: 150.1 },
+  { ok: false, cue: 150.9 },
+  { ok: false, cue: 151.7 },
+  { ok: true, cue: 152.4 },
+  { ok: false, cue: 153.2 },
+  { ok: false, cue: 153.9 },
+  { ok: false, cue: 154.6 },
+  { ok: false, cue: 155.3 },
 ];
 
 export const Scene11: React.FC = () => {
@@ -30,255 +39,275 @@ export const Scene11: React.FC = () => {
   const sec = useLocalSec();
   const s0 = SCENE.startSeconds;
 
-  // 295.8..300.5: Fast App <-> Cache loop + dashed async arrow to DB
-  // 309.5..319.8: Batch queue groups updates and glides asynchronously to DB
-  // 319.9..330.17: Red Cache Crash at 319.90s ('cache fails'), DATA LOST at 322.88s, 4 durability pills at 326.64..329.12s
+  const tripped = reachedAbsSec(frame, fps, s0, 155.8);
+  const armOpen = interpolateAbs(frame, fps, s0, [155.8, 156.5], [0, 1]);
 
-  const asyncArrowProg = interpolateAbs(frame, fps, s0, [297.5, 300.5], [0, 1]);
-  const isCrashPhase = reachedAbsSec(frame, fps, s0, 319.9);
-  const crashStartF = absSecToLocalFrame(319.9, s0, fps);
-  const crashFlash = isCrashPhase
-    ? 0.65 + 0.35 * Math.sin(((frame - crashStartF) / fps) * 18)
-    : 0;
+  // Normal request flow loop during Closed state (141.88..155.5s)
+  const flowActive = reachedAbsSec(frame, fps, s0, 141.5) && !tripped;
+  const pktT = ((sec * 0.55) % 1);
 
-  // Fast App <-> Cache write stream from 295.8s before crash
-  const fastStartF = absSecToLocalFrame(295.8, s0, fps);
-  const showFastWrite = !isCrashPhase && frame >= fastStartF;
-  const fastLoop = showFastWrite ? (((frame - fastStartF) / fps) * 1.15) % 1 : 0;
-  const fastOut = fastLoop < 0.5;
-  const fastT = fastOut ? fastLoop * 2 : (fastLoop - 0.5) * 2;
-
-  // Async batch flush packet (309.5..319.9s)
-  const batchStartF = absSecToLocalFrame(309.5, s0, fps);
-  const showBatch = !isCrashPhase && frame >= batchStartF;
-  const batchCycle = showBatch ? (((frame - batchStartF) / fps) % 4.2) / 4.2 : 0;
-
-  const dataLostReached = reachedAbsSec(frame, fps, s0, 322.88);
-  const crashSpring = springAtAbsSec(frame, fps, s0, 322.88, 10, 220);
-  const highlightCache = !isCrashPhase && reachedAbsSec(frame, fps, s0, 309.5);
-  const dbFresh = !isCrashPhase && reachedAbsSec(frame, fps, s0, 313.5);
+  const visibleSamples = WINDOW_SAMPLES.filter((s) => reachedAbsSec(frame, fps, s0, s.cue));
+  const failCount = visibleSamples.filter((s) => !s.ok).length;
+  const totalShown = Math.max(1, visibleSamples.length);
+  const failRatePct = Math.round((failCount / totalShown) * 100);
+  const monitorOp = interpolateAbs(frame, fps, s0, [146.28, 146.9], [0, 1]);
 
   return (
     <AbsoluteFill>
-      <CanvasBackdrop panX={sec * 6} accentColor={isCrashPhase ? COLORS.missFailure : COLORS.cacheNode} />
-
-      <SceneHeader
-        badge="Strategy 4 • Write Pattern"
-        badgeColor={COLORS.cacheNode}
-        title="4. Write-Behind (Write-Back)"
-        subtitle="Instant ACK from cache, asynchronous batched flush to the database"
+      <CanvasBackdrop
+        panX={sec * 4}
+        panY={sec * 2}
+        accentColor={tripped ? COLORS.failureRed : COLORS.successGreen}
       />
 
-      <svg width="1920" height="1080" style={{ position: 'absolute', inset: 0 }}>
-        {/* Fast App <-> Cache loop */}
+      <SceneHeader
+        badge="State 1 of 3 • CLOSED"
+        badgeColor={tripped ? COLORS.failureRed : COLORS.successGreen}
+        title="Closed State: Normal Flow & Failure Tracking"
+        subtitle="Requests pass through to Payment Service while a rolling window monitors failure rate"
+      />
+
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
         <AnimatedArrow
-          x1={470}
-          y1={470}
-          x2={795}
-          y2={470}
-          color={COLORS.hitSuccess}
-          strokeWidth={4.5}
-          stepNumber={1}
-          label="Instant Update + ACK (~1ms)"
-          labelOffsetY={-28}
-          bidirectional
+          x1={BACKBONE_X_WITH_BREAKER.user + 124}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.order - 134}
+          y2={BACKBONE_Y}
+          color={COLORS.requestCyan}
+          progress={1}
         />
-
-        {/* Dashed Async Batch Arrow: Cache -> DB */}
         <AnimatedArrow
-          x1={1105}
-          y1={470}
-          x2={1450}
-          y2={470}
-          color={isCrashPhase ? COLORS.missFailure : COLORS.cacheNode}
-          strokeWidth={4}
-          progress={asyncArrowProg}
-          dashed
-          dashSpeed={isCrashPhase ? 0 : 2.5}
-          stepNumber={2}
-          label="Async Batch Flush"
-          labelOffsetY={-28}
+          x1={BACKBONE_X_WITH_BREAKER.order + 134}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.breaker - 114}
+          y2={BACKBONE_Y}
+          color={COLORS.requestCyan}
+          progress={1}
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.breaker + 114}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.payment - 134}
+          y2={BACKBONE_Y}
+          color={tripped ? COLORS.failureRed : COLORS.successGreen}
+          progress={1}
+          dashed={tripped}
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.payment + 134}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.db - 122}
+          y2={BACKBONE_Y}
+          color={COLORS.databaseNode}
+          progress={1}
         />
 
-        {/* Rapid App <-> Cache packets before crash */}
-        {showFastWrite && (
+        {/* Passing packet through CLOSED circuit breaker */}
+        {flowActive && (
           <DataPacket
-            x1={fastOut ? 470 : 795}
-            y1={470}
-            x2={fastOut ? 795 : 470}
-            y2={470}
-            t={fastT}
-            label={fastOut ? 'WRITE' : 'ACK ✓'}
-            color={fastOut ? COLORS.appNode : COLORS.hitSuccess}
+            x1={BACKBONE_X_WITH_BREAKER.order + 134}
+            y1={BACKBONE_Y}
+            x2={BACKBONE_X_WITH_BREAKER.payment - 134}
+            y2={BACKBONE_Y}
+            t={pktT}
+            label="PASS"
+            color={failRatePct >= 50 ? COLORS.warningAmber : COLORS.successGreen}
           />
         )}
 
-        {/* Batch Packet gliding asynchronously to DB */}
-        {showBatch && (
-          <DataPacket
-            x1={1105}
-            y1={470}
-            x2={1450}
-            y2={470}
-            t={batchCycle}
-            label="BATCH [x10]"
-            color={COLORS.cacheNode}
-          />
-        )}
-
-        {/* Buffer Queue Visual under Cache -> DB arrow */}
-        <g transform="translate(1275, 575)">
-          <rect
-            x={-135}
-            y={-34}
-            width={270}
-            height={68}
-            rx={14}
-            fill={isCrashPhase ? '#450A0A' : COLORS.surfaceCard}
-            stroke={isCrashPhase ? COLORS.missFailure : COLORS.cacheNode}
-            strokeWidth={2}
-          />
-          <text
-            x={0}
-            y={-12}
-            textAnchor="middle"
-            fill={isCrashPhase ? '#FCA5A5' : COLORS.textSecondary}
-            fontFamily={FONTS.mono}
-            fontSize={12}
-            fontWeight={700}
-          >
-            {isCrashPhase ? 'UNFLUSHED BUFFER LOST!' : 'ASYNC WRITE BUFFER'}
-          </text>
-          {[0, 1, 2, 3, 4].map((i) => {
-            const shatterY = dataLostReached ? interpolateAbs(frame, fps, s0, [322.88, 324.8], [0, 26 + i * 7]) : 0;
-            const shatterOp = dataLostReached ? interpolateAbs(frame, fps, s0, [322.88, 324.8], [1, 0.15]) : 1;
-            return (
-              <rect
-                key={i}
-                x={-105 + i * 44}
-                y={2 + shatterY}
-                width={34}
-                height={18}
-                rx={4}
-                fill={isCrashPhase ? COLORS.missFailure : COLORS.cacheNode}
-                opacity={shatterOp}
-              />
-            );
-          })}
-        </g>
-
-        {/* Nodes */}
         <ArchNode
-          x={330}
-          y={470}
-          width={275}
-          height={148}
-          kind="app"
-          title="App Server"
-          subtitle="Ultra-Low Write Latency"
+          x={BACKBONE_X_WITH_BREAKER.user}
+          y={BACKBONE_Y}
+          width={238}
+          height={132}
+          kind="client"
+          title="User"
+          subtitle="Checkout"
+          status="OK"
+        />
+        <ArchNode
+          x={BACKBONE_X_WITH_BREAKER.order}
+          y={BACKBONE_Y}
+          width={260}
+          height={132}
+          kind="order"
+          title="Order Service"
+          subtitle="Sending calls"
+          status="HEALTHY"
+        />
+
+        <CircuitBreakerSwitch
+          x={BACKBONE_X_WITH_BREAKER.breaker}
+          y={BACKBONE_Y}
+          state={tripped ? 'OPEN' : 'CLOSED'}
+          armOpenRatio={armOpen}
+          subtitle={tripped ? 'THRESHOLD TRIPPED' : 'ALLOW REQUESTS'}
         />
 
         <ArchNode
-          x={950}
-          y={470}
-          width={300}
-          height={154}
-          kind="cache"
-          title="Redis Cache"
-          subtitle={isCrashPhase ? 'NODE CRASHED!' : 'Write Buffer + Queue'}
-          status={isCrashPhase ? 'CRASH' : 'HIT'}
-          dangerFlash={crashFlash}
-          highlight={highlightCache}
+          x={BACKBONE_X_WITH_BREAKER.payment}
+          y={BACKBONE_Y}
+          width={260}
+          height={132}
+          kind="payment"
+          title="Payment Service"
+          subtitle={failCount > 2 ? 'Errors rising' : 'Responding'}
+          status={failCount > 3 ? 'FAILING' : failCount > 1 ? 'SLOW' : 'HEALTHY'}
+          dangerFlash={failCount > 3 ? 0.85 : 0}
+          warningFlash={failCount > 1 && failCount <= 3 ? 0.6 : 0}
         />
-
-        {/* Crash Lightning Bolt + DATA LOST stamp at 05:22.88 ('We could lose those updates') */}
-        {dataLostReached && (
-          <g
-            transform={`translate(950, 330) scale(${interpolate(crashSpring, [0, 1], [1.6, 1], CLAMP)})`}
-            opacity={interpolate(crashSpring, [0, 0.3], [0, 1], CLAMP)}
-          >
-            <rect
-              x={-130}
-              y={-28}
-              width={260}
-              height={56}
-              rx={14}
-              fill="#7F1D1D"
-              stroke={COLORS.missFailure}
-              strokeWidth={3}
-            />
-            <text
-              x={0}
-              y={9}
-              textAnchor="middle"
-              fill="#FECACA"
-              fontFamily={FONTS.mono}
-              fontSize={24}
-              fontWeight={900}
-            >
-              ⚡ DATA LOST!
-            </text>
-          </g>
-        )}
-
         <ArchNode
-          x={1590}
-          y={470}
-          width={275}
-          height={148}
+          x={BACKBONE_X_WITH_BREAKER.db}
+          y={BACKBONE_Y}
+          width={236}
+          height={132}
           kind="db"
-          title="Database"
-          subtitle={isCrashPhase ? 'Missing Unflushed Data' : 'Load Stays Green'}
-          status={dbFresh ? 'FRESH' : undefined}
+          title="Payment DB"
+          subtitle="PostgreSQL"
+          status={failCount > 3 ? 'DEGRADED' : 'OK'}
         />
       </svg>
 
-      {/* Bottom Risk Banner + 4 Durability Safeguard Pills */}
+      {/* Rolling Time Window Failure Monitor Panel */}
       <div
         style={{
           position: 'absolute',
-          bottom: 62,
-          left: 72,
-          right: 72,
+          top: 560,
+          left: 240,
+          right: 240,
+          backgroundColor: COLORS.surfaceCard,
+          border: `2px solid ${tripped ? COLORS.failureRed : COLORS.borderBright}`,
+          borderRadius: 20,
+          padding: '26px 34px',
+          opacity: monitorOp,
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
-          gap: 20,
+          gap: 18,
+          boxShadow: '0 22px 55px rgba(0,0,0,0.45)',
         }}
       >
-        {isCrashPhase && (
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <span style={{ fontFamily: FONTS.mono, fontSize: 16, fontWeight: 800, color: COLORS.textPrimary }}>
+              ROLLING TIME-WINDOW MONITOR
+            </span>
+            <span
+              style={{
+                padding: '4px 12px',
+                borderRadius: 999,
+                backgroundColor: `${COLORS.requestCyan}20`,
+                border: `1px solid ${COLORS.requestCyan}88`,
+                fontFamily: FONTS.mono,
+                fontSize: 12.5,
+                fontWeight: 700,
+                color: '#67E8F9',
+              }}
+            >
+              ILLUSTRATIVE EXAMPLE (10s WINDOW • 50% THRESHOLD)
+            </span>
+          </div>
+
           <div
             style={{
-              backgroundColor: '#450A0A',
-              border: `2px solid ${COLORS.missFailure}`,
-              borderRadius: 16,
-              padding: '14px 32px',
-              fontFamily: FONTS.heading,
-              fontSize: 24,
+              fontFamily: FONTS.mono,
+              fontSize: 22,
               fontWeight: 800,
-              color: '#FECACA',
+              color: failRatePct > 50 ? COLORS.failureRed : COLORS.successGreen,
             }}
           >
-            ⚠ RISK: If cache crashes before flushing to DB, acknowledged writes are permanently lost!
+            FAILURE RATE: {visibleSamples.length > 0 ? `${failRatePct}%` : '0%'} ({failCount}/{visibleSamples.length})
           </div>
-        )}
+        </div>
 
-        <div style={{ display: 'flex', gap: 20, justifyContent: 'center' }}>
-          {SAFEGUARDS.map((item) => {
-            const sp = springAtAbsSec(frame, fps, s0, item.cueSec, 12, 160);
+        {/* 12 Request Event Slots */}
+        <div style={{ display: 'flex', gap: 12, height: 84, alignItems: 'center' }}>
+          {WINDOW_SAMPLES.map((sample, idx) => {
+            const shown = reachedAbsSec(frame, fps, s0, sample.cue);
+            const c = sample.ok ? COLORS.successGreen : COLORS.failureRed;
             return (
-              <PillBadge
-                key={item.label}
-                text={item.label}
-                icon="🛡"
-                color={COLORS.cyanAccent}
-                opacity={interpolate(sp, [0, 0.35], [0, 1], CLAMP)}
-                scale={interpolate(sp, [0, 1], [0.75, 1], CLAMP)}
-              />
+              <div
+                key={idx}
+                style={{
+                  flex: 1,
+                  height: 74,
+                  borderRadius: 12,
+                  backgroundColor: shown ? `${c}22` : COLORS.backgroundDeep,
+                  border: `2px solid ${shown ? c : COLORS.borderSubtle}`,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 4,
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: FONTS.mono,
+                    fontSize: 15,
+                    fontWeight: 800,
+                    color: shown ? c : COLORS.borderBright,
+                  }}
+                >
+                  {shown ? (sample.ok ? '200' : '500') : '···'}
+                </span>
+                <span
+                  style={{
+                    fontFamily: FONTS.mono,
+                    fontSize: 11.5,
+                    color: shown ? COLORS.textBody : COLORS.textSecondary,
+                  }}
+                >
+                  {shown ? (sample.ok ? 'OK' : 'FAIL') : `#${idx + 1}`}
+                </span>
+              </div>
             );
           })}
         </div>
+
+        {/* Threshold Progress Gauge */}
+        <div style={{ position: 'relative', height: 22, borderRadius: 11, backgroundColor: COLORS.surfaceElevated }}>
+          <div
+            style={{
+              width: `${Math.min(100, failRatePct)}%`,
+              height: '100%',
+              borderRadius: 11,
+              backgroundColor: failRatePct > 50 ? COLORS.failureRed : failRatePct >= 40 ? COLORS.warningAmber : COLORS.successGreen,
+            }}
+          />
+          {/* 50% threshold marker */}
+          <div
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: -6,
+              bottom: -6,
+              width: 3,
+              backgroundColor: COLORS.warningAmber,
+            }}
+          />
+          <span
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: -24,
+              transform: 'translateX(-50%)',
+              fontFamily: FONTS.mono,
+              fontSize: 11.5,
+              fontWeight: 700,
+              color: COLORS.warningAmber,
+            }}
+          >
+            EXAMPLE THRESHOLD: 50%
+          </span>
+        </div>
       </div>
+
+      <KeywordOverlay
+        text={tripped ? 'THRESHOLD CROSSED → BREAKER TRIPS' : 'STATE: CLOSED'}
+        subtext={tripped ? 'Transitioning immediately to OPEN state' : 'Allowing requests while tracking failure count'}
+        color={tripped ? COLORS.failureRed : COLORS.successGreen}
+        opacity={1}
+      />
     </AbsoluteFill>
   );
 };

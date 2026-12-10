@@ -1,18 +1,22 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONTS, getSceneByNumber } from './constants';
+import { BACKBONE_X_WITH_BREAKER, CircuitBreakerSwitch } from './CircuitDiagram';
 import {
   AnimatedArrow,
   ArchNode,
   CLAMP,
   CanvasBackdrop,
+  DataPacket,
   SceneHeader,
   interpolateAbs,
+  reachedAbsSec,
   springAtAbsSec,
   useLocalSec,
 } from './Shared';
 
 const SCENE = getSceneByNumber(8);
+const BACKBONE_Y = 365;
 
 export const Scene8: React.FC = () => {
   const frame = useCurrentFrame();
@@ -20,207 +24,208 @@ export const Scene8: React.FC = () => {
   const sec = useLocalSec();
   const s0 = SCENE.startSeconds;
 
-  // 202.5..215.8: Multi-service diagram builds; boilerplate code lines strike through & collapse
-  const svcDraw = interpolateAbs(frame, fps, s0, [203.0, 205.5], [0, 1]);
-  const strikeProg = interpolateAbs(frame, fps, s0, [209.0, 211.2], [0, 1]);
-  const afterSpring = springAtAbsSec(frame, fps, s0, 211.82, 13, 150);
+  const breakerSpring = springAtAbsSec(frame, fps, s0, 104.34, 15, 160);
+  const breakerTripped = reachedAbsSec(frame, fps, s0, 110.5);
+  const armOpen = interpolateAbs(frame, fps, s0, [110.5, 111.1], [0, 1]);
 
-  // 216.26..224.79: Amber infrastructure caveat card slides in
-  const caveatSpring = springAtAbsSec(frame, fps, s0, 216.26, 12, 140);
+  // Comparison cards appear at 112.84s ("Instead of waiting for every request to fail...")
+  const compareOp = interpolateAbs(frame, fps, s0, [112.84, 113.5], [0, 1]);
+  const compareY = interpolate(
+    springAtAbsSec(frame, fps, s0, 112.84, 16, 150),
+    [0, 1],
+    [28, 0],
+    CLAMP
+  );
+
+  // Blocked packet bouncing back at breaker (111.0..118.0s)
+  const rejectLoop = ((sec - 6) * 0.55) % 1;
+  const bounceT = rejectLoop < 0.5 ? rejectLoop * 2 : 1 - (rejectLoop - 0.5) * 2;
 
   return (
     <AbsoluteFill>
-      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.cacheNode} />
+      <CanvasBackdrop panX={sec * 4} panY={sec * 2} accentColor={COLORS.requestCyan} />
 
       <SceneHeader
-        badge="Strategy 2 • Read-Through"
-        badgeColor={COLORS.cyanAccent}
-        title="When to Use Read-Through & The Caveat"
-        subtitle="Uniform caching across microservices with cleaner application code"
+        badge="Software Pattern"
+        badgeColor={COLORS.requestCyan}
+        title="Inserting the Software Circuit Breaker"
+        subtitle="Placed between Order Service and Payment Service to reject failing calls immediately"
       />
 
-      {/* Left Panel: Multi-Service -> Unified Cache -> DB */}
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.user + 124}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.order - 134}
+          y2={BACKBONE_Y}
+          color={COLORS.requestCyan}
+          progress={1}
+          dashed
+          dashSpeed={1.8}
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.order + 134}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.breaker - 114}
+          y2={BACKBONE_Y}
+          color={breakerTripped ? COLORS.failureRed : COLORS.requestCyan}
+          progress={1}
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.breaker + 114}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.payment - 134}
+          y2={BACKBONE_Y}
+          color={breakerTripped ? COLORS.borderSubtle : COLORS.failureRed}
+          progress={1}
+          dashed={breakerTripped}
+          opacity={breakerTripped ? 0.35 : 1}
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_WITH_BREAKER.payment + 134}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_WITH_BREAKER.db - 122}
+          y2={BACKBONE_Y}
+          color={COLORS.failureRed}
+          progress={1}
+          dashed
+          dashSpeed={0.3}
+        />
+
+        {/* Fast-rejected packet bouncing back from Circuit Breaker */}
+        {breakerTripped && (
+          <DataPacket
+            x1={BACKBONE_X_WITH_BREAKER.order + 134}
+            y1={BACKBONE_Y}
+            x2={BACKBONE_X_WITH_BREAKER.breaker - 114}
+            y2={BACKBONE_Y}
+            t={bounceT}
+            label={rejectLoop < 0.5 ? 'REQ' : 'REJECT <1ms'}
+            color={COLORS.failureRed}
+          />
+        )}
+
+        <ArchNode
+          x={BACKBONE_X_WITH_BREAKER.user}
+          y={BACKBONE_Y}
+          width={238}
+          height={132}
+          kind="client"
+          title="User"
+          subtitle="Checkout"
+          status="OK"
+        />
+        <ArchNode
+          x={BACKBONE_X_WITH_BREAKER.order}
+          y={BACKBONE_Y}
+          width={260}
+          height={132}
+          kind="order"
+          title="Order Service"
+          subtitle="Protected caller"
+          status={breakerTripped ? 'PROTECTED' : 'SLOW'}
+          loadRatio={breakerTripped ? 0.22 : 0.72}
+        />
+
+        <CircuitBreakerSwitch
+          x={BACKBONE_X_WITH_BREAKER.breaker}
+          y={BACKBONE_Y}
+          state={breakerTripped ? 'OPEN' : 'CLOSED'}
+          armOpenRatio={armOpen}
+          scale={interpolate(breakerSpring, [0, 1], [0.8, 1], CLAMP)}
+          opacity={interpolate(breakerSpring, [0, 1], [0, 1], CLAMP)}
+        />
+
+        <ArchNode
+          x={BACKBONE_X_WITH_BREAKER.payment}
+          y={BACKBONE_Y}
+          width={260}
+          height={132}
+          kind="payment"
+          title="Payment Service"
+          subtitle="Unhealthy"
+          status="FAILING"
+          dangerFlash={1}
+        />
+        <ArchNode
+          x={BACKBONE_X_WITH_BREAKER.db}
+          y={BACKBONE_Y}
+          width={236}
+          height={132}
+          kind="db"
+          title="Payment DB"
+          subtitle="Overloaded"
+          status="OVERLOADED"
+          dangerFlash={0.85}
+        />
+      </svg>
+
+      {/* Side-by-side comparison cards (112.84s+) */}
       <div
         style={{
           position: 'absolute',
-          top: 255,
-          left: 72,
-          width: 960,
-          height: 690,
-          backgroundColor: COLORS.surfaceCard,
-          border: `1.5px solid ${COLORS.borderSubtle}`,
-          borderRadius: 22,
-          overflow: 'hidden',
-        }}
-      >
-        <div
-          style={{
-            padding: '18px 26px',
-            borderBottom: `1px solid ${COLORS.borderSubtle}`,
-            fontFamily: FONTS.mono,
-            fontSize: 15,
-            fontWeight: 700,
-            color: COLORS.cyanAccent,
-          }}
-        >
-          ✓ CONSISTENT LOADING ACROSS MULTIPLE SERVICES
-        </div>
-
-        <svg width="960" height="630" style={{ position: 'absolute', top: 60, left: 0 }}>
-          {/* Service A, B, C -> Unified Cache */}
-          <AnimatedArrow x1={260} y1={135} x2={425} y2={280} color={COLORS.cyanAccent} strokeWidth={3.2} progress={svcDraw} />
-          <AnimatedArrow x1={260} y1={315} x2={425} y2={315} color={COLORS.cyanAccent} strokeWidth={3.2} progress={svcDraw} />
-          <AnimatedArrow x1={260} y1={495} x2={425} y2={350} color={COLORS.cyanAccent} strokeWidth={3.2} progress={svcDraw} />
-
-          {/* Unified Cache -> DB */}
-          <AnimatedArrow
-            x1={665}
-            y1={315}
-            x2={745}
-            y2={315}
-            color={COLORS.databaseNode}
-            strokeWidth={3.8}
-            progress={svcDraw}
-          />
-
-          <ArchNode x={145} y={135} width={220} height={110} kind="service" title="Service A" subtitle="Orders" drawProgress={svcDraw} />
-          <ArchNode x={145} y={315} width={220} height={110} kind="service" title="Service B" subtitle="Catalog" drawProgress={svcDraw} />
-          <ArchNode x={145} y={495} width={220} height={110} kind="service" title="Service C" subtitle="Search" drawProgress={svcDraw} />
-
-          <ArchNode
-            x={545}
-            y={315}
-            width={240}
-            height={160}
-            kind="cache"
-            title="Unified Cache"
-            subtitle="Read-Through"
-            highlight
-            drawProgress={svcDraw}
-          />
-
-          <ArchNode x={845} y={315} width={190} height={135} kind="db" title="DB" subtitle="Shared" drawProgress={svcDraw} />
-        </svg>
-      </div>
-
-      {/* Right Column: Code Cleanup + Redis Caveat */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 255,
-          left: 1068,
-          right: 72,
+          top: 565,
+          left: 88,
+          right: 88,
           display: 'flex',
-          flexDirection: 'column',
-          gap: 24,
+          gap: 40,
+          opacity: compareOp,
+          transform: `translateY(${compareY}px)`,
         }}
       >
-        {/* Code Cleanup Visual */}
         <div
           style={{
-            backgroundColor: COLORS.surfaceCard,
-            border: `2px solid ${COLORS.hitSuccess}`,
-            borderRadius: 22,
-            padding: '24px 28px',
+            flex: 1,
+            backgroundColor: '#1E1118',
+            border: `2px solid ${COLORS.failureRed}88`,
+            borderRadius: 20,
+            padding: '28px 34px',
             display: 'flex',
             flexDirection: 'column',
-            gap: 16,
+            gap: 14,
           }}
         >
-          <div style={{ fontFamily: FONTS.heading, fontSize: 23, fontWeight: 800, color: COLORS.hitSuccess }}>
-            ✓ Cleaner Application Code
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 800, color: '#FCA5A5' }}>
+              WITHOUT CIRCUIT BREAKER
+            </span>
+            <span style={{ fontFamily: FONTS.mono, fontSize: 14, fontWeight: 700, color: COLORS.failureRed }}>
+              5,000ms WAIT
+            </span>
           </div>
-
-          {/* Boilerplate block getting struck through */}
-          <div
-            style={{
-              backgroundColor: COLORS.backgroundDeep,
-              borderRadius: 14,
-              padding: '16px 20px',
-              fontFamily: FONTS.mono,
-              fontSize: 16,
-              lineHeight: 1.65,
-              color: COLORS.textSecondary,
-              position: 'relative',
-              opacity: interpolate(strikeProg, [0, 1], [1, 0.72], CLAMP),
-            }}
-          >
-            <div>val, err := redis.Get(ctx, key)</div>
-            <div>if err == redis.Nil {'{'}</div>
-            <div style={{ paddingLeft: 20 }}>val = db.Query(key)</div>
-            <div style={{ paddingLeft: 20 }}>redis.Set(ctx, key, val, ttl)</div>
-            <div>{'}'}</div>
-            {/* Red strike line */}
-            {strikeProg > 0.05 && (
-              <div
-                style={{
-                  position: 'absolute',
-                  left: 16,
-                  top: '50%',
-                  width: `${strikeProg * 92}%`,
-                  height: 3,
-                  backgroundColor: COLORS.missFailure,
-                }}
-              />
-            )}
+          <div style={{ fontFamily: FONTS.heading, fontSize: 28, fontWeight: 800, color: COLORS.textPrimary }}>
+            Every request still travels to a failing service
           </div>
-
-          {/* Clean single-line call */}
-          <div
-            style={{
-              backgroundColor: '#052E16',
-              border: `2px solid ${COLORS.hitSuccess}`,
-              borderRadius: 14,
-              padding: '16px 20px',
-              fontFamily: FONTS.mono,
-              fontSize: 20,
-              fontWeight: 700,
-              color: '#86EFAC',
-              opacity: interpolate(afterSpring, [0, 0.4], [0, 1], CLAMP),
-              transform: `translateY(${interpolate(afterSpring, [0, 1], [20, 0], CLAMP)}px)`,
-            }}
-          >
-            val := cache.Get(ctx, key) // miss handled!
+          <div style={{ fontFamily: FONTS.body, fontSize: 19, color: COLORS.textBody, lineHeight: 1.45 }}>
+            Requests wait for the full timeout, holding goroutines and connections hostage until Order Service crashes.
           </div>
         </div>
 
-        {/* Amber Infrastructure Caveat Card (14s..23s) */}
         <div
           style={{
-            backgroundColor: '#291D0A',
-            border: `2.5px solid ${COLORS.cacheNode}`,
-            borderRadius: 22,
-            padding: '26px 28px',
+            flex: 1,
+            backgroundColor: '#0B1D26',
+            border: `2px solid ${COLORS.requestCyan}`,
+            borderRadius: 20,
+            padding: '28px 34px',
             display: 'flex',
-            alignItems: 'flex-start',
-            gap: 20,
-            opacity: interpolate(caveatSpring, [0, 0.35], [0, 1], CLAMP),
-            transform: `translateX(${interpolate(caveatSpring, [0, 1], [70, 0], CLAMP)}px)`,
+            flexDirection: 'column',
+            gap: 14,
           }}
         >
-          <div
-            style={{
-              width: 58,
-              height: 58,
-              borderRadius: 14,
-              backgroundColor: `${COLORS.cacheNode}24`,
-              border: `2px solid ${COLORS.cacheNode}`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 28,
-              flexShrink: 0,
-            }}
-          >
-            🔧
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 800, color: '#67E8F9' }}>
+              WITH CIRCUIT BREAKER (OPEN)
+            </span>
+            <span style={{ fontFamily: FONTS.mono, fontSize: 14, fontWeight: 700, color: COLORS.successGreen }}>
+              &lt; 1ms FAIL FAST
+            </span>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div style={{ fontFamily: FONTS.heading, fontSize: 23, fontWeight: 800, color: COLORS.cacheNode }}>
-              ⚠ Infrastructure / Library Support Required
-            </div>
-            <div style={{ fontFamily: FONTS.body, fontSize: 19, color: COLORS.textPrimary, lineHeight: 1.45 }}>
-              Not built-in by default in standard Redis setups—requires a caching library (e.g., Caffeine, Ehcache) or a custom proxy/loader layer.
-            </div>
+          <div style={{ fontFamily: FONTS.heading, fontSize: 28, fontWeight: 800, color: COLORS.textPrimary }}>
+            Reject or handle requests immediately
+          </div>
+          <div style={{ fontFamily: FONTS.body, fontSize: 19, color: COLORS.textBody, lineHeight: 1.45 }}>
+            No waiting on dead dependencies. Order Service frees resources immediately and shields downstream Payment Service.
           </div>
         </div>
       </div>

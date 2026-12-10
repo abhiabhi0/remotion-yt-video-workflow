@@ -140,6 +140,9 @@ npx remotion render <CompositionId> out/<slug>-4K.mp4 --crf=18 --scale=2 --concu
 | `social-media-skills` | Hooks, Retention & Scripting | Generating scroll-stopping hooks (`hook-generator`), content matrices (`content-matrix`), and drafting `script.json`. |
 | `elevenlabs/skills` | Voiceover & Dubbing | Synthesizing narration (`text-to-speech`) or multi-language dubbing (`dubbing`) into `public/audio/<slug>/`. |
 | `ffmpeg-skill` | Audio/Video Post-Processing | Audio normalization, trimming, format conversion, or local caption burn-in (provided via `OpenMontage`'s `ffmpeg` skill). |
+| `google-gemini/gemini-skills` | AI Images & Video (`GEMINI_API_KEY`) | Official `google-genai` SDK image generation/editing (`gemini-api-dev`) and `gemini-omni-1.2-flash` video/I2V (`gemini-omni-flash-api`). |
+| `vargHQ/video-asset-sources` | Stock Footage & Commercial Licensing | Sourcing CC0/royalty-free B-roll, music, and SFX across 97 databases (Pexels, Pixabay, Wikimedia, Freesound) with `record_asset.py` license tracking. |
+| `youtube-agent-skill` | YouTube Hooks, Retention & Packaging | Long-form YouTube hook scoring (`yt-script`), Studio retention audits (`yt-retention`), title+thumbnail pairing (`yt-package`), chapters (`yt-chapters`), and transcript cuts (`yt-edit`). |
 
 ### Multi-Agent Setup (`Antigravity` & `Claude Code`)
 

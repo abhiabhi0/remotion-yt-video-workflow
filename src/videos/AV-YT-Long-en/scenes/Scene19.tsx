@@ -1,55 +1,139 @@
-// src/scenes/Scene19.tsx
-import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import React from 'react';
+import { useCurrentFrame, useVideoConfig } from 'remotion';
+import type { SceneComponentProps } from '../LongComposition';
+import {
+  AtmosphericVideo,
+  DocumentaryCaptionBadge,
+} from './CinematicPrimitives';
+import {
+  DocumentaryStage,
+  clampInterpolate,
+  cueWindow,
+  useSceneFade,
+} from './Shared';
 
-const COLORS = {
-  bg: "#0F0E17",
-  saffron: "#FF9933",
-  gold: "#D4AF37",
-  offWhite: "#F5F3EE",
-};
-
-export const Scene19: React.FC<{ durationInFrames: number; scene: any }> = ({
-  durationInFrames,
-}) => {
+/**
+ * Scene 19 (596.84s–641.17s): Practice in Everyday Life.
+ * Grounded real-world transitions: mountain cave contrast -> phone message -> conversation ->
+ * fading notebook memory -> finishing laptop work -> sunlit autumn wind.
+ */
+const Scene19: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
   const frame = useCurrentFrame();
-  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const fadeOut = interpolate(frame, [durationInFrames - 15, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
 
-  const t = interpolate(frame, [10, durationInFrames * 0.85], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const arcOpacity = interpolate(t, [0, 0.2, 0.72, 1], [0, 0.95, 0.6, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const dashOffset = interpolate(t, [0, 1], [1200, -1200]);
+  const fadeOpacity = useSceneFade(durationInFrames, 18, 22);
+
+  // Crisp storytelling rhythm synced to exact spoken everyday moments:
+  // 0.0–5.0s: Snowy mountain ("Himalayan cave")
+  const mtnOp = clampInterpolate(t, [0, 0.8, 4.4, 5.4], [0.2, 0.88, 0.88, 0]);
+  // 4.8–7.9s: Ordinary study/desk ("ordinary life")
+  const deskIntroOp = clampInterpolate(t, [4.6, 5.4, 7.5, 8.2], [0, 0.88, 0.88, 0]);
+  // 7.8–12.5s: Phone message ("When you finish reading a message")
+  const phoneOp = clampInterpolate(t, [7.7, 8.3, 11.9, 12.7], [0, 0.9, 0.9, 0]);
+  // 12.2–17.2s: Dusk conversation quiet ("When a conversation ends")
+  const convoOp = clampInterpolate(t, [12.1, 12.8, 16.7, 17.5], [0, 0.88, 0.88, 0]);
+  // 17.0–22.0s: Memory fading ("When a memory fades")
+  const memoryOp = clampInterpolate(t, [16.9, 17.6, 21.4, 22.2], [0, 0.86, 0.86, 0]);
+  // 21.8–27.5s: Finishing task ("When you finish one task")
+  const laptopOp = clampInterpolate(t, [21.7, 22.4, 27.0, 28.0], [0, 0.88, 0.88, 0]);
+  // 27.4–44.33s: Warm tranquil natural autumn wind ("Gently · Naturally · Without tension")
+  const foliageOp = clampInterpolate(t, [27.3, 28.8, 43.0, 44.33], [0, 0.82, 0.78, 0.55]);
+
+  const cCave = cueWindow(t, 0.5, 7.6, 0.5, 0.5);
+  const cMsg = cueWindow(t, 8.0, 12.2, 0.4, 0.4);
+  const cSpeak = cueWindow(t, 12.6, 17.0, 0.4, 0.4);
+  const cMem = cueWindow(t, 17.4, 21.8, 0.4, 0.4);
+  const cTask = cueWindow(t, 22.2, 27.0, 0.4, 0.4);
+  const cGentle = cueWindow(t, 35.0, 43.8, 0.6, 0.6);
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
-      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ width: "100%", height: "100%" }}>
-        <path
-          d="M 360,780 Q 920,420 1520,250"
-          fill="none"
-          stroke={COLORS.saffron}
-          strokeWidth={3.5}
-          strokeLinecap="round"
-          strokeDasharray="340 1400"
-          strokeDashoffset={dashOffset}
-          opacity={arcOpacity}
-        />
-        <circle
-          cx={interpolate(t, [0, 1], [360, 1520])}
-          cy={interpolate(t * t, [0, 1], [780, 250]) - Math.sin(t * Math.PI) * 110}
-          r={6}
-          fill={COLORS.offWhite}
-          opacity={arcOpacity}
-        />
-      </svg>
-    </AbsoluteFill>
+    <DocumentaryStage
+      scenePrefix="s19"
+      fadeOpacity={fadeOpacity}
+      bgGlowOpacity={0.68}
+      backdrop={
+        <>
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/snowy_mountain_fog.mp4"
+            opacity={mtnOp}
+            playbackRate={0.85}
+            grade="midnight"
+          />
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/writing_notebook.mp4"
+            opacity={deskIntroOp + memoryOp}
+            playbackRate={0.85}
+            grade="temple-amber"
+          />
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/phone_night.mp4"
+            opacity={phoneOp}
+            playbackRate={0.85}
+            grade="midnight"
+          />
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/silhouette_dusk.mp4"
+            opacity={convoOp}
+            playbackRate={0.8}
+            grade="midnight"
+          />
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/man_typing_laptop.mp4"
+            opacity={laptopOp}
+            playbackRate={0.9}
+            grade="natural-muted"
+          />
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/autumn_leaves.mp4"
+            opacity={foliageOp}
+            playbackRate={0.75}
+            grade="temple-amber"
+          />
+        </>
+      }
+      overlay={
+        <>
+          <DocumentaryCaptionBadge
+            kicker="Everyday Life"
+            headline="No Himalayan Cave Required"
+            opacity={cCave}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            kicker="Micro-Transition · 1"
+            headline="Pause Before Opening the Next Message"
+            opacity={cMsg}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            kicker="Micro-Transition · 2"
+            headline="Notice Silence When Conversation Ends"
+            opacity={cSpeak}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            kicker="Micro-Transition · 3"
+            headline="Notice the Space As a Memory Fades"
+            opacity={cMem}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            kicker="Micro-Transition · 4"
+            headline="Rest Brief Moments Between Finished Tasks"
+            opacity={cTask}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            kicker="Effortless Approach"
+            headline="Gently · Naturally · Without Tension"
+            opacity={cGentle}
+            position="bottom-center"
+          />
+        </>
+      }
+    />
   );
 };
+
+export default Scene19;

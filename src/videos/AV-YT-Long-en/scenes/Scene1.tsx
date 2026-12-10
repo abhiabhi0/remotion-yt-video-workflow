@@ -2,237 +2,193 @@ import React from 'react';
 import { Easing, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { SceneComponentProps } from '../LongComposition';
 import {
+  AtmosphericVideo,
+  DocumentaryCaptionBadge,
+  VolumetricLightShaft,
+} from './CinematicPrimitives';
+import {
   CANVAS,
-  MEDITATOR_PATHS,
-  MeditatorLinework,
-  NocturneCanvas,
+  DocumentaryStage,
   PALETTE,
   clampInterpolate,
+  cueWindow,
   generateParticles,
   particleColor,
   useBreath,
   useSceneFade,
 } from './Shared';
 
-const DUST_PARTICLES = generateParticles(28, 101, {
+const HOOK_EMBERS = generateParticles(18, 101, {
   xMin: 260,
   xMax: 1660,
-  yMin: 180,
-  yMax: 740,
+  yMin: 200,
+  yMax: 880,
 });
 
-const SPINE_NODES = [700, 650, 602, 554, 506, 464, 428];
-
 /**
- * Scene 1: Arrival (0.0s–16.5s)
- * Centered minimalist meditating silhouette in thin antique gold (#D4AF37)
- * linework above a soft horizon line; subtle saffron (#FF9933) vertical
- * alignment glow rising along the spine.
+ * Scene 1 (0.00s–11.54s): Cold open hook — experiencing the sudden mystery of the gap between two thoughts.
  */
 const Scene1: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
 
-  // Scene 1 fades in over 60 frames (2.0s) and fades out over 45 frames (1.5s)
-  const fadeOpacity = useSceneFade(durationInFrames, 60, 45);
-  const breath = useBreath(8);
+  const fadeOpacity = useSceneFade(durationInFrames, 10, 22);
+  const breath = useBreath(7);
+  const cameraScale = clampInterpolate(t, [0, 11.5], [1.0, 1.07], Easing.inOut(Easing.sin));
 
-  // Vertical alignment glow rises gently along the spine from 1.2s to 10.5s
-  const spineRise = clampInterpolate(
-    frame,
-    [36, 315],
-    [0, 1],
-    Easing.inOut(Easing.sin)
-  );
-  const spineGlowTopY = clampInterpolate(spineRise, [0, 1], [724, 412]);
-  const spineGlowOpacity =
-    clampInterpolate(frame, [30, 150], [0, 0.58], Easing.inOut(Easing.sin)) *
-    (0.86 + 0.14 * breath);
+  // Twin luminous thought forms drift inward and halt short of touching
+  const leftOrbX = clampInterpolate(t, [0.3, 4.9], [440, 815], Easing.out(Easing.cubic));
+  const rightOrbX = clampInterpolate(t, [0.8, 5.2], [1480, 1105], Easing.out(Easing.cubic));
+  const leftFade = clampInterpolate(t, [2.4, 3.8, 6.2, 9.2], [0.95, 0.55, 0.45, 0.16]);
+  const rightFade = clampInterpolate(t, [4.2, 5.6, 6.4, 9.2], [0.95, 0.65, 0.48, 0.18]);
 
-  // Outer halo settles slowly from a wider softer radius into calm presence
-  const haloScale =
-    clampInterpolate(frame, [0, 210], [1.14, 1.0], Easing.out(Easing.cubic)) +
-    0.03 * breath;
-  const haloOpacity =
-    clampInterpolate(frame, [15, 165], [0, 0.36], Easing.inOut(Easing.sin)) *
-    (0.85 + 0.15 * breath);
+  // Luminous golden vertical interval opens precisely on "the tiny, almost invisible space between them" (6.4s)
+  const slitHeight = clampInterpolate(t, [5.9, 9.8], [16, 540], Easing.out(Easing.cubic));
+  const slitGlow = clampInterpolate(t, [5.9, 8.4], [0.06, 0.96], Easing.inOut(Easing.sin));
+  const slitWidth = 2.6 + 1.4 * breath;
 
-  // Subtle horizon reveal
-  const horizonHalfWidth = clampInterpolate(
-    frame,
-    [15, 180],
-    [220, 740],
-    Easing.out(Easing.cubic)
-  );
+  // Smoke whisper drifts cleanly around the opening central gap
+  const smokeOpacity = clampInterpolate(t, [0.2, 2.5, 9.5, 11.5], [0.18, 0.48, 0.4, 0.25]);
 
-  // Imperceptible breathing lift on the silhouette
-  const silhouetteDriftY = -2.5 * breath;
+  // Immediate hook question early + space reveal caption late
+  const hookQuestionOpacity = cueWindow(t, 0.15, 3.6, 0.3, 0.6);
+  const gapBadgeOpacity = cueWindow(t, 6.4, 11.2, 0.7, 0.6);
 
   return (
-    <NocturneCanvas
+    <DocumentaryStage
       scenePrefix="s1"
       fadeOpacity={fadeOpacity}
-      bgGlowCenterY="54%"
-      bgGlowRadius="58%"
+      bgGlowCenterY="50%"
+      bgGlowRadius="54%"
+      bgGlowOpacity={0.68 + 0.2 * slitGlow}
+      cameraScale={cameraScale}
+      backdrop={
+        <>
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/dark_smoke.mp4"
+            opacity={smokeOpacity}
+            playbackRate={0.7}
+            grade="silver-moon"
+            vignette={0.84}
+            mixBlendMode="screen"
+          />
+          <VolumetricLightShaft
+            opacity={0.05 + 0.22 * slitGlow}
+            angleDeg={0}
+            xPercent={50}
+            widthPercent={18 + 10 * slitGlow}
+            color={PALETTE.goldSoft}
+          />
+        </>
+      }
       defs={
         <>
-          <radialGradient id="s1-halo-grad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={PALETTE.saffron} stopOpacity={0.55} />
-            <stop offset="42%" stopColor={PALETTE.gold} stopOpacity={0.18} />
-            <stop offset="100%" stopColor={PALETTE.bg} stopOpacity={0} />
+          <radialGradient id="s1-orb-gold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={PALETTE.ivory} stopOpacity={0.9} />
+            <stop offset="30%" stopColor={PALETTE.gold} stopOpacity={0.55} />
+            <stop offset="70%" stopColor={PALETTE.saffron} stopOpacity={0.14} />
+            <stop offset="100%" stopColor={PALETTE.bgDeep} stopOpacity={0} />
           </radialGradient>
 
-          <linearGradient id="s1-spine-grad" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor={PALETTE.saffron} stopOpacity={0.85} />
-            <stop offset="65%" stopColor={PALETTE.gold} stopOpacity={0.45} />
-            <stop offset="100%" stopColor={PALETTE.saffron} stopOpacity={0} />
-          </linearGradient>
-
-          <linearGradient id="s1-horizon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="s1-slit-grad" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor={PALETTE.gold} stopOpacity={0} />
-            <stop offset="22%" stopColor={PALETTE.gold} stopOpacity={0.32} />
-            <stop offset="50%" stopColor={PALETTE.gold} stopOpacity={0.62} />
-            <stop offset="78%" stopColor={PALETTE.gold} stopOpacity={0.32} />
+            <stop offset="24%" stopColor={PALETTE.saffron} stopOpacity={0.82} />
+            <stop offset="50%" stopColor={PALETTE.ivory} stopOpacity={1} />
+            <stop offset="76%" stopColor={PALETTE.saffron} stopOpacity={0.82} />
             <stop offset="100%" stopColor={PALETTE.gold} stopOpacity={0} />
           </linearGradient>
 
-          <filter id="s1-soft-blur" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="24" />
-          </filter>
+          <radialGradient id="s1-gap-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={PALETTE.saffron} stopOpacity={0.48} />
+            <stop offset="48%" stopColor={PALETTE.gold} stopOpacity={0.14} />
+            <stop offset="100%" stopColor={PALETTE.bgDeep} stopOpacity={0} />
+          </radialGradient>
 
-          <filter id="s1-spine-blur" x="-200%" y="-20%" width="500%" height="140%">
-            <feGaussianBlur stdDeviation="12" />
-          </filter>
-
-          <filter id="s1-line-glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
+          <filter id="s1-blur-lg" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="22" />
           </filter>
         </>
       }
+      overlay={
+        <>
+          <DocumentaryCaptionBadge
+            headline="What happens between two thoughts?"
+            opacity={hookQuestionOpacity}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            kicker="Vijñāna Bhairava Tantra"
+            headline="The Invisible Space Between Them"
+            opacity={gapBadgeOpacity}
+            position="bottom-center"
+          />
+        </>
+      }
     >
-      {/* Ambient slow-drifting dust */}
-      <g>
-        {DUST_PARTICLES.map((p) => {
-          const px = p.x + Math.sin(t * 0.25 * p.speed + p.phase) * 16;
-          const py = p.y + (t * p.driftY * 0.22) % 140;
-          const twinkle = 0.55 + 0.45 * Math.sin(t * 0.6 * p.speed + p.phase);
-          return (
-            <circle
-              key={p.id}
-              cx={px}
-              cy={py}
-              r={p.r * 0.75}
-              fill={particleColor(p.tone)}
-              opacity={p.opacity * 0.45 * twinkle}
-            />
-          );
-        })}
-      </g>
+      {/* Subtle drifting luminous motes */}
+      {HOOK_EMBERS.map((p, i) => {
+        const py = p.y - ((t * p.speed * 16 + p.phase * 18) % 90);
+        const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.4 + p.phase));
+        return (
+          <circle
+            key={i}
+            cx={p.x}
+            cy={py < 140 ? py + 760 : py}
+            r={p.r}
+            fill={particleColor(p.tone)}
+            opacity={p.opacity * twinkle}
+          />
+        );
+      })}
 
-      {/* Settling outer saffron-gold halo behind silhouette */}
-      <g
-        transform={`translate(${CANVAS.cx}, 575) scale(${haloScale}) translate(${-CANVAS.cx}, -575)`}
-        opacity={haloOpacity}
-      >
+      {/* Thought A (Just Had) */}
+      <g opacity={leftFade} transform={`translate(${leftOrbX}, ${CANVAS.centerY})`}>
+        <circle r={120} fill="url(#s1-orb-gold)" filter="url(#s1-blur-lg)" />
         <circle
-          cx={CANVAS.cx}
-          cy={575}
-          r={270}
-          fill="url(#s1-halo-grad)"
-          filter="url(#s1-soft-blur)"
-        />
-        <circle
-          cx={CANVAS.cx}
-          cy={575}
-          r={215}
+          r={48}
           fill="none"
-          stroke={PALETTE.gold}
-          strokeWidth={0.9}
-          strokeOpacity={0.22}
-          strokeDasharray="3 10"
+          stroke={PALETTE.goldSoft}
+          strokeWidth={1.3}
+          strokeDasharray="6 8"
+          opacity={0.7}
         />
+        <circle r={13} fill={PALETTE.ivory} opacity={0.92} />
       </g>
 
-      {/* Soft horizontal horizon line */}
-      <line
-        x1={CANVAS.cx - horizonHalfWidth}
-        y1={740}
-        x2={CANVAS.cx + horizonHalfWidth}
-        y2={740}
-        stroke="url(#s1-horizon-grad)"
-        strokeWidth={1.6}
-      />
+      {/* Thought B (About to Have) */}
+      <g opacity={rightFade} transform={`translate(${rightOrbX}, ${CANVAS.centerY})`}>
+        <circle r={116} fill="url(#s1-orb-gold)" filter="url(#s1-blur-lg)" />
+        <circle
+          r={46}
+          fill="none"
+          stroke={PALETTE.silver}
+          strokeWidth={1.3}
+          strokeDasharray="6 8"
+          opacity={0.68}
+        />
+        <circle r={13} fill={PALETTE.silver} opacity={0.92} />
+      </g>
+
+      {/* Luminous Threshold Aperture */}
       <ellipse
-        cx={CANVAS.cx}
-        cy={742}
-        rx={210 + 18 * breath}
-        ry={10}
-        fill={PALETTE.saffron}
-        opacity={0.14 * (0.85 + 0.15 * breath)}
-        filter="url(#s1-soft-blur)"
+        cx={CANVAS.centerX}
+        cy={CANVAS.centerY}
+        rx={92 + 52 * slitGlow}
+        ry={slitHeight * 0.54}
+        fill="url(#s1-gap-halo)"
+        opacity={slitGlow}
       />
-
-      {/* Rising saffron vertical alignment glow along the spine */}
-      <g transform={`translate(0, ${silhouetteDriftY})`}>
-        <line
-          x1={MEDITATOR_PATHS.spineX}
-          y1={726}
-          x2={MEDITATOR_PATHS.spineX}
-          y2={spineGlowTopY}
-          stroke="url(#s1-spine-grad)"
-          strokeWidth={16}
-          strokeLinecap="round"
-          opacity={spineGlowOpacity * 0.75}
-          filter="url(#s1-spine-blur)"
-        />
-        <line
-          x1={MEDITATOR_PATHS.spineX}
-          y1={726}
-          x2={MEDITATOR_PATHS.spineX}
-          y2={spineGlowTopY}
-          stroke={PALETTE.saffron}
-          strokeWidth={2}
-          strokeLinecap="round"
-          opacity={spineGlowOpacity * 0.9}
-        />
-
-        {/* Delicate spine alignment nodes illuminating sequentially */}
-        {SPINE_NODES.map((ny, idx) => {
-          const threshold = idx / (SPINE_NODES.length - 1);
-          const nodeOpacity = clampInterpolate(
-            spineRise,
-            [Math.max(0, threshold - 0.12), Math.min(1, threshold + 0.08)],
-            [0, 0.55],
-            Easing.inOut(Easing.sin)
-          );
-          return (
-            <circle
-              key={ny}
-              cx={MEDITATOR_PATHS.spineX}
-              cy={ny}
-              r={2.4 + 0.7 * breath}
-              fill={PALETTE.saffron}
-              opacity={nodeOpacity * (0.8 + 0.2 * breath)}
-            />
-          );
-        })}
-
-        {/* Minimalist meditating silhouette in thin antique gold linework */}
-        <MeditatorLinework
-          stroke={PALETTE.gold}
-          strokeWidth={2.1}
-          opacity={0.72}
-          fill={PALETTE.bg}
-          fillOpacity={0.35}
-          filter="url(#s1-line-glow)"
-        />
-      </g>
-    </NocturneCanvas>
+      <rect
+        x={CANVAS.centerX - slitWidth / 2}
+        y={CANVAS.centerY - slitHeight / 2}
+        width={slitWidth}
+        height={slitHeight}
+        rx={slitWidth}
+        fill="url(#s1-slit-grad)"
+        opacity={0.25 + 0.75 * slitGlow}
+      />
+    </DocumentaryStage>
   );
 };
 

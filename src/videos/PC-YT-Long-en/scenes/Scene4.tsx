@@ -1,14 +1,16 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONTS, getSceneByNumber } from './constants';
+import { BACKBONE_X_NO_BREAKER } from './CircuitDiagram';
 import {
   AnimatedArrow,
   ArchNode,
   CLAMP,
   CanvasBackdrop,
+  CountdownRing,
+  DataPacket,
+  PillBadge,
   SceneHeader,
-  absSecToLocalFrame,
-  brightTextForAccent,
   interpolateAbs,
   reachedAbsSec,
   springAtAbsSec,
@@ -16,12 +18,12 @@ import {
 } from './Shared';
 
 const SCENE = getSceneByNumber(4);
+const BACKBONE_Y = 470;
 
-const TRADEOFFS = [
-  { label: 'Consistency', sub: 'Stale vs fresh reads', x: 960, y: 270, delay: 71.62, color: COLORS.cacheNode },
-  { label: 'Expiration', sub: 'Choosing the right TTL', x: 1295, y: 345, delay: 72.92, color: COLORS.cacheNode },
-  { label: 'Invalidation', sub: 'Deleting stale keys on write', x: 960, y: 695, delay: 73.62, color: COLORS.missFailure },
-  { label: 'Cache Failure', sub: 'What when Redis goes down?', x: 625, y: 345, delay: 74.6, color: COLORS.missFailure },
+const ROOT_CAUSES = [
+  { label: 'DB Overloaded', cueSec: 49.2 },
+  { label: 'Connection Pool Exhausted', cueSec: 51.24 },
+  { label: 'Buggy Deployment', cueSec: 52.84 },
 ];
 
 export const Scene4: React.FC = () => {
@@ -30,234 +32,203 @@ export const Scene4: React.FC = () => {
   const sec = useLocalSec();
   const s0 = SCENE.startSeconds;
 
-  // Red flicker on Cache node when 'cache fails' is spoken (75.20s..78.60s)
-  const crashStartF = absSecToLocalFrame(75.2, s0, fps);
-  const crashEndF = absSecToLocalFrame(78.6, s0, fps);
-  const cacheDanger =
-    frame >= crashStartF && frame <= crashEndF
-      ? 0.5 + 0.5 * Math.sin(((frame - crashStartF) / fps) * 18)
-      : 0;
+  const paymentWarn = reachedAbsSec(frame, fps, s0, 46.2);
+  const paymentFail = reachedAbsSec(frame, fps, s0, 50.0);
+  const timeoutPhase = reachedAbsSec(frame, fps, s0, 55.7);
 
-  // 01:19.48–01:26.72: Pills fade out; camera zooms onto Cache <-> DB link
-  const pillsFadeOut = interpolateAbs(frame, fps, s0, [78.6, 79.4], [1, 0]);
-  const zoomScale = interpolateAbs(frame, fps, s0, [79.2, 80.8], [1, 1.24]);
-  const zoomShiftX = interpolateAbs(frame, fps, s0, [79.2, 80.8], [0, -240]);
-  const zoomShiftY = interpolateAbs(frame, fps, s0, [79.2, 80.8], [0, -20]);
-  const appOpacity = interpolateAbs(frame, fps, s0, [79.2, 80.2], [0.75, 0.18]);
+  // 5-second timeout countdown animation: 55.70 -> 59.90s
+  const timeoutProgress = interpolateAbs(frame, fps, s0, [56.0, 59.8], [0, 1]);
+  const elapsedSec = (timeoutProgress * 5).toFixed(1);
+  const latencyMs = Math.round(
+    interpolateAbs(frame, fps, s0, [46.5, 58.8], [28, 5000])
+  );
 
-  const isQuestionPhase = reachedAbsSec(frame, fps, s0, 79.48);
-  const questionSpring = springAtAbsSec(frame, fps, s0, 79.48, 13, 140);
-  const pulseQ = 1 + Math.sin(sec * 6) * 0.08;
+  // Slow/stalled request packet creeping toward Payment Service
+  const stalledT = interpolateAbs(frame, fps, s0, [56.0, 59.8], [0.08, 0.72]);
+  const realProblemOp = interpolateAbs(frame, fps, s0, [60.4, 61.2], [0, 1]);
 
   return (
     <AbsoluteFill>
-      <CanvasBackdrop panX={sec * 5} accentColor={COLORS.missFailure} />
-
-      <SceneHeader
-        badge="Engineering Reality"
-        badgeColor={COLORS.cacheNode}
-        title="Caching Introduces Real Trade-Offs"
-        subtitle="Speed is never free—every cache adds a second source of state"
+      <CanvasBackdrop
+        panX={sec * 4}
+        panY={sec * 2}
+        accentColor={paymentFail ? COLORS.failureRed : COLORS.warningAmber}
       />
 
-      {/* Zoomable SVG Canvas */}
+      <SceneHeader
+        badge="Degradation Begins"
+        badgeColor={COLORS.warningAmber}
+        title="Payment Service Starts Failing"
+        subtitle="Latency climbs from milliseconds to 5-second timeouts under downstream stress"
+      />
+
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+        <AnimatedArrow
+          x1={BACKBONE_X_NO_BREAKER.user + 132}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_NO_BREAKER.order - 142}
+          y2={BACKBONE_Y}
+          color={COLORS.requestCyan}
+          progress={1}
+          dashed
+          dashSpeed={1.8}
+          label="Incoming Orders"
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_NO_BREAKER.order + 142}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_NO_BREAKER.payment - 142}
+          y2={BACKBONE_Y}
+          color={timeoutPhase ? COLORS.failureRed : COLORS.warningAmber}
+          progress={1}
+          dashed
+          dashSpeed={timeoutPhase ? 0.45 : 1.0}
+          label={timeoutPhase ? 'WAITING 5.0s...' : `LATENCY: ${latencyMs}ms`}
+          labelOffsetY={-26}
+        />
+        <AnimatedArrow
+          x1={BACKBONE_X_NO_BREAKER.payment + 142}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_NO_BREAKER.db - 136}
+          y2={BACKBONE_Y}
+          color={paymentFail ? COLORS.failureRed : COLORS.warningAmber}
+          progress={1}
+          dashed
+          dashSpeed={0.35}
+          label="LOCKED / SLOW"
+          labelOffsetY={-26}
+        />
+
+        {/* Stalled packet waiting on Payment Service */}
+        <DataPacket
+          x1={BACKBONE_X_NO_BREAKER.order + 142}
+          y1={BACKBONE_Y}
+          x2={BACKBONE_X_NO_BREAKER.payment - 142}
+          y2={BACKBONE_Y}
+          t={stalledT}
+          label={`${elapsedSec}s`}
+          color={COLORS.failureRed}
+          visible={timeoutPhase}
+        />
+
+        {/* 5.0s Timeout Countdown Ring */}
+        {timeoutPhase && (
+          <CountdownRing
+            x={(BACKBONE_X_NO_BREAKER.order + BACKBONE_X_NO_BREAKER.payment) / 2}
+            y={BACKBONE_Y + 125}
+            radius={52}
+            progress={timeoutProgress}
+            displayValue={`${elapsedSec}s`}
+            label="TIMEOUT"
+            color={timeoutProgress > 0.85 ? COLORS.failureRed : COLORS.warningAmber}
+            opacity={interpolateAbs(frame, fps, s0, [55.7, 56.2], [0, 1])}
+          />
+        )}
+
+        {/* Backbone Nodes */}
+        <ArchNode
+          x={BACKBONE_X_NO_BREAKER.user}
+          y={BACKBONE_Y}
+          width={260}
+          height={142}
+          kind="client"
+          title="User"
+          subtitle="Waiting for checkout"
+          status="OK"
+        />
+        <ArchNode
+          x={BACKBONE_X_NO_BREAKER.order}
+          y={BACKBONE_Y}
+          width={280}
+          height={142}
+          kind="order"
+          title="Order Service"
+          subtitle="Holding open calls"
+          status={timeoutPhase ? 'SLOW' : 'HEALTHY'}
+          warningFlash={timeoutPhase ? 0.6 : 0}
+          loadRatio={interpolateAbs(frame, fps, s0, [46.0, 61.5], [0.25, 0.68])}
+        />
+        <ArchNode
+          x={BACKBONE_X_NO_BREAKER.payment}
+          y={BACKBONE_Y}
+          width={280}
+          height={142}
+          kind="payment"
+          title="Payment Service"
+          subtitle={`p99: ${latencyMs}ms`}
+          status={paymentFail ? 'FAILING' : paymentWarn ? 'SLOW' : 'HEALTHY'}
+          warningFlash={paymentWarn && !paymentFail ? 0.8 : 0}
+          dangerFlash={paymentFail ? 0.9 : 0}
+          loadRatio={interpolateAbs(frame, fps, s0, [45.5, 55.0], [0.45, 0.96])}
+        />
+        <ArchNode
+          x={BACKBONE_X_NO_BREAKER.db}
+          y={BACKBONE_Y}
+          width={268}
+          height={142}
+          kind="db"
+          title="Payment DB"
+          subtitle="CPU 98% • Pool Full"
+          status={paymentFail ? 'OVERLOADED' : 'SLOW'}
+          dangerFlash={paymentFail ? 0.85 : 0}
+          warningFlash={!paymentFail ? 0.7 : 0}
+        />
+      </svg>
+
+      {/* Root Cause Pills beneath Payment Service & DB */}
       <div
         style={{
           position: 'absolute',
-          inset: 0,
-          transform: `translate(${zoomShiftX}px, ${zoomShiftY}px) scale(${zoomScale})`,
-          transformOrigin: 'center center',
+          top: 660,
+          left: 880,
+          right: 72,
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          gap: 16,
         }}
       >
-        <svg width="1920" height="1080" style={{ position: 'absolute', inset: 0 }}>
-          {/* App <-> Cache dimmed link */}
-          <AnimatedArrow
-            x1={485}
-            y1={490}
-            x2={815}
-            y2={490}
-            color={COLORS.borderBright}
-            strokeWidth={3}
-            opacity={appOpacity}
-            bidirectional
-          />
-
-          {/* Spotlight frame around Cache <-> DB boundary */}
-          {isQuestionPhase && (
-            <rect
-              x={790}
-              y={370}
-              width={940}
-              height={240}
-              rx={28}
-              fill={`${COLORS.highlightAccent}0C`}
-              stroke={COLORS.highlightAccent}
-              strokeWidth={2.5}
-              strokeDasharray="10 8"
-              opacity={interpolateAbs(frame, fps, s0, [79.48, 80.5], [0, 1])}
+        {ROOT_CAUSES.map((cause) => {
+          const sp = springAtAbsSec(frame, fps, s0, cause.cueSec, 15, 180);
+          const op = interpolateAbs(frame, fps, s0, [cause.cueSec, cause.cueSec + 0.3], [0, 1]);
+          return (
+            <PillBadge
+              key={cause.label}
+              text={cause.label}
+              color={COLORS.failureRed}
+              icon="▲"
+              opacity={op}
+              scale={interpolate(sp, [0, 1], [0.88, 1], CLAMP)}
             />
-          )}
-
-          {/* Pulsing dotted bidirectional arrow between Cache and DB */}
-          <AnimatedArrow
-            x1={1108}
-            y1={490}
-            x2={1432}
-            y2={490}
-            color={isQuestionPhase ? COLORS.highlightAccent : COLORS.cacheNode}
-            strokeWidth={4.5}
-            dashed
-            dashSpeed={2.2}
-            bidirectional
-          />
-
-          {/* Glowing '?' badge on Cache <-> DB link */}
-          <g
-            transform={`translate(1270, 490) scale(${isQuestionPhase ? pulseQ : 1})`}
-            opacity={interpolateAbs(frame, fps, s0, [79.0, 80.0], [0.85, 1])}
-          >
-            <circle cx={0} cy={0} r={36} fill={COLORS.backgroundDeep} stroke={COLORS.highlightAccent} strokeWidth={3.5} />
-            <text
-              x={0}
-              y={13}
-              textAnchor="middle"
-              fill={COLORS.textPrimary}
-              fontFamily={FONTS.heading}
-              fontSize={38}
-              fontWeight={900}
-            >
-              ?
-            </text>
-          </g>
-
-          {/* Nodes */}
-          <ArchNode
-            x={340}
-            y={490}
-            width={280}
-            height={146}
-            kind="app"
-            title="App Server"
-            subtitle="Requests"
-            opacity={appOpacity}
-          />
-
-          <ArchNode
-            x={960}
-            y={490}
-            width={286}
-            height={146}
-            kind="cache"
-            title="Cache Layer"
-            subtitle="In-Memory State"
-            status={cacheDanger > 0.3 ? 'CRASH' : undefined}
-            dangerFlash={cacheDanger}
-            highlight={isQuestionPhase}
-          />
-
-          <ArchNode
-            x={1580}
-            y={490}
-            width={280}
-            height={146}
-            kind="db"
-            title="Database"
-            subtitle="Source of Truth"
-            highlight={isQuestionPhase}
-          />
-
-          {/* 4 Orbiting Trade-off Pills */}
-          {TRADEOFFS.map((item) => {
-            const sp = springAtAbsSec(frame, fps, s0, item.delay, 12, 160);
-            const op = interpolate(sp, [0, 0.35], [0, 1], CLAMP) * pillsFadeOut;
-            const sc = interpolate(sp, [0, 1], [0.6, 1], CLAMP);
-            return (
-              <g
-                key={item.label}
-                transform={`translate(${item.x}, ${item.y}) scale(${sc})`}
-                opacity={op}
-              >
-                <rect
-                  x={-148}
-                  y={-36}
-                  width={296}
-                  height={72}
-                  rx={16}
-                  fill={COLORS.backgroundDeep}
-                  stroke={item.color}
-                  strokeWidth={2.6}
-                />
-                <text
-                  x={0}
-                  y={-4}
-                  textAnchor="middle"
-                  fill={brightTextForAccent(item.color)}
-                  fontFamily={FONTS.heading}
-                  fontSize={21}
-                  fontWeight={800}
-                >
-                  ⚠ {item.label}
-                </text>
-                <text
-                  x={0}
-                  y={20}
-                  textAnchor="middle"
-                  fill={COLORS.textSecondary}
-                  fontFamily={FONTS.body}
-                  fontSize={15}
-                  fontWeight={600}
-                >
-                  {item.sub}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+          );
+        })}
       </div>
 
-      {/* Bottom Core Question Banner (12.8s..20s) */}
+      {/* Causal Transition Warning */}
       <div
         style={{
           position: 'absolute',
-          bottom: 76,
-          left: 140,
-          right: 140,
-          opacity: interpolate(questionSpring, [0, 0.4], [0, 1], CLAMP),
-          transform: `translateY(${interpolate(questionSpring, [0, 1], [50, 0], CLAMP)}px)`,
-          backgroundColor: COLORS.surfaceCard,
-          border: `2.5px solid ${COLORS.highlightAccent}`,
-          borderRadius: 20,
-          padding: '26px 40px',
+          top: 860,
+          left: 0,
+          right: 0,
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
+          justifyContent: 'center',
+          opacity: realProblemOp,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-          <span
-            style={{
-              padding: '8px 16px',
-              borderRadius: 10,
-              backgroundColor: `${COLORS.highlightAccent}25`,
-              color: '#C4B5FD',
-              fontFamily: FONTS.mono,
-              fontSize: 16,
-              fontWeight: 800,
-              letterSpacing: '0.06em',
-            }}
-          >
-            CORE QUESTION
-          </span>
-          <span
-            style={{
-              fontFamily: FONTS.heading,
-              fontSize: 34,
-              fontWeight: 800,
-              color: COLORS.textPrimary,
-            }}
-          >
-            How do Cache &amp; Database interact on reads and writes?
-          </span>
+        <div
+          style={{
+            padding: '12px 28px',
+            borderRadius: 14,
+            backgroundColor: 'rgba(127, 29, 29, 0.45)',
+            border: `1.5px solid ${COLORS.failureRed}`,
+            fontFamily: FONTS.mono,
+            fontSize: 18,
+            fontWeight: 700,
+            color: '#FCA5A5',
+          }}
+        >
+          5s TIMEOUT PER REQUEST × RISING CONCURRENCY = RESOURCE EXHAUSTION
         </div>
       </div>
     </AbsoluteFill>

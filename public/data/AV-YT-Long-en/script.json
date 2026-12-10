@@ -1,174 +1,2034 @@
 {
-    "title": "5-Minute Guided Meditation on Emptiness (Śūnya) | Vijñānabhairava Tantra",
-    "slug": "AV-YT-Long-en",
-    "style": "Shunya Nocturne - Ethereal Breath-Synced Minimalism",
-    "bookTitle": "Vijñānabhairava Tantra",
-    "reference": "Dhāraṇā 35, Verse 58",
-    "fps": 30,
-    "totalDurationSec": 314,
-    "palette": {
-        "background": "#080912",
-        "backgroundGlow": "#0F0E17",
-        "gold": "#D4AF37",
-        "saffron": "#FF9933",
-        "mist": "#94A3B8"
-    },
-    "scenes": [
+  "title": "You Are Not Your Thoughts — Discover the Gap Between Thoughts",
+  "slug": "AV-YT-Long-en",
+  "style": "Cinematic Spiritual Documentary with Mystical Motion Graphics",
+  "bookTitle": "Vijñāna Bhairava Tantra",
+  "reference": "Verses 61 & 62 — Dhāraṇā 38 & 39",
+  "fps": 30,
+  "totalDurationSec": 707.68,
+  "totalDurationFrames": 21231,
+  "audioSrc": "audio/AV-YT-Long-en/voiceover.wav",
+  "palette": {
+    "background": "#080912",
+    "backgroundGlow": "#0F1224",
+    "gold": "#D4AF37",
+    "saffron": "#FF9933",
+    "ivory": "#F5F1E6",
+    "mist": "#94A3B8"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "phase": "The Gap Between Thoughts",
+      "type": "hook",
+      "startSec": 0.0,
+      "endSec": 11.54,
+      "durationSec": 11.54,
+      "narration": "What happens between two thoughts? Not the thought you just had. Not the thought you are about to have. But the tiny, almost invisible space between them. Have you ever noticed it?",
+      "onScreenHighlight": "What Exists Between Two Thoughts?",
+      "sanskritText": null,
+      "quoteText": null,
+      "visualDescription": "Cosmic obsidian-indigo darkness. Two luminous antique-gold thought-forms drift inward from opposite edges and pause suspended, opening a radiant saffron-white vertical interval between them.",
+      "animationCue": "Immediate cold open with drifting golden particles; two thought-spheres approach and halt at 4.3s, parting to reveal the glowing gap slit as the title whisper-fades in.",
+      "sfxCue": "none",
+      "lineCues": [
         {
-            "id": 1,
-            "phase": "Arrival",
-            "type": "grounding",
-            "startSec": 0.0,
-            "endSec": 16.5,
-            "narration": "Find a comfortable seated position where your spine feels naturally upright yet completely unforced. Rest your hands gently on your thighs or in your lap, and allow your eyes to close.",
-            "onScreenHighlight": "Arrive in Stillness",
-            "quoteText": null,
-            "visualDescription": "Minimalist centered meditating silhouette in thin antique gold #D4AF37 linework on deep obsidian indigo #080912, resting above a soft horizontal horizon line with a faint saffron #FF9933 aura behind the spine.",
-            "animationCue": "Slow 2-second fade-in from black; subtle vertical alignment glow rises gently along the spine as the outer halo settles.",
-            "sfxCue": "singing-bowl"
+          "line": 1,
+          "startSec": 0.0,
+          "endSec": 1.74,
+          "relStartSec": 0.0,
+          "relEndSec": 1.74,
+          "text": "What happens between two thoughts?"
         },
         {
-            "id": 2,
-            "phase": "Breath",
-            "type": "breathing",
-            "startSec": 16.5,
-            "endSec": 30.5,
-            "narration": "Take one slow deep breath in through your nose. And let it go with a soft effortless sigh through your mouth.",
-            "onScreenHighlight": "Inhale • Release",
-            "quoteText": null,
-            "visualDescription": "Two concentric luminous rings—inner warm saffron #FF9933 and outer delicate gold #D4AF37—centered on #080912 with soft radial light diffusion.",
-            "animationCue": "Rings expand smoothly from 17.9s to 22.3s (inhale), hold softly for 1.4s, then contract slowly with a gentle outward mist ripple from 23.7s to 28.5s (exhale).",
-            "sfxCue": "none"
+          "line": 3,
+          "startSec": 2.58,
+          "endSec": 3.86,
+          "relStartSec": 2.58,
+          "relEndSec": 3.86,
+          "text": "Not the thought you just had."
         },
         {
-            "id": 3,
-            "phase": "Settling",
-            "type": "grounding",
-            "startSec": 30.5,
-            "endSec": 46.5,
-            "narration": "Let your breathing settle into its own natural rhythm. There is nothing to fix right now, nowhere to rush, and nothing you need to hold together.",
-            "onScreenHighlight": "Nothing to Fix",
-            "quoteText": null,
-            "visualDescription": "Gentle horizontal sine waves in muted gold #D4AF37 and ethereal mist #94A3B8 across the lower third of the #080912 canvas.",
-            "animationCue": "Slightly rippled waves gradually slow down and flatten into long, smooth, rhythmic swells synced to a calm 8-second breath cycle.",
-            "sfxCue": "none"
+          "line": 5,
+          "startSec": 4.32,
+          "endSec": 6.0,
+          "relStartSec": 4.32,
+          "relEndSec": 6.0,
+          "text": "Not the thought you are about to have."
         },
         {
-            "id": 4,
-            "phase": "Sacred Context",
-            "type": "book_quote",
-            "startSec": 46.5,
-            "endSec": 78.0,
-            "narration": "Over a thousand years ago in the Vijnana Bhairava Tantra, Shiva shared a simple radical doorway into stillness. He invited the seeker to look at the entire universe, and gently see it as shunya, pure open space. Because when there is nothing solid left for the mind to grab onto, the mind naturally rests.",
-            "onScreenHighlight": "Vijñānabhairava Tantra • Dhāraṇā 35",
-            "quoteText": "विश्वमेतन्महादेवि शून्यभूतं विचिन्तयेत् ।",
-            "visualDescription": "Subtle low-opacity Sri Yantra sacred geometry lines in #D4AF37 framing a vast, open dark circle at the center, surrounded by faint drifting saffron #FF9933 stardust.",
-            "animationCue": "Sacred geometry traces itself slowly at 25% opacity, then expands outward past the edges of the frame, leaving only the open center.",
-            "sfxCue": "singing-bowl"
+          "line": 7,
+          "startSec": 6.44,
+          "endSec": 9.48,
+          "relStartSec": 6.44,
+          "relEndSec": 9.48,
+          "text": "But the tiny, almost invisible space between them."
         },
         {
-            "id": 5,
-            "phase": "Awareness of Form",
-            "type": "practice",
-            "startSec": 78.0,
-            "endSec": 107.5,
-            "narration": "Begin by noticing the space immediately around your body. Feel the weight of your body resting on the chair or cushion beneath you. Notice the walls of the room, the air on your skin, and any distant sounds. Acknowledge that right now your senses perceive all of these things as solid and heavy.",
-            "onScreenHighlight": "Notice the Solid World",
-            "quoteText": null,
-            "visualDescription": "Minimalist geometric room cube drawn in crisp gold #D4AF37 hairlines enclosing a seated saffron #FF9933 silhouette, with subtle concentric sound-wave arcs entering from the outer edges.",
-            "animationCue": "Room lines appear solid and grounded while faint sound arcs ripple gently inward and fade before touching the silhouette.",
-            "sfxCue": "none"
-        },
-        {
-            "id": 6,
-            "phase": "Dissolving Walls",
-            "type": "practice",
-            "startSec": 107.5,
-            "endSec": 127.5,
-            "narration": "Now, gently soften that perception. Imagine the walls around you losing their density, becoming transparent like morning mist, and slowly dissolving into open sky.",
-            "onScreenHighlight": "Dissolve the Boundaries",
-            "quoteText": null,
-            "visualDescription": "The golden #D4AF37 room walls breaking into translucent slate-mist #94A3B8 clouds and fine particles drifting upward into a deep indigo sky.",
-            "animationCue": "Solid hairlines transition to dashed lines, blur softly, and drift upward as weightless mist until the room boundary completely vanishes.",
-            "sfxCue": "soft-whoosh"
-        },
-        {
-            "id": 7,
-            "phase": "Weightlessness",
-            "type": "practice",
-            "startSec": 127.5,
-            "endSec": 147.5,
-            "narration": "Let the floor beneath you become weightless boundless space. Notice that nothing is holding you up, and nothing is weighing you down. You are simply suspended in quiet openness.",
-            "onScreenHighlight": "Suspended in Openness",
-            "quoteText": null,
-            "visualDescription": "The floor line dissolves into open #080912 cosmos; the soft luminous silhouette floats serenely at center with a gentle saffron-gold radial halo.",
-            "animationCue": "Bottom horizon line fades out; the central silhouette performs an almost imperceptible, weightless vertical drift (8px amplitude over 12 seconds).",
-            "sfxCue": "none"
-        },
-        {
-            "id": 8,
-            "phase": "Cosmic Expansion",
-            "type": "practice",
-            "startSec": 147.5,
-            "endSec": 175.0,
-            "narration": "With your next exhale, expand that awareness outward. Imagine the entire world beyond this room, every street, every mountain, every ocean, every star and distant galaxy, gently fading into vast luminous emptiness.",
-            "onScreenHighlight": "Vast Luminous Emptiness",
-            "quoteText": null,
-            "visualDescription": "Ultra-minimalist starfield and faint golden #D4AF37 cosmic spirals spanning the widescreen 16:9 canvas, gradually dimming into a serene, luminous deep-indigo expanse.",
-            "animationCue": "Continuous slow camera pull-back as distant stars and spiral arcs fade out one by one, leaving pure spaciousness.",
-            "sfxCue": "none"
-        },
-        {
-            "id": 9,
-            "phase": "Inner Śūnya",
-            "type": "practice",
-            "startSec": 175.0,
-            "endSec": 207.5,
-            "narration": "Now bring that same spaciousness inward. Notice the boundaries of your own body softening, becoming permeable, like a cloud dissolving into a clear blue sky. There is no rigid inside and no separate outside, only boundless peaceful shunya stretching infinitely in every direction.",
-            "onScreenHighlight": "No Inside • No Outside",
-            "quoteText": null,
-            "visualDescription": "A soft, permeable silhouette made of fine mist #94A3B8 and warm gold #D4AF37 particles seamlessly blending into the surrounding #080912 space with no visible outline.",
-            "animationCue": "Edges of the silhouette gradually diffuse outward until inner glow and outer space become one unified, tranquil gradient.",
-            "sfxCue": "none"
-        },
-        {
-            "id": 10,
-            "phase": "Observing Thoughts",
-            "type": "practice",
-            "startSec": 207.5,
-            "endSec": 240.0,
-            "narration": "Observe what happens to your thoughts inside this vastness. When a thought arises, don't fight it or chase it. Simply see that there is no wall for it to bounce against and no solid object for it to cling to. Like a bird flying through open sky, it passes through without leaving a single trace.",
-            "onScreenHighlight": "Passing Without a Trace",
-            "quoteText": null,
-            "visualDescription": "Wide empty #080912 sky with a single delicate, glowing saffron #FF9933 arc gliding gracefully from left to right and vanishing completely without leaving a trail.",
-            "animationCue": "Two spaced luminous arcs glide slowly across the open canvas and dissolve cleanly into nothingness.",
-            "sfxCue": "none"
-        },
-        {
-            "id": 11,
-            "phase": "Effortless Stillness",
-            "type": "stillness",
-            "startSec": 240.0,
-            "endSec": 266.0,
-            "narration": "Rest here in this effortless stillness. Even the effort to meditate can drop away now. Allow your awareness to simply dissolve into the quiet space itself.",
-            "onScreenHighlight": "Śāmbhava • Effortless Stillness",
-            "quoteText": null,
-            "visualDescription": "Pure deep indigo #080912 canvas with only a single, tiny, softly breathing golden #D4AF37 bindu point at the exact center.",
-            "animationCue": "On-screen badge fades out completely after 5 seconds; only the tiny central bindu pulses almost imperceptibly during the 11-second deep silence.",
-            "sfxCue": "singing-bowl"
-        },
-        {
-            "id": 12,
-            "phase": "Gentle Return",
-            "type": "closing",
-            "startSec": 266.0,
-            "endSec": 314.0,
-            "narration": "Take a slow gentle breath in feeling the quiet clarity that remains when nothing is held onto. And as you breathe out, allow the room around you to softly return. Feel the contact of your hands, the support beneath your body, and the steady rhythm of your breath. Carry a trace of this open space with you as you move back into your day. Whenever you feel ready, gently open your eyes.",
-            "onScreenHighlight": "Carry the Stillness",
-            "quoteText": null,
-            "visualDescription": "The central golden #D4AF37 bindu gently expands into a warm saffron #FF9933 horizon dawn, softly outlining the meditating silhouette and a faint, spacious geometric frame.",
-            "animationCue": "Warm light gradually brightens from the center outward, then performs a slow, peaceful 4-second fade to deep indigo #080912 after 309s.",
-            "sfxCue": "singing-bowl"
+          "line": 9,
+          "startSec": 10.2,
+          "endSec": 11.06,
+          "relStartSec": 10.2,
+          "relEndSec": 11.06,
+          "text": "Have you ever noticed it?"
         }
-    ]
+      ]
+    },
+    {
+      "id": 2,
+      "phase": "Moon and Ocean Experiment",
+      "type": "experiment",
+      "startSec": 11.54,
+      "endSec": 31.63,
+      "durationSec": 20.09,
+      "narration": "Right now, think of the moon. Picture its white light against the darkness of the night sky. Now, think of the ocean. Imagine its waves crashing against the shore. Something interesting just happened. The moon disappeared from your mind, and the ocean appeared. But what existed between those two thoughts?",
+      "onScreenHighlight": "Moon • Transition • Ocean",
+      "sanskritText": null,
+      "quoteText": "What existed between those two thoughts?",
+      "visualDescription": "Silver-white crescent-to-full moon rises over dark indigo horizon, then dissolves into sweeping luminous ocean wave curves. Both images shrink into opposite margins, spotlighting the empty luminous center.",
+      "animationCue": "0.5s: moon emerges; 6.5s: waves surge across lower half; 14.0s: split memory ghosting left/right; 17.6s: camera dollies into the open glowing interval.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 11,
+          "startSec": 12.02,
+          "endSec": 13.62,
+          "relStartSec": 0.48,
+          "relEndSec": 2.08,
+          "text": "Right now, think of the moon."
+        },
+        {
+          "line": 13,
+          "startSec": 14.34,
+          "endSec": 17.06,
+          "relStartSec": 2.8,
+          "relEndSec": 5.52,
+          "text": "Picture its white light against the darkness of the night sky."
+        },
+        {
+          "line": 15,
+          "startSec": 18.06,
+          "endSec": 19.46,
+          "relStartSec": 6.52,
+          "relEndSec": 7.92,
+          "text": "Now, think of the ocean."
+        },
+        {
+          "line": 17,
+          "startSec": 20.1,
+          "endSec": 22.32,
+          "relStartSec": 8.56,
+          "relEndSec": 10.78,
+          "text": "Imagine its waves crashing against the shore."
+        },
+        {
+          "line": 19,
+          "startSec": 23.44,
+          "endSec": 24.9,
+          "relStartSec": 11.9,
+          "relEndSec": 13.36,
+          "text": "Something interesting just happened."
+        },
+        {
+          "line": 21,
+          "startSec": 25.54,
+          "endSec": 28.44,
+          "relStartSec": 14.0,
+          "relEndSec": 16.9,
+          "text": "The moon disappeared from your mind, and the ocean appeared."
+        },
+        {
+          "line": 23,
+          "startSec": 29.1,
+          "endSec": 31.24,
+          "relStartSec": 17.56,
+          "relEndSec": 19.7,
+          "text": "But what existed between those two thoughts?"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "phase": "The Unseen Fundamental",
+      "type": "inquiry",
+      "startSec": 31.63,
+      "endSec": 45.18,
+      "durationSec": 13.55,
+      "narration": "Even if it lasted only a fraction of a second, what was there when the first thought disappeared and the second had not yet arrived? Was there nothing? Or was there something so fundamental that you have been overlooking it your entire life?",
+      "onScreenHighlight": "Overlooked Your Entire Life",
+      "sanskritText": null,
+      "quoteText": null,
+      "visualDescription": "Macro close-up of two decaying golden waveforms separating to leave pure obsidian silence, before a hidden sacred geometric lattice awakens softly beneath the darkness.",
+      "animationCue": "0.0s–7.0s: waveforms recede to void; 7.6s ('Was there nothing?'): deep near-empty darkness; 8.8s ('something so fundamental'): warm golden-saffron lattice and central bindu illuminate from depth.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 25,
+          "startSec": 32.02,
+          "endSec": 38.58,
+          "relStartSec": 0.39,
+          "relEndSec": 6.95,
+          "text": "Even if it lasted only a fraction of a second, what was there when the first thought disappeared and the second had not yet arrived?"
+        },
+        {
+          "line": 27,
+          "startSec": 39.24,
+          "endSec": 39.84,
+          "relStartSec": 7.61,
+          "relEndSec": 8.21,
+          "text": "Was there nothing?"
+        },
+        {
+          "line": 29,
+          "startSec": 40.42,
+          "endSec": 44.74,
+          "relStartSec": 8.79,
+          "relEndSec": 13.11,
+          "text": "Or was there something so fundamental that you have been overlooking it your entire life?"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "phase": "Vijñāna Bhairava Tantra & Shiva",
+      "type": "scripture",
+      "startSec": 45.18,
+      "endSec": 71.84,
+      "durationSec": 26.66,
+      "narration": "The Vijñāna Bhairava Tantra, an ancient spiritual text of the Shaiva tradition, offers a remarkable answer to this question. It suggests that within this seemingly insignificant interval lies a doorway to the recognition of your true nature. And in verses sixty-one and sixty-two, Shiva reveals two closely related meditation techniques for discovering it. To understand these techniques, we must first understand something about our own minds.",
+      "onScreenHighlight": "Vijñāna Bhairava Tantra • Verses 61–62",
+      "sanskritText": "विज्ञानभैरव तन्त्र • श्लोक ६१–६२",
+      "quoteText": "Two doorways into the recognition of your true nature",
+      "visualDescription": "Ancient Kashmiri Shaiva architectural sanctum pillars bathed in warm volumetric oil-lamp shafts; illuminated palm-leaf manuscript border frames Sanskrit Devanagari title and a serene contemplative Shiva silhouette with crescent moon.",
+      "animationCue": "Slow dolly forward through stone pillars; Devanagari calligraphy draws in cleanly; Shiva meditative aura breathes while two luminous archway portals (Dhāraṇā 38 & 39) glow softly.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 31,
+          "startSec": 45.62,
+          "endSec": 52.4,
+          "relStartSec": 0.44,
+          "relEndSec": 7.22,
+          "text": "The Vijñāna Bhairava Tantra, an ancient spiritual text of the Shaiva tradition, offers a remarkable answer to this question."
+        },
+        {
+          "line": 33,
+          "startSec": 52.4,
+          "endSec": 59.12,
+          "relStartSec": 7.22,
+          "relEndSec": 13.94,
+          "text": "It suggests that within this seemingly insignificant interval lies a doorway to the recognition of your true nature."
+        },
+        {
+          "line": 35,
+          "startSec": 59.8,
+          "endSec": 66.26,
+          "relStartSec": 14.62,
+          "relEndSec": 21.08,
+          "text": "And in verses sixty-one and sixty-two, Shiva reveals two closely related meditation techniques for discovering it."
+        },
+        {
+          "line": 37,
+          "startSec": 67.02,
+          "endSec": 71.32,
+          "relStartSec": 21.84,
+          "relEndSec": 26.14,
+          "text": "To understand these techniques, we must first understand something about our own minds."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "phase": "The Restless Human Mind",
+      "type": "concept",
+      "startSec": 71.84,
+      "endSec": 109.33,
+      "durationSec": 37.49,
+      "narration": "From the moment you wake up in the morning, your mind is constantly moving. You think about your work. Your responsibilities. Your relationships. Something that happened yesterday. Something that might happen tomorrow. One thought disappears, and another immediately takes its place. Even when your body is completely still, your mind can be travelling through hundreds of different experiences. You may be sitting alone in a quiet room, yet mentally arguing with someone who is not even there. You may be eating your favourite meal while worrying about something that has not happened. Your attention is continuously being carried from one mental object to another.",
+      "onScreenHighlight": "The Restless Mind",
+      "sanskritText": null,
+      "quoteText": null,
+      "visualDescription": "Part A: Rapidly orbiting golden thought-nodes (Work, Responsibilities, Relationships, Yesterday, Tomorrow) snapping across an endless loop. Part B: A completely still seated figure in a quiet room surrounded by racing translucent thought-ribbons.",
+      "animationCue": "0s–16.5s: accelerating chain of thought nodes firing sequentially; 16.6s: camera pulls back to reveal motionless seated silhouette inside architectural room while swirling mental projections orbit rapidly around them.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 39,
+          "startSec": 72.36,
+          "endSec": 75.96,
+          "relStartSec": 0.52,
+          "relEndSec": 4.12,
+          "text": "From the moment you wake up in the morning, your mind is constantly moving."
+        },
+        {
+          "line": 41,
+          "startSec": 76.5,
+          "endSec": 77.64,
+          "relStartSec": 4.66,
+          "relEndSec": 5.8,
+          "text": "You think about your work."
+        },
+        {
+          "line": 43,
+          "startSec": 78.06,
+          "endSec": 78.86,
+          "relStartSec": 6.22,
+          "relEndSec": 7.02,
+          "text": "Your responsibilities."
+        },
+        {
+          "line": 45,
+          "startSec": 79.36,
+          "endSec": 80.04,
+          "relStartSec": 7.52,
+          "relEndSec": 8.2,
+          "text": "Your relationships."
+        },
+        {
+          "line": 47,
+          "startSec": 80.6,
+          "endSec": 81.82,
+          "relStartSec": 8.76,
+          "relEndSec": 9.98,
+          "text": "Something that happened yesterday."
+        },
+        {
+          "line": 49,
+          "startSec": 82.22,
+          "endSec": 83.58,
+          "relStartSec": 10.38,
+          "relEndSec": 11.74,
+          "text": "Something that might happen tomorrow."
+        },
+        {
+          "line": 51,
+          "startSec": 84.28,
+          "endSec": 87.54,
+          "relStartSec": 12.44,
+          "relEndSec": 15.7,
+          "text": "One thought disappears, and another immediately takes its place."
+        },
+        {
+          "line": 53,
+          "startSec": 88.42,
+          "endSec": 93.82,
+          "relStartSec": 16.58,
+          "relEndSec": 21.98,
+          "text": "Even when your body is completely still, your mind can be travelling through hundreds of different experiences."
+        },
+        {
+          "line": 55,
+          "startSec": 94.52,
+          "endSec": 99.32,
+          "relStartSec": 22.68,
+          "relEndSec": 27.48,
+          "text": "You may be sitting alone in a quiet room, yet mentally arguing with someone who is not even there."
+        },
+        {
+          "line": 57,
+          "startSec": 100.04,
+          "endSec": 103.86,
+          "relStartSec": 28.2,
+          "relEndSec": 32.02,
+          "text": "You may be eating your favourite meal while worrying about something that has not happened."
+        },
+        {
+          "line": 59,
+          "startSec": 104.56,
+          "endSec": 108.84,
+          "relStartSec": 32.72,
+          "relEndSec": 37.0,
+          "text": "Your attention is continuously being carried from one mental object to another."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "phase": "Thoughts vs. Awareness",
+      "type": "concept",
+      "startSec": 109.33,
+      "endSec": 129.87,
+      "durationSec": 20.54,
+      "narration": "But here is something extraordinary. Although the contents of your mind are constantly changing, you are capable of noticing those changes. You know when a thought appears. You know when an emotion arises. You know when a memory returns. The objects of your experience change. But what is it that knows these changes?",
+      "onScreenHighlight": "What Knows These Changes?",
+      "sanskritText": "द्रष्टा • The Witness",
+      "quoteText": "The objects change — what is it that knows?",
+      "visualDescription": "Depth-layered composition: shifting geometric vessels (Thought, Emotion, Memory) drift across the foreground plane while a steady luminous golden Witness Eye / field of awareness shines unmoved in deep background.",
+      "animationCue": "0s–8s: foreground thought/emotion/memory forms rise and dissolve; 12s–20s: foreground softens out of focus as the golden unchanging Witness aperture expands serenely behind them.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 61,
+          "startSec": 109.82,
+          "endSec": 111.46,
+          "relStartSec": 0.49,
+          "relEndSec": 2.13,
+          "text": "But here is something extraordinary."
+        },
+        {
+          "line": 63,
+          "startSec": 112.28,
+          "endSec": 117.62,
+          "relStartSec": 2.95,
+          "relEndSec": 8.29,
+          "text": "Although the contents of your mind are constantly changing, you are capable of noticing those changes."
+        },
+        {
+          "line": 65,
+          "startSec": 118.42,
+          "endSec": 119.7,
+          "relStartSec": 9.09,
+          "relEndSec": 10.37,
+          "text": "You know when a thought appears."
+        },
+        {
+          "line": 67,
+          "startSec": 120.28,
+          "endSec": 121.84,
+          "relStartSec": 10.95,
+          "relEndSec": 12.51,
+          "text": "You know when an emotion arises."
+        },
+        {
+          "line": 69,
+          "startSec": 122.48,
+          "endSec": 124.06,
+          "relStartSec": 13.15,
+          "relEndSec": 14.73,
+          "text": "You know when a memory returns."
+        },
+        {
+          "line": 71,
+          "startSec": 124.92,
+          "endSec": 126.76,
+          "relStartSec": 15.59,
+          "relEndSec": 17.43,
+          "text": "The objects of your experience change."
+        },
+        {
+          "line": 73,
+          "startSec": 127.34,
+          "endSec": 129.34,
+          "relStartSec": 18.01,
+          "relEndSec": 20.01,
+          "text": "But what is it that knows these changes?"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "phase": "The Cinema Screen Analogy",
+      "type": "metaphor",
+      "startSec": 129.87,
+      "endSec": 174.91,
+      "durationSec": 45.04,
+      "narration": "Imagine a cinema screen. On the screen, you see mountains, oceans, cities, battles and entire worlds. A fire may appear on the screen, but the screen itself does not burn. An ocean may appear, but the screen does not become wet. The images continuously change, while the screen remains their underlying support. According to the non-dual Shaiva tradition, consciousness is somewhat like that screen. Thoughts, emotions, sensations and perceptions are constantly appearing within experience. Yet we become so fascinated by these appearances that we overlook the awareness through which they are known. We become absorbed in the movie and forget the screen. So how do we recognise the screen?",
+      "onScreenHighlight": "The Movie and the Screen",
+      "sanskritText": null,
+      "quoteText": "We become absorbed in the movie and forget the screen",
+      "visualDescription": "Wide 2.5D cinema screen suspended in a dark hall under a volumetric golden projector beam. Mountains, ocean waves, cities, fire, and ocean surges play inside the frame while the luminous screen plane itself remains untouched.",
+      "animationCue": "0.5s: projector beam ignites screen; 2.6s–8.2s: mountains, waves, skyline silhouettes cycle; 8.8s: saffron flames dance inside untouched border; 13.1s: ocean swells inside dry border; 21.6s: 2.5D perspective rotation reveals the pure white-gold screen plane.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 75,
+          "startSec": 130.4,
+          "endSec": 131.72,
+          "relStartSec": 0.53,
+          "relEndSec": 1.85,
+          "text": "Imagine a cinema screen."
+        },
+        {
+          "line": 77,
+          "startSec": 132.44,
+          "endSec": 138.1,
+          "relStartSec": 2.57,
+          "relEndSec": 8.23,
+          "text": "On the screen, you see mountains, oceans, cities, battles and entire worlds."
+        },
+        {
+          "line": 79,
+          "startSec": 138.68,
+          "endSec": 142.24,
+          "relStartSec": 8.81,
+          "relEndSec": 12.37,
+          "text": "A fire may appear on the screen, but the screen itself does not burn."
+        },
+        {
+          "line": 81,
+          "startSec": 142.94,
+          "endSec": 145.88,
+          "relStartSec": 13.07,
+          "relEndSec": 16.01,
+          "text": "An ocean may appear, but the screen does not become wet."
+        },
+        {
+          "line": 83,
+          "startSec": 146.52,
+          "endSec": 151.16,
+          "relStartSec": 16.65,
+          "relEndSec": 21.29,
+          "text": "The images continuously change, while the screen remains their underlying support."
+        },
+        {
+          "line": 85,
+          "startSec": 151.44,
+          "endSec": 156.04,
+          "relStartSec": 21.57,
+          "relEndSec": 26.17,
+          "text": "According to the non-dual Shaiva tradition, consciousness is somewhat like that screen."
+        },
+        {
+          "line": 87,
+          "startSec": 157.0,
+          "endSec": 162.24,
+          "relStartSec": 27.13,
+          "relEndSec": 32.37,
+          "text": "Thoughts, emotions, sensations and perceptions are constantly appearing within experience."
+        },
+        {
+          "line": 89,
+          "startSec": 162.9,
+          "endSec": 168.48,
+          "relStartSec": 33.03,
+          "relEndSec": 38.61,
+          "text": "Yet we become so fascinated by these appearances that we overlook the awareness through which they are known."
+        },
+        {
+          "line": 91,
+          "startSec": 169.18,
+          "endSec": 171.84,
+          "relStartSec": 39.31,
+          "relEndSec": 41.97,
+          "text": "We become absorbed in the movie and forget the screen."
+        },
+        {
+          "line": 93,
+          "startSec": 172.74,
+          "endSec": 174.46,
+          "relStartSec": 42.87,
+          "relEndSec": 44.59,
+          "text": "So how do we recognise the screen?"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "phase": "Dhāraṇā 38: Verse 61 Revealed",
+      "type": "teaching",
+      "startSec": 174.91,
+      "endSec": 212.18,
+      "durationSec": 37.27,
+      "narration": "Shiva reveals the first technique in verse sixty-one of the Vijñāna Bhairava Tantra. When two objects or ideas are present in awareness, gently abandon both and rest your attention in the interval between them. In that middle space, Reality shines forth. Notice what Shiva is asking you to do. He is not asking you to replace a negative thought with a positive thought. He is not asking you to repeat a mantra. He is not even asking you to imagine a divine form. Instead, he is directing your attention towards something that ordinarily goes unnoticed. The transition between two thoughts.",
+      "onScreenHighlight": "Dhāraṇā 38 • Verse 61",
+      "sanskritText": "धारणा ३८ • श्लोक ६१ — मध्यभाव",
+      "quoteText": "In that middle space, Reality shines forth",
+      "visualDescription": "Sacred scroll title reveals Dhāraṇā 38 (Verse 61). Two golden thought-orbs gently separate and fade at their boundaries, letting a luminous saffron-white Madhya (middle space) shine forth; negative/positive replacement, mantra, and divine-form icons softly recede.",
+      "animationCue": "0.0s–16.0s: two orbs part and release radiance into the central interval; 19.7s–29.0s: three secondary practice symbols fade gently into mist, keeping focus on the open transition.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 95,
+          "startSec": 175.36,
+          "endSec": 179.74,
+          "relStartSec": 0.45,
+          "relEndSec": 4.83,
+          "text": "Shiva reveals the first technique in verse sixty-one of the Vijñāna Bhairava Tantra."
+        },
+        {
+          "line": 97,
+          "startSec": 180.34,
+          "endSec": 187.68,
+          "relStartSec": 5.43,
+          "relEndSec": 12.77,
+          "text": "When two objects or ideas are present in awareness, gently abandon both and rest your attention in the interval between them."
+        },
+        {
+          "line": 99,
+          "startSec": 188.38,
+          "endSec": 191.18,
+          "relStartSec": 13.47,
+          "relEndSec": 16.27,
+          "text": "In that middle space, Reality shines forth."
+        },
+        {
+          "line": 101,
+          "startSec": 192.26,
+          "endSec": 194.0,
+          "relStartSec": 17.35,
+          "relEndSec": 19.09,
+          "text": "Notice what Shiva is asking you to do."
+        },
+        {
+          "line": 103,
+          "startSec": 194.6,
+          "endSec": 198.04,
+          "relStartSec": 19.69,
+          "relEndSec": 23.13,
+          "text": "He is not asking you to replace a negative thought with a positive thought."
+        },
+        {
+          "line": 105,
+          "startSec": 198.56,
+          "endSec": 200.52,
+          "relStartSec": 23.65,
+          "relEndSec": 25.61,
+          "text": "He is not asking you to repeat a mantra."
+        },
+        {
+          "line": 107,
+          "startSec": 201.12,
+          "endSec": 203.92,
+          "relStartSec": 26.21,
+          "relEndSec": 29.01,
+          "text": "He is not even asking you to imagine a divine form."
+        },
+        {
+          "line": 109,
+          "startSec": 204.64,
+          "endSec": 209.38,
+          "relStartSec": 29.73,
+          "relEndSec": 34.47,
+          "text": "Instead, he is directing your attention towards something that ordinarily goes unnoticed."
+        },
+        {
+          "line": 111,
+          "startSec": 209.86,
+          "endSec": 211.8,
+          "relStartSec": 34.95,
+          "relEndSec": 36.89,
+          "text": "The transition between two thoughts."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "phase": "Clouds and Endless Sky",
+      "type": "metaphor",
+      "startSec": 212.18,
+      "endSec": 241.35,
+      "durationSec": 29.17,
+      "narration": "Imagine your thoughts as clouds moving across an endless sky. You normally follow one cloud after another. You become interested in their shapes, their movements and their meanings. But what happens when you stop following the clouds and become aware of the sky between them? The sky was always there. You simply were not paying attention to it. In the same way, this practice invites you to stop becoming absorbed in the contents of your thoughts and recognise the awareness in which they appear.",
+      "onScreenHighlight": "Clouds Passing Through Endless Sky",
+      "sanskritText": null,
+      "quoteText": "The sky was always there",
+      "visualDescription": "Layered volumetric slate-mist and silver-edged clouds drifting slowly across a vast star-dusted midnight-indigo sky. Camera stops chasing individual clouds and widens aperture to reveal the luminous sky between them.",
+      "animationCue": "0s–10s: camera tracks gently with drifting clouds; 11.4s ('stop following the clouds'): camera freezes laterally and deepens into the vast, luminous open indigo expanse between cloud banks.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 113,
+          "startSec": 212.56,
+          "endSec": 216.36,
+          "relStartSec": 0.38,
+          "relEndSec": 4.18,
+          "text": "Imagine your thoughts as clouds moving across an endless sky."
+        },
+        {
+          "line": 115,
+          "startSec": 217.02,
+          "endSec": 219.2,
+          "relStartSec": 4.84,
+          "relEndSec": 7.02,
+          "text": "You normally follow one cloud after another."
+        },
+        {
+          "line": 117,
+          "startSec": 219.72,
+          "endSec": 222.86,
+          "relStartSec": 7.54,
+          "relEndSec": 10.68,
+          "text": "You become interested in their shapes, their movements and their meanings."
+        },
+        {
+          "line": 119,
+          "startSec": 223.6,
+          "endSec": 228.3,
+          "relStartSec": 11.42,
+          "relEndSec": 16.12,
+          "text": "But what happens when you stop following the clouds and become aware of the sky between them?"
+        },
+        {
+          "line": 121,
+          "startSec": 229.04,
+          "endSec": 230.1,
+          "relStartSec": 16.86,
+          "relEndSec": 17.92,
+          "text": "The sky was always there."
+        },
+        {
+          "line": 123,
+          "startSec": 230.7,
+          "endSec": 232.66,
+          "relStartSec": 18.52,
+          "relEndSec": 20.48,
+          "text": "You simply were not paying attention to it."
+        },
+        {
+          "line": 125,
+          "startSec": 233.12,
+          "endSec": 240.96,
+          "relStartSec": 20.94,
+          "relEndSec": 28.78,
+          "text": "In the same way, this practice invites you to stop becoming absorbed in the contents of your thoughts and recognise the awareness in which they appear."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "phase": "Guided Mountain & River Experiment",
+      "type": "meditation",
+      "startSec": 241.35,
+      "endSec": 288.62,
+      "durationSec": 47.27,
+      "narration": "Let us try this together. Think of a mountain. Allow the image to appear naturally in your mind. Now think of a flowing river. Let the image of the mountain disappear. Notice the transition. Do not analyse it. Do not try to describe it. Simply notice. Now repeat the experiment. This time, pay less attention to the mountain and less attention to the river. Become curious about the interval between them. Perhaps you noticed a moment of quiet. Perhaps you noticed nothing unusual. Perhaps another thought appeared immediately. All of these are perfectly natural. The purpose is not to manufacture an extraordinary experience. It is to recognise something that may already be present beneath the ordinary movement of the mind.",
+      "onScreenHighlight": "Notice the Transition",
+      "sanskritText": null,
+      "quoteText": null,
+      "visualDescription": "Intentionally slow contemplative visuals. A serene silver-gold mountain peak rises out of mist, dissolves into a flowing luminous river ribbon, opens into pure empty indigo stillness, then repeats with faint mountain/river echoes flanking a calm radiant center.",
+      "animationCue": "2.4s: mountain silhouette ascends; 7.3s: flowing river curves replace mountain; 12.4s: pure open breath-paced indigo space; 18.9s: subtle twin silhouettes fade outward as center remains steady.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 127,
+          "startSec": 241.74,
+          "endSec": 242.98,
+          "relStartSec": 0.39,
+          "relEndSec": 1.63,
+          "text": "Let us try this together."
+        },
+        {
+          "line": 129,
+          "startSec": 243.78,
+          "endSec": 244.48,
+          "relStartSec": 2.43,
+          "relEndSec": 3.13,
+          "text": "Think of a mountain."
+        },
+        {
+          "line": 131,
+          "startSec": 245.34,
+          "endSec": 247.72,
+          "relStartSec": 3.99,
+          "relEndSec": 6.37,
+          "text": "Allow the image to appear naturally in your mind."
+        },
+        {
+          "line": 133,
+          "startSec": 248.7,
+          "endSec": 250.26,
+          "relStartSec": 7.35,
+          "relEndSec": 8.91,
+          "text": "Now think of a flowing river."
+        },
+        {
+          "line": 135,
+          "startSec": 251.12,
+          "endSec": 252.8,
+          "relStartSec": 9.77,
+          "relEndSec": 11.45,
+          "text": "Let the image of the mountain disappear."
+        },
+        {
+          "line": 137,
+          "startSec": 253.78,
+          "endSec": 254.68,
+          "relStartSec": 12.43,
+          "relEndSec": 13.33,
+          "text": "Notice the transition."
+        },
+        {
+          "line": 139,
+          "startSec": 255.32,
+          "endSec": 256.32,
+          "relStartSec": 13.97,
+          "relEndSec": 14.97,
+          "text": "Do not analyse it."
+        },
+        {
+          "line": 141,
+          "startSec": 256.66,
+          "endSec": 257.88,
+          "relStartSec": 15.31,
+          "relEndSec": 16.53,
+          "text": "Do not try to describe it."
+        },
+        {
+          "line": 143,
+          "startSec": 258.32,
+          "endSec": 259.16,
+          "relStartSec": 16.97,
+          "relEndSec": 17.81,
+          "text": "Simply notice."
+        },
+        {
+          "line": 145,
+          "startSec": 260.24,
+          "endSec": 261.62,
+          "relStartSec": 18.89,
+          "relEndSec": 20.27,
+          "text": "Now repeat the experiment."
+        },
+        {
+          "line": 147,
+          "startSec": 262.34,
+          "endSec": 266.12,
+          "relStartSec": 20.99,
+          "relEndSec": 24.77,
+          "text": "This time, pay less attention to the mountain and less attention to the river."
+        },
+        {
+          "line": 149,
+          "startSec": 266.82,
+          "endSec": 269.2,
+          "relStartSec": 25.47,
+          "relEndSec": 27.85,
+          "text": "Become curious about the interval between them."
+        },
+        {
+          "line": 151,
+          "startSec": 270.04,
+          "endSec": 271.6,
+          "relStartSec": 28.69,
+          "relEndSec": 30.25,
+          "text": "Perhaps you noticed a moment of quiet."
+        },
+        {
+          "line": 153,
+          "startSec": 272.34,
+          "endSec": 273.9,
+          "relStartSec": 30.99,
+          "relEndSec": 32.55,
+          "text": "Perhaps you noticed nothing unusual."
+        },
+        {
+          "line": 155,
+          "startSec": 274.64,
+          "endSec": 276.38,
+          "relStartSec": 33.29,
+          "relEndSec": 35.03,
+          "text": "Perhaps another thought appeared immediately."
+        },
+        {
+          "line": 157,
+          "startSec": 277.22,
+          "endSec": 278.94,
+          "relStartSec": 35.87,
+          "relEndSec": 37.59,
+          "text": "All of these are perfectly natural."
+        },
+        {
+          "line": 159,
+          "startSec": 279.66,
+          "endSec": 282.84,
+          "relStartSec": 38.31,
+          "relEndSec": 41.49,
+          "text": "The purpose is not to manufacture an extraordinary experience."
+        },
+        {
+          "line": 161,
+          "startSec": 283.4,
+          "endSec": 288.26,
+          "relStartSec": 42.05,
+          "relEndSec": 46.91,
+          "text": "It is to recognise something that may already be present beneath the ordinary movement of the mind."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "phase": "Analochana: Gentle Non-Observation",
+      "type": "teaching",
+      "startSec": 288.62,
+      "endSec": 323.34,
+      "durationSec": 34.72,
+      "narration": "There is an important detail in the traditional commentary on this verse. The two thoughts must not be pushed away through force. They are to be abandoned through gentle non-observation. This is known as Analochana. Suppose you are standing beside a river, watching leaves float downstream. You do not need to grab every leaf. You do not need to destroy it. You simply allow it to pass. Treat your thoughts in the same way. Let them come. Let them go. Without following them. Without fighting them. Without becoming entangled in their stories.",
+      "onScreenHighlight": "Analochana • Gentle Non-Observation",
+      "sanskritText": "अनालोचना • Gentle Non-Observation",
+      "quoteText": "Let them come. Let them go.",
+      "visualDescription": "Overhead tranquil river currents in midnight indigo and antique gold; delicate golden banyan leaves float smoothly downstream from left to right and pass undisturbed without being grasped or resisted.",
+      "animationCue": "0s–13s: Sanskrit term Analochana reveals gently above serene river currents; 14s–34s: individual golden leaves enter smoothly on current streamlines and glide out undisturbed.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 163,
+          "startSec": 288.98,
+          "endSec": 292.32,
+          "relStartSec": 0.36,
+          "relEndSec": 3.7,
+          "text": "There is an important detail in the traditional commentary on this verse."
+        },
+        {
+          "line": 165,
+          "startSec": 293.16,
+          "endSec": 295.92,
+          "relStartSec": 4.54,
+          "relEndSec": 7.3,
+          "text": "The two thoughts must not be pushed away through force."
+        },
+        {
+          "line": 167,
+          "startSec": 295.92,
+          "endSec": 299.38,
+          "relStartSec": 7.3,
+          "relEndSec": 10.76,
+          "text": "They are to be abandoned through gentle non-observation."
+        },
+        {
+          "line": 169,
+          "startSec": 299.94,
+          "endSec": 301.72,
+          "relStartSec": 11.32,
+          "relEndSec": 13.1,
+          "text": "This is known as Analochana."
+        },
+        {
+          "line": 171,
+          "startSec": 302.74,
+          "endSec": 306.22,
+          "relStartSec": 14.12,
+          "relEndSec": 17.6,
+          "text": "Suppose you are standing beside a river, watching leaves float downstream."
+        },
+        {
+          "line": 173,
+          "startSec": 306.72,
+          "endSec": 308.7,
+          "relStartSec": 18.1,
+          "relEndSec": 20.08,
+          "text": "You do not need to grab every leaf."
+        },
+        {
+          "line": 175,
+          "startSec": 309.24,
+          "endSec": 310.66,
+          "relStartSec": 20.62,
+          "relEndSec": 22.04,
+          "text": "You do not need to destroy it."
+        },
+        {
+          "line": 177,
+          "startSec": 311.0,
+          "endSec": 312.66,
+          "relStartSec": 22.38,
+          "relEndSec": 24.04,
+          "text": "You simply allow it to pass."
+        },
+        {
+          "line": 179,
+          "startSec": 313.52,
+          "endSec": 315.04,
+          "relStartSec": 24.9,
+          "relEndSec": 26.42,
+          "text": "Treat your thoughts in the same way."
+        },
+        {
+          "line": 181,
+          "startSec": 315.68,
+          "endSec": 316.3,
+          "relStartSec": 27.06,
+          "relEndSec": 27.68,
+          "text": "Let them come."
+        },
+        {
+          "line": 183,
+          "startSec": 316.94,
+          "endSec": 317.44,
+          "relStartSec": 28.32,
+          "relEndSec": 28.82,
+          "text": "Let them go."
+        },
+        {
+          "line": 185,
+          "startSec": 317.96,
+          "endSec": 318.98,
+          "relStartSec": 29.34,
+          "relEndSec": 30.36,
+          "text": "Without following them."
+        },
+        {
+          "line": 187,
+          "startSec": 319.38,
+          "endSec": 320.34,
+          "relStartSec": 30.76,
+          "relEndSec": 31.72,
+          "text": "Without fighting them."
+        },
+        {
+          "line": 189,
+          "startSec": 320.84,
+          "endSec": 322.96,
+          "relStartSec": 32.22,
+          "relEndSec": 34.34,
+          "text": "Without becoming entangled in their stories."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "phase": "Niralamba Bhavana & Unmesha",
+      "type": "teaching",
+      "startSec": 323.34,
+      "endSec": 350.69,
+      "durationSec": 27.35,
+      "narration": "This practice is also described as Niralamba Bhavana. Contemplation without an object of support. Ordinarily, the mind depends upon something. An image. A sound. A sensation. An idea. But here, the practitioner is invited to discover awareness without deliberately holding on to any of these objects. The tradition describes the sudden opening of this recognition as Unmesha. An opening into the recognition of Reality.",
+      "onScreenHighlight": "Niralamba Bhavana • Unmesha",
+      "sanskritText": "निरालम्ब भावना • उन्मेष",
+      "quoteText": "An opening into the recognition of Reality",
+      "visualDescription": "Four delicate support motifs (Image, Sound, Sensation, Idea) orbit as temporary crutches around a central stillness, then unhook and drift outward. On 'Unmesha', an iris-like golden aperture blooms open smoothly across the horizon.",
+      "animationCue": "0s–13s: four object icons orbit and gently dissolve; 20.4s ('Unmesha'): central golden iris aperture opens smoothly, radiating quiet saffron-gold clarity.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 191,
+          "startSec": 323.72,
+          "endSec": 326.9,
+          "relStartSec": 0.38,
+          "relEndSec": 3.56,
+          "text": "This practice is also described as Niralamba Bhavana."
+        },
+        {
+          "line": 193,
+          "startSec": 327.56,
+          "endSec": 329.86,
+          "relStartSec": 4.22,
+          "relEndSec": 6.52,
+          "text": "Contemplation without an object of support."
+        },
+        {
+          "line": 195,
+          "startSec": 330.56,
+          "endSec": 332.84,
+          "relStartSec": 7.22,
+          "relEndSec": 9.5,
+          "text": "Ordinarily, the mind depends upon something."
+        },
+        {
+          "line": 197,
+          "startSec": 333.36,
+          "endSec": 333.8,
+          "relStartSec": 10.02,
+          "relEndSec": 10.46,
+          "text": "An image."
+        },
+        {
+          "line": 199,
+          "startSec": 334.24,
+          "endSec": 334.7,
+          "relStartSec": 10.9,
+          "relEndSec": 11.36,
+          "text": "A sound."
+        },
+        {
+          "line": 201,
+          "startSec": 335.06,
+          "endSec": 335.66,
+          "relStartSec": 11.72,
+          "relEndSec": 12.32,
+          "text": "A sensation."
+        },
+        {
+          "line": 203,
+          "startSec": 336.0,
+          "endSec": 336.52,
+          "relStartSec": 12.66,
+          "relEndSec": 13.18,
+          "text": "An idea."
+        },
+        {
+          "line": 205,
+          "startSec": 337.1,
+          "endSec": 343.18,
+          "relStartSec": 13.76,
+          "relEndSec": 19.84,
+          "text": "But here, the practitioner is invited to discover awareness without deliberately holding on to any of these objects."
+        },
+        {
+          "line": 207,
+          "startSec": 343.8,
+          "endSec": 347.56,
+          "relStartSec": 20.46,
+          "relEndSec": 24.22,
+          "text": "The tradition describes the sudden opening of this recognition as Unmesha."
+        },
+        {
+          "line": 209,
+          "startSec": 348.04,
+          "endSec": 350.38,
+          "relStartSec": 24.7,
+          "relEndSec": 27.04,
+          "text": "An opening into the recognition of Reality."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "phase": "Dhāraṇā 39: Verse 62 Revealed",
+      "type": "teaching",
+      "startSec": 350.69,
+      "endSec": 392.76,
+      "durationSec": 42.07,
+      "narration": "But Shiva does not stop here. In the very next verse, he reveals a subtle variation of the same practice. And understanding this difference can completely change how you approach meditation. Verse sixty-two teaches that when the mind leaves one object, it should not immediately move towards another. By resting in that middle condition, the recognition of pure consciousness unfolds. The difference between the two techniques is subtle but significant. In the first technique, there are two thoughts. You gently release both and become aware of the space between them. In the second technique, there is only one existing thought. You allow it to disappear, without deliberately moving towards another.",
+      "onScreenHighlight": "Dhāraṇā 39 • Verse 62",
+      "sanskritText": "धारणा ३९ • श्लोक ६२",
+      "quoteText": "One thought fades — without moving toward another",
+      "visualDescription": "Clean architectural comparison diagram in antique gold and ivory: top panel shows Verse 61 (two thoughts parted to reveal the middle); bottom panel shows Verse 62 (a single thought dissolving into open stillness with no second thought sought).",
+      "animationCue": "0s–23s: Verse 62 scroll and subtle lotus crest emerge; 24s–42s: dual diagrammatic comparison animates cleanly showing two-thought interval vs single-thought release.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 211,
+          "startSec": 351.0,
+          "endSec": 352.6,
+          "relStartSec": 0.31,
+          "relEndSec": 1.91,
+          "text": "But Shiva does not stop here."
+        },
+        {
+          "line": 213,
+          "startSec": 353.38,
+          "endSec": 357.28,
+          "relStartSec": 2.69,
+          "relEndSec": 6.59,
+          "text": "In the very next verse, he reveals a subtle variation of the same practice."
+        },
+        {
+          "line": 215,
+          "startSec": 357.9,
+          "endSec": 361.66,
+          "relStartSec": 7.21,
+          "relEndSec": 10.97,
+          "text": "And understanding this difference can completely change how you approach meditation."
+        },
+        {
+          "line": 217,
+          "startSec": 362.62,
+          "endSec": 368.32,
+          "relStartSec": 11.93,
+          "relEndSec": 17.63,
+          "text": "Verse sixty-two teaches that when the mind leaves one object, it should not immediately move towards another."
+        },
+        {
+          "line": 219,
+          "startSec": 369.04,
+          "endSec": 374.02,
+          "relStartSec": 18.35,
+          "relEndSec": 23.33,
+          "text": "By resting in that middle condition, the recognition of pure consciousness unfolds."
+        },
+        {
+          "line": 221,
+          "startSec": 374.74,
+          "endSec": 377.88,
+          "relStartSec": 24.05,
+          "relEndSec": 27.19,
+          "text": "The difference between the two techniques is subtle but significant."
+        },
+        {
+          "line": 223,
+          "startSec": 378.54,
+          "endSec": 380.64,
+          "relStartSec": 27.85,
+          "relEndSec": 29.95,
+          "text": "In the first technique, there are two thoughts."
+        },
+        {
+          "line": 225,
+          "startSec": 381.06,
+          "endSec": 384.48,
+          "relStartSec": 30.37,
+          "relEndSec": 33.79,
+          "text": "You gently release both and become aware of the space between them."
+        },
+        {
+          "line": 227,
+          "startSec": 385.06,
+          "endSec": 388.24,
+          "relStartSec": 34.37,
+          "relEndSec": 37.55,
+          "text": "In the second technique, there is only one existing thought."
+        },
+        {
+          "line": 229,
+          "startSec": 388.78,
+          "endSec": 392.32,
+          "relStartSec": 38.09,
+          "relEndSec": 41.63,
+          "text": "You allow it to disappear, without deliberately moving towards another."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "phase": "The Railway Station Metaphor",
+      "type": "metaphor",
+      "startSec": 392.76,
+      "endSec": 419.99,
+      "durationSec": 27.23,
+      "narration": "Imagine standing at a railway station. One train arrives. You watch it leave. Normally, your attention immediately turns towards the next approaching train. But this time, you do not search for another train. You remain where you are. You become aware of the open space that was previously occupied. The first technique reveals the interval between two appearances. The second invites you to remain in that interval without seeking the next appearance.",
+      "onScreenHighlight": "Remaining in the Open Space",
+      "sanskritText": null,
+      "quoteText": "Remain where you are",
+      "visualDescription": "Minimalist architectural night railway platform in perspective: sleek golden track rails receding to a misty horizon, quiet standing silhouette on the platform. A train of warm light glides past and departs; the distant next-train signal fades away, leaving serene open platform space.",
+      "animationCue": "0.4s: light-train glides in and exits right by 5.5s; 6.0s: faint distant approaching signal appears then gently extinguishes at 10.0s; 10.5s–27s: peaceful camera hold on the quiet empty track space.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 231,
+          "startSec": 393.2,
+          "endSec": 394.98,
+          "relStartSec": 0.44,
+          "relEndSec": 2.22,
+          "text": "Imagine standing at a railway station."
+        },
+        {
+          "line": 233,
+          "startSec": 395.62,
+          "endSec": 396.42,
+          "relStartSec": 2.86,
+          "relEndSec": 3.66,
+          "text": "One train arrives."
+        },
+        {
+          "line": 235,
+          "startSec": 396.92,
+          "endSec": 397.64,
+          "relStartSec": 4.16,
+          "relEndSec": 4.88,
+          "text": "You watch it leave."
+        },
+        {
+          "line": 237,
+          "startSec": 398.36,
+          "endSec": 402.1,
+          "relStartSec": 5.6,
+          "relEndSec": 9.34,
+          "text": "Normally, your attention immediately turns towards the next approaching train."
+        },
+        {
+          "line": 239,
+          "startSec": 402.66,
+          "endSec": 405.12,
+          "relStartSec": 9.9,
+          "relEndSec": 12.36,
+          "text": "But this time, you do not search for another train."
+        },
+        {
+          "line": 241,
+          "startSec": 405.58,
+          "endSec": 406.76,
+          "relStartSec": 12.82,
+          "relEndSec": 14.0,
+          "text": "You remain where you are."
+        },
+        {
+          "line": 243,
+          "startSec": 407.28,
+          "endSec": 410.64,
+          "relStartSec": 14.52,
+          "relEndSec": 17.88,
+          "text": "You become aware of the open space that was previously occupied."
+        },
+        {
+          "line": 245,
+          "startSec": 411.04,
+          "endSec": 414.52,
+          "relStartSec": 18.28,
+          "relEndSec": 21.76,
+          "text": "The first technique reveals the interval between two appearances."
+        },
+        {
+          "line": 247,
+          "startSec": 415.24,
+          "endSec": 419.56,
+          "relStartSec": 22.48,
+          "relEndSec": 26.8,
+          "text": "The second invites you to remain in that interval without seeking the next appearance."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "phase": "Guided Experiential Practice (Dhāraṇā 39)",
+      "type": "meditation",
+      "startSec": 419.99,
+      "endSec": 473.45,
+      "durationSec": 53.46,
+      "narration": "Let us experience this. If you are somewhere safe and comfortable, allow your body to relax. You do not need to change your breathing. You do not need to sit in a particular posture. Simply become aware of your present experience. Now allow a thought to arise. It could be a memory. An image. Or even a simple word. Notice that thought. And gently allow it to fade. Do not search for another thought. Do not ask yourself whether you are doing the practice correctly. For a moment, remain without deliberately reaching for anything. Simply be aware. If another thought appears, allow it to appear. There is no need to resist it. When it naturally passes, notice the opening again. There is nothing you need to achieve in this moment. Nothing you need to imagine. Nothing you need to become. Simply remain present.",
+      "onScreenHighlight": "Simply Remain Present",
+      "sanskritText": null,
+      "quoteText": null,
+      "visualDescription": "Pure contemplative sanctuary with ultra-slow breath-synced radial light. A single gentle luminous thought-ripple rises naturally around 14.3s, fades cleanly into quiet openness around 24s, followed by a second soft ripple at 36.4s dissolving back into serene silence.",
+      "animationCue": "0s–14s: calming breath halo settles; 14.3s–24s: single gentle golden ring rises and fades completely; 36.4s–45s: second faint mist ring passes; 45s–53.5s: pure open breath stillness with no caption clutter.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 249,
+          "startSec": 420.42,
+          "endSec": 421.62,
+          "relStartSec": 0.43,
+          "relEndSec": 1.63,
+          "text": "Let us experience this."
+        },
+        {
+          "line": 251,
+          "startSec": 422.32,
+          "endSec": 425.7,
+          "relStartSec": 2.33,
+          "relEndSec": 5.71,
+          "text": "If you are somewhere safe and comfortable, allow your body to relax."
+        },
+        {
+          "line": 253,
+          "startSec": 426.58,
+          "endSec": 427.92,
+          "relStartSec": 6.59,
+          "relEndSec": 7.93,
+          "text": "You do not need to change your breathing."
+        },
+        {
+          "line": 255,
+          "startSec": 428.44,
+          "endSec": 430.44,
+          "relStartSec": 8.45,
+          "relEndSec": 10.45,
+          "text": "You do not need to sit in a particular posture."
+        },
+        {
+          "line": 257,
+          "startSec": 430.98,
+          "endSec": 433.4,
+          "relStartSec": 10.99,
+          "relEndSec": 13.41,
+          "text": "Simply become aware of your present experience."
+        },
+        {
+          "line": 259,
+          "startSec": 434.34,
+          "endSec": 436.08,
+          "relStartSec": 14.35,
+          "relEndSec": 16.09,
+          "text": "Now allow a thought to arise."
+        },
+        {
+          "line": 261,
+          "startSec": 436.8,
+          "endSec": 437.56,
+          "relStartSec": 16.81,
+          "relEndSec": 17.57,
+          "text": "It could be a memory."
+        },
+        {
+          "line": 263,
+          "startSec": 437.56,
+          "endSec": 438.48,
+          "relStartSec": 17.57,
+          "relEndSec": 18.49,
+          "text": "An image."
+        },
+        {
+          "line": 265,
+          "startSec": 438.94,
+          "endSec": 440.12,
+          "relStartSec": 18.95,
+          "relEndSec": 20.13,
+          "text": "Or even a simple word."
+        },
+        {
+          "line": 267,
+          "startSec": 441.06,
+          "endSec": 441.8,
+          "relStartSec": 21.07,
+          "relEndSec": 21.81,
+          "text": "Notice that thought."
+        },
+        {
+          "line": 269,
+          "startSec": 442.5,
+          "endSec": 444.0,
+          "relStartSec": 22.51,
+          "relEndSec": 24.01,
+          "text": "And gently allow it to fade."
+        },
+        {
+          "line": 271,
+          "startSec": 444.86,
+          "endSec": 446.36,
+          "relStartSec": 24.87,
+          "relEndSec": 26.37,
+          "text": "Do not search for another thought."
+        },
+        {
+          "line": 273,
+          "startSec": 446.94,
+          "endSec": 449.4,
+          "relStartSec": 26.95,
+          "relEndSec": 29.41,
+          "text": "Do not ask yourself whether you are doing the practice correctly."
+        },
+        {
+          "line": 275,
+          "startSec": 450.16,
+          "endSec": 453.64,
+          "relStartSec": 30.17,
+          "relEndSec": 33.65,
+          "text": "For a moment, remain without deliberately reaching for anything."
+        },
+        {
+          "line": 277,
+          "startSec": 454.26,
+          "endSec": 455.52,
+          "relStartSec": 34.27,
+          "relEndSec": 35.53,
+          "text": "Simply be aware."
+        },
+        {
+          "line": 279,
+          "startSec": 456.44,
+          "endSec": 458.76,
+          "relStartSec": 36.45,
+          "relEndSec": 38.77,
+          "text": "If another thought appears, allow it to appear."
+        },
+        {
+          "line": 281,
+          "startSec": 459.36,
+          "endSec": 460.9,
+          "relStartSec": 39.37,
+          "relEndSec": 40.91,
+          "text": "There is no need to resist it."
+        },
+        {
+          "line": 283,
+          "startSec": 461.48,
+          "endSec": 464.36,
+          "relStartSec": 41.49,
+          "relEndSec": 44.37,
+          "text": "When it naturally passes, notice the opening again."
+        },
+        {
+          "line": 285,
+          "startSec": 465.22,
+          "endSec": 467.4,
+          "relStartSec": 45.23,
+          "relEndSec": 47.41,
+          "text": "There is nothing you need to achieve in this moment."
+        },
+        {
+          "line": 287,
+          "startSec": 468.02,
+          "endSec": 469.14,
+          "relStartSec": 48.03,
+          "relEndSec": 49.15,
+          "text": "Nothing you need to imagine."
+        },
+        {
+          "line": 289,
+          "startSec": 469.74,
+          "endSec": 470.76,
+          "relStartSec": 49.75,
+          "relEndSec": 50.77,
+          "text": "Nothing you need to become."
+        },
+        {
+          "line": 291,
+          "startSec": 471.44,
+          "endSec": 472.96,
+          "relStartSec": 51.45,
+          "relEndSec": 52.97,
+          "text": "Simply remain present."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "phase": "Consciousness & The Observing Subject",
+      "type": "philosophy",
+      "startSec": 473.45,
+      "endSec": 537.57,
+      "durationSec": 64.12,
+      "narration": "Now consider something. During that brief moment when you were not deliberately holding on to a thought, did you cease to exist? Did your capacity for awareness disappear? Or was there still a simple presence, even without a particular idea occupying your attention? This question takes us to the philosophical heart of these two verses. We spend much of our lives trying to understand ourselves through thoughts. I am successful. I am unsuccessful. I am intelligent. I am afraid. I am this kind of person. I am not that kind of person. But every one of these descriptions is itself a thought. And every thought is something that can be observed. According to the Vijñāna Bhairava Tantra, your essential nature cannot be reduced to another object of thought. Because it is the very subject through which all objects are experienced. You cannot discover it merely by creating another mental description of yourself. It is like a flashlight trying to illuminate the source of its own light. The source is already what makes the illumination possible.",
+      "onScreenHighlight": "The Observing Subject",
+      "sanskritText": "चैतन्य • Pure Subjectivity",
+      "quoteText": "A flashlight cannot illuminate the source of its own light",
+      "visualDescription": "Part A: Thought-bubble vanishes while the underlying awareness field remains unbroken. Part B: Self-labels ('I am successful', 'I am afraid', etc.) drift into translucent frames as observed objects. Part C: A golden flashlight cone sweeps outward trying to inspect its own hidden source.",
+      "animationCue": "0s–16s: continuous luminous field persists after orb fades; 20s–38s: identity labels step back onto an observed stage; 56s–64s: flashlight beam sweeps radially while its own radiant origin shines effortlessly behind the lens.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 293,
+          "startSec": 473.94,
+          "endSec": 475.04,
+          "relStartSec": 0.49,
+          "relEndSec": 1.59,
+          "text": "Now consider something."
+        },
+        {
+          "line": 295,
+          "startSec": 475.78,
+          "endSec": 481.12,
+          "relStartSec": 2.33,
+          "relEndSec": 7.67,
+          "text": "During that brief moment when you were not deliberately holding on to a thought, did you cease to exist?"
+        },
+        {
+          "line": 297,
+          "startSec": 481.8,
+          "endSec": 483.78,
+          "relStartSec": 8.35,
+          "relEndSec": 10.33,
+          "text": "Did your capacity for awareness disappear?"
+        },
+        {
+          "line": 299,
+          "startSec": 484.46,
+          "endSec": 489.62,
+          "relStartSec": 11.01,
+          "relEndSec": 16.17,
+          "text": "Or was there still a simple presence, even without a particular idea occupying your attention?"
+        },
+        {
+          "line": 301,
+          "startSec": 489.96,
+          "endSec": 493.42,
+          "relStartSec": 16.51,
+          "relEndSec": 19.97,
+          "text": "This question takes us to the philosophical heart of these two verses."
+        },
+        {
+          "line": 303,
+          "startSec": 494.2,
+          "endSec": 497.64,
+          "relStartSec": 20.75,
+          "relEndSec": 24.19,
+          "text": "We spend much of our lives trying to understand ourselves through thoughts."
+        },
+        {
+          "line": 305,
+          "startSec": 498.42,
+          "endSec": 499.14,
+          "relStartSec": 24.97,
+          "relEndSec": 25.69,
+          "text": "I am successful."
+        },
+        {
+          "line": 307,
+          "startSec": 499.9,
+          "endSec": 500.7,
+          "relStartSec": 26.45,
+          "relEndSec": 27.25,
+          "text": "I am unsuccessful."
+        },
+        {
+          "line": 309,
+          "startSec": 501.56,
+          "endSec": 502.32,
+          "relStartSec": 28.11,
+          "relEndSec": 28.87,
+          "text": "I am intelligent."
+        },
+        {
+          "line": 311,
+          "startSec": 502.88,
+          "endSec": 503.42,
+          "relStartSec": 29.43,
+          "relEndSec": 29.97,
+          "text": "I am afraid."
+        },
+        {
+          "line": 313,
+          "startSec": 504.18,
+          "endSec": 505.42,
+          "relStartSec": 30.73,
+          "relEndSec": 31.97,
+          "text": "I am this kind of person."
+        },
+        {
+          "line": 315,
+          "startSec": 505.8,
+          "endSec": 507.36,
+          "relStartSec": 32.35,
+          "relEndSec": 33.91,
+          "text": "I am not that kind of person."
+        },
+        {
+          "line": 317,
+          "startSec": 508.02,
+          "endSec": 511.22,
+          "relStartSec": 34.57,
+          "relEndSec": 37.77,
+          "text": "But every one of these descriptions is itself a thought."
+        },
+        {
+          "line": 319,
+          "startSec": 511.72,
+          "endSec": 514.26,
+          "relStartSec": 38.27,
+          "relEndSec": 40.81,
+          "text": "And every thought is something that can be observed."
+        },
+        {
+          "line": 321,
+          "startSec": 514.98,
+          "endSec": 520.82,
+          "relStartSec": 41.53,
+          "relEndSec": 47.37,
+          "text": "According to the Vijñāna Bhairava Tantra, your essential nature cannot be reduced to another object of thought."
+        },
+        {
+          "line": 323,
+          "startSec": 521.2,
+          "endSec": 524.8,
+          "relStartSec": 47.75,
+          "relEndSec": 51.35,
+          "text": "Because it is the very subject through which all objects are experienced."
+        },
+        {
+          "line": 325,
+          "startSec": 525.5,
+          "endSec": 529.48,
+          "relStartSec": 52.05,
+          "relEndSec": 56.03,
+          "text": "You cannot discover it merely by creating another mental description of yourself."
+        },
+        {
+          "line": 327,
+          "startSec": 530.1,
+          "endSec": 533.6,
+          "relStartSec": 56.65,
+          "relEndSec": 60.15,
+          "text": "It is like a flashlight trying to illuminate the source of its own light."
+        },
+        {
+          "line": 329,
+          "startSec": 534.16,
+          "endSec": 537.26,
+          "relStartSec": 60.71,
+          "relEndSec": 63.81,
+          "text": "The source is already what makes the illumination possible."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "phase": "Śāktopāya & Kashmiri Shaiva Lineage",
+      "type": "tradition",
+      "startSec": 537.57,
+      "endSec": 578.28,
+      "durationSec": 40.71,
+      "narration": "This is why these practices are not simply techniques for relaxation. They belong to a category of spiritual methods known as Shaktopaya. Methods that work through the refinement of mental awareness and understanding. Their purpose is not to permanently eliminate thoughts. Their purpose is to recognise the consciousness that is present whether thoughts arise or disappear. The great Kashmiri Shaiva philosopher Abhinavagupta also explores this principle in his Tantraloka. He describes how contemplation of the middle between presence and absence can reveal the light of the Self. The commentator Jayaratha connects this understanding directly to these two verses of the Vijñāna Bhairava Tantra.",
+      "onScreenHighlight": "Śāktopāya • Abhinavagupta & Jayaratha",
+      "sanskritText": "शाक्तोपाय • तन्त्रालोक",
+      "quoteText": "Contemplation of the middle reveals the light of the Self",
+      "visualDescription": "Classical Kashmiri Shaiva manuscript aesthetic: Śāktopāya emblem in antique gold, followed by an archival manuscript tribute to Abhinavagupta's Tantrāloka and Jayaratha's commentary, balancing Presence (Bhāva) and Absence (Abhāva) around a luminous center.",
+      "animationCue": "0s–22s: Śāktopāya sacred geometry rotates imperceptibly; 22.3s ('Abhinavagupta'): manuscript scroll unfolds with Tantrāloka & Jayaratha citations; 28s–40.7s: balanced scale of Presence and Absence illuminates the middle point.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 331,
+          "startSec": 537.88,
+          "endSec": 541.26,
+          "relStartSec": 0.31,
+          "relEndSec": 3.69,
+          "text": "This is why these practices are not simply techniques for relaxation."
+        },
+        {
+          "line": 333,
+          "startSec": 542.06,
+          "endSec": 545.6,
+          "relStartSec": 4.49,
+          "relEndSec": 8.03,
+          "text": "They belong to a category of spiritual methods known as Shaktopaya."
+        },
+        {
+          "line": 335,
+          "startSec": 546.16,
+          "endSec": 549.72,
+          "relStartSec": 8.59,
+          "relEndSec": 12.15,
+          "text": "Methods that work through the refinement of mental awareness and understanding."
+        },
+        {
+          "line": 337,
+          "startSec": 550.34,
+          "endSec": 553.14,
+          "relStartSec": 12.77,
+          "relEndSec": 15.57,
+          "text": "Their purpose is not to permanently eliminate thoughts."
+        },
+        {
+          "line": 339,
+          "startSec": 553.76,
+          "endSec": 559.02,
+          "relStartSec": 16.19,
+          "relEndSec": 21.45,
+          "text": "Their purpose is to recognise the consciousness that is present whether thoughts arise or disappear."
+        },
+        {
+          "line": 341,
+          "startSec": 559.84,
+          "endSec": 565.36,
+          "relStartSec": 22.27,
+          "relEndSec": 27.79,
+          "text": "The great Kashmiri Shaiva philosopher Abhinavagupta also explores this principle in his Tantraloka."
+        },
+        {
+          "line": 343,
+          "startSec": 565.92,
+          "endSec": 571.6,
+          "relStartSec": 28.35,
+          "relEndSec": 34.03,
+          "text": "He describes how contemplation of the middle between presence and absence can reveal the light of the Self."
+        },
+        {
+          "line": 345,
+          "startSec": 571.6,
+          "endSec": 577.98,
+          "relStartSec": 34.03,
+          "relEndSec": 40.41,
+          "text": "The commentator Jayaratha connects this understanding directly to these two verses of the Vijñāna Bhairava Tantra."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "phase": "Śūnya: The Open Interval",
+      "type": "philosophy",
+      "startSec": 578.28,
+      "endSec": 596.84,
+      "durationSec": 18.56,
+      "narration": "The interval is described as Shunya. The void. But in this context, the void does not simply mean a meaningless nothingness. It is an opening in which the mind is no longer occupied with its usual objects. And according to this tradition, that opening can reveal the underlying nature of consciousness.",
+      "onScreenHighlight": "Śūnya — Not Nothingness, But Openness",
+      "sanskritText": "शून्य • Śūnya",
+      "quoteText": "An opening where the mind is no longer occupied",
+      "visualDescription": "Large serene Sanskrit Devanagari 'शून्य' centered inside a dark ring that expands into a vast, luminous sapphire-indigo openness—alive with quiet depth rather than sterile emptiness.",
+      "animationCue": "0s–4s: 'शून्य • Śūnya' reveals softly; 4.5s–18.5s: ring expands smoothly beyond the frame edges, transforming darkness into luminous spacious depth.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 347,
+          "startSec": 578.58,
+          "endSec": 580.58,
+          "relStartSec": 0.3,
+          "relEndSec": 2.3,
+          "text": "The interval is described as Shunya."
+        },
+        {
+          "line": 349,
+          "startSec": 581.14,
+          "endSec": 581.52,
+          "relStartSec": 2.86,
+          "relEndSec": 3.24,
+          "text": "The void."
+        },
+        {
+          "line": 351,
+          "startSec": 582.1,
+          "endSec": 586.18,
+          "relStartSec": 3.82,
+          "relEndSec": 7.9,
+          "text": "But in this context, the void does not simply mean a meaningless nothingness."
+        },
+        {
+          "line": 353,
+          "startSec": 586.7,
+          "endSec": 590.98,
+          "relStartSec": 8.42,
+          "relEndSec": 12.7,
+          "text": "It is an opening in which the mind is no longer occupied with its usual objects."
+        },
+        {
+          "line": 355,
+          "startSec": 591.68,
+          "endSec": 596.44,
+          "relStartSec": 13.4,
+          "relEndSec": 18.16,
+          "text": "And according to this tradition, that opening can reveal the underlying nature of consciousness."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "phase": "Practice in Everyday Life",
+      "type": "application",
+      "startSec": 596.84,
+      "endSec": 641.17,
+      "durationSec": 44.33,
+      "narration": "You do not have to wait until you are sitting in a Himalayan cave to explore this teaching. You can explore it throughout your ordinary life. When you finish reading a message, notice the moment before you open another. When a conversation ends, notice the silence before you begin speaking. When a memory fades, notice the moment before you follow another memory. When you finish one task, remain present for a moment before rushing towards the next. These small transitions are happening throughout your day. They are usually overlooked because the mind is always searching for something else. The practice is to recognise them. Gently. Naturally. Without turning the search for silence into yet another source of mental tension.",
+      "onScreenHighlight": "Transitions Throughout Your Day",
+      "sanskritText": null,
+      "quoteText": "Gently. Naturally.",
+      "visualDescription": "Opens on a misty Himalayan cave arch that dissolves into four minimalist everyday transition vignettes synced to narration: message fading, conversation silence, memory receding, and task completion pause.",
+      "animationCue": "0s–7.5s: Himalayan cave silhouette fades out; 8.0s–12.0s: message card pause; 12.6s–16.8s: two voice waves ending in silence; 17.3s–21.5s: memory frame dissolving; 22.0s–27.0s: task ring pausing; 35s–44s: gentle open cadence.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 357,
+          "startSec": 597.24,
+          "endSec": 601.48,
+          "relStartSec": 0.4,
+          "relEndSec": 4.64,
+          "text": "You do not have to wait until you are sitting in a Himalayan cave to explore this teaching."
+        },
+        {
+          "line": 359,
+          "startSec": 602.0,
+          "endSec": 604.32,
+          "relStartSec": 5.16,
+          "relEndSec": 7.48,
+          "text": "You can explore it throughout your ordinary life."
+        },
+        {
+          "line": 361,
+          "startSec": 604.9,
+          "endSec": 608.78,
+          "relStartSec": 8.06,
+          "relEndSec": 11.94,
+          "text": "When you finish reading a message, notice the moment before you open another."
+        },
+        {
+          "line": 363,
+          "startSec": 609.42,
+          "endSec": 613.44,
+          "relStartSec": 12.58,
+          "relEndSec": 16.6,
+          "text": "When a conversation ends, notice the silence before you begin speaking."
+        },
+        {
+          "line": 365,
+          "startSec": 614.14,
+          "endSec": 618.36,
+          "relStartSec": 17.3,
+          "relEndSec": 21.52,
+          "text": "When a memory fades, notice the moment before you follow another memory."
+        },
+        {
+          "line": 367,
+          "startSec": 618.86,
+          "endSec": 623.66,
+          "relStartSec": 22.02,
+          "relEndSec": 26.82,
+          "text": "When you finish one task, remain present for a moment before rushing towards the next."
+        },
+        {
+          "line": 369,
+          "startSec": 624.32,
+          "endSec": 627.18,
+          "relStartSec": 27.48,
+          "relEndSec": 30.34,
+          "text": "These small transitions are happening throughout your day."
+        },
+        {
+          "line": 371,
+          "startSec": 627.72,
+          "endSec": 631.52,
+          "relStartSec": 30.88,
+          "relEndSec": 34.68,
+          "text": "They are usually overlooked because the mind is always searching for something else."
+        },
+        {
+          "line": 373,
+          "startSec": 632.18,
+          "endSec": 634.2,
+          "relStartSec": 35.34,
+          "relEndSec": 37.36,
+          "text": "The practice is to recognise them."
+        },
+        {
+          "line": 375,
+          "startSec": 634.7,
+          "endSec": 635.12,
+          "relStartSec": 37.86,
+          "relEndSec": 38.28,
+          "text": "Gently."
+        },
+        {
+          "line": 377,
+          "startSec": 635.6,
+          "endSec": 636.24,
+          "relStartSec": 38.76,
+          "relEndSec": 39.4,
+          "text": "Naturally."
+        },
+        {
+          "line": 379,
+          "startSec": 636.72,
+          "endSec": 640.86,
+          "relStartSec": 39.88,
+          "relEndSec": 44.02,
+          "text": "Without turning the search for silence into yet another source of mental tension."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "phase": "Philosophical Conclusion",
+      "type": "conclusion",
+      "startSec": 641.17,
+      "endSec": 691.41,
+      "durationSec": 50.24,
+      "narration": "And as you continue exploring these techniques, you may begin to appreciate a profound possibility. Perhaps peace is not always something that needs to be created. Perhaps it can also be discovered when we stop constantly reaching for the next experience. Perhaps consciousness is not something we need to acquire. Perhaps it is something we have never been without. The two verses of the Vijñāna Bhairava Tantra invite us to investigate this possibility directly. Not merely to believe it. Not merely to understand it intellectually. But to look within our own experience. The next time a thought disappears, resist the temptation to immediately chase another. For a moment, remain in the middle. Because the most profound discovery may not be hidden inside your next thought. It may be waiting in the silence before it.",
+      "onScreenHighlight": "Waiting in the Silence Before It",
+      "sanskritText": "मध्य • Remain in the Middle",
+      "quoteText": "Something we have never been without",
+      "visualDescription": "Architectural synthesis: subtle golden echoes of earlier motifs (Moon, Screen, Clouds, Platform) gently converge along a serene vertical axis of light, framing concise contemplative statements before the final threshold.",
+      "animationCue": "0s–22s: key philosophical phrases ('Not created — discovered', 'Never been without') glide cleanly; 22s–34s: echoes merge into a single vertical golden pillar of light; 35s–50s: camera eases toward silent center.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 381,
+          "startSec": 641.48,
+          "endSec": 646.92,
+          "relStartSec": 0.31,
+          "relEndSec": 5.75,
+          "text": "And as you continue exploring these techniques, you may begin to appreciate a profound possibility."
+        },
+        {
+          "line": 383,
+          "startSec": 647.56,
+          "endSec": 650.84,
+          "relStartSec": 6.39,
+          "relEndSec": 9.67,
+          "text": "Perhaps peace is not always something that needs to be created."
+        },
+        {
+          "line": 385,
+          "startSec": 651.42,
+          "endSec": 656.38,
+          "relStartSec": 10.25,
+          "relEndSec": 15.21,
+          "text": "Perhaps it can also be discovered when we stop constantly reaching for the next experience."
+        },
+        {
+          "line": 387,
+          "startSec": 656.96,
+          "endSec": 659.94,
+          "relStartSec": 15.79,
+          "relEndSec": 18.77,
+          "text": "Perhaps consciousness is not something we need to acquire."
+        },
+        {
+          "line": 389,
+          "startSec": 660.62,
+          "endSec": 663.12,
+          "relStartSec": 19.45,
+          "relEndSec": 21.95,
+          "text": "Perhaps it is something we have never been without."
+        },
+        {
+          "line": 391,
+          "startSec": 663.86,
+          "endSec": 669.06,
+          "relStartSec": 22.69,
+          "relEndSec": 27.89,
+          "text": "The two verses of the Vijñāna Bhairava Tantra invite us to investigate this possibility directly."
+        },
+        {
+          "line": 393,
+          "startSec": 669.7,
+          "endSec": 670.92,
+          "relStartSec": 28.53,
+          "relEndSec": 29.75,
+          "text": "Not merely to believe it."
+        },
+        {
+          "line": 395,
+          "startSec": 671.32,
+          "endSec": 673.2,
+          "relStartSec": 30.15,
+          "relEndSec": 32.03,
+          "text": "Not merely to understand it intellectually."
+        },
+        {
+          "line": 397,
+          "startSec": 673.8,
+          "endSec": 675.86,
+          "relStartSec": 32.63,
+          "relEndSec": 34.69,
+          "text": "But to look within our own experience."
+        },
+        {
+          "line": 399,
+          "startSec": 676.58,
+          "endSec": 681.22,
+          "relStartSec": 35.41,
+          "relEndSec": 40.05,
+          "text": "The next time a thought disappears, resist the temptation to immediately chase another."
+        },
+        {
+          "line": 401,
+          "startSec": 681.82,
+          "endSec": 683.94,
+          "relStartSec": 40.65,
+          "relEndSec": 42.77,
+          "text": "For a moment, remain in the middle."
+        },
+        {
+          "line": 403,
+          "startSec": 684.4,
+          "endSec": 688.22,
+          "relStartSec": 43.23,
+          "relEndSec": 47.05,
+          "text": "Because the most profound discovery may not be hidden inside your next thought."
+        },
+        {
+          "line": 405,
+          "startSec": 688.8,
+          "endSec": 691.1,
+          "relStartSec": 47.63,
+          "relEndSec": 49.93,
+          "text": "It may be waiting in the silence before it."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "phase": "Final Experiential Silence",
+      "type": "stillness",
+      "startSec": 691.41,
+      "endSec": 707.68,
+      "durationSec": 16.27,
+      "narration": "And now, as this video comes to an end, before you move on to the next video, before you reach for another distraction, before your mind begins another story... Remain here for a moment. Let the words disappear. And notice what remains.",
+      "onScreenHighlight": "",
+      "sanskritText": null,
+      "quoteText": "Let the words disappear.",
+      "visualDescription": "Zero end-screen clutter. Subtle horizon and gentle text ('Remain here for a moment') softly dissolve into pure deep midnight indigo (#080912), leaving only a single calm breathing antique-gold bindu in the final silence.",
+      "animationCue": "0s–10s: ambient lines recede completely; 10.5s–13.8s: final whisper typography fades out wordlessly; 13.8s–16.27s: pure silent bindu breathing gently to audio end.",
+      "sfxCue": "none",
+      "lineCues": [
+        {
+          "line": 407,
+          "startSec": 691.72,
+          "endSec": 701.28,
+          "relStartSec": 0.31,
+          "relEndSec": 9.87,
+          "text": "And now, as this video comes to an end, before you move on to the next video, before you reach for another distraction, before your mind begins another story..."
+        },
+        {
+          "line": 409,
+          "startSec": 701.92,
+          "endSec": 703.3,
+          "relStartSec": 10.51,
+          "relEndSec": 11.89,
+          "text": "Remain here for a moment."
+        },
+        {
+          "line": 411,
+          "startSec": 704.02,
+          "endSec": 705.2,
+          "relStartSec": 12.61,
+          "relEndSec": 13.79,
+          "text": "Let the words disappear."
+        },
+        {
+          "line": 413,
+          "startSec": 705.2,
+          "endSec": 707.18,
+          "relStartSec": 13.79,
+          "relEndSec": 15.77,
+          "text": "And notice what remains."
+        }
+      ]
+    }
+  ]
 }

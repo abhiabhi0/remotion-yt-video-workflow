@@ -2,295 +2,184 @@ import React from 'react';
 import { Easing, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { SceneComponentProps } from '../LongComposition';
 import {
+  AtmosphericVideo,
+  DocumentaryCaptionBadge,
+} from './CinematicPrimitives';
+import {
   CANVAS,
-  MeditatorLinework,
-  NocturneCanvas,
+  DocumentaryStage,
   PALETTE,
-  ROOM_CUBE_SEGMENTS,
   clampInterpolate,
-  seededRandom,
+  cueWindow,
   useBreath,
   useSceneFade,
 } from './Shared';
 
-interface WallParticle {
-  id: number;
-  x: number;
-  y: number;
-  r: number;
-  driftX: number;
-  riseSpeed: number;
-  releaseAt: number;
-  phase: number;
-  isMist: boolean;
-}
-
-interface MistCloud {
-  id: number;
-  x: number;
-  y: number;
-  rx: number;
-  ry: number;
-  riseSpeed: number;
-  driftX: number;
-  releaseAt: number;
-}
-
-// Deterministically sample particles directly along the room wireframe edges
-const WALL_PARTICLES: WallParticle[] = (() => {
-  const list: WallParticle[] = [];
-  let idx = 0;
-  for (const seg of ROOM_CUBE_SEGMENTS) {
-    const samples = seg.group === 'back' ? 14 : 9;
-    for (let i = 0; i < samples; i++) {
-      const s = 606 + idx * 13.7;
-      const frac = (i + seededRandom(s + 1) * 0.7) / samples;
-      list.push({
-        id: idx,
-        x: seg.x1 + (seg.x2 - seg.x1) * frac,
-        y: seg.y1 + (seg.y2 - seg.y1) * frac,
-        r: 1.4 + seededRandom(s + 2) * 2.8,
-        driftX: (seededRandom(s + 3) - 0.5) * 65,
-        riseSpeed: 60 + seededRandom(s + 4) * 140,
-        releaseAt: 0.12 + seededRandom(s + 5) * 0.48,
-        phase: seededRandom(s + 6) * Math.PI * 2,
-        isMist: seededRandom(s + 7) > 0.38,
-      });
-      idx++;
-    }
-  }
-  return list;
-})();
-
-const MIST_CLOUDS: MistCloud[] = (() => {
-  const clouds: MistCloud[] = [];
-  const anchors: [number, number][] = [
-    [520, 480],
-    [520, 310],
-    [1400, 480],
-    [1400, 310],
-    [960, 230],
-    [720, 230],
-    [1200, 230],
-    [290, 140],
-    [1630, 140],
-    [290, 880],
-    [1630, 880],
-    [960, 740],
-  ];
-  anchors.forEach(([x, y], i) => {
-    const s = 660 + i * 19.1;
-    clouds.push({
-      id: i,
-      x,
-      y,
-      rx: 120 + seededRandom(s + 1) * 140,
-      ry: 42 + seededRandom(s + 2) * 55,
-      riseSpeed: 95 + seededRandom(s + 3) * 90,
-      driftX: (seededRandom(s + 4) - 0.5) * 70,
-      releaseAt: 0.14 + seededRandom(s + 5) * 0.34,
-    });
-  });
-  return clouds;
-})();
-
 /**
- * Scene 6: Dissolving Walls (107.5s–127.5s, 600 frames)
- * The golden room lines break into dashed segments, soften into translucent
- * slate-mist (#94A3B8) clouds and rising particles until all room boundaries
- * completely vanish into open indigo sky.
+ * Scene 6 (109.33s–129.87s): Thoughts vs. Awareness.
+ * Contrasts the volatile changing upper plane (thoughts, emotions, memories)
+ * with the serene, invariant lower plane of witness awareness.
  */
 const Scene6: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
 
-  const fadeOpacity = useSceneFade(durationInFrames, 45, 45);
-  const breath = useBreath(8);
+  const fadeOpacity = useSceneFade(durationInFrames, 18, 22);
+  const breath = useBreath(6.8);
 
-  // Master dissolve progression across the 20-second scene
-  const dissolve = clampInterpolate(
-    frame,
-    [24, Math.round(durationInFrames * 0.84)],
-    [0, 1],
-    Easing.inOut(Easing.sin)
-  );
+  // Phenomena arise at exact lineCues: Thought (+9.1s), Emotion (+10.95s), Memory (+13.15s)
+  const thoughtPop = cueWindow(t, 8.8, 16.5, 0.5, 0.8);
+  const emotionPop = cueWindow(t, 10.7, 16.8, 0.5, 0.8);
+  const memoryPop = cueWindow(t, 12.9, 17.2, 0.5, 0.8);
 
-  // Solid hairlines -> dashed -> blurred -> vanished
-  const goldLineOpacity = clampInterpolate(
-    dissolve,
-    [0, 0.25, 0.65, 0.85],
-    [0.58, 0.44, 0.14, 0],
-    Easing.inOut(Easing.sin)
-  );
-  const mistLineOpacity = clampInterpolate(
-    dissolve,
-    [0.12, 0.42, 0.82, 0.96],
-    [0, 0.28, 0.12, 0],
-    Easing.inOut(Easing.sin)
-  );
+  // Upper band fades cleanly after 15.6s leaving only the silent knowing subject below
+  const upperBandFade = clampInterpolate(t, [0.4, 1.5, 15.8, 18.8], [0, 1, 1, 0.16]);
+  const witnessLift = clampInterpolate(t, [16.5, 19.5], [0, -140], Easing.inOut(Easing.sin));
 
-  // Dash gap widens as the lines break apart
-  const dashLength = clampInterpolate(dissolve, [0, 0.7], [48, 8]);
-  const dashGap = clampInterpolate(dissolve, [0, 0.7], [0, 28]);
-  const dashArray = dissolve < 0.04 ? undefined : `${dashLength.toFixed(1)} ${dashGap.toFixed(1)}`;
-  const dashOffset = t * 14;
+  // Build deterministic wave path for upper changing stream
+  const wavePoints: string[] = [];
+  for (let x = 260; x <= 1660; x += 28) {
+    const phase = (x - 260) * 0.012 + t * 2.2;
+    const y = 320 + Math.sin(phase) * 32 + Math.cos(phase * 1.9 - t * 1.4) * 18;
+    wavePoints.push(`${x === 260 ? 'M' : 'L'} ${x} ${y.toFixed(1)}`);
+  }
 
-  // Keep floor line slightly longer so Scene 7 can dissolve the floor cleanly
-  const horizonCarryOpacity = clampInterpolate(
-    dissolve,
-    [0, 0.85, 1],
-    [0.52, 0.34, 0.28]
-  );
+  const labelChange = cueWindow(t, 0.6, 8.2, 0.5, 0.5);
+  const labelKnows = cueWindow(t, 17.5, 20.3, 0.5, 0.5);
 
   return (
-    <NocturneCanvas
+    <DocumentaryStage
       scenePrefix="s6"
       fadeOpacity={fadeOpacity}
-      bgGlowCenterY="54%"
-      bgGlowRadius="62%"
+      bgGlowCenterY="68%"
+      bgGlowOpacity={0.78}
+      backdrop={
+        <AtmosphericVideo
+          src="video/AV-YT-Long-en/dark_smoke.mp4"
+          opacity={0.28}
+          playbackRate={0.65}
+          grade="silver-moon"
+          mixBlendMode="screen"
+        />
+      }
       defs={
+        <radialGradient id="s6-witness-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor={PALETTE.ivory} stopOpacity={0.92} />
+          <stop offset="32%" stopColor={PALETTE.gold} stopOpacity={0.45} />
+          <stop offset="75%" stopColor={PALETTE.saffron} stopOpacity={0.12} />
+          <stop offset="100%" stopColor={PALETTE.bgDeep} stopOpacity={0} />
+        </radialGradient>
+      }
+      overlay={
         <>
-          <radialGradient id="s6-saffron-halo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={PALETTE.saffron} stopOpacity={0.34} />
-            <stop offset="55%" stopColor={PALETTE.gold} stopOpacity={0.12} />
-            <stop offset="100%" stopColor={PALETTE.bg} stopOpacity={0} />
-          </radialGradient>
-
-          <filter id="s6-mist-cloud" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="34" />
-          </filter>
-
-          <filter id="s6-line-soft" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="5" />
-          </filter>
-
-          <filter id="s6-fig-glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
+          <DocumentaryCaptionBadge
+            kicker="Dual Plane"
+            headline="Contents Change · Awareness Remains"
+            opacity={labelChange}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            kicker="Essential Question"
+            headline="What Is It That Knows These Changes?"
+            opacity={labelKnows}
+            position="bottom-center"
+          />
         </>
       }
     >
-      {/* Translucent slate-mist clouds rising from dissolving boundaries */}
-      <g filter="url(#s6-mist-cloud)">
-        {MIST_CLOUDS.map((cloud) => {
-          const localP = clampInterpolate(
-            dissolve,
-            [cloud.releaseAt, Math.min(1, cloud.releaseAt + 0.65)],
-            [0, 1],
-            Easing.inOut(Easing.sin)
-          );
-          const cy = cloud.y - localP * cloud.riseSpeed;
-          const cx = cloud.x + Math.sin(t * 0.35 + cloud.id) * 18 + localP * cloud.driftX;
-          const opacity = clampInterpolate(localP, [0, 0.32, 0.72, 1], [0, 0.22, 0.14, 0]);
+      {/* Upper Changing Layer */}
+      <g opacity={upperBandFade}>
+        <text
+          x={CANVAS.centerX}
+          y={195}
+          textAnchor="middle"
+          fill={PALETTE.mist}
+          fontSize={20}
+          letterSpacing="0.22em"
+        >
+          CHANGING OBJECTS OF MIND
+        </text>
+        <path
+          d={wavePoints.join(' ')}
+          fill="none"
+          stroke={PALETTE.silver}
+          strokeWidth={2}
+          opacity={0.7}
+        />
 
-          return (
-            <ellipse
-              key={cloud.id}
-              cx={cx}
-              cy={cy}
-              rx={cloud.rx * (1 + localP * 0.45)}
-              ry={cloud.ry * (1 + localP * 0.35)}
-              fill={PALETTE.mist}
-              opacity={opacity}
-            />
-          );
-        })}
+        {[
+          { label: 'THOUGHT', x: 520, op: thoughtPop, color: PALETTE.ivory },
+          { label: 'EMOTION', x: 960, op: emotionPop, color: PALETTE.saffron },
+          { label: 'MEMORY', x: 1400, op: memoryPop, color: PALETTE.silver },
+        ].map((item) => (
+          <g key={item.label} transform={`translate(${item.x}, 320)`} opacity={item.op}>
+            <circle r={54} fill="rgba(15, 22, 42, 0.72)" stroke={item.color} strokeWidth={1.6} />
+            <text
+              y={6}
+              textAnchor="middle"
+              fill={item.color}
+              fontSize={19}
+              letterSpacing="0.18em"
+              fontWeight={500}
+            >
+              {item.label}
+            </text>
+          </g>
+        ))}
       </g>
 
-      {/* Dissolving room boundaries: gold hairlines breaking into dashed mist */}
-      <g>
-        {ROOM_CUBE_SEGMENTS.map((seg) => {
-          const isBackBottom = seg.id === 'back-bottom';
-          const groupMult =
-            seg.group === 'back' ? 1 : seg.group === 'corner' ? 0.8 : 0.48;
+      {/* Dividing Horizon */}
+      <line
+        x1={240}
+        y1={510}
+        x2={1680}
+        y2={510}
+        stroke={PALETTE.gold}
+        strokeWidth={1.4}
+        opacity={0.45 * upperBandFade}
+      />
 
-          return (
-            <g key={seg.id}>
-              {/* Crisp-to-dashed antique gold line */}
-              <line
-                x1={seg.x1}
-                y1={seg.y1}
-                x2={seg.x2}
-                y2={seg.y2}
-                stroke={PALETTE.gold}
-                strokeWidth={seg.weight}
-                strokeOpacity={
-                  isBackBottom ? horizonCarryOpacity : goldLineOpacity * groupMult
-                }
-                strokeDasharray={isBackBottom ? undefined : dashArray}
-                strokeDashoffset={isBackBottom ? 0 : dashOffset}
-              />
-              {/* Soft blurred slate-mist echo as wall loses density */}
-              {!isBackBottom && (
-                <line
-                  x1={seg.x1}
-                  y1={seg.y1}
-                  x2={seg.x2}
-                  y2={seg.y2 - dissolve * 28}
-                  stroke={PALETTE.mist}
-                  strokeWidth={seg.weight * 3.5}
-                  strokeOpacity={mistLineOpacity * groupMult}
-                  strokeDasharray={dashArray}
-                  strokeDashoffset={-dashOffset * 0.6}
-                  filter="url(#s6-line-soft)"
-                />
-              )}
-            </g>
-          );
-        })}
-      </g>
-
-      {/* Fine gold & mist particles detaching from walls and drifting upward */}
-      <g>
-        {WALL_PARTICLES.map((p) => {
-          const localP = clampInterpolate(
-            dissolve,
-            [p.releaseAt, Math.min(1, p.releaseAt + 0.55)],
-            [0, 1],
-            Easing.out(Easing.cubic)
-          );
-          const px =
-            p.x + p.driftX * localP + Math.sin(t * 0.6 + p.phase) * 10 * localP;
-          const py = p.y - p.riseSpeed * localP;
-          const opacity = clampInterpolate(localP, [0, 0.22, 0.72, 1], [0, 0.52, 0.28, 0]);
-
-          return (
-            <circle
-              key={p.id}
-              cx={px}
-              cy={py}
-              r={p.r * (1 - localP * 0.3)}
-              fill={p.isMist ? PALETTE.mist : PALETTE.gold}
-              opacity={opacity}
-            />
-          );
-        })}
-      </g>
-
-      {/* Centered seated silhouette remaining serene as walls vanish */}
-      <g>
+      {/* Lower Invariant Witness Awareness */}
+      <g transform={`translate(${CANVAS.centerX}, ${710 + witnessLift})`}>
+        <circle r={126 + 16 * breath} fill="url(#s6-witness-glow)" />
         <circle
-          cx={CANVAS.cx}
-          cy={575}
-          r={235 + 16 * breath}
-          fill="url(#s6-saffron-halo)"
-          opacity={0.85 + 0.15 * breath}
+          r={68}
+          fill="none"
+          stroke={PALETTE.goldSoft}
+          strokeWidth={1.8}
+          opacity={0.85}
         />
-        <MeditatorLinework
+        <circle r={11} fill={PALETTE.ivory} />
+        <line
+          x1={-190}
+          y1={0}
+          x2={-86}
+          y2={0}
           stroke={PALETTE.gold}
-          strokeWidth={2.1}
-          opacity={0.74}
-          fill={PALETTE.saffron}
-          fillOpacity={0.07 + 0.03 * breath}
-          filter="url(#s6-fig-glow)"
+          strokeWidth={1.2}
+          opacity={0.55}
         />
+        <line
+          x1={86}
+          y1={0}
+          x2={190}
+          y2={0}
+          stroke={PALETTE.gold}
+          strokeWidth={1.2}
+          opacity={0.55}
+        />
+        <text
+          y={114}
+          textAnchor="middle"
+          fill={PALETTE.goldSoft}
+          fontSize={22}
+          letterSpacing="0.22em"
+        >
+          UNCHANGING WITNESS AWARENESS
+        </text>
       </g>
-    </NocturneCanvas>
+    </DocumentaryStage>
   );
 };
 

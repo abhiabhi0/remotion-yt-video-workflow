@@ -1,107 +1,256 @@
-// src/scenes/PC-2026-12-05-WhyGoBetterThanOtherLang/Scene21.tsx
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from 'remotion';
-import { TECH_THEME, TechSceneProps, getAccentForSceneType, getBeatFrame, hexToRgba } from '../../../design/techTheme';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, FONTS, getSceneByNumber } from './constants';
+import { CircuitBreakerSwitch } from './CircuitDiagram';
+import {
+  AnimatedArrow,
+  ArchNode,
+  CanvasBackdrop,
+  KeywordOverlay,
+  SceneHeader,
+  interpolateAbs,
+  reachedAbsSec,
+  useLocalSec,
+} from './Shared';
 
-const SCENE_START_SEC = 434;
+const SCENE = getSceneByNumber(21);
 
-export const Scene21: React.FC<TechSceneProps> = ({ durationInFrames, scene }) => {
+export const Scene21: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const accent = getAccentForSceneType(scene.type);
-  const dur = Math.max(30, durationInFrames);
+  const sec = useLocalSec();
+  const s0 = SCENE.startSeconds;
 
-  const stageOpacity =
-    interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
-    interpolate(frame, [dur - 10, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-  // Transcript beats:
-  // 7:14 (434s) Fifth myth: goroutines mean we don't need synchronization
-  // 7:18 (438s) Nothing exposes a junior mental model faster -> strike-through
-  // 7:21 (441s) Race conditions, deadlocks, silent goroutine leaks -> knot pulses
-  // 7:30 (450s) Synchronization, context cancellation, clean lifecycle -> emerald gates descend
-  const bMyth = getBeatFrame(434, SCENE_START_SEC, fps, dur);
-  const bStrike = getBeatFrame(438, SCENE_START_SEC, fps, dur);
-  const bKnot = getBeatFrame(441, SCENE_START_SEC, fps, dur);
-  const bGates = getBeatFrame(450, SCENE_START_SEC, fps, dur);
-
-  const mythProg = spring({ frame: frame - bMyth, fps, config: TECH_THEME.springs.snappy });
-  const strikeProg = spring({ frame: frame - bStrike, fps, config: TECH_THEME.springs.impact });
-  const knotProg = spring({ frame: frame - bKnot, fps, config: TECH_THEME.springs.snappy });
-  const gateProg = spring({ frame: frame - bGates, fps, config: TECH_THEME.springs.snappy });
-
-  const knotOpacity = knotProg * interpolate(gateProg, [0, 0.7], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const gateY = interpolate(gateProg, [0, 1], [-120, 0], {
-    easing: Easing.out(Easing.cubic),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const knotPulse = 1 + 0.08 * Math.sin(frame * 0.35);
+  // Step-by-step payoff matching 328.62 -> 337.16s
+  const step1Fail = reachedAbsSec(frame, fps, s0, 328.62); // One service fails
+  const step2Queue = reachedAbsSec(frame, fps, s0, 329.98); // Requests keep coming
+  const step3Exhaust = reachedAbsSec(frame, fps, s0, 331.76); // Resources get exhausted
+  const step4Spread = reachedAbsSec(frame, fps, s0, 333.4); // Failure spreads
+  const breakerInterrupts = reachedAbsSec(frame, fps, s0, 335.06); // Circuit breaker interrupts chain
 
   return (
-    <AbsoluteFill style={{ opacity: stageOpacity }}>
-      <svg viewBox="0 0 1920 780" width="1920" height="780">
-        {/* Myth Banner */}
-        <g opacity={mythProg}>
-          <rect x={460} y={66} width={1000} height={106} rx={18} fill={TECH_THEME.colors.surface} stroke={accent} strokeWidth={3.5} />
-          <text x={960} y={132} textAnchor="middle" fill={TECH_THEME.colors.textPrimary} fontFamily={TECH_THEME.fonts.sans} fontSize={36} fontWeight={700}>
-            MYTH 5: NO SYNCHRONIZATION NEEDED
+    <AbsoluteFill>
+      <CanvasBackdrop
+        panX={sec * 4}
+        panY={sec * 2}
+        accentColor={breakerInterrupts ? COLORS.successGreen : COLORS.failureRed}
+      />
+
+      <SceneHeader
+        badge="System Protection"
+        badgeColor={COLORS.successGreen}
+        title="The Production Problem It Solves"
+        subtitle="Payment failure with vs. without a Circuit Breaker"
+      />
+
+      <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
+        {/* TOP LANE: WITHOUT CIRCUIT BREAKER -> FAILURE SPREADS */}
+        <g transform="translate(0, 295)">
+          <rect
+            x={96}
+            y={-52}
+            width={1728}
+            height={235}
+            rx={22}
+            fill="#191016"
+            stroke={step4Spread ? COLORS.failureRed : COLORS.borderBright}
+            strokeWidth={2}
+          />
+          <text x={132} y={-14} fill="#FCA5A5" fontFamily={FONTS.mono} fontSize={15} fontWeight={800}>
+            WITHOUT CIRCUIT BREAKER → FAILURE SPREADS
           </text>
-          {frame >= bStrike && (
-            <line
-              x1={510}
-              y1={156}
-              x2={510 + 900 * strikeProg}
-              y2={156 - 76 * strikeProg}
-              stroke={accent}
-              strokeWidth={9}
-              strokeLinecap="round"
-            />
-          )}
+
+          <AnimatedArrow
+            x1={380}
+            y1={74}
+            x2={570}
+            y2={74}
+            color={step4Spread ? COLORS.failureRed : COLORS.healthyBlue}
+            progress={1}
+            dashed
+            dashSpeed={1.2}
+          />
+          <AnimatedArrow
+            x1={840}
+            y1={74}
+            x2={1060}
+            y2={74}
+            color={step2Queue ? COLORS.failureRed : COLORS.warningAmber}
+            progress={1}
+            dashed
+            dashSpeed={0.8}
+            label={step2Queue ? '5s TIMEOUT QUEUE' : undefined}
+          />
+          <AnimatedArrow
+            x1={1340}
+            y1={74}
+            x2={1470}
+            y2={74}
+            color={COLORS.failureRed}
+            progress={1}
+            dashed
+            dashSpeed={0.5}
+          />
+
+          <ArchNode
+            x={255}
+            y={74}
+            width={245}
+            height={118}
+            kind="gateway"
+            title="Upstream API"
+            subtitle="Cascading 504"
+            status={step4Spread ? 'FAILING' : 'HEALTHY'}
+            dangerFlash={step4Spread ? 0.9 : 0}
+          />
+          <ArchNode
+            x={705}
+            y={74}
+            width={265}
+            height={118}
+            kind="order"
+            title="Order Service"
+            subtitle="Threads Exhausted"
+            status={step3Exhaust ? 'OVERLOADED' : step2Queue ? 'SLOW' : 'HEALTHY'}
+            dangerFlash={step3Exhaust ? 0.95 : 0}
+            warningFlash={step2Queue && !step3Exhaust ? 0.7 : 0}
+          />
+          <ArchNode
+            x={1200}
+            y={74}
+            width={270}
+            height={118}
+            kind="payment"
+            title="Payment Service"
+            subtitle="Root Failure"
+            status={step1Fail ? 'FAILING' : 'SLOW'}
+            dangerFlash={step1Fail ? 1 : 0}
+          />
+          <ArchNode
+            x={1605}
+            y={74}
+            width={240}
+            height={118}
+            kind="db"
+            title="Payment DB"
+            subtitle="Overloaded"
+            status="FAILING"
+            dangerFlash={0.85}
+          />
         </g>
 
-        {/* Horizontal Goroutine Lanes */}
-        {[310, 430, 550].map((ly, i) => {
-          const speed = gateProg > 0.5 ? 9 : 0;
-          const dotX = gateProg > 0.5 ? 240 + ((frame * speed + i * 210) % 1440) : 870 + i * 20;
-          return (
-            <g key={ly} opacity={mythProg}>
-              <line x1={220} y1={ly} x2={1700} y2={ly} stroke={hexToRgba(TECH_THEME.colors.go, 0.45)} strokeWidth={5} />
-              <circle cx={dotX} cy={ly} r={11} fill={TECH_THEME.colors.go} />
-              <circle cx={dotX} cy={ly} r={17} fill="none" stroke={TECH_THEME.colors.go} strokeWidth={6} opacity={0.18} />
-            </g>
-          );
-        })}
-
-        {/* Deadlock Knot (Before Gates) */}
-        <g transform={`translate(960 430) scale(${knotPulse})`} opacity={knotOpacity}>
-          <circle cx={0} cy={0} r={118} fill={hexToRgba(accent, 0.16)} stroke={accent} strokeWidth={5} strokeDasharray="18 10" />
-          <path d="M -70 -50 C 40 -70, -40 70, 70 50 M -70 50 C 40 70, -40 -70, 70 -50" fill="none" stroke={accent} strokeWidth={6} />
-          <text x={0} y={162} textAnchor="middle" fill={accent} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700}>
-            RACES · DEADLOCKS · LEAKS
+        {/* BOTTOM LANE: WITH CIRCUIT BREAKER -> FAILURE ISOLATED */}
+        <g transform="translate(0, 610)">
+          <rect
+            x={96}
+            y={-52}
+            width={1728}
+            height={235}
+            rx={22}
+            fill="#0B1C1A"
+            stroke={breakerInterrupts ? COLORS.successGreen : COLORS.borderBright}
+            strokeWidth={2.2}
+          />
+          <text x={132} y={-14} fill="#86EFAC" fontFamily={FONTS.mono} fontSize={15} fontWeight={800}>
+            WITH CIRCUIT BREAKER → FAILURE ISOLATED
           </text>
-        </g>
 
-        {/* Emerald Mutex & Context Gates Descending */}
-        <g transform={`translate(0 ${gateY})`} opacity={gateProg}>
-          {[
-            { x: 640, label: 'sync.Mutex' },
-            { x: 1280, label: 'ctx.Done()' },
-          ].map((g) => (
-            <g key={g.label}>
-              <rect x={g.x - 110} y={245} width={220} height={365} rx={18} fill={hexToRgba(TECH_THEME.colors.win, 0.1)} stroke={TECH_THEME.colors.win} strokeWidth={3.5} />
-              <rect x={g.x - 110} y={245} width={220} height={365} rx={18} fill="none" stroke={TECH_THEME.colors.win} strokeWidth={9.5} opacity={0.18} />
-              <text x={g.x} y={286} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={24} fontWeight={700}>
-                {g.label}
-              </text>
-            </g>
-          ))}
-        </g>
+          <AnimatedArrow
+            x1={380}
+            y1={74}
+            x2={555}
+            y2={74}
+            color={COLORS.successGreen}
+            progress={1}
+          />
+          <AnimatedArrow
+            x1={815}
+            y1={74}
+            x2={920}
+            y2={74}
+            color={COLORS.requestCyan}
+            progress={1}
+          />
+          <AnimatedArrow
+            x1={1130}
+            y1={74}
+            x2={1255}
+            y2={74}
+            color={COLORS.borderSubtle}
+            progress={1}
+            dashed
+            opacity={0.3}
+            label="ISOLATED"
+          />
+          <AnimatedArrow
+            x1={1525}
+            y1={74}
+            x2={1590}
+            y2={74}
+            color={COLORS.borderSubtle}
+            progress={1}
+            dashed
+            opacity={0.35}
+          />
 
-        <text x={960} y={694} textAnchor="middle" fill={TECH_THEME.colors.win} fontFamily={TECH_THEME.fonts.mono} fontSize={26} fontWeight={700} opacity={gateProg}>
-          SYNCHRONIZATION · CONTEXT · LIFECYCLE
-        </text>
+          <ArchNode
+            x={255}
+            y={74}
+            width={245}
+            height={118}
+            kind="gateway"
+            title="Upstream API"
+            subtitle="Responsive"
+            status="HEALTHY"
+          />
+          <ArchNode
+            x={685}
+            y={74}
+            width={255}
+            height={118}
+            kind="order"
+            title="Order Service"
+            subtitle="Resources Safe"
+            status="PROTECTED"
+            highlight={breakerInterrupts}
+          />
+          <CircuitBreakerSwitch
+            x={1025}
+            y={74}
+            state="OPEN"
+            scale={0.86}
+            subtitle="CHAIN BROKEN"
+          />
+          <ArchNode
+            x={1390}
+            y={74}
+            width={260}
+            height={118}
+            kind="payment"
+            title="Payment Service"
+            subtitle="Contained Fault"
+            status="FAILING"
+            dangerFlash={0.8}
+          />
+          <ArchNode
+            x={1695}
+            y={74}
+            width={210}
+            height={118}
+            kind="db"
+            title="Payment DB"
+            subtitle="Healing"
+            status="RECOVERING"
+          />
+        </g>
       </svg>
+
+      <KeywordOverlay
+        text="FAILURE ISOLATED AT THE BOUNDARY"
+        subtext="The circuit breaker interrupts the cascading chain"
+        color={COLORS.successGreen}
+        opacity={interpolateAbs(frame, fps, s0, [335.06, 335.6], [0, 1])}
+      />
     </AbsoluteFill>
   );
 };

@@ -1,71 +1,107 @@
-// src/scenes/Scene14.tsx
-import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import React from 'react';
+import { Easing, useCurrentFrame, useVideoConfig } from 'remotion';
+import type { SceneComponentProps } from '../LongComposition';
+import {
+  AtmosphericVideo,
+  CinematicImage,
+  DocumentaryCaptionBadge,
+} from './CinematicPrimitives';
+import {
+  DocumentaryStage,
+  clampInterpolate,
+  cueWindow,
+  useSceneFade,
+} from './Shared';
 
-const COLORS = {
-  bg: "#0F0E17",
-  saffron: "#FF9933",
-  gold: "#D4AF37",
-  offWhite: "#F5F3EE",
-};
-
-export const Scene14: React.FC<{ durationInFrames: number; scene: any }> = ({
-  durationInFrames,
-}) => {
+/**
+ * Scene 14 (392.76s–419.99s): The Railway Station Metaphor.
+ * Train glides into nocturnal platform -> speeds away -> sudden quiet hold on empty station
+ * demonstrating remaining on the platform without seeking the next train.
+ */
+const Scene14: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
   const frame = useCurrentFrame();
-  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const fadeOut = interpolate(frame, [durationInFrames - 15, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
 
-  const flameScale = interpolate(frame, [20, durationInFrames * 0.55], [1, 0.08], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const rippleExpand = interpolate(frame, [durationInFrames * 0.2, durationInFrames * 0.95], [40, 380], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const fadeOpacity = useSceneFade(durationInFrames, 18, 26);
+
+  // Beat 14A (0–3.8s): Train arrives
+  const arrivingOp = clampInterpolate(t, [0, 0.8, 3.4, 4.1], [0.15, 0.92, 0.92, 0]);
+  // Beat 14B (3.6–6.8s): Watch it leave
+  const leavingOp = clampInterpolate(t, [3.5, 4.1, 6.2, 7.0], [0, 0.92, 0.92, 0]);
+  // Beat 14B2 (6.6–9.8s): Mind ordinarily turns toward next approaching train on tracks
+  const tracksOp = clampInterpolate(t, [6.5, 7.2, 9.4, 10.4], [0, 0.85, 0.85, 0]);
+  // Beat 14C (9.8–27.23s): Sudden peaceful empty station stillness!
+  const emptyStationOp = clampInterpolate(
+    t,
+    [9.8, 11.2, 23.0, 27.23],
+    [0, 0.86, 0.84, 0.42],
+    Easing.inOut(Easing.sin),
+  );
+
+  const badgeArrival = cueWindow(t, 0.4, 3.6, 0.4, 0.4);
+  const badgeOpenPlatform = cueWindow(t, 12.6, 17.8, 0.6, 0.6);
+  const badgeContrast = cueWindow(t, 18.2, 26.6, 0.6, 0.6);
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
-      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ width: "100%", height: "100%" }}>
-        <g transform="translate(960, 560)">
-          {[0, 0.25, 0.5].map((offset, idx) => {
-            const r = Math.max(0, rippleExpand - offset * 140);
-            const op = interpolate(r, [40, 380], [0.75, 0], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            });
-            return (
-              <circle
-                key={idx}
-                cx={0}
-                cy={0}
-                r={r}
-                fill="none"
-                stroke={COLORS.gold}
-                strokeWidth={2}
-                opacity={op}
-              />
-            );
-          })}
-
-          <g transform={`scale(${flameScale})`}>
-            <path
-              d="M 0,-110 C 42,-45 54,18 0,68 C -54,18 -42,-45 0,-110 Z"
-              fill={COLORS.saffron}
-              opacity={0.9}
-            />
-            <path
-              d="M 0,-58 C 20,-20 26,15 0,42 C -26,15 -20,-20 0,-58 Z"
-              fill={COLORS.offWhite}
-              opacity={0.85}
-            />
-          </g>
-        </g>
-      </svg>
-    </AbsoluteFill>
+    <DocumentaryStage
+      scenePrefix="s14"
+      fadeOpacity={fadeOpacity}
+      bgGlowOpacity={0.62}
+      backdrop={
+        <>
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/train_arriving.mp4"
+            opacity={arrivingOp}
+            playbackRate={1.0}
+            grade="midnight"
+          />
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/train_leaving.mp4"
+            opacity={leavingOp}
+            playbackRate={0.95}
+            grade="midnight"
+          />
+          <AtmosphericVideo
+            src="video/AV-YT-Long-en/train_tracks.mp4"
+            opacity={tracksOp}
+            playbackRate={1.1}
+            grade="midnight"
+          />
+          <CinematicImage
+            src="images/AV-YT-Long-en/night_railway_station.jpg"
+            opacity={emptyStationOp}
+            scaleFrom={1.07}
+            scaleTo={1.0}
+            grade="midnight"
+            windowSec={[9.8, 27.23]}
+          />
+        </>
+      }
+      overlay={
+        <>
+          <DocumentaryCaptionBadge
+            kicker="Metaphor"
+            headline="A Railway Station"
+            opacity={badgeArrival}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            kicker="Verse 62 In Motion"
+            headline="Remain on the Open Platform"
+            opacity={badgeOpenPlatform}
+            position="bottom-center"
+          />
+          <DocumentaryCaptionBadge
+            kicker="Two Techniques Integrated"
+            headline="Do Not Seek the Next Appearance"
+            opacity={badgeContrast}
+            position="bottom-center"
+          />
+        </>
+      }
+    />
   );
 };
+
+export default Scene14;

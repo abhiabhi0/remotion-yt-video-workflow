@@ -1,220 +1,190 @@
 import React from 'react';
-import { Easing, useCurrentFrame, useVideoConfig } from 'remotion';
+import { useCurrentFrame, useVideoConfig } from 'remotion';
 import type { SceneComponentProps } from '../LongComposition';
 import {
+  CinematicImage,
+  DocumentaryCaptionBadge,
+  ScripturePlate,
+  VolumetricLightShaft,
+} from './CinematicPrimitives';
+import {
   CANVAS,
-  NocturneCanvas,
+  DocumentaryStage,
   PALETTE,
   clampInterpolate,
-  seededRandom,
+  cueWindow,
   useBreath,
   useSceneFade,
 } from './Shared';
 
-interface StarSpec {
-  id: number;
-  x: number;
-  y: number;
-  r: number;
-  baseOpacity: number;
-  fadeStart: number;
-  fadeEnd: number;
-  twinkleSpeed: number;
-  phase: number;
-  color: string;
-}
-
-const STARS: StarSpec[] = (() => {
-  const list: StarSpec[] = [];
-  for (let i = 0; i < 145; i++) {
-    const s = 808 + i * 21.37;
-    // Spread slightly beyond 1920x1080 so scale pull-back never reveals empty margins
-    const x = -260 + seededRandom(s + 1) * 2440;
-    const y = -180 + seededRandom(s + 2) * 1440;
-    const distFromCenter = Math.hypot(x - CANVAS.cx, y - CANVAS.cy) / 1300;
-    const toneVal = seededRandom(s + 3);
-    const color =
-      toneVal < 0.42
-        ? PALETTE.gold
-        : toneVal < 0.76
-          ? PALETTE.mist
-          : PALETTE.saffron;
-
-    // Outer stars dim slightly earlier, inner stars linger longer before vanishing one by one
-    const fadeStart = 0.14 + (1 - Math.min(1, distFromCenter)) * 0.32 + seededRandom(s + 4) * 0.34;
-    const fadeEnd = Math.min(0.96, fadeStart + 0.14 + seededRandom(s + 5) * 0.1);
-
-    list.push({
-      id: i,
-      x,
-      y,
-      r: 0.9 + seededRandom(s + 6) * 2.4,
-      baseOpacity: 0.25 + seededRandom(s + 7) * 0.55,
-      fadeStart,
-      fadeEnd,
-      twinkleSpeed: 0.4 + seededRandom(s + 8) * 1.1,
-      phase: seededRandom(s + 9) * Math.PI * 2,
-      color,
-    });
-  }
-  return list;
-})();
-
-function buildLogSpiralPath(
-  armIndex: number,
-  totalArms: number,
-  turns: number,
-  a: number,
-  b: number
-): string {
-  const baseAngle = (armIndex / totalArms) * Math.PI * 2;
-  const steps = 90;
-  const maxTheta = turns * Math.PI * 2;
-  const pts: string[] = [];
-
-  for (let i = 0; i <= steps; i++) {
-    const theta = (i / steps) * maxTheta;
-    const r = a * Math.exp(b * theta);
-    const angle = baseAngle + theta;
-    const x = CANVAS.cx + Math.cos(angle) * r * 1.25; // widescreen stretch
-    const y = CANVAS.cy + Math.sin(angle) * r * 0.78;
-    pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
-  }
-  return pts.join(' ');
-}
-
-const SPIRAL_ARMS = [0, 1, 2, 3].map((arm) => ({
-  id: arm,
-  d: buildLogSpiralPath(arm, 4, 1.35, 36, 0.34),
-  fadeStart: 0.22 + arm * 0.11,
-  fadeEnd: 0.64 + arm * 0.08,
-}));
-
 /**
- * Scene 8: Cosmic Expansion (147.5s–175.0s, 825 frames)
- * Wide deterministic starfield and faint golden (#D4AF37) spiral galaxy arcs
- * slowly pulling back (scale decreasing smoothly) and dimming one by one
- * into vast luminous deep-indigo emptiness.
+ * Scene 8 (174.91s–212.18s): Dhāraṇā 38 — Verse 61 Revealed.
+ * Presents genuine birch-bark manuscript + temple glow, Devanagari ScripturePlate,
+ * misconception negation checks, and simultaneous abandonment of two mental poles.
  */
 const Scene8: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
 
-  const fadeOpacity = useSceneFade(durationInFrames, 45, 45);
-  const breath = useBreath(10);
+  const fadeOpacity = useSceneFade(durationInFrames, 20, 24);
+  const breath = useBreath(7);
 
-  // Continuous slow camera pull-back across the 27.5s scene
-  const progress = clampInterpolate(
-    frame,
-    [0, durationInFrames],
-    [0, 1],
-    Easing.inOut(Easing.sin)
-  );
-  const cameraScale = clampInterpolate(progress, [0, 1], [1.18, 0.62]);
-  const spiralRotation = t * 0.45;
+  // Beat 8A: Manuscript -> Sanctum reveal
+  const msOp = clampInterpolate(t, [0, 1.0, 4.8, 6.2], [0, 0.85, 0.85, 0]);
+  const sanctumOp = clampInterpolate(t, [5.0, 6.6, 36.0, 37.27], [0, 0.88, 0.72, 0.55]);
 
-  // Residual vast luminous indigo expanse grows softly as stars vanish
-  const emptinessGlow = clampInterpolate(
-    progress,
-    [0.35, 0.9],
-    [0.14, 0.28],
-    Easing.inOut(Easing.sin)
-  );
+  // Beat 8B: Verse 61 Plate (5.0s–17.3s)
+  const scriptureOp = cueWindow(t, 4.8, 17.4, 0.8, 0.8);
+
+  // Beat 8C: Three clear misconception checks ("Not replace", "Not mantra", "Not divine form")
+  const diagPhase = clampInterpolate(t, [17.4, 18.8, 29.8, 31.2], [0, 1, 1, 0]);
+  const m1Strike = clampInterpolate(t, [19.7, 21.5], [0, 1]);
+  const m2Strike = clampInterpolate(t, [23.6, 25.0], [0, 1]);
+  const m3Strike = clampInterpolate(t, [26.2, 27.6], [0, 1]);
+
+  // Beat 8D: Abandon two mental poles simultaneously -> middle gap lights up
+  const midReveal = clampInterpolate(t, [29.6, 31.4, 37.27], [0, 1, 1]);
+  const badHighlight = cueWindow(t, 29.8, 36.8, 0.6, 0.6);
 
   return (
-    <NocturneCanvas
+    <DocumentaryStage
       scenePrefix="s8"
       fadeOpacity={fadeOpacity}
-      bgGlowCenterY="50%"
-      bgGlowRadius="72%"
-      defs={
+      bgGlowOpacity={0.78}
+      backdrop={
         <>
-          <radialGradient id="s8-cosmic-core" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={PALETTE.gold} stopOpacity={0.22} />
-            <stop offset="40%" stopColor={PALETTE.mist} stopOpacity={0.08} />
-            <stop offset="100%" stopColor={PALETTE.bg} stopOpacity={0} />
-          </radialGradient>
-
-          <filter id="s8-spiral-blur" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="6" />
-          </filter>
+          <CinematicImage
+            src="images/AV-YT-Long-en/kashmir_birch_bark_ms.jpg"
+            opacity={msOp}
+            scaleFrom={1.14}
+            scaleTo={1.2}
+            panX={[-20, 20]}
+            panY={[-15, -15]}
+            objectPosition="44% 40%"
+            grade="temple-amber"
+          />
+          <CinematicImage
+            src="images/AV-YT-Long-en/shaiva_temple_sanctum.jpg"
+            opacity={sanctumOp}
+            scaleFrom={1.03}
+            scaleTo={1.1}
+            grade="temple-amber"
+            windowSec={[5, 37]}
+          />
+          <VolumetricLightShaft
+            opacity={0.14 + 0.14 * midReveal}
+            angleDeg={0}
+            xPercent={50}
+            widthPercent={28}
+            color={PALETTE.goldSoft}
+          />
+        </>
+      }
+      defs={
+        <radialGradient id="s8-mid-bloom" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor={PALETTE.ivory} stopOpacity={0.95} />
+          <stop offset="35%" stopColor={PALETTE.gold} stopOpacity={0.48} />
+          <stop offset="100%" stopColor={PALETTE.bgDeep} stopOpacity={0} />
+        </radialGradient>
+      }
+      overlay={
+        <>
+          <ScripturePlate
+            reference="Vijñāna Bhairava Tantra · Dhāraṇā 38 (Verse 61)"
+            devanagari="उभयोर्भावयोर्ज्ञात्वा ध्यात्वा तन्मध्यसंस्थितिम् । युगपच्च द्वयं त्यक्त्वा मध्ये तत्त्वं प्रकाशते ॥"
+            transliteration="Ubhayor bhāvayor jñātvā dhyātvā tan-madhya-saṁsthitim · Yugapac ca dvayaṁ tyaktvā madhye tattvaṁ prakāśate"
+            translation="Becoming aware of two mental objects, abandon both simultaneously and rest in their middle — there Reality shines forth."
+            opacity={scriptureOp}
+            align="center"
+            maxWidth={1180}
+          />
+          <DocumentaryCaptionBadge
+            kicker="Core Instruction"
+            headline="Direct Attention to the Transition Between Two Thoughts"
+            opacity={badHighlight}
+            position="bottom-center"
+          />
         </>
       }
     >
-      {/* Vast luminous deep-indigo core glow */}
-      <ellipse
-        cx={CANVAS.cx}
-        cy={CANVAS.cy}
-        rx={760 + 35 * breath}
-        ry={460 + 20 * breath}
-        fill="url(#s8-cosmic-core)"
-        opacity={emptinessGlow * (0.9 + 0.1 * breath)}
-      />
-
-      {/* Camera pull-back container */}
-      <g
-        transform={`translate(${CANVAS.cx}, ${CANVAS.cy}) scale(${cameraScale.toFixed(4)}) translate(${-CANVAS.cx}, ${-CANVAS.cy})`}
-      >
-        {/* Faint golden spiral galaxy arcs dimming one by one */}
-        <g
-          transform={`rotate(${spiralRotation.toFixed(2)} ${CANVAS.cx} ${CANVAS.cy})`}
-          fill="none"
-        >
-          {SPIRAL_ARMS.map((arm) => {
-            const armOpacity = clampInterpolate(
-              progress,
-              [0, arm.fadeStart, arm.fadeEnd],
-              [0.32, 0.28, 0],
-              Easing.inOut(Easing.sin)
-            );
-            return (
-              <g key={arm.id} opacity={armOpacity}>
-                <path
-                  d={arm.d}
-                  stroke={PALETTE.gold}
-                  strokeWidth={6}
-                  strokeOpacity={0.22}
-                  filter="url(#s8-spiral-blur)"
-                />
-                <path
-                  d={arm.d}
-                  stroke={PALETTE.gold}
-                  strokeWidth={1.25}
-                  strokeDasharray="6 10"
-                />
-              </g>
-            );
-          })}
-        </g>
-
-        {/* Wide deterministic starfield dimming one by one */}
-        <g>
-          {STARS.map((star) => {
-            const lifeOpacity = clampInterpolate(
-              progress,
-              [star.fadeStart, star.fadeEnd],
-              [1, 0],
-              Easing.inOut(Easing.sin)
-            );
-            if (lifeOpacity <= 0.002) {
-              return null;
-            }
-            const twinkle = 0.6 + 0.4 * Math.sin(t * star.twinkleSpeed + star.phase);
-            return (
-              <circle
-                key={star.id}
-                cx={star.x}
-                cy={star.y}
-                r={star.r}
-                fill={star.color}
-                opacity={star.baseOpacity * lifeOpacity * twinkle}
+      {/* Misconception Clarifiers (17.5–31.0s) */}
+      {diagPhase > 0.01 && (
+        <g opacity={diagPhase}>
+          {[
+            { label: 'POSITIVE THOUGHT REPLACEMENT', x: 460, strike: m1Strike },
+            { label: 'MANTRA REPETITION', x: 960, strike: m2Strike },
+            { label: 'IMAGINED DIVINE FORM', x: 1460, strike: m3Strike },
+          ].map((c) => (
+            <g key={c.label} transform={`translate(${c.x}, 500)`} opacity={1 - 0.55 * c.strike}>
+              <rect
+                x={-215}
+                y={-58}
+                width={430}
+                height={116}
+                rx={12}
+                fill="rgba(6, 8, 17, 0.8)"
+                stroke={c.strike > 0.5 ? PALETTE.mist : PALETTE.goldSoft}
+                strokeWidth={1.4}
               />
-            );
-          })}
+              <text
+                y={6}
+                textAnchor="middle"
+                fill={PALETTE.ivory}
+                fontSize={19}
+                letterSpacing="0.14em"
+              >
+                {c.label}
+              </text>
+              {c.strike > 0.05 && (
+                <line
+                  x1={-170}
+                  y1={0}
+                  x2={-170 + 340 * c.strike}
+                  y2={0}
+                  stroke={PALETTE.saffron}
+                  strokeWidth={2.5}
+                  opacity={0.85}
+                />
+              )}
+            </g>
+          ))}
         </g>
-      </g>
-    </NocturneCanvas>
+      )}
+
+      {/* Simultaneous Release Diagram (29.6–37.27s) */}
+      {midReveal > 0.01 && (
+        <g opacity={midReveal}>
+          <g transform={`translate(${660 - 60 * midReveal}, ${CANVAS.centerY - 40})`} opacity={0.38}>
+            <circle r={66} fill="rgba(15, 22, 42, 0.72)" stroke={PALETTE.silver} strokeWidth={1.4} strokeDasharray="6 6" />
+            <text y={6} textAnchor="middle" fill={PALETTE.silver} fontSize={20} letterSpacing="0.15em">
+              OBJECT A
+            </text>
+          </g>
+          <g transform={`translate(${1260 + 60 * midReveal}, ${CANVAS.centerY - 40})`} opacity={0.38}>
+            <circle r={66} fill="rgba(15, 22, 42, 0.72)" stroke={PALETTE.silver} strokeWidth={1.4} strokeDasharray="6 6" />
+            <text y={6} textAnchor="middle" fill={PALETTE.silver} fontSize={20} letterSpacing="0.15em">
+              OBJECT B
+            </text>
+          </g>
+          <circle
+            cx={CANVAS.centerX}
+            cy={CANVAS.centerY - 40}
+            r={120 + 24 * breath}
+            fill="url(#s8-mid-bloom)"
+          />
+          <line
+            x1={CANVAS.centerX}
+            y1={240}
+            x2={CANVAS.centerX}
+            y2={740}
+            stroke={PALETTE.ivory}
+            strokeWidth={2.5}
+            opacity={0.85}
+          />
+        </g>
+      )}
+    </DocumentaryStage>
   );
 };
 
