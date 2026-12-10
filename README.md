@@ -93,7 +93,7 @@ Produce a new video by reusing the matching template slot:
 
 1. **Add Media & Data:** Place `voiceover` (`mp3`/`wav`/`m4a`), optional `bgm`, `script.json`, and `transcript.txt` in the matching `public/audio/<slug>/` and `public/data/<slug>/` folders.
 2. **Update Scenes:** Update the scene components inside `src/videos/<slug>/scenes/` to match the new script.
-3. **Preview & Render:** Preview the composition in Remotion Studio, verify audio/visual sync, and render the final MP4.
+3. **Preview & Render:** Preview the composition in Remotion Studio, verify audio/visual sync, and wait for explicit approval before rendering the final MP4.
 4. **Tag the Commit:** Tag the finished commit in Git (e.g., `git tag video/<slug>-<date>-<topic>`) before replacing assets for the next video.
 
 ---
@@ -101,9 +101,9 @@ Produce a new video by reusing the matching template slot:
 ## 4. Setup, Previewing & Rendering
 
 ### Prerequisites
-* **Node.js (v18+)**
-* **FFmpeg** (bundled automatically by Remotion)
-* Install dependencies with `npm install`
+* **Node.js** (see package.json engines)
+* **FFmpeg and FFprobe** (install on PATH for standalone audio analysis; Remotion also supplies its own rendering binaries)
+* Install dependencies with `npm ci`
 
 ### Common Commands
 
@@ -114,13 +114,13 @@ npx tsc --noEmit
 # 2. Launch Remotion Studio
 npm run dev -- --force-new --port=3005
 
-# 3. Test-render the first 15 seconds (450 frames at 30fps)
-npx remotion render <CompositionId> out/<slug>-test.mp4 --frames=0-450 --crf=18
+# 3. Optional QA test-render the first 15 seconds (450 frames at 30fps)
+npx remotion render <CompositionId> out/<slug>-test.mp4 --frames=0-449 --crf=18
 
-# 4. Render full 1080p MP4 (use --concurrency=2 on 8 GB RAM machines)
+# 4. After approval: render full 1080p MP4 (use --concurrency=2 on 8 GB RAM machines)
 npx remotion render <CompositionId> out/<slug>-1080p.mp4 --crf=18 --scale=1 --concurrency=2
 
-# 5. Render native 4K (3840x2160) from a 16:9 composition
+# 5. After approval: render 4K (3840x2160) from a 16:9 composition
 npx remotion render <CompositionId> out/<slug>-4K.mp4 --crf=18 --scale=2 --concurrency=2
 ```
 
@@ -158,35 +158,97 @@ When you ask an agent to *"use whichever skill is best"*, it evaluates the task 
 - **Audio/Format Utilities:** Routed to `ffmpeg` skill.
 - **Standalone UI Demos / External B-Roll:** Isolated inside `experiments/hyperframes/<topic>/` or `experiments/openmontage/<topic>/` (git-ignored via `.gitignore`).
 
-### Prompt Templates for External AI Tools
+### Agent entry point and workflow routing
 
-Paste this `README.md` into any external AI tool (ChatGPT, Claude, Gemini, etc.) and use one of the templates below:
+**If you are an external LLM reading only this README:** you have enough context to recommend a production approach and generate an execution prompt. You do not have the contents of linked files unless supplied or fetched. Do not invent their schemas, skill instructions, asset availability or test results. Tell the repository-aware agent to inspect them before editing.
 
-#### Template A: Generate a Full Production Prompt for Antigravity / Claude Code
+**If you are an agent with repository access:** read the following in order, before changing files.
+
+| Order | File | Purpose |
+|---|---|---|
+| 1 | `AGENTS.md` | Mandatory repository rules |
+| 2 | `.agents/skills/video-production/SKILL.md` | Shared orchestration entry point |
+| 3 | `docs/workflows/README.md` | Workflow index |
+| 4 | `docs/workflows/common/production-pipeline.md` | Shared production stages and QA |
+| 5 | `docs/workflows/common/skill-selection.md` | Capability-to-skill routing |
+| 6 | `docs/workflows/<slug>/WORKFLOW.md` | Slot-specific creative direction, if present |
+| 7 | `src/Root.tsx`, `src/videos/<slug>/`, `public/data/<slug>/`, `public/audio/<slug>/` | Actual composition, schema, narration and assets |
+| 8 | Selected `.agents/skills/<skill>/SKILL.md` files | Actual execution instructions |
+
+For Claude Code also inspect CLAUDE.md and confirm the shared skill links resolve. If a skill is not automatically discovered, read its canonical file directly. For an undocumented slot, follow existing slot conventions and common rules; report missing specialization.
+
+### Video-specific direction
+
+| Slot | Recommended approach | Additional reading |
+|---|---|---|
+| AV-YT-Long-en | Cinematic spiritual documentary: curiosity hook, scripture context, metaphors, hybrid cinematic footage and native diagrams, contemplative pacing, restrained sound, accurate Sanskrit | [AV workflow](docs/workflows/AV-YT-Long-en/WORKFLOW.md), [VBT reference](docs/references/AV-YT-Long-en/VBT-Verses-61-62.md) |
+| PC-YT-Long-en | Technical educational video: first principles, interview framing, animated system behavior, code, algorithms, architecture, tradeoffs, failure/recovery; verify technical claims | [PC workflow](docs/workflows/PC-YT-Long-en/WORKFLOW.md), [visualization recipes](docs/workflows/PC-YT-Long-en/technical-visualization.md). Proposed, not yet end-to-end validated. |
+| AV-YT-Short-hi | Hindi vertical spiritual storytelling, concise hook, mobile-readable captions, rapid purposeful beats; reuse existing slot | Common workflow and existing BookShort implementation; dedicated guide pending |
+
+### Shared skill capability summary
+
+The following are shared skill directory names or local workflow capabilities, not a requirement to install everything. Verify current inventory and read relevant SKILL.md files. Select only what the content needs.
+
+| Need | Candidate skills / methods |
+|---|---|
+| Research and accuracy | Official technical sources, executable examples, primary scripture; slot workflow |
+| Script, hooks, retention | yt-script, hook-generator, yt-retention, content-matrix |
+| Storyboard, visual direction | video-shotcraft, visual-style, motion-doctrine |
+| Architecture, sequences, state machines, databases, concurrency, networking, timelines | beautiful-mermaid, remotion-best-practices, PC visualization recipes |
+| Algorithms, memory, mathematics | manim-composer, manimce-best-practices, native SVG |
+| Code, terminal, UI | remotion-best-practices, synthetic-screen-recording, hyperframes, playwright-recording |
+| Charts and data | d3-viz |
+| Animation, typography, compositing | motion-graphics, remotion-elements, remotion-multimedia, seam-craft |
+| 3D | threejs-animation, threejs-fundamentals |
+| Images, video and stock | gemini-api-dev, bfl-api, comfyui, ai-video-gen, video-asset-sources |
+| Audio, transcription, captions | speech-to-text, local Whisper, ffmpeg, remotion-captions, text-to-speech |
+| Music and effects | music, sound-effects, acestep |
+| QA and performance | video-understand, video-toolkit, web-design-guidelines, remotion-best-practices |
+| YouTube packaging | youtube-thumbnail, yt-package, yt-chapters, yt-edit |
+
+### End-to-end production contract
+
+1. Identify slot, topic, audience and supplied inputs. Preserve approved narration and voiceover. If audio is supplied, do not synthesize it again.
+2. Inspect actual script schema and audio duration; transcribe locally and align sentence/word timestamps to real speech. Estimated timings are provisional.
+3. Choose relevant skills and creative direction; state reasons before editing. Create shot-level storyboard with narration timing, visual purpose, motion, assets, sound and fallback.
+4. Source or generate assets, record license/attribution and retrieval information. Prefer native diagrams for technical accuracy; cinematic assets when useful for spiritual storytelling.
+5. Implement only target slot, reuse components, synchronize deterministic frame-driven motion, mix optional licensed music/SFX with ducking, preserve silence.
+6. Run TypeScript check, inspect representative frames and short QA clips as needed, verify content, timing, readability, asset rights and audio. Report actual results and limitations.
+7. Stop at Remotion Studio preview. Full render only after explicit approval. Then package title, description, chapters and thumbnail; archive approved reference with an annotated Git tag.
+
+### Zero-cost-first policy
+
+Use existing local tools and supplied media first. External APIs are optional: GEMINI_API_KEY, FAL_KEY, BFL_API_KEY, ELEVENLABS_API_KEY, HEYGEN_API_KEY, PEXELS_API_KEY may be required by specific providers; verify actual skill configuration and free-tier terms. Missing credentials or HTTP 503 must trigger a fallback, not repeated retries or paid calls. Prefer licensed stock, Wikimedia/public-domain assets, local generation and native Remotion graphics. Never expose credentials or commit restricted raw media. No paid services without explicit approval. Do not promise view counts.
+
+### Prompt templates for external AI tools
+
+Paste this README into Gemini, DeepSeek, ChatGPT or another LLM. Give the topic, slot, available narration/audio, desired tone and any constraints. Ask it to generate a concise content-specific prompt for the repository-aware agent, using the following contract.
 
 ```text
-Using the repository structure, slot conventions, and AI agent skill stack described in the README above, generate a complete, step-by-step production prompt I can paste into Antigravity or Claude Code.
+Target slot: <AV-YT-Long-en | PC-YT-Long-en | AV-YT-Short-hi>
+Topic: <topic>
+Inputs: <narration path, voiceover path, or missing inputs>
+Goal: <new video | enhance existing video | storyboard only | packaging>
 
-Target Slot: <AV-YT-Short-hi | AV-YT-Long-en | PC-YT-Long-en>
-Topic / Title: <Your video topic>
-Language & Tone: <e.g., Hindi, calm spiritual storytelling | English, crisp technical deep-dive>
-Duration Target: <e.g., 45 seconds | 8 minutes>
-
-Requirements for the generated prompt:
-1. Reuse the existing slot in `src/Root.tsx` (do not create a duplicate composition).
-2. Explicitly instruct the agent to pick the best skills from `AGENTS.md` and state its selection before editing.
-3. Include steps to generate/update `public/data/<slug>/script.json`, `public/data/<slug>/transcript.txt`, `public/audio/<slug>/`, and `src/videos/<slug>/scenes/`.
-4. End with `npx tsc --noEmit` and a `npx remotion render ... --concurrency=2` verification command.
+Use the shared video-production skill.
+Read AGENTS.md, .agents/skills/video-production/SKILL.md,
+docs/workflows/README.md, docs/workflows/common/production-pipeline.md,
+docs/workflows/common/skill-selection.md, and the target slot's WORKFLOW.md
+if present. Inspect actual composition, data schema and selected SKILL.md files.
+Choose content-appropriate visual direction and skills. Preserve supplied audio,
+align to actual timestamps, reuse target slot, use zero-cost resources and
+verify asset rights. Perform QA and stop at preview; do not render full MP4.
+Report selected skills, files changed, validation and blockers.
 ```
 
-#### Template B: Generate `script.json` + Visual Cue Sheet Matched to Installed Skills
+For storyboard-only requests, return narration beats, visual purpose, suggested assets, motion and sound; do not claim exact JSON compatibility without the actual schema or exact timings without audio. For enhancement, preserve approved narration, duration and working fallbacks. For packaging, use actual transcript/timestamps and avoid invented analytics.
 
-```text
-Using the slot conventions and installed skills in the README above, generate:
-1. A structured `script.json` for `public/data/<slug>/script.json` with scene numbers, narration text, estimated duration, and retention hooks (aligned with `social-media-skills`).
-2. A shot-by-shot visual cue sheet (aligned with `video-shotcraft` and `remotion-dev/skills`) specifying motion, typography, and transitions for each scene.
-3. Voiceover direction notes (aligned with `elevenlabs/skills`) for `public/audio/<slug>/voiceover.m4a`.
+### Git and extensibility
 
-Target Slot: <AV-YT-Short-hi | AV-YT-Long-en | PC-YT-Long-en>
-Topic: <Your video topic>
-```
+Keep main shared across channels. Use temporary feature branches and annotated tags for approved snapshots (e.g. video/<slug>-<date>-<topic>). Add a new slot workflow by creating docs/workflows/<slug>/WORKFLOW.md and linking it from the index; reuse common skills and pipeline. Do not create permanent channel-specific skill copies. Review licensing, secrets, media sizes and reproducibility before committing or tagging.
+
+## Local-only production data (fresh clone)
+
+All `public/` production files are intentionally ignored, including scripts, transcripts, timestamps, voiceovers, stock footage and audio. Source components, skills, workflows and tooling remain tracked. Before pulling the cleanup into an existing workspace, copy the entire `public/` directory outside the repository; Git may remove previously tracked files. Restore the backup after pulling.
+
+From the repository root run `npm ci` and `node scripts/init-local-video-data.mjs`. The initializer creates synthetic schema starter files and directories without overwriting existing data. These are not a playable sample video. Existing scenes are reference code and may require local media and topic-specific timing. Supply actual narration and voiceover and have the agent generate real data and update the target scenes before preview/render. Run `npx tsc --noEmit` after initialization and implementation. Keep private production backups outside Git; public tags alone cannot reproduce videos without local assets. Historical commits may still contain previously tracked data.

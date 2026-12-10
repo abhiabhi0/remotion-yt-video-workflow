@@ -22,3 +22,11 @@ Whenever a prompt asks to pick the best skill(s) for the content, evaluate the t
 | **External Video Clips, B-Roll Downloading, or Multi-Asset Assembly** | `OpenMontage` | `experiments/openmontage/<topic>/` |
 | **Voiceover Synthesis or Multi-Language Dubbing** | `elevenlabs` skills (`text-to-speech`, `dubbing`) | `public/audio/<slug>/` |
 | **Audio Normalization, Trimming, Format Conversion, or Local Captions** | `ffmpeg` skill | `public/audio/<slug>/` or `experiments/` |
+
+## 5. Shared production workflow
+- For video production, read `docs/workflows/README.md`, `docs/workflows/common/production-pipeline.md` and the requested slot's `WORKFLOW.md` if present.
+- Use `.agents/skills/video-production/SKILL.md` to orchestrate existing shared skills. Never install separate copies per slot.
+- Prefer local/free resources; verify licenses and provider terms; no paid calls without approval.
+- Preserve supplied narration, unrelated slots and user changes. Stop at preview unless full render is explicitly approved.
+
+- All public/ production inputs and outputs are local-only. On a fresh clone run `node scripts/init-local-video-data.mjs` before type checking; never overwrite existing local data. Replace starter placeholders with real inputs before preview/render. Never force-add private production files.
