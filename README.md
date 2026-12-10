@@ -101,9 +101,9 @@ Produce a new video by reusing the matching template slot:
 ## 4. Setup, Previewing & Rendering
 
 ### Prerequisites
-* **Node.js (v18+)**
+* **Node.js** (see package.json engines)
 * **FFmpeg and FFprobe** (install on PATH for standalone audio analysis; Remotion also supplies its own rendering binaries)
-* Install dependencies with `npm install`
+* Install dependencies with `npm ci`
 
 ### Common Commands
 
@@ -246,3 +246,9 @@ For storyboard-only requests, return narration beats, visual purpose, suggested 
 ### Git and extensibility
 
 Keep main shared across channels. Use temporary feature branches and annotated tags for approved snapshots (e.g. video/<slug>-<date>-<topic>). Add a new slot workflow by creating docs/workflows/<slug>/WORKFLOW.md and linking it from the index; reuse common skills and pipeline. Do not create permanent channel-specific skill copies. Review licensing, secrets, media sizes and reproducibility before committing or tagging.
+
+## Local-only production data (fresh clone)
+
+All `public/` production files are intentionally ignored, including scripts, transcripts, timestamps, voiceovers, stock footage and audio. Source components, skills, workflows and tooling remain tracked. Before pulling the cleanup into an existing workspace, copy the entire `public/` directory outside the repository; Git may remove previously tracked files. Restore the backup after pulling.
+
+From the repository root run `npm ci` and `node scripts/init-local-video-data.mjs`. The initializer creates synthetic schema starter files and directories without overwriting existing data. These are not a playable sample video. Existing scenes are reference code and may require local media and topic-specific timing. Supply actual narration and voiceover and have the agent generate real data and update the target scenes before preview/render. Run `npx tsc --noEmit` after initialization and implementation. Keep private production backups outside Git; public tags alone cannot reproduce videos without local assets. Historical commits may still contain previously tracked data.
