@@ -4,6 +4,85 @@ This README is deliberately self-contained for a web LLM (Gemini, DeepSeek, Chat
 
 Repository: https://github.com/abhiabhi0/remotion-yt-video-workflow. The shared library contains 156 skills for spiritual and technical videos as of December 2026. Some skills require separate software, model downloads or provider credentials.
 
+## Generate English voiceovers locally with Kokoro ONNX and Supertonic 3
+
+Both models run on the CPU. The initial setup needs internet access. After the downloads, you can generate WAV files offline without an API key or credits.
+
+### 1. Set up a new Windows computer
+
+Install [64-bit Python 3.13](https://www.python.org/downloads/windows/) with the Windows Python launcher. Open PowerShell in the repository root, where you can see [the local generator](scripts/generate_local_voiceover.py). If you're copying the project manually, include that file. Recreate the environment on each computer.
+
+```powershell
+py -3.13 -m venv .venv-tts
+.\.venv-tts\Scripts\python.exe -m pip install kokoro-onnx==0.6.1 supertonic==1.3.1 soundfile==0.14.0 onnxruntime==1.32.0
+.\.venv-tts\Scripts\python.exe -m pip check
+New-Item -ItemType Directory -Force -Path models/kokoro,out/voice-samples | Out-Null
+```
+
+### 2. Download both models once
+
+Kokoro reads two files from `models/kokoro`. Supertonic downloads its model and voice styles into the current Windows user's cache. Run the Supertonic setup under the same account you'll use for narration. The generator expects these files to be present when it starts.
+
+```powershell
+$kokoroRelease = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1'
+curl.exe -fL --retry 2 "$kokoroRelease/kokoro-v1.0.onnx" -o models/kokoro/kokoro-v1.0.onnx
+curl.exe -fL --retry 2 "$kokoroRelease/voices-v1.0.bin" -o models/kokoro/voices-v1.0.bin
+.\.venv-tts\Scripts\python.exe -c "from supertonic import TTS; TTS(model='supertonic-3', auto_download=True)"
+```
+
+Model sources and voice documentation are available from [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1), the [Kokoro voice catalog](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md) and [Supertonic 3](https://huggingface.co/Supertone/supertonic-3).
+
+### 3. Check the installation and compare voices
+
+Create a short test script so you can try both engines even on a fresh clone. The first two generator commands load the models and check the inputs without generating audio.
+
+```powershell
+'I was asked this in an interview. How do you migrate a database while users are still sending requests?' | Set-Content -Encoding utf8 out/voice-samples/sample.txt
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model kokoro --voice am_michael --input out/voice-samples/sample.txt --output out/voice-samples/michael.wav --dry-run
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model supertonic --voice M1 --input out/voice-samples/sample.txt --output out/voice-samples/supertonic-M1-preview.wav --dry-run
+```
+
+Expect a `Loaded` message for each model. Remove `--dry-run` to generate the samples. Open `out/voice-samples` to listen. Change both `--voice` and the output filename for each new take.
+
+| Model | Male voice IDs |
+|---|---|
+| Kokoro, American English | `am_michael`, `am_fenrir`, `am_puck`, `am_onyx`, `am_eric`, `am_liam`, `am_adam`, `am_echo`, `am_santa` |
+| Supertonic 3, English | `M1`, `M2`, `M3`, `M4`, `M5`. Preview these to check the accent. |
+
+### 4. Generate a full narration
+
+Save the spoken text as a UTF-8 `script.txt`. The `public/` folder is local, so copy your scripts separately when moving computers. Run either example from the repository root. Both engines accept either script. Use `--speed 1.0` for normal pacing or try `0.90` for a slower reading.
+
+```powershell
+# Programming video with Kokoro Michael
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model kokoro --voice am_michael --speed 1.0 --input "public/data/PC-YT-Long-en/script.txt" --output "public/audio/PC-YT-Long-en/voiceover-michael.wav"
+
+# Spiritual video with Supertonic M1
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model supertonic --voice M1 --speed 0.90 --input "public/data/AV-YT-Long-en/script.txt" --output "public/audio/AV-YT-Long-en/voiceover-M1.wav"
+```
+
+The generator creates the output folder and requires an unused `.wav` filename. To use a take in Remotion, point the composition's audio path at the chosen file and update the timing against that recording.
+
+### 5. Remove Kokoro and Supertonic from Windows
+
+Close any running narration jobs. Open a fresh PowerShell window in the repository root. The setup keeps both engines and their Python packages in `.venv-tts`. To remove them and the two downloaded Kokoro files, run the following commands. Review the locations printed by `-WhatIf`, then remove `-WhatIf` and run the block again to delete them.
+
+```powershell
+if (!(Test-Path -LiteralPath '.\scripts\generate_local_voiceover.py')) {
+    throw 'Open PowerShell in the repository root first.'
+}
+Remove-Item -LiteralPath '.\.venv-tts' -Recurse -Force -WhatIf
+Remove-Item -LiteralPath '.\models\kokoro\kokoro-v1.0.onnx', '.\models\kokoro\voices-v1.0.bin' -WhatIf
+```
+
+Supertonic 3 stores its model and voice styles in a cache shared by projects under your Windows account. If you used the default cache and no other project needs it, preview this command and remove `-WhatIf` to delete the cache.
+
+```powershell
+Remove-Item -LiteralPath "$env:USERPROFILE\.cache\supertonic3" -Recurse -Force -WhatIf
+```
+
+To clean up audition files, open `out\voice-samples` in File Explorer and delete the samples you no longer need. Your narration scripts and production recordings live separately under `public\data` and `public\audio`.
+
 ## Quick instruction for an external LLM
 
 When given this README and a topic or narration, return one ready-to-paste Antigravity prompt. Decide the target slot, audience, creative style, relevant exact skill names, visual grammar, workflow, assets and validation. Explain skill selection inside the prompt; do not simply say "use all skills". If the user supplied voiceover, preserve it. If no audio exists, plan narration first and defer exact timing. Default to free/local assets, 1080p and preview only. Do not ask for details that can be inferred or inspected locally; identify genuinely missing inputs. Do not claim to have inspected files beyond this README. If asked for a new unsupported slot, propose it explicitly rather than inventing an existing composition.

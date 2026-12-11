@@ -7,6 +7,8 @@ dist
 out
 .venv-whisper/
 .venv-video-tools/
+/.venv-tts/
+/models/kokoro/
 # Local Claude Code junctions to the shared skills
 /.claude/skills/cinetic/
 /.claude/skills/reanimate/
