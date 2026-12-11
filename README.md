@@ -2,7 +2,7 @@
 
 This README is deliberately self-contained for a web LLM (Gemini, DeepSeek, ChatGPT) that cannot inspect the repository. Its job is to **generate a content-specific execution prompt for Antigravity**, not to pretend it has executed the project. The local agent has access to the actual code, skills and media and must verify this snapshot before editing.
 
-Repository: https://github.com/abhiabhi0/remotion-yt-video-workflow. Inventory: 152 canonical skill directories on the shared-workflow branch, December 2026. All skills are shared across spiritual and technical channels. Skill presence does not guarantee runtime dependencies, credentials or free access.
+Repository: https://github.com/abhiabhi0/remotion-yt-video-workflow. The shared library contains 156 skills for spiritual and technical videos as of December 2026. Some skills require separate software, model downloads or provider credentials.
 
 ## Quick instruction for an external LLM
 
@@ -64,6 +64,44 @@ scripts/generate_timestamps.py uses faster-whisper on CPU/int8, two threads, def
 ## Complete installed skill inventory
 
 Every name below resolves to .agents/skills/<name>/SKILL.md in this snapshot. Group descriptions are routing guidance, not full upstream instructions. Read selected skills locally, including their references and prerequisites. Never assume all providers are installed or enabled. Existing .claude/skills links may not cover newly added skills; canonical files remain the source of truth.
+
+### Motion direction and narration timing (4)
+
+Choose the tools that fit the shot or audio track. Preserve unrendered Shorts, approved narration and existing timing files. Use a fresh output path for analysis and wait for approval after preview before rendering a full video.
+
+| Capability | When to use it |
+|---|---|
+| [Cinetic](.agents/skills/cinetic/SKILL.md) | Plan Remotion shots, camera moves, kinetic type and transitions. |
+| [Reanimate](.agents/skills/reanimate/SKILL.md) | Measure timing, easing and staging in an authorized reference and compare preview frames. |
+| [Motionmaxxing](.agents/skills/motionmaxxing/SKILL.md) | Review typography, depth and pacing. Adapt techniques to Remotion and check the bundled NOTICE before using assets. |
+| [WhisperX](.agents/skills/whisperx/SKILL.md) | Recover missing word timestamps from narration. Check Hindi, Sanskrit and technical terms against the approved script. |
+| [Librosa via music-to-video](.agents/skills/music-to-video/scripts/analyze-beatgrid.py) | Analyze beats and energy in music. Librosa is a Python dependency of an existing skill, so it adds no skill directory. |
+
+See the [shared routing guide](docs/workflows/common/skill-selection.md) for pinned upstream sources. Keep example kits outside production compositions.
+
+#### Local setup on Windows
+
+Codex and Antigravity use `.agents/skills/`. Claude Code imports the project rules through `CLAUDE.md`. On a fresh clone, run this PowerShell block from the repository root to create missing local Claude links. Existing folders are preserved.
+
+```powershell
+New-Item -ItemType Directory -Force -Path .claude/skills | Out-Null
+foreach ($name in 'cinetic','reanimate','motionmaxxing','whisperx') {
+    $target = (Resolve-Path ".agents/skills/$name").Path
+    $link = ".claude/skills/$name"
+    if (!(Test-Path -LiteralPath $link)) {
+        New-Item -ItemType Junction -Path $link -Target $target
+    }
+}
+```
+
+For local audio analysis, install FFmpeg and make sure `ffmpeg` and `ffprobe` are on PATH. The following commands use a separate Python environment. WhisperX may download models on first use.
+
+```powershell
+python -m venv .venv-video-tools
+.venv-video-tools/Scripts/python.exe -m pip install librosa whisperx
+.venv-video-tools/Scripts/python.exe -m pip check
+.venv-video-tools/Scripts/whisperx.exe --help
+```
 
 ### Universal production (5)
 

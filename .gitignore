@@ -6,6 +6,14 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 .venv-whisper/
+.venv-video-tools/
+# Local Claude Code junctions to the shared skills
+/.claude/skills/cinetic/
+/.claude/skills/reanimate/
+/.claude/skills/motionmaxxing/
+/.claude/skills/whisperx/
+# Optional upstream showcase media (see pinned Motionmaxxing source)
+/.agents/skills/motionmaxxing/docs/media/
 # Local production inputs, generated data and media
 /public/
 

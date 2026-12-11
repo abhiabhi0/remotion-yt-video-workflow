@@ -17,6 +17,8 @@ Use one universal process for **technical, spiritual, educational, historical an
 
 ## Required operational rules
 
+- For new work, consider WhisperX for speech and Librosa for music at gate 3, Cinetic and Reanimate at gates 4–5 and Motionmaxxing at gate 8. Follow the shared routing guide. Preserve existing drafts and their timings unless the user requests edits.
+
 - Inspect `AGENTS.md`, `README.md`, the requested slot code and `script.json` before editing. The slot schemas can differ.
 - Local-only production data is under `public/`. Never force-add that data, secrets, copyrighted media without redistribution rights, render outputs, or private inputs to Git.
 - Run `npm ci` if required; for fresh clones run `node scripts/init-local-video-data.mjs` without overwriting actual assets. For TS/TSX edits run `npx tsc --noEmit`.

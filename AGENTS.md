@@ -7,12 +7,14 @@
 - Slot workflows provide direction, not exclusive capability access. State skill choices and reasons before editing.
 
 ## 2. Slot and data isolation
+- Preserve unrendered Shorts, including untracked scene files, registrations and local assets. Never repurpose or overwrite an existing draft for a new video. Check the working tree first and keep new scenes separate.
 - Reuse `AV-YT-Long-en`, `AV-YT-Short-hi`, `PC-YT-Long-en` following `<Channel>-<Platform>-<Format>-<Language>`. Never create duplicate registrations in `src/Root.tsx`.
 - Store production data in `public/data/<slug>/` (`script.json`, `transcript.txt`, timestamps as supported); audio in `public/audio/<slug>/` (`voiceover.*`, optional `bgm.mp3`).
 - Inspect actual script schema, composition, media availability and slot guide before changing anything. Preserve approved narration, unrelated slots and local changes.
 - Source truth: official technical materials, checked code, original scripture/translation and qualified historical sources. Distinguish empirical fact, interpretation, fictional reconstruction and spiritual belief.
 
 ## 3. Capability routing
+- For future videos consult the shared routing guide for Cinetic, Reanimate, Motionmaxxing, Librosa and WhisperX. Apply selectively. Example projects and upstream render instructions never override slot isolation or preview approval.
 - Hooks/scripts: `instructional-storytelling` + `yt-script`, `hook-generator`, `content-matrix`.
 - Visual direction: `visual-explanation-design`, `video-shotcraft`, `visual-style`; implementation: `remotion-best-practices`, `motion-graphics`, optional visualizers from shared map.
 - Audio: `speech-to-text`, `text-to-speech` only if needed, `ffmpeg`, `remotion-captions`; do not regenerate approved audio.
