@@ -1,6 +1,8 @@
 import React from 'react';
 import { Composition, staticFile } from 'remotion';
 import { getAudioDurationInSeconds } from '@remotion/media-utils';
+import { CinemaShort, cinemaMetadata } from './videos/AV-YT-Short-en/CinemaShort';
+import { EnglishShorts } from './videos/AV-YT-Short-en/EnglishShorts';
 import {
   BookShort,
   type AVScriptData,
@@ -39,6 +41,17 @@ const EMPTY_SCRIPT: AVScriptData = {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="AV-YT-Short-en"
+        component={CinemaShort}
+        fps={SHORT_FPS}
+        width={1080}
+        height={1920}
+        durationInFrames={1260}
+        defaultProps={{captions: [], audioSrc: ''}}
+        calculateMetadata={cinemaMetadata}
+      />
+      <EnglishShorts />
       <Composition
         id="BookShort"
         component={BookShort as unknown as React.FC<Record<string, unknown>>}
