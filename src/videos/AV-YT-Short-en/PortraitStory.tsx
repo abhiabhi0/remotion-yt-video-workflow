@@ -12,6 +12,7 @@ export type StoryProps = { captions: Caption[] };
 export type Shot = [seconds: number, panel: number];
 type Story = StoryProps & {
   episode: string;
+  artwork?: string;
   shots: Shot[];
   accent: string;
   emphasis: RegExp;
@@ -25,6 +26,7 @@ const smooth = (value: number) => value * value * (3 - 2 * value);
 
 export const PortraitStory = ({
   episode,
+  artwork = episode,
   shots,
   accent,
   emphasis,
@@ -60,7 +62,7 @@ export const PortraitStory = ({
             }}
           >
             <Img
-              src={staticFile("images/" + folder + ".png")}
+              src={staticFile(`images/AV-YT-Short-en/${artwork}.png`)}
               style={{
                 position: "absolute",
                 left: "50%",

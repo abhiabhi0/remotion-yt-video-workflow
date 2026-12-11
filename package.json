@@ -9,6 +9,7 @@
   },
   "private": true,
   "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.82.0",
     "@huggingface/transformers": "4.2.0",
     "@remotion/captions": "4.0.548",
     "@remotion/cli": "4.0.548",

@@ -3,8 +3,9 @@ import { Focus, PortraitStory, type StoryProps } from "./PortraitStory";
 export const BetweenThoughts = ({ captions }: StoryProps) => (
   <PortraitStory
     episode="01"
+    artwork="01-shaiva"
     captions={captions}
-    accent="#b9e6ff"
+    accent="#ffce83"
     emphasis={
       /\b(thoughts?|space|moon|ocean|mind|nothing|interval|true nature)\b/gi
     }
@@ -20,8 +21,8 @@ export const BetweenThoughts = ({ captions }: StoryProps) => (
       [52.2, 0],
     ]}
   >
-    <Focus from={5.9} to={10.1}>
-      Between two thoughts
+    <Focus from={-0.45} to={4.9}>
+      Kashmir Shaivism
     </Focus>
     <Focus from={45.6} to={52}>
       Vijñāna Bhairava Tantra

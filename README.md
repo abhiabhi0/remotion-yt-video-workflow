@@ -4,6 +4,16 @@ This README is deliberately self-contained for a web LLM (Gemini, DeepSeek, Chat
 
 Repository: https://github.com/abhiabhi0/remotion-yt-video-workflow. The shared library contains 156 skills for spiritual and technical videos as of December 2026. Some skills require separate software, model downloads or provider credentials.
 
+## Generate a voiceover with ElevenLabs
+
+Use Node.js 22 or later with `ELEVENLABS_API_KEY` set in your environment or in the repository's local `.env`. Save your narration as UTF-8 plain text, then run this command from the repository root to generate the English voiceover with Brian.
+
+```powershell
+node scripts/generate-voiceover.mjs --input "public/data/PC-YT-Long-en/script.txt" --voice-id "nPczCjzI2devNBz1zQrb" --language en --output "public/audio/PC-YT-Long-en/voiceover-brian.mp3"
+```
+
+The script uses Eleven v4 Turbo. For Hindi narration, pass `--language hi` and the matching input and output paths. Add `--dry-run` to check the input and output paths without sending a synthesis request. Choose a new output filename for each take if the previous file still exists.
+
 ## Generate English voiceovers locally with Kokoro ONNX and Supertonic 3
 
 Both models run on the CPU. The initial setup needs internet access. After the downloads, you can generate WAV files offline without an API key or credits.

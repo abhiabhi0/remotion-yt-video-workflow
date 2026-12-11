@@ -3,6 +3,8 @@ import { Audio } from '@remotion/media';
 import { AbsoluteFill, Sequence, staticFile } from 'remotion';
 import { AUDIO_SRC, COLORS, SCENES, TOTAL_DURATION_FRAMES } from './scenes/constants';
 import { ChapterProgressBar } from './scenes/Shared';
+import script from '../../../public/data/PC-YT-Long-en/script.json';
+import {MigrationScene, type MigrationBeat} from './MigrationScene';
 import { Scene1 } from './scenes/Scene1';
 import { Scene2 } from './scenes/Scene2';
 import { Scene3 } from './scenes/Scene3';
@@ -86,6 +88,7 @@ export const TechLongComposition: React.FC<TechLongCompositionProps> = ({
       {/* 22 Frame-Exact Scene Sequences (00:00 -> 05:42.91, 10,288 frames, zero gaps) */}
       {SCENES.map((scene, index) => {
         const SceneComponent = SCENE_COMPONENTS[index];
+        const migration = scene.sceneId.startsWith('migration-');
         return (
           <Sequence
             key={scene.sceneId}
@@ -94,13 +97,13 @@ export const TechLongComposition: React.FC<TechLongCompositionProps> = ({
             durationInFrames={scene.durationInFrames}
             premountFor={15}
           >
-            <SceneComponent />
+            {migration ? <MigrationScene beat={script.scenes[index] as unknown as MigrationBeat} /> : <SceneComponent />}
           </Sequence>
         );
       })}
 
       {/* Persistent Top Chapter Progress HUD */}
-      <ChapterProgressBar />
+      {!SCENES[0]?.sceneId.startsWith('migration-') && <ChapterProgressBar />}
     </AbsoluteFill>
   );
 };
