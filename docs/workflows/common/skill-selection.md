@@ -11,6 +11,10 @@ All channels, formats and languages share **one agent skill library** in `.agent
 | Review motion and typography | [Motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing/tree/8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c) for critique and polish. Adapt techniques to frame-based Remotion. Check NOTICE before using bundled assets. |
 | Music beats | Use Librosa through the existing `music-to-video/scripts/analyze-beatgrid.py` analyzer with a fresh output path. |
 | Missing word timings | Use `whisperx` locally on approved narration. Review uncertain words before adopting timestamps. |
+| Reframe a shot for Shorts | Use [shot-composition](../../../.agents/skills/shot-composition/SKILL.md) to place the focal subject, restack captions for portrait, and choose a camera move that follows the narration. Check the first frame at phone size with space for player controls. |
+| Grade a sequence or troubleshoot a color shift | Use [color-motion](../../../.agents/skills/color-motion/SKILL.md) to check gradient midpoints, shadow detail and consistency between shots. For a dark-and-gold scene, check whether the highlighted object stays distinct as it moves. |
+
+Both skills come from the [pinned MIT-licensed iart.ai release tree](https://github.com/iart-ai/motion-design-skills/tree/1af52293e16d104cf95e2f56f8b13b73a1e5d476/skills). Use their design references in the target Remotion composition. Drive motion from the frame and inspect representative frames in the existing preview tooling. The standalone HTML capture examples in `color-motion` refer to upstream shell helpers outside the installed skill.
 
 The links pin the installed skill sources. Keep kits separate from production code. Use `.venv-video-tools/Scripts/python.exe` for audio analysis. Recreate with `python -m venv .venv-video-tools` then `.venv-video-tools/Scripts/python.exe -m pip install librosa whisperx`. Keep the existing Whisper environment intact.
 
