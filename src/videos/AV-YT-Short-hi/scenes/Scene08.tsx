@@ -73,7 +73,7 @@ export const Scene08: React.FC<SceneComponentProps> = ({
         />
 
         {/* LEFT: Fading Past Thought */}
-        <g opacity={pastWaveOpacity}>
+        <g opacity={pastWaveOpacity} transform={`translate(${-48 * pastFade} 0)`}>
           <ThoughtRibbon
             d={`M 24 ${470 + wavePhase} C 82 ${422 - wavePhase}, 168 ${518 + wavePhase}, 256 470`}
             strokeWidth={3.2}
@@ -159,6 +159,7 @@ export const Scene08: React.FC<SceneComponentProps> = ({
           display: "flex",
           justifyContent: "space-between",
           alignItems: "flex-start",
+          boxSizing: "border-box",
           padding: "0 18px",
           pointerEvents: "none",
         }}
@@ -174,23 +175,12 @@ export const Scene08: React.FC<SceneComponentProps> = ({
           <div
             style={{
               fontFamily: DEVANAGARI_FONT_FAMILY,
-              fontSize: 32,
+              fontSize: 42,
               fontWeight: 700,
-              color: COLORS.sandstone,
+              color: COLORS.parchment,
             }}
           >
             बीता विचार
-          </div>
-          <div
-            style={{
-              marginTop: 4,
-              fontFamily: DEVANAGARI_FONT_FAMILY,
-              fontSize: 20,
-              color: COLORS.parchment,
-              opacity: 0.72,
-            }}
-          >
-            जो विलीन हो गया
           </div>
         </div>
 
@@ -206,7 +196,7 @@ export const Scene08: React.FC<SceneComponentProps> = ({
           <div
             style={{
               fontFamily: DEVANAGARI_FONT_FAMILY,
-              fontSize: 36,
+              fontSize: 46,
               fontWeight: 700,
               color: COLORS.gold,
               textShadow: "0 0 18px rgba(198, 161, 91, 0.35)",
@@ -218,9 +208,9 @@ export const Scene08: React.FC<SceneComponentProps> = ({
             style={{
               marginTop: 4,
               fontFamily: DEVANAGARI_FONT_FAMILY,
-              fontSize: 21,
+              fontSize: 34,
               color: COLORS.ivory,
-              opacity: 0.9,
+              opacity: centerFocus,
             }}
           >
             यहाँ मन को टिकाएँ
@@ -238,23 +228,12 @@ export const Scene08: React.FC<SceneComponentProps> = ({
           <div
             style={{
               fontFamily: DEVANAGARI_FONT_FAMILY,
-              fontSize: 32,
+              fontSize: 42,
               fontWeight: 700,
               color: COLORS.parchment,
             }}
           >
             अगला विचार
-          </div>
-          <div
-            style={{
-              marginTop: 4,
-              fontFamily: DEVANAGARI_FONT_FAMILY,
-              fontSize: 20,
-              color: COLORS.parchment,
-              opacity: 0.72,
-            }}
-          >
-            जो अभी आया नहीं
           </div>
         </div>
       </div>

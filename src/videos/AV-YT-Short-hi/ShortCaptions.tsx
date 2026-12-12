@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { CLAMP, COLORS, DEVANAGARI_FONT_FAMILY, SAFE_ZONE } from "./scenes/constants";
 
 export type TranscriptLine = {
@@ -349,31 +349,26 @@ export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
 
   const currentSec = frame / fps;
 
-  // Hide captions completely during the final unguided stillness breath (84.45s - 85.85s)
-  const activeChunk = chunks.find(
-    (chunk) => currentSec >= chunk.start && currentSec <= chunk.end + 0.08,
+  // A phrase hands off on the next spoken onset. Hold through tiny gaps,
+  // and reserve fades for genuine pauses so continuous speech stays legible.
+  const index = chunks.findIndex((chunk, i) =>
+    currentSec >= chunk.start &&
+    currentSec < Math.min(chunk.end + 0.08, chunks[i + 1]?.start ?? Infinity),
   );
+  if (index < 0) return null;
 
-  if (!activeChunk) {
-    return null;
-  }
-
-  const chunkStartFrame = Math.floor(activeChunk.start * fps);
-  const chunkEndFrame = Math.ceil((activeChunk.end + 0.08) * fps);
-  const elapsedFrames = Math.max(0, frame - chunkStartFrame);
-  const remainingFrames = Math.max(0, chunkEndFrame - frame);
-
-  const fadeIn = interpolate(elapsedFrames, [0, 4], [0, 1], {
-    ...CLAMP,
-    easing: Easing.out(Easing.cubic),
-  });
-  const fadeOut = interpolate(remainingFrames, [0, 4], [0, 1], CLAMP);
+  const activeChunk = chunks[index];
+  const previous = chunks[index - 1];
+  const next = chunks[index + 1];
+  const elapsedFrames = (currentSec - activeChunk.start) * fps;
+  const remainingFrames = (activeChunk.end + 0.08 - currentSec) * fps;
+  const fadeIn = previous && activeChunk.start - previous.end < PAUSE_GAP_SEC
+    ? 1
+    : interpolate(elapsedFrames, [0, 3], [0.65, 1], CLAMP);
+  const fadeOut = next && next.start - activeChunk.end < PAUSE_GAP_SEC
+    ? 1
+    : interpolate(remainingFrames, [0, 3], [0, 1], CLAMP);
   const opacity = Math.min(fadeIn, fadeOut);
-
-  const translateY = interpolate(elapsedFrames, [0, 4], [5, 0], {
-    ...CLAMP,
-    easing: Easing.out(Easing.cubic),
-  });
 
   // Dim captions slightly during Scene K contemplative entry
   const contemplativeScale =
@@ -404,14 +399,13 @@ export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
           boxShadow: `0 16px 40px ${COLORS.captionShadow}`,
           textAlign: "center",
           opacity: opacity * contemplativeScale,
-          transform: `translateY(${translateY}px)`,
         }}
       >
         <div
           style={{
             fontFamily: DEVANAGARI_FONT_FAMILY,
             fontWeight: 600,
-            fontSize: 40,
+            fontSize: 50,
             lineHeight: 1.48,
             display: "flex",
             flexWrap: "wrap",
