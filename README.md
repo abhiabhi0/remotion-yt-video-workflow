@@ -14,7 +14,7 @@ node scripts/generate-voiceover.mjs --input "public/data/PC-YT-Long-en/script.tx
 
 The script uses Eleven v4 Turbo. For Hindi narration, pass `--language hi` and the matching input and output paths. Add `--dry-run` to check the input and output paths without sending a synthesis request. Choose a new output filename for each take if the previous file still exists.
 
-## Generate English voiceovers locally with Kokoro ONNX and Supertonic 3
+## Generate English and Hindi voiceovers locally with Kokoro ONNX and Supertonic 3
 
 Both models run on the CPU. The initial setup needs internet access. After the downloads, you can generate WAV files offline without an API key or credits.
 
@@ -61,19 +61,53 @@ Expect a `Loaded` message for each model. Remove `--dry-run` to generate the sam
 
 ### 4. Generate a full narration
 
+Pass `--language en` (or `english`) for English and `--language hi` (or `hindi`) for Hindi. English is the default for backward compatibility. Kokoro uses `en-us` or `hi` internally; Supertonic uses `en` or `hi`. Save Hindi narration in UTF-8 Devanagari.
+
 Save the spoken text as a UTF-8 `script.txt`. The `public/` folder is local, so copy your scripts separately when moving computers. Run either example from the repository root. Both engines accept either script. Use `--speed 1.0` for normal pacing or try `0.90` for a slower reading.
 
 ```powershell
 # Programming video with Kokoro Michael
-.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model kokoro --voice am_michael --speed 1.0 --input "public/data/PC-YT-Long-en/script.txt" --output "public/audio/PC-YT-Long-en/voiceover-michael.wav"
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model kokoro --voice am_michael --language en --speed 1.0 --input "public/data/PC-YT-Long-en/script.txt" --output "public/audio/PC-YT-Long-en/voiceover-michael.wav"
 
 # Spiritual video with Supertonic M1
-.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model supertonic --voice M1 --speed 0.90 --input "public/data/AV-YT-Long-en/script.txt" --output "public/audio/AV-YT-Long-en/voiceover-M1.wav"
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model supertonic --voice M1 --language en --speed 0.90 --input "public/data/AV-YT-Long-en/script.txt" --output "public/audio/AV-YT-Long-en/voiceover-M1.wav"
 ```
 
 The generator creates the output folder and requires an unused `.wav` filename. To use a take in Remotion, point the composition's audio path at the chosen file and update the timing against that recording.
 
-### 5. Remove Kokoro and Supertonic from Windows
+### 5. Generate and compare Hindi voiceovers
+
+| Model | Male voice IDs | Female voice IDs |
+|---|---|---|
+| Kokoro | `hm_omega`, `hm_psi` | `hf_alpha`, `hf_beta` |
+| Supertonic 3 | `M1`, `M2`, `M3`, `M4`, `M5` | `F1`, `F2`, `F3`, `F4`, `F5` |
+
+Supertonic voice styles are multilingual, not Hindi-specific. Audition the voices for pronunciation, pacing and tone before production. Kokoro requires the Hindi voices in the installed voice bundle and a working Hindi phonemizer.
+
+```powershell
+# Hindi spiritual short with Kokoro
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model kokoro --voice hm_omega --language hi --speed 0.90 --input "public/data/AV-YT-Short-hi/script.txt" --output "public/audio/AV-YT-Short-hi/voiceover-omega.wav"
+
+# Hindi spiritual short with Supertonic
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model supertonic --voice M1 --language hi --speed 0.90 --input "public/data/AV-YT-Short-hi/script.txt" --output "public/audio/AV-YT-Short-hi/voiceover-M1.wav"
+```
+
+To compare all Hindi male voices using a short sample:
+
+```powershell
+New-Item -ItemType Directory -Force -Path out/voice-samples | Out-Null
+'क्या आपने कभी सोचा है कि एक छोटा सा संकल्प आपके जीवन की दिशा बदल सकता है?' | Set-Content -Encoding utf8 out/voice-samples/hindi.txt
+foreach ($voice in 'hm_omega','hm_psi') {
+    .\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model kokoro --voice $voice --language hi --speed 0.90 --input out/voice-samples/hindi.txt --output "out/voice-samples/kokoro-$voice-hi.wav"
+}
+foreach ($voice in 'M1','M2','M3','M4','M5') {
+    .\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model supertonic --voice $voice --language hi --speed 0.90 --input out/voice-samples/hindi.txt --output "out/voice-samples/supertonic-$voice-hi.wav"
+}
+```
+
+Use new output filenames for subsequent takes. The existing timestamp generator is English-only; use a multilingual transcription model for Hindi and verify the caption schema before rendering.
+
+### 6. Remove Kokoro and Supertonic from Windows
 
 Close any running narration jobs. Open a fresh PowerShell window in the repository root. The setup keeps both engines and their Python packages in `.venv-tts`. To remove them and the two downloaded Kokoro files, run the following commands. Review the locations printed by `-WhatIf`, then remove `-WhatIf` and run the block again to delete them.
 
