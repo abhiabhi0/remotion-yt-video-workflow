@@ -1,7 +1,16 @@
 import React from "react";
-import { AbsoluteFill, Audio, Series, staticFile, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Audio,
+  Easing,
+  Sequence,
+  Series,
+  interpolate,
+  staticFile,
+  useVideoConfig,
+} from "remotion";
 import { ShortCaptions, type TimedWord } from "./ShortCaptions";
-import { COLORS } from "./scenes/constants";
+import { CLAMP, COLORS } from "./scenes/constants";
 import type { SceneComponentProps } from "./scenes/Shared";
 import { Scene01 } from "./scenes/Scene01";
 import { Scene02 } from "./scenes/Scene02";
@@ -15,8 +24,6 @@ import { Scene09 } from "./scenes/Scene09";
 import { Scene10 } from "./scenes/Scene10";
 import { Scene11 } from "./scenes/Scene11";
 import { Scene12 } from "./scenes/Scene12";
-import { Scene13 } from "./scenes/Scene13";
-import { Scene14 } from "./scenes/Scene14";
 
 export interface AVScriptScene {
   readonly id: number;
@@ -60,8 +67,6 @@ const SCENE_COMPONENTS: Readonly<Record<number, React.FC<SceneComponentProps>>> 
   10: Scene10,
   11: Scene11,
   12: Scene12,
-  13: Scene13,
-  14: Scene14,
 };
 
 export const BookShort: React.FC<AVShortProps> = ({
@@ -69,9 +74,9 @@ export const BookShort: React.FC<AVShortProps> = ({
   transcript,
   wordTimestamps,
   audioDurationSec,
-  audioSrc = "audio/AV-YT-Short-hi/voiceover_2min.wav",
+  audioSrc = "audio/AV-YT-Short-hi/voiceover.wav",
   hasBgm = true,
-  bgmSrc = "audio/AV-YT-Short-hi/bgm.mp3",
+  bgmSrc = "audio/AV-YT-Short-hi/tanpura-drone.mp3",
 }) => {
   const { fps, durationInFrames: compositionFrames } = useVideoConfig();
   const totalFrames = Math.max(
@@ -100,22 +105,83 @@ export const BookShort: React.FC<AVShortProps> = ({
 
       return {
         scene,
+        startFrame,
+        sceneStartSec: startFrame / fps,
         durationInFrames: Math.max(1, endFrame - startFrame),
       };
     });
   }, [script.scenes, fps, totalFrames]);
 
+  // Dynamic tanpura volume ducking keyed to global timeline seconds so narration
+  // always remains primary and Scene K (82.4s -> 85.85s) drops to near-silence.
+  const tanpuraVolumeAtSec = React.useCallback(
+    (sec: number) => {
+      const fadeIn = interpolate(sec, [0, 1.2], [0, 1], CLAMP);
+      const fadeOut = interpolate(
+        sec,
+        [Math.max(0, audioDurationSec - 1.6), audioDurationSec],
+        [1, 0],
+        CLAMP,
+      );
+
+      // Gentle contemplative lift during the Scene G mystery transition
+      const hookLift = interpolate(
+        sec,
+        [47.8, 49.0, 51.8, 52.8],
+        [0, 0.025, 0.025, 0],
+        CLAMP,
+      );
+
+      // Deep duck during the two-second direct experience (79.2s -> 85.9s)
+      const silenceDuck = interpolate(
+        sec,
+        [79.2, 82.4, 85.7, 86.4],
+        [1, 0.12, 0.12, 1],
+        { ...CLAMP, easing: Easing.inOut(Easing.sin) },
+      );
+
+      // Base level ~0.068 sits ~23-25 dB below the -24.4 LUFS voiceover
+      return Math.max(0, (0.068 + hookLift) * silenceDuck * fadeIn * fadeOut);
+    },
+    [audioDurationSec],
+  );
+
+  // Soft bronze temple bowl accents (CC0-1.0 temple-bowl.mp3, 5.75s)
+  const bowlCues = React.useMemo(
+    () => [
+      { id: "bowl-sanctum", startSec: 10.1, peakVolume: 0.075 },
+      { id: "bowl-unmesh", startSec: 42.45, peakVolume: 0.068 },
+      { id: "bowl-return", startSec: 85.9, peakVolume: 0.075 },
+    ],
+    [],
+  );
+
+  // tanpura-drone.mp3 is 49.0s long; two crossfaded segments cover 90.28s cleanly
+  const seg1End = Math.min(totalFrames, Math.round(47.5 * fps));
+  const crossfade = 18;
+  const seg2From = Math.max(0, seg1End - crossfade);
+  const seg2Dur = Math.max(1, totalFrames - seg2From);
+  const bowlFrames = Math.min(Math.floor(5.6 * fps), totalFrames);
+
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.backgroundDeep }}>
+    <AbsoluteFill style={{ backgroundColor: COLORS.espressoVoid }}>
       <Series>
-        {sceneTimings.map(({ scene, durationInFrames }) => {
-          const SceneComponent = SCENE_COMPONENTS[scene.id] ?? Scene01;
+        {sceneTimings.map(({ scene, sceneStartSec, durationInFrames }) => {
+          const SceneComponent = SCENE_COMPONENTS[scene.id];
+          if (!SceneComponent) {
+            throw new Error(
+              `Unknown scene id ${scene.id} in AV-YT-Short-hi script.json`,
+            );
+          }
           return (
             <Series.Sequence
               key={scene.id}
               durationInFrames={durationInFrames}
             >
-              <SceneComponent durationInFrames={durationInFrames} />
+              <SceneComponent
+                durationInFrames={durationInFrames}
+                sceneStartSec={sceneStartSec}
+              />
             </Series.Sequence>
           );
         })}
@@ -128,9 +194,61 @@ export const BookShort: React.FC<AVShortProps> = ({
       />
 
       {audioSrc ? <Audio src={staticFile(audioSrc)} volume={1} /> : null}
+
       {hasBgm && bgmSrc ? (
-        <Audio src={staticFile(bgmSrc)} volume={1} />
+        <>
+          <Sequence from={0} durationInFrames={seg1End}>
+            <Audio
+              src={staticFile(bgmSrc)}
+              volume={(f) => {
+                const segOut = interpolate(
+                  f,
+                  [Math.max(0, seg1End - crossfade), seg1End],
+                  [1, 0],
+                  CLAMP,
+                );
+                return tanpuraVolumeAtSec(f / fps) * segOut;
+              }}
+            />
+          </Sequence>
+          {totalFrames > seg2From ? (
+            <Sequence from={seg2From} durationInFrames={seg2Dur}>
+              <Audio
+                src={staticFile(bgmSrc)}
+                volume={(f) => {
+                  const segIn = interpolate(f, [0, crossfade], [0, 1], CLAMP);
+                  return tanpuraVolumeAtSec((seg2From + f) / fps) * segIn;
+                }}
+              />
+            </Sequence>
+          ) : null}
+        </>
       ) : null}
+
+      {hasBgm
+        ? bowlCues.map((cue) => {
+            const from = Math.round(cue.startSec * fps);
+            const dur = Math.min(bowlFrames, Math.max(1, totalFrames - from));
+            if (from >= totalFrames) return null;
+            return (
+              <Sequence key={cue.id} from={from} durationInFrames={dur}>
+                <Audio
+                  src={staticFile("audio/AV-YT-Short-hi/temple-bowl.mp3")}
+                  volume={(f) => {
+                    const fadeIn = interpolate(f, [0, 8], [0, 1], CLAMP);
+                    const fadeOut = interpolate(
+                      f,
+                      [Math.max(1, dur - 24), dur],
+                      [1, 0],
+                      CLAMP,
+                    );
+                    return cue.peakVolume * fadeIn * fadeOut;
+                  }}
+                />
+              </Sequence>
+            );
+          })
+        : null}
     </AbsoluteFill>
   );
 };

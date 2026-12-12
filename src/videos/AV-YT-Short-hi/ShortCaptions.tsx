@@ -18,42 +18,65 @@ type CaptionChunk = {
   readonly start: number;
   readonly end: number;
   readonly words: readonly TimedWord[];
+  readonly highlightIndex: number;
 };
 
 const LINE_RE =
   /^(?:(\d+)\s*:\s*)?(\d+)\s*:\s*(\d{2})\s+(?:Speaker\s+\d+\s*:\s*)?(.+)$/i;
 const ORPHAN_PUNCTUATION_RE = /^[—–\-|।,?!.]+$/;
 
-// Philosophical keywords highlighted in muted saffron (#D8B879)
-const KEYWORD_STEMS = [
-  "ब्रह्म",
-  "ब्रह्मांड",
-  "आत्मा",
-  "आत्मज्ञान",
-  "अद्वैत",
-  "नाम",
-  "रूप",
-  "अहंकार",
-  "सत्ता",
-  "चेतना",
-  "जगत",
-  "संसार",
-  "सोना",
-  "सोने",
-  "कंगन",
-  "लहर",
-  "जल",
+// Ordered by conceptual salience so at most one key term highlights per phrase chunk
+const PRIORITY_KEYWORDS = [
+  "अनालोचन",
+  "उन्मेष",
+  "शून्य",
+  "भावना",
+  "साक्षी",
+  "शाश्वत",
+  "महादेव",
+  "विज्ञान",
+  "भैरव",
+  "तंत्र",
+  "शिव",
+  "गैप",
+  "अंतराल",
   "शांति",
-  "आनंद",
-  "आसक्ति",
-  "वशिष्ठ",
-  "श्रीराम",
-  "सत्य",
+  "गलती",
+  "रुकिए",
+  "चेतना",
+  "विचारों",
+  "विचार",
+  "खालीपन",
+  "खाली",
+  "मेडिटेशन",
+  "सेकंड",
 ];
 
-const isHighlightKeyword = (word: string): boolean => {
-  const clean = word.replace(/[।,?!.—–\-"'()]/g, "");
-  return KEYWORD_STEMS.some((stem) => clean.includes(stem));
+const cleanToken = (word: string): string =>
+  word.replace(/[।,?!.—–\-"'():]/g, "");
+
+const keywordPriority = (word: string): number => {
+  const clean = cleanToken(word);
+  if (!clean) return -1;
+  for (let i = 0; i < PRIORITY_KEYWORDS.length; i++) {
+    if (clean.includes(PRIORITY_KEYWORDS[i])) {
+      return PRIORITY_KEYWORDS.length - i;
+    }
+  }
+  return -1;
+};
+
+const pickSingleHighlightIndex = (words: readonly TimedWord[]): number => {
+  let bestIdx = -1;
+  let bestScore = -1;
+  for (let i = 0; i < words.length; i++) {
+    const score = keywordPriority(words[i].text);
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = i;
+    }
+  }
+  return bestIdx;
 };
 
 const tokenizeText = (rawText: string): string[] => {
@@ -74,7 +97,7 @@ const weightForWord = (word: string): number => {
   const stripped = word.replace(/[^\p{L}\p{N}\u0900-\u097F]/gu, "");
   const base = Math.max(2, stripped.length);
   const hasSentencePause = /[।?!.]$/.test(word);
-  const hasClausePause = /[,—–]$/.test(word);
+  const hasClausePause = /[,—–:]$/.test(word);
   return base + (hasSentencePause ? 2.2 : hasClausePause ? 1.1 : 0);
 };
 
@@ -188,11 +211,12 @@ export const buildCaptionChunksFromTranscript = (
       return { text: token, start, end };
     });
 
-    if (timedWords.length <= 6) {
+    if (timedWords.length <= 5) {
       chunks.push({
         start: line.startSec,
         end: line.endSec,
         words: timedWords,
+        highlightIndex: pickSingleHighlightIndex(timedWords),
       });
       continue;
     }
@@ -204,12 +228,12 @@ export const buildCaptionChunksFromTranscript = (
       const word = timedWords[i];
       current.push(word);
       const remaining = timedWords.length - 1 - i;
-      const endsPhrase = /[।?!—,]$/.test(word.text);
+      const endsPhrase = /[।?!—,:.]$/.test(word.text);
 
       const shouldSplit =
         current.length >= 5 ||
-        (current.length >= 4 && remaining >= 3) ||
-        (current.length >= 3 && endsPhrase && remaining >= 3);
+        (current.length >= 4 && remaining >= 2) ||
+        (current.length >= 2 && endsPhrase && remaining >= 2);
 
       if (shouldSplit && remaining > 0) {
         groups.push(current);
@@ -218,19 +242,7 @@ export const buildCaptionChunksFromTranscript = (
     }
 
     if (current.length > 0) {
-      if (current.length < 3 && groups.length > 0) {
-        const prev = groups[groups.length - 1];
-        if (prev.length >= 4 && prev.length + current.length >= 5) {
-          const borrowed = prev.pop();
-          if (borrowed) current.unshift(borrowed);
-        } else {
-          prev.push(...current);
-          current = [];
-        }
-      }
-      if (current.length > 0) {
-        groups.push(current);
-      }
+      groups.push(current);
     }
 
     for (const group of groups) {
@@ -238,6 +250,7 @@ export const buildCaptionChunksFromTranscript = (
         start: group[0].start,
         end: group[group.length - 1].end,
         words: group,
+        highlightIndex: pickSingleHighlightIndex(group),
       });
     }
   }
@@ -245,11 +258,11 @@ export const buildCaptionChunksFromTranscript = (
   return chunks;
 };
 
-const PAUSE_GAP_SEC = 0.22;
+const PAUSE_GAP_SEC = 0.21;
 
 /**
- * Groups exact word-level timestamps into 3-5 word caption chunks
- * (maximum 2 lines), breaking at natural pauses and punctuation.
+ * Groups exact word-level timestamps into compact 2-5 word Devanagari phrase
+ * chunks (<= 2 lines on mobile), breaking naturally at pauses and punctuation.
  */
 export const buildCaptionChunksFromWords = (
   words: readonly TimedWord[],
@@ -265,14 +278,17 @@ export const buildCaptionChunksFromWords = (
 
     const next = words[i + 1];
     const hasPauseAfter = next ? next.start - word.end >= PAUSE_GAP_SEC : true;
-    const endsPhrase = /[।?!—,]$/.test(word.text);
+    const endsSentence = /[।?!.]$/.test(word.text);
+    const endsClause = /[,—–:]$/.test(word.text) || word.text.includes("...");
+    const charCount = current.reduce((acc, w) => acc + w.text.length + 1, 0);
     const remaining = words.length - 1 - i;
 
     const shouldSplit =
       hasPauseAfter ||
+      endsSentence ||
       current.length >= 5 ||
-      (current.length >= 4 && remaining >= 3) ||
-      (current.length >= 3 && endsPhrase && remaining >= 2);
+      charCount >= 28 ||
+      (current.length >= 3 && endsClause && remaining >= 2);
 
     if (shouldSplit && remaining > 0) {
       groups.push(current);
@@ -281,13 +297,25 @@ export const buildCaptionChunksFromWords = (
   }
 
   if (current.length > 0) {
-    groups.push(current);
+    // Merge single trailing orphan word into previous chunk if total remains <= 5 words and same sentence
+    if (current.length === 1 && groups.length > 0) {
+      const prev = groups[groups.length - 1];
+      const gap = current[0].start - prev[prev.length - 1].end;
+      if (prev.length <= 4 && gap < 0.35 && !/[।?!.]$/.test(prev[prev.length - 1].text)) {
+        prev.push(current[0]);
+        current = [];
+      }
+    }
+    if (current.length > 0) {
+      groups.push(current);
+    }
   }
 
   return groups.map((group) => ({
     start: group[0].start,
     end: group[group.length - 1].end,
     words: group,
+    highlightIndex: pickSingleHighlightIndex(group),
   }));
 };
 
@@ -298,15 +326,15 @@ type ShortCaptionsProps = {
 };
 
 /**
- * Contemplative Devanagari captions for Cinematic Illustrated Advaita Storytelling.
- * - Mukta SemiBold + Noto Sans Devanagari fallback
- * - Ivory (#F1E8D7) text with Muted Saffron (#D8B879) philosophical keywords
- * - Smooth word-group reveal (no per-word bounce)
- * - Positioned strictly within Y = 1120–1480 px, left: 80px, right: 150px
+ * Contemplative Devanagari captions for Ancient Indian Philosophical Cinema.
+ * - Mukta + Noto Sans Devanagari (high legibility on mobile)
+ * - Soft Ivory (#F4E9D8) text with single Antique Gold (#C6A15B) emphasis per chunk
+ * - Smooth fade/rise without distracting bounce or karaoke flash
+ * - Positioned inside YouTube Shorts safe zone: Y = 1120–1480 px, left 80, right 150
  */
 export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
   transcript,
-  audioDurationSec = 157.8,
+  audioDurationSec = 90.28,
   wordTimestamps,
 }) => {
   const frame = useCurrentFrame();
@@ -321,8 +349,9 @@ export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
 
   const currentSec = frame / fps;
 
+  // Hide captions completely during the final unguided stillness breath (84.45s - 85.85s)
   const activeChunk = chunks.find(
-    (chunk) => currentSec >= chunk.start && currentSec <= chunk.end,
+    (chunk) => currentSec >= chunk.start && currentSec <= chunk.end + 0.08,
   );
 
   if (!activeChunk) {
@@ -330,21 +359,25 @@ export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
   }
 
   const chunkStartFrame = Math.floor(activeChunk.start * fps);
-  const chunkEndFrame = Math.ceil(activeChunk.end * fps);
+  const chunkEndFrame = Math.ceil((activeChunk.end + 0.08) * fps);
   const elapsedFrames = Math.max(0, frame - chunkStartFrame);
   const remainingFrames = Math.max(0, chunkEndFrame - frame);
 
-  const fadeIn = interpolate(elapsedFrames, [0, 5], [0, 1], {
+  const fadeIn = interpolate(elapsedFrames, [0, 4], [0, 1], {
     ...CLAMP,
     easing: Easing.out(Easing.cubic),
   });
   const fadeOut = interpolate(remainingFrames, [0, 4], [0, 1], CLAMP);
   const opacity = Math.min(fadeIn, fadeOut);
 
-  const translateY = interpolate(elapsedFrames, [0, 5], [6, 0], {
+  const translateY = interpolate(elapsedFrames, [0, 4], [5, 0], {
     ...CLAMP,
     easing: Easing.out(Easing.cubic),
   });
+
+  // Dim captions slightly during Scene K contemplative entry
+  const contemplativeScale =
+    currentSec >= 78.75 && currentSec < 85.85 ? 0.92 : 1;
 
   return (
     <div
@@ -364,13 +397,13 @@ export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
       <div
         style={{
           maxWidth: SAFE_ZONE.captionMaxWidth,
-          padding: "18px 30px",
-          borderRadius: 16,
+          padding: "16px 28px",
+          borderRadius: 14,
           backgroundColor: COLORS.captionBg,
           border: `1px solid ${COLORS.borderGold}`,
-          boxShadow: `0 14px 36px ${COLORS.captionShadow}`,
+          boxShadow: `0 16px 40px ${COLORS.captionShadow}`,
           textAlign: "center",
-          opacity,
+          opacity: opacity * contemplativeScale,
           transform: `translateY(${translateY}px)`,
         }}
       >
@@ -378,24 +411,24 @@ export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
           style={{
             fontFamily: DEVANAGARI_FONT_FAMILY,
             fontWeight: 600,
-            fontSize: 42,
-            lineHeight: 1.46,
+            fontSize: 40,
+            lineHeight: 1.48,
             display: "flex",
             flexWrap: "wrap",
             justifyContent: "center",
             alignItems: "baseline",
-            gap: "4px 13px",
+            gap: "4px 12px",
           }}
         >
           {activeChunk.words.map((word, idx) => {
-            const isKeyword = isHighlightKeyword(word.text);
-            const isSpokenOrCurrent = currentSec >= word.start;
+            const isKeyword = idx === activeChunk.highlightIndex;
+            const isSpokenOrCurrent = currentSec >= word.start - 0.04;
 
             const wordColor = isKeyword
-              ? COLORS.saffron
+              ? COLORS.gold
               : isSpokenOrCurrent
-                ? COLORS.text
-                : "rgba(241, 232, 215, 0.78)";
+                ? COLORS.ivory
+                : "rgba(244, 233, 216, 0.72)";
 
             return (
               <span
@@ -403,8 +436,9 @@ export const ShortCaptions: React.FC<ShortCaptionsProps> = ({
                 style={{
                   display: "inline-block",
                   color: wordColor,
+                  fontWeight: isKeyword ? 700 : 600,
                   textShadow: isKeyword
-                    ? `0 0 18px rgba(216, 184, 121, 0.32), 0 2px 10px ${COLORS.captionShadow}`
+                    ? `0 0 18px rgba(198, 161, 91, 0.28), 0 2px 10px ${COLORS.captionShadow}`
                     : `0 2px 10px ${COLORS.captionShadow}`,
                 }}
               >

@@ -29,11 +29,11 @@ import {
 } from './videos/PC-YT-Long-en/scenes/constants';
 
 const SHORT_FPS = 30;
-const SHORT_AUDIO_SRC = 'audio/AV-YT-Short-hi/voiceover_2min.wav';
-const SHORT_BGM_SRC = 'audio/AV-YT-Short-hi/bgm.mp3';
+const SHORT_AUDIO_SRC = 'audio/AV-YT-Short-hi/voiceover.wav';
+const SHORT_BGM_SRC = 'audio/AV-YT-Short-hi/tanpura-drone.mp3';
 
 const EMPTY_SCRIPT: AVScriptData = {
-  title: 'योग वशिष्ठ: अद्वैत सिद्धांत — ब्रह्म और जगत',
+  title: 'दो विचारों के बीच का मौन — शिव का शून्य ध्यान',
   aspectRatio: '9:16',
   scenes: [],
 };
@@ -55,7 +55,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="BookShort"
         component={BookShort as unknown as React.FC<Record<string, unknown>>}
-        durationInFrames={3558}
+        durationInFrames={2709}
         fps={SHORT_FPS}
         width={1080}
         height={1920}
@@ -63,7 +63,7 @@ export const RemotionRoot: React.FC = () => {
           {
             script: EMPTY_SCRIPT,
             transcript: '',
-            audioDurationSec: 118.6,
+            audioDurationSec: 90.278231,
             audioSrc: SHORT_AUDIO_SRC,
             hasBgm: true,
             bgmSrc: SHORT_BGM_SRC,
@@ -84,7 +84,7 @@ export const RemotionRoot: React.FC = () => {
           let audioDurationSec =
             script.scenes.length > 0
               ? script.scenes[script.scenes.length - 1].end
-              : 158;
+              : 90.28;
 
           try {
             audioDurationSec = await getAudioDurationInSeconds(

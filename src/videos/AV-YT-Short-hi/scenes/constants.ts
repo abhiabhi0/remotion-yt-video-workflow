@@ -2,7 +2,7 @@ import { loadFont as loadMukta } from "@remotion/google-fonts/Mukta";
 import { loadFont as loadNotoDevanagari } from "@remotion/google-fonts/NotoSansDevanagari";
 
 const mukta = loadMukta("normal", {
-  weights: ["600", "700"],
+  weights: ["500", "600", "700"],
   subsets: ["devanagari", "latin"],
 });
 
@@ -14,35 +14,44 @@ const notoDevanagari = loadNotoDevanagari("normal", {
 export const DEVANAGARI_FONT_FAMILY = `${mukta.fontFamily}, ${notoDevanagari.fontFamily}, sans-serif`;
 
 /**
- * Cinematic Illustrated Advaita Storytelling — Color Tokens
+ * Ancient Indian Philosophical Cinema — The Inner Stillness
+ * Warm chiaroscuro palette: deep espresso, temple charcoal, antique gold,
+ * warm amber, sandstone, aged parchment, soft ivory, and muted copper.
  */
 export const COLORS = {
-  background: "#111C35",       // Midnight indigo
-  backgroundMid: "#263C57",    // Deep muted blue
-  backgroundDeep: "#090F1D",   // Deep shadow
-  gold: "#B77B36",             // Antique gold
-  goldBright: "#D8B879",       // Muted saffron / luminous gold
-  saffron: "#D8B879",          // Muted saffron
-  primary: "#D8B879",          // Primary highlight accent
-  earth: "#8A563A",            // Earthy brown
-  parchment: "#E7D9BC",        // Warm parchment
-  text: "#F1E8D7",             // Ivory text
-  muted: "rgba(241, 232, 215, 0.72)",
-  subtle: "rgba(241, 232, 215, 0.36)",
-  goldGlow: "rgba(183, 123, 54, 0.36)",
-  goldGlowSoft: "rgba(183, 123, 54, 0.14)",
-  saffronGlow: "rgba(216, 184, 121, 0.38)",
-  saffronGlowSoft: "rgba(216, 184, 121, 0.14)",
-  indigoHalo: "rgba(38, 60, 87, 0.52)",
-  borderGold: "rgba(183, 123, 54, 0.42)",
-  captionBg: "rgba(9, 15, 29, 0.74)",
-  captionShadow: "rgba(9, 15, 29, 0.85)",
+  espresso: "#17100D",
+  espressoVoid: "#100B09",
+  charcoal: "#211A16",
+  gold: "#C6A15B",
+  amber: "#D69B54",
+  sandstone: "#A47755",
+  parchment: "#E8D7B5",
+  ivory: "#F4E9D8",
+  copper: "#925B39",
+
+  // Semantic tokens
+  backgroundDeep: "#17100D",
+  backgroundMid: "#211A16",
+  primary: "#C6A15B",
+  saffron: "#D69B54",
+  text: "#F4E9D8",
+  muted: "rgba(232, 215, 181, 0.74)",
+  subtle: "rgba(232, 215, 181, 0.36)",
+  goldGlow: "rgba(198, 161, 91, 0.34)",
+  goldGlowSoft: "rgba(198, 161, 91, 0.12)",
+  amberGlow: "rgba(214, 155, 84, 0.38)",
+  amberGlowSoft: "rgba(214, 155, 84, 0.14)",
+  copperGlow: "rgba(146, 91, 57, 0.36)",
+  borderGold: "rgba(198, 161, 91, 0.36)",
+  captionBg: "rgba(23, 16, 13, 0.80)",
+  captionShadow: "rgba(10, 6, 5, 0.90)",
 } as const;
 
 /**
  * YouTube Shorts 1080x1920 Safe Zone
- * Left: 80px, Right: 150px, Top: 180px, Bottom: 300px
- * Primary caption region: Y = 1120–1480 px
+ * Left: 80px, Right: 150px (clears right-side engagement buttons),
+ * Top: 180px, Bottom: 300px (clears player UI).
+ * Primary caption region: Y = 1120–1480 px.
  */
 export const SAFE_ZONE = {
   top: 180,
@@ -50,22 +59,22 @@ export const SAFE_ZONE = {
   left: 80,
   right: 150,
   captionTop: 1120,
-  captionBottom: 440, // 1920 - 1480 = 440px from bottom => Y in [1120, 1480]
-  captionMaxWidth: 850, // 1080 - 80 - 150 = 850px
-  visualTop: 220,
+  captionBottom: 440,
+  captionMaxWidth: 850,
+  visualTop: 180,
   visualBottom: 1100,
   visualWidth: 850,
-  visualHeight: 880,
-  visualCenterX: 505, // 80 + 850 / 2
-  visualCenterY: 660, // 220 + 880 / 2
+  visualHeight: 920,
+  visualCenterX: 505,
+  visualCenterY: 640,
 } as const;
 
 export const VIDEO_METRICS = {
   width: 1080,
   height: 1920,
   fps: 30,
-  durationSec: 118.6,
-  durationInFrames: 3558,
+  durationSec: 90.278231,
+  durationInFrames: 2709,
 } as const;
 
 export const CLAMP = {
