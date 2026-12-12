@@ -1,4 +1,4 @@
-"""Generate English WAV narration using local CPU models.
+"""Generate English or Hindi WAV narration using local CPU models.
 
 Kokoro assets: github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1
 Supertonic assets: huggingface.co/Supertone/supertonic-3
@@ -15,11 +15,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["kokoro", "supertonic"], required=True)
     parser.add_argument("--voice", required=True)
+    parser.add_argument("--language", type=str.lower, choices=["en", "english", "hi", "hindi"], default="en")
     parser.add_argument("--speed", type=float, default=1.0)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true", help="Load the model and validate inputs only")
     args = parser.parse_args()
+    language = {"english": "en", "hindi": "hi"}.get(args.language, args.language)
     if args.output.suffix.lower() != ".wav" or args.output.exists():
         parser.error("Choose a new .wav output path.")
     text = args.input.read_text(encoding="utf-8-sig").strip()
@@ -39,7 +41,7 @@ def main():
         engine = TTS(model="supertonic-3", auto_download=False, intra_op_num_threads=4)
         style = engine.get_voice_style(voice_name=args.voice)
 
-    print(f"Loaded {args.model} / {args.voice} for {len(text)} characters.")
+    print(f"Loaded {args.model} / {args.voice} / {language} for {len(text)} characters.")
     if args.dry_run:
         return
 
@@ -47,9 +49,9 @@ def main():
     temporary = args.output.with_name(f".{uuid4().hex}.wav")
     try:
         if args.model == "kokoro":
-            samples, rate = engine.create(text, voice=args.voice, speed=args.speed, lang="en-us")
+            samples, rate = engine.create(text, voice=args.voice, speed=args.speed, lang="hi" if language == "hi" else "en-us")
         else:
-            samples, _ = engine.synthesize(text, voice_style=style, speed=args.speed, lang="en")
+            samples, _ = engine.synthesize(text, voice_style=style, speed=args.speed, lang=language)
             rate = engine.sample_rate
         sf.write(str(temporary), samples.reshape(-1), rate)
         args.output.hardlink_to(temporary)
