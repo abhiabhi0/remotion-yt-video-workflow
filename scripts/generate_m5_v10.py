@@ -131,16 +131,23 @@ def tame_resonance(samples, rate):
     return pcm(voice)
 
 
-def finish(source, output):
+def finish(source, output, *, treble_hz=8000, treble_db=-15, lufs=None):
     samples, rate = sf.read(source)
     if samples.ndim != 1 or rate % 100 or len(samples) < rate // 100:
         raise ValueError("Expected a mono Supertonic WAV with at least 10 ms of audio.")
+    filters = []
+    if treble_db:
+        if treble_hz >= rate / 2:
+            raise ValueError("EQ frequency must be below Nyquist.")
+        filters.append(f"equalizer=f={treble_hz}:t=q:w=1:g={treble_db}")
+    if lufs is not None:
+        filters.append(f"loudnorm=I={lufs}:TP=-1.5:LRA=11")
     with TemporaryDirectory(dir=output.parent) as folder:
         smoothed = Path(folder) / "smoothed.wav"
         sf.write(smoothed, tame_resonance(samples, rate), rate)
         subprocess.run([
             "ffmpeg", "-nostdin", "-v", "error", "-n", "-i", str(smoothed),
-            "-af", "equalizer=f=8000:t=q:w=1:g=-15", "-c:a", "pcm_s16le", str(output),
+            "-af", ",".join(filters) or "anull", "-ar", str(rate), "-c:a", "pcm_s16le", str(output),
         ], check=True)
 
 

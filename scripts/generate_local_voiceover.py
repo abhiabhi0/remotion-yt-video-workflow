@@ -23,6 +23,9 @@ def main():
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true", help="Load the model and validate inputs only")
+    parser.add_argument("--v10-processing", action="store_true",
+                        help="Use English M5 pacing and adaptive bass/resonance processing before treble EQ. "
+                             "Set synthesis and EQ values explicitly as in the README.")
     parser.add_argument("--steps", "--total-steps", type=int, default=8)
     parser.add_argument("--silence-duration", type=float, default=0.3)
     parser.add_argument("--max-chunk-length", type=int, default=300)
@@ -51,14 +54,22 @@ def main():
         parser.error("Supertonic speed must be between 0.7 and 2.")
     if args.model == "kokoro" and (args.steps, args.silence_duration, args.max_chunk_length) != (8, 0.3, 300):
         parser.error("Steps, silence duration and chunk length are Supertonic-only.")
-    effects = any([args.pitch, args.highpass, args.bass_db, args.presence_db, args.treble_db]) or args.lufs is not None
-    ffmpeg = shutil.which("ffmpeg") if effects else None
-    if effects and not ffmpeg:
+    effects = any([args.pitch, args.highpass, args.bass_db, args.presence_db])
+    if not args.v10_processing:
+        effects = effects or bool(args.treble_db) or args.lufs is not None
+    ffmpeg = shutil.which("ffmpeg") if effects or args.v10_processing else None
+    if (effects or args.v10_processing) and not ffmpeg:
         parser.error("FFmpeg must be on PATH for audio post-processing.")
     language = {"english": "en", "hindi": "hi"}.get(args.language, args.language)
     if args.output.suffix.lower() != ".wav" or args.output.exists():
         parser.error("Choose a new .wav output path.")
-    text = args.input.read_text(encoding="utf-8-sig").strip()
+    if args.v10_processing:
+        if (args.model, args.voice, language) != ("supertonic", "M5", "en"):
+            parser.error("--v10-processing requires Supertonic M5 in English.")
+        from generate_m5_v10 import finish, narration_text
+        text = narration_text(args.input).strip()
+    else:
+        text = args.input.read_text(encoding="utf-8-sig").strip()
     if not text or args.speed <= 0:
         parser.error("Provide nonempty text and a positive speed.")
 
@@ -101,19 +112,27 @@ def main():
                                 f"atempo={rate / shifted_rate:.9f}"])
             if args.highpass:
                 filters.append(f"highpass=f={args.highpass}")
-            for frequency, gain in [(args.bass_hz, args.bass_db),
-                                    (args.presence_hz, args.presence_db),
-                                    (args.treble_hz, args.treble_db)]:
+            bands = [(args.bass_hz, args.bass_db), (args.presence_hz, args.presence_db)]
+            if not args.v10_processing:
+                bands.append((args.treble_hz, args.treble_db))
+            for frequency, gain in bands:
                 if gain:
                     if frequency >= rate / 2:
                         raise ValueError("EQ frequency must be below Nyquist.")
                     filters.append(f"equalizer=f={frequency}:t=q:w=1:g={gain}")
-            if args.lufs is not None:
+            if args.lufs is not None and not args.v10_processing:
                 filters.append(f"loudnorm=I={args.lufs}:TP=-1.5:LRA=11")
             subprocess.run([ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error",
                             "-i", str(temporary), "-af", ",".join(filters),
                             "-ar", str(rate), "-c:a", "pcm_s16le", str(processed)], check=True)
-        args.output.hardlink_to(processed if effects else temporary)
+        result = processed if effects else temporary
+        if args.v10_processing:
+            final = temporary if effects else processed
+            if effects:
+                temporary.unlink()
+            finish(result, final, treble_hz=args.treble_hz, treble_db=args.treble_db, lufs=args.lufs)
+            result = final
+        args.output.hardlink_to(result)
     finally:
         temporary.unlink(missing_ok=True)
         processed.unlink(missing_ok=True)

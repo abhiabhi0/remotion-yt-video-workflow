@@ -160,16 +160,17 @@ Keep approved WAVs. Each synthesis can vary, and the two word-specific edits in 
 
 #### Manual M5 tuning with the original generator
 
-Use this PowerShell command to experiment with every audio setting in [generate_local_voiceover.py](scripts/generate_local_voiceover.py). Run it from the repository root with FFmpeg on PATH. Start with a short excerpt and change the output filename for each take.
+Use these **original v10 settings** with [generate_local_voiceover.py](scripts/generate_local_voiceover.py). Run from the repository root with FFmpeg and SciPy installed as described above. Choose a fresh output name for each take.
 
 ```powershell
 .\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py `
+  --v10-processing `
   --model supertonic `
   --voice M5 `
   --language en `
   --speed 0.94 `
   --steps 12 `
-  --silence-duration 0.15 `
+  --silence-duration 0.4 `
   --max-chunk-length 300 `
   --pitch 0 `
   --highpass 50 `
@@ -179,12 +180,15 @@ Use this PowerShell command to experiment with every audio setting in [generate_
   --presence-db 0 `
   --treble-hz 8000 `
   --treble-db -15 `
-  --lufs -16 `
   --input "public/data/AV-YT-Long-en/script.txt" `
-  --output "public/audio/AV-YT-Long-en/voiceover-M5-manual-01.wav"
+  --output "public/audio/AV-YT-Long-en/voiceover-M5-v10-manual-01.wav"
 ```
 
-This uses the v10 synthesis settings and fixed EQ. The original generator reads the specified file directly. Use `script-M5.txt` as input if you already have a paced copy. Automatic paragraph grouping, extra bass reduction and adaptive resonance control are exclusive to the v10 wrapper. Remove the entire `--lufs -16` line to skip normalization as v10 does.
+The approved recording used **0.4 seconds** of added silence. To match the **current v10 generator** instead, change only `--silence-duration` to `0.15`. Leave `--lufs` out in both cases. Loudness normalization was disabled.
+
+`--v10-processing` uses the same pacing and filters as `generate_m5_v10.py`. It selects a matching `script-M5.txt` when available, otherwise it automatically groups the input. After the 50 Hz high-pass and −0.75 dB cut at 180 Hz, the shared processing reduces the bass below 265 Hz by 1.25 dB and adaptively cuts 125–390 Hz by up to 2.2 dB. The −15 dB EQ at 8 kHz (Q 1) runs last. The flag leaves the explicit synthesis and EQ controls above adjustable.
+
+The original take also had local bass cuts on the two opening “why” sounds. Those edits used 3.5 dB at 1.47–1.85 s and 5 dB at 6.64–7.23 s, plus an extra 0.5 dB in both intervals during the later bass pass. New takes can differ in timing, so neither generator applies those fixed timestamps. Keep the approved WAV for exact playback.
 
 | To adjust | What to change |
 |---|---|
