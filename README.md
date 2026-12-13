@@ -111,11 +111,79 @@ Use new output filenames for subsequent takes. The existing timestamp generator 
 
 Supertonic-only options: `--steps` (8), `--silence-duration` (0.3 seconds), `--max-chunk-length` (300). Both engines support optional FFmpeg post-processing: `--pitch` (semitones), `--highpass` (Hz), `--bass-hz` (180), `--bass-db`, `--presence-hz` (3500), `--presence-db`, `--treble-hz` (8000), `--treble-db`, `--lufs`. Effects are disabled by default; FFmpeg must be on PATH when enabled. Pitch shifting uses resampling and tempo compensation and may introduce artifacts. Loudness normalization is single-pass.
 
+#### Hindi spiritual narration
+
 ```powershell
-.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --model supertonic --voice M5 --language hi --speed 0.95 --steps 16 --silence-duration 0.4 --max-chunk-length 200 --pitch -0.5 --highpass 70 --bass-hz 180 --bass-db 2 --presence-hz 3500 --presence-db -2.5 --treble-hz 8000 --treble-db -1.5 --lufs -16 --input "public/data/AV-YT-Short-hi/script.txt" --output "public/audio/AV-YT-Short-hi/voiceover-M5-natural.wav"
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py `
+  --model supertonic `
+  --voice M5 `
+  --language hi `
+  --speed 0.95 `
+  --steps 16 `
+  --silence-duration 0.4 `
+  --max-chunk-length 200 `
+  --pitch -0.5 `
+  --highpass 70 `
+  --bass-hz 180 `
+  --bass-db 2 `
+  --presence-hz 3500 `
+  --presence-db -2.5 `
+  --treble-hz 8000 `
+  --treble-db -1.5 `
+  --lufs -16 `
+  --input "public/data/AV-YT-Short-hi/script.txt" `
+  --output "public/audio/AV-YT-Short-hi/voiceover-M5-natural.wav"
 ```
 
-Use `--language en` and English input/output paths for English. Compare against a synthesis-only take (omit all FFmpeg options); effects cannot restore missing expressive prosody. These are audition settings, not guaranteed improvements. Use `--help` for arguments and a fresh output filename for every take.
+#### English spiritual narration
+
+```powershell
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py `
+  --model supertonic `
+  --voice M5 `
+  --language en `
+  --speed 0.95 `
+  --steps 16 `
+  --silence-duration 0.4 `
+  --max-chunk-length 200 `
+  --pitch -0.5 `
+  --highpass 70 `
+  --bass-hz 180 `
+  --bass-db 2 `
+  --presence-hz 3500 `
+  --presence-db -2.5 `
+  --treble-hz 8000 `
+  --treble-db -1.5 `
+  --lufs -16 `
+  --input "public/data/AV-YT-Long-en/script.txt" `
+  --output "public/audio/AV-YT-Long-en/voiceover-M5-natural.wav"
+```
+
+#### English technical narration
+
+```powershell
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py `
+  --model supertonic `
+  --voice M5 `
+  --language en `
+  --speed 0.95 `
+  --steps 16 `
+  --silence-duration 0.4 `
+  --max-chunk-length 200 `
+  --pitch -0.5 `
+  --highpass 70 `
+  --bass-hz 180 `
+  --bass-db 2 `
+  --presence-hz 3500 `
+  --presence-db -2.5 `
+  --treble-hz 8000 `
+  --treble-db -1.5 `
+  --lufs -16 `
+  --input "public/data/PC-YT-Long-en/script.txt" `
+  --output "public/audio/PC-YT-Long-en/voiceover-M5-natural.wav"
+```
+
+All synthesis and audio effect arguments are explicit. `--dry-run` is optional and intentionally omitted from production commands because it skips audio generation. Compare against a synthesis-only take (omit all FFmpeg options); effects cannot restore missing expressive prosody. These are audition settings, not guaranteed improvements. Use `--help` for arguments and a fresh output filename for every take.
 
 ### 6. Remove Kokoro and Supertonic from Windows
 
