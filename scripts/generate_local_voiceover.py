@@ -86,7 +86,11 @@ def main():
         if args.model == "kokoro":
             samples, rate = engine.create(text, voice=args.voice, speed=args.speed, lang="hi" if language == "hi" else "en-us")
         else:
-            samples, _ = engine.synthesize(text, voice_style=style, speed=args.speed, lang=language,\n                total_steps=args.steps, silence_duration=args.silence_duration,\n                max_chunk_length=args.max_chunk_length)
+            samples, _ = engine.synthesize(
+                text, voice_style=style, speed=args.speed, lang=language,
+                total_steps=args.steps, silence_duration=args.silence_duration,
+                max_chunk_length=args.max_chunk_length,
+            )
             rate = engine.sample_rate
         sf.write(str(temporary), samples.reshape(-1), rate)
         if effects:

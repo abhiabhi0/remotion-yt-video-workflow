@@ -20,11 +20,11 @@ Both models run on the CPU. The initial setup needs internet access. After the d
 
 ### 1. Set up a new Windows computer
 
-Install [64-bit Python 3.13](https://www.python.org/downloads/windows/) with the Windows Python launcher. Open PowerShell in the repository root, where you can see [the local generator](scripts/generate_local_voiceover.py). If you're copying the project manually, include that file. Recreate the environment on each computer.
+Install [64-bit Python 3.13](https://www.python.org/downloads/windows/) with the Windows Python launcher. Open PowerShell in the repository root, where you can see [the local generator](scripts/generate_local_voiceover.py). If you're copying the project manually, include that file and [the M5 v10 generator](scripts/generate_m5_v10.py). Recreate the environment on each computer.
 
 ```powershell
 py -3.13 -m venv .venv-tts
-.\.venv-tts\Scripts\python.exe -m pip install kokoro-onnx==0.6.1 supertonic==1.3.1 soundfile==0.14.0 onnxruntime==1.32.0
+.\.venv-tts\Scripts\python.exe -m pip install kokoro-onnx==0.6.1 supertonic==1.3.1 soundfile==0.14.0 onnxruntime==1.32.0 scipy==1.18.1
 .\.venv-tts\Scripts\python.exe -m pip check
 New-Item -ItemType Directory -Force -Path models/kokoro,out/voice-samples | Out-Null
 ```
@@ -135,29 +135,21 @@ Supertonic-only options: `--steps` (8), `--silence-duration` (0.3 seconds), `--m
   --output "public/audio/AV-YT-Short-hi/voiceover-M5-natural.wav"
 ```
 
-#### English spiritual narration
+#### English spiritual narration with M5 v10
+
+Run this from the repository root with FFmpeg on PATH. For an existing TTS environment, install the extra dependency once with `.\.venv-tts\Scripts\python.exe -m pip install scipy==1.18.1`.
 
 ```powershell
-.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py `
-  --model supertonic `
-  --voice M5 `
-  --language en `
-  --speed 0.95 `
-  --steps 16 `
-  --silence-duration 0.4 `
-  --max-chunk-length 200 `
-  --pitch -0.5 `
-  --highpass 70 `
-  --bass-hz 180 `
-  --bass-db 2 `
-  --presence-hz 3500 `
-  --presence-db -2.5 `
-  --treble-hz 8000 `
-  --treble-db -1.5 `
-  --lufs -16 `
+.\.venv-tts\Scripts\python.exe scripts/generate_m5_v10.py `
   --input "public/data/AV-YT-Long-en/script.txt" `
-  --output "public/audio/AV-YT-Long-en/voiceover-M5-natural.wav"
+  --output "public/audio/AV-YT-Long-en/voiceover-M5-v10.wav"
 ```
+
+For another English narration, change both paths and choose an unused WAV filename. Add `--dry-run` to check the input and load M5 without generating audio. Blank lines mark pauses. If a sibling `script-M5.txt` exists, the generator uses its pacing only when the two files match word for word, including punctuation and case, ignoring whitespace.
+
+The preset uses Supertonic 3 M5 at 0.94 speed, 12 steps, 0.4 seconds between chunks and a 300-character chunk target. It applies a 50 Hz high-pass, −0.75 dB at 180 Hz, gentle bass reduction below 265 Hz, adaptive 125–390 Hz resonance control and −15 dB at 8 kHz (Q 1). It preserves the model's pitch and skips loudness normalization.
+
+Keep approved WAVs. Each synthesis can vary, and the two word-specific edits in the original v10 recording were timed to that take alone. The preset leaves those timestamps out of new recordings.
 
 #### English technical narration
 
@@ -183,7 +175,7 @@ Supertonic-only options: `--steps` (8), `--silence-duration` (0.3 seconds), `--m
   --output "public/audio/PC-YT-Long-en/voiceover-M5-natural.wav"
 ```
 
-All synthesis and audio effect arguments are explicit. `--dry-run` is optional and intentionally omitted from production commands because it skips audio generation. Compare against a synthesis-only take (omit all FFmpeg options); effects cannot restore missing expressive prosody. These are audition settings, not guaranteed improvements. Use `--help` for arguments and a fresh output filename for every take.
+The Hindi and technical examples show manual tuning options. `--dry-run` is optional and intentionally omitted from production commands because it skips audio generation. Compare against a synthesis-only take (omit all FFmpeg options); effects cannot restore missing expressive prosody. These are audition settings, not guaranteed improvements. Use `--help` for arguments and a fresh output filename for every take.
 
 ### 6. Remove Kokoro and Supertonic from Windows
 
