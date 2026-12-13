@@ -5,6 +5,9 @@ Supertonic assets: huggingface.co/Supertone/supertonic-3
 """
 
 import argparse
+import math
+import shutil
+import subprocess
 from pathlib import Path
 from uuid import uuid4
 
@@ -20,7 +23,38 @@ def main():
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true", help="Load the model and validate inputs only")
+    parser.add_argument("--steps", "--total-steps", type=int, default=8)
+    parser.add_argument("--silence-duration", type=float, default=0.3)
+    parser.add_argument("--max-chunk-length", type=int, default=300)
+    parser.add_argument("--pitch", type=float, default=0, help="Pitch shift in semitones")
+    parser.add_argument("--highpass", type=float, default=0, help="High-pass frequency in Hz; 0 disables")
+    parser.add_argument("--bass-db", type=float, default=0)
+    parser.add_argument("--bass-hz", type=float, default=180)
+    parser.add_argument("--presence-db", type=float, default=0)
+    parser.add_argument("--presence-hz", type=float, default=3500)
+    parser.add_argument("--treble-db", type=float, default=0)
+    parser.add_argument("--treble-hz", type=float, default=8000)
+    parser.add_argument("--lufs", type=float, default=None, help="Optional loudness normalization target")
     args = parser.parse_args()
+    numeric = [args.speed, args.silence_duration, args.pitch, args.highpass,
+               args.bass_db, args.bass_hz, args.presence_db, args.presence_hz,
+               args.treble_db, args.treble_hz]
+    if not all(math.isfinite(v) for v in numeric):
+        parser.error("Audio settings must be finite.")
+    if not 1 <= args.steps <= 100 or args.max_chunk_length <= 0 or args.silence_duration < 0:
+        parser.error("Use 1–100 steps, positive chunk length and nonnegative silence.")
+    if abs(args.pitch) > 6 or args.highpass < 0 or min(args.bass_hz, args.presence_hz, args.treble_hz) <= 0:
+        parser.error("Use pitch within +/-6 semitones and valid filter frequencies.")
+    if args.lufs is not None and not -70 <= args.lufs <= -5:
+        parser.error("LUFS must be between -70 and -5.")
+    if args.model == "supertonic" and not 0.7 <= args.speed <= 2:
+        parser.error("Supertonic speed must be between 0.7 and 2.")
+    if args.model == "kokoro" and (args.steps, args.silence_duration, args.max_chunk_length) != (8, 0.3, 300):
+        parser.error("Steps, silence duration and chunk length are Supertonic-only.")
+    effects = any([args.pitch, args.highpass, args.bass_db, args.presence_db, args.treble_db]) or args.lufs is not None
+    ffmpeg = shutil.which("ffmpeg") if effects else None
+    if effects and not ffmpeg:
+        parser.error("FFmpeg must be on PATH for audio post-processing.")
     language = {"english": "en", "hindi": "hi"}.get(args.language, args.language)
     if args.output.suffix.lower() != ".wav" or args.output.exists():
         parser.error("Choose a new .wav output path.")
@@ -47,16 +81,38 @@ def main():
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_name(f".{uuid4().hex}.wav")
+    processed = temporary.with_name(f".{uuid4().hex}.wav")
     try:
         if args.model == "kokoro":
             samples, rate = engine.create(text, voice=args.voice, speed=args.speed, lang="hi" if language == "hi" else "en-us")
         else:
-            samples, _ = engine.synthesize(text, voice_style=style, speed=args.speed, lang=language)
+            samples, _ = engine.synthesize(text, voice_style=style, speed=args.speed, lang=language,\n                total_steps=args.steps, silence_duration=args.silence_duration,\n                max_chunk_length=args.max_chunk_length)
             rate = engine.sample_rate
         sf.write(str(temporary), samples.reshape(-1), rate)
-        args.output.hardlink_to(temporary)
+        if effects:
+            filters = []
+            if args.pitch:
+                shifted_rate = round(rate * 2 ** (args.pitch / 12))
+                filters.extend([f"asetrate={shifted_rate}", f"aresample={rate}",
+                                f"atempo={rate / shifted_rate:.9f}"])
+            if args.highpass:
+                filters.append(f"highpass=f={args.highpass}")
+            for frequency, gain in [(args.bass_hz, args.bass_db),
+                                    (args.presence_hz, args.presence_db),
+                                    (args.treble_hz, args.treble_db)]:
+                if gain:
+                    if frequency >= rate / 2:
+                        raise ValueError("EQ frequency must be below Nyquist.")
+                    filters.append(f"equalizer=f={frequency}:t=q:w=1:g={gain}")
+            if args.lufs is not None:
+                filters.append(f"loudnorm=I={args.lufs}:TP=-1.5:LRA=11")
+            subprocess.run([ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error",
+                            "-i", str(temporary), "-af", ",".join(filters),
+                            "-ar", str(rate), "-c:a", "pcm_s16le", str(processed)], check=True)
+        args.output.hardlink_to(processed if effects else temporary)
     finally:
         temporary.unlink(missing_ok=True)
+        processed.unlink(missing_ok=True)
     print(f"Saved {args.output}")
 
 
