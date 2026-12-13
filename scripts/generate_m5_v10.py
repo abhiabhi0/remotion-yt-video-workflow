@@ -1,7 +1,9 @@
 """Generate English Supertonic M5 narration with the v10 sound profile."""
 
 import argparse
+import math
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -10,6 +12,86 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import soundfile as sf
 from scipy import signal
+
+
+CHUNK_LIMIT = 300
+SENTENCE_END = re.compile(r"""[.!?…]["'”’)\]]*$""")
+ABBREVIATION = re.compile(r"(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|e\.g|i\.e|[A-Z](?:\.[A-Z])*)\.$")
+
+
+def split_long_sentence(words):
+    """Prefer a clause break over splitting a long sentence mid-phrase."""
+    start = 0
+    while start < len(words):
+        length = 0
+        clause = None
+        for end in range(start, len(words)):
+            length += len(words[end]) + (end > start)
+            if length > CHUNK_LIMIT:
+                end = clause or max(start + 1, end)
+                break
+            if length >= 100 and words[end].endswith((",", ";", ":", "—", "–")):
+                clause = end + 1
+        else:
+            end = len(words)
+        yield " ".join(words[start:end])
+        start = end
+
+
+def auto_pace(text):
+    """Group sentences into spoken paragraphs without rewriting any tokens."""
+    groups = []
+    for paragraph in re.split(r"\n\s*\n", text.strip()):
+        words = paragraph.split()
+        group = ""
+        start = 0
+        for i, word in enumerate(words):
+            if i + 1 < len(words):
+                if not SENTENCE_END.search(word) or ABBREVIATION.fullmatch(word.lstrip('“"(')):
+                    continue
+                if word.endswith(".") and words[i + 1][0].islower():
+                    continue
+            for sentence in split_long_sentence(words[start:i + 1]):
+                transition = sentence.startswith((
+                    "But ", "So, ", "Now, ", "And if ", "Because ", "Even ", "In ",
+                    "However, ", "Instead, ", "For example, ", "Imagine ", "Notice ",
+                ))
+                pause = (
+                    len(group) + 1 + len(sentence) > 210
+                    or group.rstrip('”"’').endswith(("?", "!"))
+                    or (transition and len(group) >= 80)
+                    or (len(group) >= 130 and len(sentence) >= 60)
+                )
+                if group and pause:
+                    groups.append(group)
+                    group = ""
+                group = f"{group} {sentence}".strip()
+            start = i + 1
+        if group:
+            groups.append(group)
+    result = "\n\n".join(groups)
+    if result.split() != text.split():
+        raise ValueError("Pacing changed the script content. Stopping before synthesis.")
+    return result
+
+
+def narration_text(source):
+    text = source.read_text(encoding="utf-8-sig")
+    if not text.strip():
+        raise ValueError("The input script is empty.")
+    if source.stem.endswith("-M5"):
+        return text
+    paced = source.with_stem(source.stem + "-M5")
+    if paced.is_file():
+        manual = paced.read_text(encoding="utf-8-sig")
+        if manual.split() == text.split():
+            print(f"Using manual pacing from {paced}")
+            return manual
+        print(f"Ignoring {paced} because its text differs from the input.")
+    result = auto_pace(text)
+    count = result.count("\n\n") + 1
+    print(f"Automatically paced {count} paragraphs.")
+    return result
 
 
 def pcm(samples):
@@ -62,34 +144,41 @@ def finish(source, output):
         ], check=True)
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--silence-duration", type=float, default=0.15, metavar="SECONDS",
+        help="Extra silence between speech chunks (default: %(default)s, 0 disables it).",
+    )
     parser.add_argument("--dry-run", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if not math.isfinite(args.silence_duration) or args.silence_duration < 0:
+        parser.error("--silence-duration must be a finite, nonnegative number of seconds.")
+    return args
+
+
+def main():
+    args = parse_args()
     if args.output.suffix.lower() != ".wav" or args.output.exists():
         parser.error("Choose a new .wav output path.")
     if not shutil.which("ffmpeg"):
         parser.error("Install FFmpeg and put it on PATH.")
 
-    source = args.input
-    paced = source.with_stem(source.stem + "-M5")
-    if paced.is_file():
-        if paced.read_text(encoding="utf-8-sig").split() == source.read_text(encoding="utf-8-sig").split():
-            source = paced
-        else:
-            print(f"Ignoring {paced} because its text differs from the input.")
-    print(f"Narrating {source}", flush=True)
+    text = narration_text(args.input)
+    print(f"Narrating {args.input}", flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output.parent) as folder:
+        source = Path(folder) / "paced.txt"
+        source.write_text(text, encoding="utf-8")
         base = Path(folder) / "base.wav"
         result = Path(folder) / "result.wav"
         command = [
             sys.executable, str(Path(__file__).with_name("generate_local_voiceover.py")),
             "--model", "supertonic", "--voice", "M5", "--language", "en",
-            "--speed", "0.94", "--steps", "12", "--silence-duration", "0.4",
-            "--max-chunk-length", "300", "--highpass", "50", "--bass-hz", "180",
+            "--speed", "0.94", "--steps", "12", "--silence-duration", str(args.silence_duration),
+            "--max-chunk-length", str(CHUNK_LIMIT), "--highpass", "50", "--bass-hz", "180",
             "--bass-db", "-0.75", "--input", str(source), "--output", str(base),
         ]
         if args.dry_run:

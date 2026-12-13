@@ -141,13 +141,20 @@ Run this from the repository root with FFmpeg on PATH. For an existing TTS envir
 
 ```powershell
 .\.venv-tts\Scripts\python.exe scripts/generate_m5_v10.py `
+  --silence-duration 0.15 `
   --input "public/data/AV-YT-Long-en/script.txt" `
-  --output "public/audio/AV-YT-Long-en/voiceover-M5-v10.wav"
+  --output "public/audio/AV-YT-Long-en/voiceover-M5-v10-shorter-pauses.wav"
 ```
 
-For another English narration, change both paths and choose an unused WAV filename. Add `--dry-run` to check the input and load M5 without generating audio. Blank lines mark pauses. If a sibling `script-M5.txt` exists, the generator uses its pacing only when the two files match word for word, including punctuation and case, ignoring whitespace.
+For another English narration, change both paths and choose an unused WAV filename. Add `--dry-run` to check the input and load M5 without generating audio.
 
-The preset uses Supertonic 3 M5 at 0.94 speed, 12 steps, 0.4 seconds between chunks and a 300-character chunk target. It applies a 50 Hz high-pass, −0.75 dB at 180 Hz, gentle bass reduction below 265 Hz, adaptive 125–390 Hz resonance control and −15 dB at 8 kHz (Q 1). It preserves the model's pitch and skips loudness normalization.
+The generator automatically groups sentences into short spoken paragraphs, keeping existing blank-line breaks and adding pauses after questions and at transitions. It prefers clause boundaries for sentences over 300 characters. Only whitespace can change. It checks every word and punctuation mark before synthesis and uses a temporary copy, leaving your input untouched.
+
+Manual pacing is optional. A matching `script-M5.txt` beside `script.txt` takes priority. If the words, case or punctuation differ, the generator ignores the stale copy and automatically paces the current script. Passing a file ending in `-M5.txt` directly keeps its existing pacing.
+
+The default `--silence-duration 0.15` adds 150 ms between speech chunks. Use `0` for no added silence or `0.4` for the previous v10 setting. M5 also produces natural pauses within and around phrases, so the audible gap can be longer.
+
+The preset uses Supertonic 3 M5 at 0.94 speed, 12 steps and a 300-character chunk target. It applies a 50 Hz high-pass, −0.75 dB at 180 Hz, gentle bass reduction below 265 Hz, adaptive 125–390 Hz resonance control and −15 dB at 8 kHz (Q 1). It preserves the model's pitch and skips loudness normalization.
 
 Keep approved WAVs. Each synthesis can vary, and the two word-specific edits in the original v10 recording were timed to that take alone. The preset leaves those timestamps out of new recordings.
 
