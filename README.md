@@ -158,6 +158,44 @@ The preset uses Supertonic 3 M5 at 0.94 speed, 12 steps and a 300-character chun
 
 Keep approved WAVs. Each synthesis can vary, and the two word-specific edits in the original v10 recording were timed to that take alone. The preset leaves those timestamps out of new recordings.
 
+#### Manual M5 tuning with the original generator
+
+Use this PowerShell command to experiment with every audio setting in [generate_local_voiceover.py](scripts/generate_local_voiceover.py). Run it from the repository root with FFmpeg on PATH. Start with a short excerpt and change the output filename for each take.
+
+```powershell
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py `
+  --model supertonic `
+  --voice M5 `
+  --language en `
+  --speed 0.94 `
+  --steps 12 `
+  --silence-duration 0.15 `
+  --max-chunk-length 300 `
+  --pitch 0 `
+  --highpass 50 `
+  --bass-hz 180 `
+  --bass-db -0.75 `
+  --presence-hz 3500 `
+  --presence-db 0 `
+  --treble-hz 8000 `
+  --treble-db -15 `
+  --lufs -16 `
+  --input "public/data/AV-YT-Long-en/script.txt" `
+  --output "public/audio/AV-YT-Long-en/voiceover-M5-manual-01.wav"
+```
+
+This uses the v10 synthesis settings and fixed EQ. The original generator reads the specified file directly. Use `script-M5.txt` as input if you already have a paced copy. Automatic paragraph grouping, extra bass reduction and adaptive resonance control are exclusive to the v10 wrapper. Remove the entire `--lufs -16` line to skip normalization as v10 does.
+
+| To adjust | What to change |
+|---|---|
+| Delivery | Try `--speed 0.90` or `1.0`. Change `--steps` (alias `--total-steps`) to compare synthesis quality and time. |
+| Pauses | `--silence-duration` adds seconds between chunks. Try `0`, `0.15` or `0.4`. `--max-chunk-length` is a character target. |
+| Pitch and rumble | `--pitch` shifts by semitones from −6 to +6. `--highpass` sets a cutoff in Hz. Zero disables either effect. |
+| Tone | Each `-hz` value selects a center frequency. Each `-db` value boosts or cuts that band. Zero gain disables it. Try `--treble-db -10` for less attenuation. |
+| Loudness | `--lufs` sets the normalization target. A more negative target gives quieter audio. |
+
+Append `--dry-run` to the last line to load the model and check arguments without writing audio. Run `.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py --help` to list all options.
+
 #### English technical narration
 
 ```powershell
