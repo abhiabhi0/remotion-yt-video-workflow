@@ -158,6 +158,38 @@ The preset uses Supertonic 3 M5 at 0.94 speed, 12 steps and a 300-character chun
 
 Keep approved WAVs. Each synthesis can vary, and the two word-specific edits in the original v10 recording were timed to that take alone. The preset leaves those timestamps out of new recordings.
 
+#### Prompt for natural M5 narration
+
+Use this optional prompt when you want to choose pauses by meaning. Replace the placeholder with the full contents of `script.txt`. Save the response as UTF-8 plain text in `script-M5.txt` beside the original. Keep `script.txt` unchanged.
+
+```text
+Format the English narration below for Supertonic M5. Aim for a calm,
+conversational reading with a natural rhythm.
+
+Change only whitespace between existing words. Preserve every word in
+order, including repetitions, spelling, capitalization, names, numbers,
+quotes, dashes and punctuation. Never split or join words.
+
+Keep related sentences together. Put one blank line between spoken
+paragraphs. Add a break where a listener would naturally pause after a
+question, before a shift in thought, or after a key insight. Avoid a
+break at every comma or after every short sentence.
+
+Aim for one to three sentences per paragraph, usually under 210
+characters. Keep a complete sentence together up to 300 characters.
+For longer sentences, prefer a break at an existing clause boundary.
+Keep names, numbers with units and technical terms together.
+
+Before replying, compare the input and output after replacing each run
+of whitespace with one space and trimming both ends. Correct any other
+differences. Return only the complete narration as plain text. Add no
+headings, notes, pause markers, SSML or Markdown fences.
+
+[Paste the full script here]
+```
+
+Keep `--input` pointed at `script.txt` with either `generate_m5_v10.py` or `generate_local_voiceover.py --v10-processing`. Append `--dry-run` to the command and look for `Using manual pacing from`. If the generator reports `Ignoring`, the text differs and automatic pacing will be used. Passing `script-M5.txt` directly skips this comparison.
+
 #### Manual M5 tuning with the original generator
 
 Use these **original v10 settings** with [generate_local_voiceover.py](scripts/generate_local_voiceover.py). Run from the repository root with FFmpeg and SciPy installed as described above. Choose a fresh output name for each take.
