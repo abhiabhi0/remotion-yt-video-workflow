@@ -18,6 +18,11 @@ out
 /.agents/skills/motionmaxxing/docs/media/
 # Local production inputs, generated data and media
 /public/
+!/public/
+/public/*
+!/public/images/
+/public/images/*
+!/public/images/shared/
 
 experiments/
 

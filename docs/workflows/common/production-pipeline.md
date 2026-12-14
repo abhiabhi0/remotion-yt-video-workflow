@@ -17,6 +17,8 @@ Use one universal process for **technical, spiritual, educational, historical an
 
 ## Required operational rules
 
+- Reuse generated artwork from [the shared image library](../../../public/images/shared/README.md) across all workflows. Its catalog and provenance manifest are Git-trackable; other production media remains local-only. Use `staticFile('images/shared/<collection>/<filename>')` for new scenes. Run `node scripts/shared-images.mjs --restore-legacy` on fresh clones when working with older image paths.
+
 - For new work, consider WhisperX for speech and Librosa for music at gate 3, Cinetic and Reanimate at gates 4–5 and Motionmaxxing at gate 8. Follow the shared routing guide. Preserve existing drafts and their timings unless the user requests edits.
 
 - Inspect `AGENTS.md`, `README.md`, the requested slot code and `script.json` before editing. The slot schemas can differ.

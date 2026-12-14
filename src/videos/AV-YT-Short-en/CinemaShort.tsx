@@ -12,7 +12,7 @@ import {
 } from "remotion";
 
 type Props = { captions: Caption[]; audioSrc: string };
-const image = (name: string) => staticFile(`images/AV-YT-Short-en/${name}.png`);
+const image = (name: string) => staticFile(`images/shared/cinema/${name}.png`);
 
 export const cinemaMetadata: CalculateMetadataFunction<Props> = async () => {
   const response = await fetch(staticFile("data/AV-YT-Short-en/script.json"));

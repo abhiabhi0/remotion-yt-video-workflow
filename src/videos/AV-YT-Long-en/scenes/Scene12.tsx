@@ -60,7 +60,7 @@ const Scene12: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
             mixBlendMode="screen"
           />
           <CinematicImage
-            src="images/AV-YT-Long-en/shaiva_temple_sanctum.jpg"
+            src="images/shared/temples/shaiva_temple_sanctum.jpg"
             opacity={0.72 * unmeshaOpen}
             scaleFrom={1.08}
             scaleTo={1.0}

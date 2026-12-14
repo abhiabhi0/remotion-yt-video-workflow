@@ -50,7 +50,7 @@ const Scene4: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
       backdrop={
         <>
           <CinematicImage
-            src="images/AV-YT-Long-en/shaiva_temple_sanctum.jpg"
+            src="images/shared/temples/shaiva_temple_sanctum.jpg"
             opacity={sanctumOp}
             scaleFrom={1.01}
             scaleTo={1.09}

@@ -65,7 +65,7 @@ const Scene8: React.FC<SceneComponentProps> = ({ durationInFrames }) => {
             grade="temple-amber"
           />
           <CinematicImage
-            src="images/AV-YT-Long-en/shaiva_temple_sanctum.jpg"
+            src="images/shared/temples/shaiva_temple_sanctum.jpg"
             opacity={sanctumOp}
             scaleFrom={1.03}
             scaleTo={1.1}

@@ -60,7 +60,7 @@ export const Scene06: React.FC<SceneComponentProps> = ({
 
         {/* Temple sanctum revealed gently by the Unmesh illumination */}
         <GradedPhotoLayer
-          src="images/AV-YT-Short-hi/shaiva_temple_sanctum.jpg"
+          src="images/shared/temples/shaiva_temple_sanctum.jpg"
           durationInFrames={durationInFrames}
           opacity={0.06 + 0.58 * flashUp * (1 - 0.15 * flashSettle)}
           startScale={1.05}

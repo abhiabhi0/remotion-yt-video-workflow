@@ -27,3 +27,4 @@
 - Prefer local/free materials; verify commercial licenses and provider availability; no paid calls without explicit approval.
 - Full renders, publishing, archive tags and overwriting approved assets **require explicit approval after preview**.
 - Keep ignored `public/` data, audio, renders, private media, provider keys and copyrighted downloads out of Git. Record asset retrieval for reproducibility.
+- Exception: reusable generated artwork lives in `public/images/shared/`, with a visual catalog and provenance/checksum manifest, and may be committed. All workflows should search and reuse this common library first. Keep old draft paths working; `node scripts/shared-images.mjs --restore-legacy` restores missing compatibility copies without overwriting local assets.

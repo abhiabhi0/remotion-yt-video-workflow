@@ -45,7 +45,7 @@ export const Scene12: React.FC<SceneComponentProps> = ({
           darkness={0.76}
         />
         <GradedPhotoLayer
-          src="images/AV-YT-Short-hi/shaiva_temple_sanctum.jpg"
+          src="images/shared/temples/shaiva_temple_sanctum.jpg"
           durationInFrames={durationInFrames}
           opacity={0.56 * warmthReturn}
           startScale={1.06}

@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "file": "shorts-art/01-shaiva.png",
+      "bytes": 3293575,
+      "sha256": "6e9f4f08cfec17392a9349cec08af6b562b3d0c80599f08b60d38160f73b3a0d",
+      "legacyPaths": [
+        "AV-YT-Short-en/01-shaiva.png"
+      ],
+      "source": "Original OpenAI ImageGen portrait sheet inspired by Pahari miniatures. Illustrative artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/01.png",
+      "bytes": 2466764,
+      "sha256": "05c8042c2ffc5a1879a59773b2baaf63493229cf2109dbfc6cb3ffc447f78de0",
+      "legacyPaths": [
+        "AV-YT-Short-en/01.png"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/02.png",
+      "bytes": 2427937,
+      "sha256": "82a6245a7d5cca281121bc9cbf760c8cc1ce5273440e4f87995f59d092e4a966",
+      "legacyPaths": [
+        "AV-YT-Short-en/02.png"
+      ],
+      "source": "Original OpenAI ImageGen 2x2 portrait sheet, 2026-12-11",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/04.png",
+      "bytes": 2478984,
+      "sha256": "13efe5c2bc6c8cd2c35b21c0036c562424fbbb21c2bb955de10e99d6e6a9c121",
+      "legacyPaths": [
+        "AV-YT-Short-en/04.png"
+      ],
+      "source": "Original OpenAI ImageGen 2x2 portrait sheet, 2026-12-11",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/05.png",
+      "bytes": 2153059,
+      "sha256": "85841152cf3800b4d16771296eed8304f3676d5ece4cd50ee41cecb132b9beae",
+      "legacyPaths": [
+        "AV-YT-Short-en/05.png"
+      ],
+      "source": "Original OpenAI ImageGen 2x2 portrait sheet, 2026-12-11",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/06.png",
+      "bytes": 2469634,
+      "sha256": "47ea7a2d93312b3ad937b2c9c91cba59c9f19a7ad6f78f7c6b58f7d52cf02b71",
+      "legacyPaths": [
+        "AV-YT-Short-en/06.png"
+      ],
+      "source": "Original OpenAI ImageGen 2x2 portrait sheet, 2026-12-11",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/07.png",
+      "bytes": 2698798,
+      "sha256": "e2dbee1b45db018e1f2b7420063b2d3e9fa13aa157b4f5f716b5ace0fc399582",
+      "legacyPaths": [
+        "AV-YT-Short-en/07.png"
+      ],
+      "source": "Original OpenAI ImageGen 2x2 portrait sheet, 2026-12-11",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/08.png",
+      "bytes": 1980053,
+      "sha256": "f17569b4360183af6362dc476c1b8174195af0db5e49c22681ab786faae6b68a",
+      "legacyPaths": [
+        "AV-YT-Short-en/08.png"
+      ],
+      "source": "Original OpenAI ImageGen 2x2 portrait sheet, 2026-12-11",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/09.png",
+      "bytes": 2355323,
+      "sha256": "1fc9857c9bd37006ee94a655364b9ffe32e4d8df0b2b76ae056e2ec3dc001b15",
+      "legacyPaths": [
+        "AV-YT-Short-en/09.png"
+      ],
+      "source": "Original OpenAI ImageGen 2x2 portrait sheet, 2026-12-11",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/10.png",
+      "bytes": 2741639,
+      "sha256": "b0d03402ebb96d67c58760749dc7c24e11b5df6d4f3536a4d8cb5b35792adfd5",
+      "legacyPaths": [
+        "AV-YT-Short-en/10.png"
+      ],
+      "source": "Original OpenAI ImageGen 2x2 portrait sheet, 2026-12-11",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/11.png",
+      "bytes": 1991994,
+      "sha256": "e2319423f20830f52870925151ff3089c5f68937b3212f88a8c06e2f27a67577",
+      "legacyPaths": [
+        "AV-YT-Short-en/11.png"
+      ],
+      "source": "Original OpenAI ImageGen 2x2 portrait sheet, 2026-12-11",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/12.png",
+      "bytes": 2581103,
+      "sha256": "57fd0d6ab533f29b31e7d1c127ed9c07931cad7a518a7ede5aef3a8c0fe80718",
+      "legacyPaths": [
+        "AV-YT-Short-en/12.png"
+      ],
+      "source": "Original OpenAI ImageGen 2x2 portrait sheet, 2026-12-11",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "shorts-art/13.png",
+      "bytes": 2066304,
+      "sha256": "9f5aa0d58cb8d25d166b28b9be2dc035fb7e18399f683120cc2bb5f28c9b9fc3",
+      "legacyPaths": [
+        "AV-YT-Short-en/13.png"
+      ],
+      "source": "Original OpenAI ImageGen 2x2 portrait sheet, 2026-12-11",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "cinema/film.png",
+      "bytes": 2798059,
+      "sha256": "f1399d1988179a10967df3e5ce89608c3bb45b9bfaeb8ff2000caaa063623759",
+      "legacyPaths": [
+        "AV-YT-Short-en/film.png"
+      ],
+      "source": "Original OpenAI ImageGen artwork created for this Short on 2026-12-11; existing local asset manifest.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "cinema/hall.png",
+      "bytes": 2233384,
+      "sha256": "43164822991692f186519754052f107ed9de4d346164e5e9b069fce5754164ed",
+      "legacyPaths": [
+        "AV-YT-Short-en/hall.png"
+      ],
+      "source": "Original OpenAI ImageGen artwork created for this Short on 2026-12-11; existing local asset manifest.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "cinema/viewer.png",
+      "bytes": 2237186,
+      "sha256": "cfd6874adfbd19f9aeeeaa6bf356ff75ddab3c7edb12198c2247659766e6b1da",
+      "legacyPaths": [
+        "AV-YT-Short-en/viewer.png"
+      ],
+      "source": "Original OpenAI ImageGen artwork created for this Short on 2026-12-11; existing local asset manifest.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/bracelet.jpg",
+      "bytes": 197473,
+      "sha256": "f31e23bb74dadf56c98941ae485e143a30820f3e3ff2709361f116b7351499d7",
+      "legacyPaths": [
+        "yoga-vasishtha/bracelet.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/court.jpg",
+      "bytes": 1313573,
+      "sha256": "d824b5c83a05ee23c49bb6b47a00ae48ee521c7f138ebebf992733e929ffaa2e",
+      "legacyPaths": [
+        "yoga-vasishtha/court.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/earth.jpg",
+      "bytes": 192446,
+      "sha256": "6c13adbf72e48c2bb9696326056747ce46e3c58b63fef090e4ecd791d882963a",
+      "legacyPaths": [
+        "yoga-vasishtha/earth.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/ember.jpg",
+      "bytes": 114346,
+      "sha256": "4a99deefa9e04bbd9b4f5df65871209ad72dd563dec96796010a0918b8af0b33",
+      "legacyPaths": [
+        "yoga-vasishtha/ember.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/fire.jpg",
+      "bytes": 170468,
+      "sha256": "91467a4618fe8890c4e75e54ce0a0a6f93e551c1bc509ce2f08c66833e68faf7",
+      "legacyPaths": [
+        "yoga-vasishtha/fire.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/gem.jpg",
+      "bytes": 163847,
+      "sha256": "3767e6a438f0fde6478875404238c421000f3c6af903636856120d2629c220ae",
+      "legacyPaths": [
+        "yoga-vasishtha/gem.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/lamp.jpg",
+      "bytes": 181346,
+      "sha256": "32fc6bdc5e18fb2e16e1a3a73efb1f899bbe0300940f757366d93b1b8b857d69",
+      "legacyPaths": [
+        "yoga-vasishtha/lamp.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/leaf.jpg",
+      "bytes": 160757,
+      "sha256": "9c461bee397c81fc58cd72bca6d6f641294bd809df7ddd8693f93e1f2b16cc74",
+      "legacyPaths": [
+        "yoga-vasishtha/leaf.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/mirage.jpg",
+      "bytes": 167728,
+      "sha256": "b17105b8cc313fa2c82d22c544c88009a8400aa666be9df1e125ed43945f6b4a",
+      "legacyPaths": [
+        "yoga-vasishtha/mirage.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/ocean.jpg",
+      "bytes": 160817,
+      "sha256": "e87f4f900ef13559878ec3c02b89a25acda8dbe89ad6a0c310112c7e0c05d377",
+      "legacyPaths": [
+        "yoga-vasishtha/ocean.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/pilgrim.jpg",
+      "bytes": 152540,
+      "sha256": "533381921a886db368317ee32208af5c147e71dc059a383146c95adfc78e7910",
+      "legacyPaths": [
+        "yoga-vasishtha/pilgrim.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/rope.jpg",
+      "bytes": 189558,
+      "sha256": "8ca7aef3f44d53fd419bfa400871adf9490a589eeba717211f5d36593492afdf",
+      "legacyPaths": [
+        "yoga-vasishtha/rope.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/sage.jpg",
+      "bytes": 188753,
+      "sha256": "9aa87d864b4d0607d7c4ede5691604df847d7c9004270538b4a980e6f3ab2577",
+      "legacyPaths": [
+        "yoga-vasishtha/sage.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/sky.jpg",
+      "bytes": 115067,
+      "sha256": "a00fe921675a27616bd7ad6b74bba5d093643b4741cb096bb8f115ba766c1e23",
+      "legacyPaths": [
+        "yoga-vasishtha/sky.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/stone.jpg",
+      "bytes": 178185,
+      "sha256": "8f98ca4ff45952ffda8620a7a13d225f056bf3d5eb6c971592251aa45ac183e9",
+      "legacyPaths": [
+        "yoga-vasishtha/stone.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/water.jpg",
+      "bytes": 192318,
+      "sha256": "1e20c3ee7e900ca8b6246be682d5de7b5c0acc6234838aa1fe3bcdba2f8ee2e9",
+      "legacyPaths": [
+        "yoga-vasishtha/water.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/wave.jpg",
+      "bytes": 184998,
+      "sha256": "9029ee49a3baedbf38883fc1e6808b23d819dbd9be808d23470e0690b69ddee9",
+      "legacyPaths": [
+        "yoga-vasishtha/wave.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/whirlpool.jpg",
+      "bytes": 210454,
+      "sha256": "eaea66ac3aa7840494acd367239c70a6b44d230dbdb75d332d959b54fd131dce",
+      "legacyPaths": [
+        "yoga-vasishtha/whirlpool.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "yoga-vasishtha/wind.jpg",
+      "bytes": 185973,
+      "sha256": "f709708d083bc7025c8a93401bd207e0b44f2fa03530c4c99d8d5715f1df1df1",
+      "legacyPaths": [
+        "yoga-vasishtha/wind.jpg"
+      ],
+      "source": "Existing workspace artwork included at owner request; original generation/provider record unavailable.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "incomplete-generation-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/character-sheet.png",
+      "bytes": 1338346,
+      "sha256": "a39c524a39b3c0caa02e40c9a0a49ab1311a10a11d312eafbb0191e7a165454a",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/character-sheet.png"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/character-sheet.svg",
+      "bytes": 37461,
+      "sha256": "1b83bc578937060492ede7b8c49c2d5178410c45196975c40d500a7e131140b5",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/character-sheet.svg"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-1-awakening-eye.png",
+      "bytes": 2055248,
+      "sha256": "40ef43d09f374a134ec5affadc5e808248f0b14261e11853ecf67a51df80108e",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-1-awakening-eye.png"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-1-awakening-eye.svg",
+      "bytes": 63552,
+      "sha256": "f1c98aec0ef70ac0fac5ea49304b65082151c624fafb73da6e712ff0f194e934",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-1-awakening-eye.svg"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-2-dreamless-sleep.png",
+      "bytes": 1832622,
+      "sha256": "064b4daeb6ff5b20eee64f2dfbfbe9958c3d4c2256b9944f29082cfa488f1c95",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-2-dreamless-sleep.png"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-2-dreamless-sleep.svg",
+      "bytes": 14465,
+      "sha256": "550f745d52e4f9db074224b9c23d73a34a0f662911c10e8aef9f2d4e57252396",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-2-dreamless-sleep.svg"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-3-restless-mind.png",
+      "bytes": 1831891,
+      "sha256": "73987dea85550321793170c0505d9437b1e5c12d5aadc68c67911a98b7256aa8",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-3-restless-mind.png"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-3-restless-mind.svg",
+      "bytes": 33788,
+      "sha256": "b2c9edfffc0ea3751af253610670fd52b76d88bc55b80fb842b35a8236f01748",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-3-restless-mind.svg"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-4-three-gunas.png",
+      "bytes": 1587821,
+      "sha256": "8bb8288a266076f56ce259962144b318d4ff95835321ab42522148df647e0cf4",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-4-three-gunas.png"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-4-three-gunas.svg",
+      "bytes": 33872,
+      "sha256": "dee5d579b76102771c3f155dafc2dcf8af92a855d3e400df1d259d5b4b33aa4e",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-4-three-gunas.svg"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-5-silent-witness.png",
+      "bytes": 1471425,
+      "sha256": "84e2695acb043213f2247ab146740005aac810f6947c9c2f11b534f5f09f5b06",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-5-silent-witness.png"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-5-silent-witness.svg",
+      "bytes": 43557,
+      "sha256": "e27f60bb9a929bb0cd30d56cac5de5a1cf55fdf4fd37b9f027492257941369a1",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-5-silent-witness.svg"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-6-liberation.png",
+      "bytes": 1795061,
+      "sha256": "138ff88f5b4f886c55ea986a19b53a5ca7de0ee739976ac25d27b885697cab5e",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-6-liberation.png"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "gunas/frame-6-liberation.svg",
+      "bytes": 17896,
+      "sha256": "257c5d908ac625873f886c8be50086d32f6e4073fee0ff0824bd1dcda531616c",
+      "legacyPaths": [
+        "AV-YT-Long-en/gunas-style/frame-6-liberation.svg"
+      ],
+      "source": "Workspace SVG/React illustrations and PNG exports; episode sources-and-claims record identifies original procedural artwork.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    },
+    {
+      "file": "temples/shaiva_temple_sanctum.jpg",
+      "bytes": 832998,
+      "sha256": "e7983be960ec243207b7cd0976a6958658bdef1644d8d134e1e5e35d8f7381af",
+      "legacyPaths": [
+        "AV-YT-Long-en/shaiva_temple_sanctum.jpg",
+        "AV-YT-Short-hi/shaiva_temple_sanctum.jpg"
+      ],
+      "source": "Generated via image-generator (gemini-nano-banana-3); existing AV-YT-Long-en asset manifest.",
+      "author": "Workspace-generated artwork; individual author/provider details only where recorded above.",
+      "license": "No new license assigned; original workspace artwork per existing records or owner identification.",
+      "redistribution": "Included under owner request to make generated images Git-trackable; not a public-domain dedication.",
+      "provenanceStatus": "existing-record",
+      "fallback": "Use the preserved legacy local copy."
+    }
+  ]
+}
