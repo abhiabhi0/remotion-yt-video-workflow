@@ -624,8 +624,11 @@ npx remotion render <CompositionId> out/<slug>-4K.mp4 --crf=18 --scale=2 --concu
 
 ### Installed Skills
 
+**Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
+
 | Skill Pack | Target Stage | When to Use |
 | :--- | :--- | :--- |
+| [`desire-hook`](.agents/skills/desire-hook/SKILL.md) | Mandatory scripting & retention | Audience desire, relatable character, five candidate hooks, natural re-hooks and truthful payoff before TTS. |
 | `remotion-dev/skills` | Remotion Composition & Rendering | Building/updating React/TSX scenes in `src/videos/<slug>/`, captions, multimedia, and rendering. |
 | [`bang-motion`](.agents/skills/bang-motion/SKILL.md) | Cinematic Motion Design & Visual Storytelling | Continuous-camera explainers, kinetic typography, engaging openers and anti-slideshow transitions for technical and spiritual videos. Adapt HTML motion concepts into native frame-based Remotion; isolate optional HTML prototypes in `experiments/`. |
 | `video-shotcraft` | Shot Design & Motion Pacing | Planning camera movement, visual rhythm, transitions, and shot-by-shot composition for `AV-*` / `PC-*` videos. |
@@ -649,7 +652,7 @@ npx remotion render <CompositionId> out/<slug>-4K.mp4 --crf=18 --scale=2 --concu
 When you ask an agent to *"use whichever skill is best"*, it evaluates the task against `AGENTS.md`, states the selected skill(s) and reason before editing files, and isolates non-Remotion experiments:
 - **Standard Channel Videos (`AV-*`, `PC-*`):** Routed to `remotion-dev/skills` + `video-shotcraft` inside `src/videos/<slug>/`.
 - **Cinematic Motion / Continuous Visual Storytelling:** Select `bang-motion` alongside `video-shotcraft` and `remotion-best-practices` when the topic benefits from kinetic text, continuous action, motivated camera moves or non-slide-based explanations. Preserve approved narration and stop at Studio preview.
-- **Hooks & Scripts:** Routed to `social-media-skills` (`hook-generator`, `content-matrix`) -> `public/data/<slug>/script.json`.
+- **Hooks & Scripts:** Always invoke `desire-hook` before narration; then route to `social-media-skills` (`hook-generator`, `content-matrix`) -> `public/data/<slug>/script.json`.
 - **Voiceover & Dubbing:** Routed to `elevenlabs` skills -> `public/audio/<slug>/`.
 - **Audio/Format Utilities:** Routed to `ffmpeg` skill.
 - **Standalone UI Demos / External B-Roll:** Isolated inside `experiments/hyperframes/<topic>/` or `experiments/openmontage/<topic>/` (git-ignored via `.gitignore`).
@@ -692,7 +695,7 @@ The following are shared skill directory names or local workflow capabilities, n
 | Need | Candidate skills / methods |
 |---|---|
 | Research and accuracy | Official technical sources, executable examples, primary scripture; slot workflow |
-| Script, hooks, retention | yt-script, hook-generator, yt-retention, content-matrix |
+| Script, hooks, retention | desire-hook, yt-script, hook-generator, yt-retention, content-matrix |
 | Storyboard, visual direction | video-shotcraft, visual-style, motion-doctrine, bang-motion |
 | Architecture, sequences, state machines, databases, concurrency, networking, timelines | beautiful-mermaid, remotion-best-practices, PC visualization recipes |
 | Algorithms, memory, mathematics | manim-composer, manimce-best-practices, native SVG |
@@ -731,6 +734,8 @@ Inputs: <narration path, voiceover path, or missing inputs>
 Goal: <new video | enhance existing video | storyboard only | packaging>
 
 Use the shared video-production skill.
+For every new or revised script, read .agents/skills/desire-hook/SKILL.md
+and apply it before voiceover. Preserve approved narration and supplied audio.
 Read AGENTS.md, .agents/skills/video-production/SKILL.md,
 docs/workflows/README.md, docs/workflows/common/production-pipeline.md,
 docs/workflows/common/skill-selection.md, and the target slot's WORKFLOW.md
