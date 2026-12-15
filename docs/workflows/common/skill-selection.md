@@ -1,5 +1,7 @@
 # Shared capability-to-skill routing
 
+**Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
+
 All channels, formats and languages share **one agent skill library** in `.agents/skills/`. Names below are existing installed skill directories or locally authored skills. An agent must read a chosen `SKILL.md` before following it. **Do not install separate AV/PC duplicates or invoke all skills.** Most visual capabilities already exist among the repository's preinstalled skills; a capability does not require its own duplicate skill directory.
 
 ## Optional direction and timing tools
@@ -24,7 +26,7 @@ The links pin the installed skill sources. Keep kits separate from production co
 |---|---|---|
 | Whole pipeline | `video-production` | Reads workflow, orchestrates selective skills |
 | Claims and attribution | `research-and-verification` | `niche-research`, official/primary sources, runnable examples |
-| Narration and teaching | `instructional-storytelling` | `yt-script`, `hook-generator`, `content-matrix`, `yt-retention` |
+| Narration and teaching | `desire-hook`, `instructional-storytelling` | `yt-script`, `hook-generator`, `content-matrix`, `yt-retention` |
 | Visual grammar and storyboard | `visual-explanation-design` | `video-shotcraft`, `visual-style`, `motion-doctrine` |
 | Layout/design systems | `graphic-designer` | `tailwind-design-system`, `web-design-guidelines`, `vercel-react-best-practices` |
 | Animation implementation | `remotion-best-practices` | `motion-graphics`, `remotion-elements`, `remotion-multimedia`, `seam-craft` |
