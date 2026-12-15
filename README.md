@@ -627,6 +627,7 @@ npx remotion render <CompositionId> out/<slug>-4K.mp4 --crf=18 --scale=2 --concu
 | Skill Pack | Target Stage | When to Use |
 | :--- | :--- | :--- |
 | `remotion-dev/skills` | Remotion Composition & Rendering | Building/updating React/TSX scenes in `src/videos/<slug>/`, captions, multimedia, and rendering. |
+| [`bang-motion`](.agents/skills/bang-motion/SKILL.md) | Cinematic Motion Design & Visual Storytelling | Continuous-camera explainers, kinetic typography, engaging openers and anti-slideshow transitions for technical and spiritual videos. Adapt HTML motion concepts into native frame-based Remotion; isolate optional HTML prototypes in `experiments/`. |
 | `video-shotcraft` | Shot Design & Motion Pacing | Planning camera movement, visual rhythm, transitions, and shot-by-shot composition for `AV-*` / `PC-*` videos. |
 | `hyperframes` | Standalone HTML/CSS/UI Demos | Rapidly prototyping standalone web/UI motion demos (output to `experiments/hyperframes/<topic>/`, never inside `src/`). |
 | `OpenMontage` | External Clips & Multi-Asset Assembly | Downloading B-roll, assembling external video clips, or multi-asset timelines (output to `experiments/openmontage/<topic>/`). |
@@ -637,8 +638,9 @@ npx remotion render <CompositionId> out/<slug>-4K.mp4 --crf=18 --scale=2 --concu
 | `vargHQ/video-asset-sources` | Stock Footage & Commercial Licensing | Sourcing CC0/royalty-free B-roll, music, and SFX across 97 databases (Pexels, Pixabay, Wikimedia, Freesound) with `record_asset.py` license tracking. |
 | `youtube-agent-skill` | YouTube Hooks, Retention & Packaging | Long-form YouTube hook scoring (`yt-script`), Studio retention audits (`yt-retention`), title+thumbnail pairing (`yt-package`), chapters (`yt-chapters`), and transcript cuts (`yt-edit`). |
 
-### Multi-Agent Setup (`Antigravity` & `Claude Code`)
+### Multi-Agent Setup (`Codex`, `Antigravity` & `Claude Code`)
 
+- **Codex and Antigravity:** Read the canonical `.agents/skills/bang-motion/SKILL.md` when selected; no duplicate installation is needed.
 - **Shared Skills:** All project skills live in `.agents/skills/` and have existing links in `.claude/skills/`; newly added skills may need links or direct canonical reads.
 - **Shared Routing Rules:** `AGENTS.md` defines the canonical slot-reuse, path, type-safety, and skill-routing rules. `CLAUDE.md` imports `@AGENTS.md` so both agents follow identical conventions.
 
@@ -646,6 +648,7 @@ npx remotion render <CompositionId> out/<slug>-4K.mp4 --crf=18 --scale=2 --concu
 
 When you ask an agent to *"use whichever skill is best"*, it evaluates the task against `AGENTS.md`, states the selected skill(s) and reason before editing files, and isolates non-Remotion experiments:
 - **Standard Channel Videos (`AV-*`, `PC-*`):** Routed to `remotion-dev/skills` + `video-shotcraft` inside `src/videos/<slug>/`.
+- **Cinematic Motion / Continuous Visual Storytelling:** Select `bang-motion` alongside `video-shotcraft` and `remotion-best-practices` when the topic benefits from kinetic text, continuous action, motivated camera moves or non-slide-based explanations. Preserve approved narration and stop at Studio preview.
 - **Hooks & Scripts:** Routed to `social-media-skills` (`hook-generator`, `content-matrix`) -> `public/data/<slug>/script.json`.
 - **Voiceover & Dubbing:** Routed to `elevenlabs` skills -> `public/audio/<slug>/`.
 - **Audio/Format Utilities:** Routed to `ffmpeg` skill.
@@ -690,12 +693,12 @@ The following are shared skill directory names or local workflow capabilities, n
 |---|---|
 | Research and accuracy | Official technical sources, executable examples, primary scripture; slot workflow |
 | Script, hooks, retention | yt-script, hook-generator, yt-retention, content-matrix |
-| Storyboard, visual direction | video-shotcraft, visual-style, motion-doctrine |
+| Storyboard, visual direction | video-shotcraft, visual-style, motion-doctrine, bang-motion |
 | Architecture, sequences, state machines, databases, concurrency, networking, timelines | beautiful-mermaid, remotion-best-practices, PC visualization recipes |
 | Algorithms, memory, mathematics | manim-composer, manimce-best-practices, native SVG |
 | Code, terminal, UI | remotion-best-practices, synthetic-screen-recording, hyperframes, playwright-recording |
 | Charts and data | d3-viz |
-| Animation, typography, compositing | motion-graphics, remotion-elements, remotion-multimedia, seam-craft |
+| Animation, typography, compositing | bang-motion, motion-graphics, remotion-elements, remotion-multimedia, seam-craft |
 | 3D | threejs-animation, threejs-fundamentals |
 | Images, video and stock | gemini-api-dev, bfl-api, comfyui, ai-video-gen, video-asset-sources |
 | Audio, transcription, captions | speech-to-text, local Whisper, ffmpeg, remotion-captions, text-to-speech |
@@ -732,7 +735,10 @@ Read AGENTS.md, .agents/skills/video-production/SKILL.md,
 docs/workflows/README.md, docs/workflows/common/production-pipeline.md,
 docs/workflows/common/skill-selection.md, and the target slot's WORKFLOW.md
 if present. Inspect actual composition, data schema and selected SKILL.md files.
-Choose content-appropriate visual direction and skills. Preserve supplied audio,
+Choose content-appropriate visual direction and skills. Consider bang-motion for
+cinematic openers, kinetic typography and continuous visual storytelling;
+read its SKILL.md and adapt relevant ideas into native Remotion rather than
+replacing the video engine with HTML. Preserve supplied audio,
 align to actual timestamps, reuse target slot, use zero-cost resources and
 verify asset rights. Perform QA and stop at preview; do not render full MP4.
 Report selected skills, files changed, validation and blockers.
