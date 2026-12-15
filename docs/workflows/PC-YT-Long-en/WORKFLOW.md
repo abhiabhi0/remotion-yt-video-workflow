@@ -4,6 +4,8 @@ Status: specialized guidance; full pipeline is validated only when a real topic 
 
 Open with a real problem or interview question. Verify claims against current official specifications and versioned behavior. Teach from first principles, then show a worked example, failure and recovery, tradeoffs and a concise takeaway. Check executable code where possible and never fabricate benchmarks.
 
+For new scripts, read the [future episode brief and drafting prompt](future-episodes.md). It includes competitor examples, a recommended first episode, and two follow-ups.
+
 Choose visuals by idea, not brand: sequence/architecture diagrams for distributed calls; state machine for circuit breakers; database and timelines for migration; code+execution for Go; algorithm traces for DSA; packet visualizations for networking; citations and explicit assumptions for conceptual claims. The reusable visualization skills are not PC-only.
 
 Read [technical visualization recipes](technical-visualization.md). Prefer deterministic SVG, React and Remotion; use installed `beautiful-mermaid`, `manim-composer`, `d3-viz`, `motion-graphics`, `synthetic-screen-recording`, `remotion-best-practices` selectively. Optional dependencies must be checked before installing.

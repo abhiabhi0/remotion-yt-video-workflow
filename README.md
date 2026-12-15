@@ -2,7 +2,11 @@
 
 This README is deliberately self-contained for a web LLM (Gemini, DeepSeek, ChatGPT) that cannot inspect the repository. Its job is to **generate a content-specific execution prompt for Antigravity**, not to pretend it has executed the project. The local agent has access to the actual code, skills and media and must verify this snapshot before editing.
 
-Repository: https://github.com/abhiabhi0/remotion-yt-video-workflow. The shared library contains 156 skills for spiritual and technical videos as of December 2026. Some skills require separate software, model downloads or provider credentials.
+Repository: https://github.com/abhiabhi0/remotion-yt-video-workflow. The shared library supports spiritual and technical videos. Some skills require separate software, model downloads or provider credentials.
+
+## Research competitor formats
+
+[Content Format Radar](.agents/skills/content-format-radar/SKILL.md) groups competitor videos by what each video does and how it presents the idea on screen. Its native Instagram workflow uses Pozy and a connected professional account. For YouTube long-form research, adapt the matrix to public YouTube videos, link each example, and distinguish observed formats from performance claims. Calculate a video's outlier score only when you have a comparable set of uploads from the same channel to establish its median.
 
 ## Generate a voiceover with ElevenLabs
 
