@@ -1,11 +1,13 @@
 # Shared video production pipeline
 
+**Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
+
 Use one universal process for **technical, spiritual, educational, historical and creative videos**, at any aspect ratio or language. Slot-specific guides specify creative direction only. The canonical shared skill library is `.agents/skills/`.
 
 | Gate | What the agent does | Output |
 |---|---|---|
 | 1. Sources | Invoke `research-and-verification` to validate claims/quotes, official specifications or scripture and interpretation | Claim ledger and corrections |
-| 2. Teaching | Invoke `instructional-storytelling` when creating or revising narration; structure the audience's learning journey | Narration + beat outline |
+| 2. Teaching | Invoke `desire-hook` and `instructional-storytelling` when creating or revising narration, before audio; structure the audience's learning journey | Narration + beat outline |
 | 3. Audio | Preserve supplied voiceover. Probe real duration and transcribe/align words (Whisper/local where available); review uncertain terms and names | `transcript.txt`, word/sentence timestamps |
 | 4. Direction | Invoke `visual-explanation-design` to select appropriate visual grammar, art direction and pacing | Visual direction and evidence-linked storyboard |
 | 5. Shots | Use `video-shotcraft` and selected visualization/animation skills; plan assets, camera, motion, sound, timing and fallbacks | Shot plan compatible with inspected `script.json` |
