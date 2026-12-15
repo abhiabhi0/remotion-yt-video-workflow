@@ -1,5 +1,7 @@
 # Agent Routing & Project Rules
 
+**Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
+
 ## 1. One shared skill library
 - All video work begins with `.agents/skills/video-production/SKILL.md` and `docs/workflows/common/production-pipeline.md`.
 - Universal skills `research-and-verification`, `instructional-storytelling`, `visual-explanation-design` and `production-quality-gates` apply to **both AV spiritual and PC technical** videos.
