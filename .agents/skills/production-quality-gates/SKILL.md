@@ -3,6 +3,9 @@ name: production-quality-gates
 description: Independently audit facts, copyright, timing, visual clarity, accessibility, and build health before preview and approved release.
 ---
 
+**Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
+
+
 # Production quality gates
 
 Apply to spiritual, technical, Hindi, English, long-form and Shorts without different standards for factual honesty.
@@ -18,3 +21,6 @@ Apply to spiritual, technical, Hindi, English, long-form and Shorts without diff
 8. **Release gate**: stop at Studio preview. Full render, publish, video tagging or replacing production assets require approval. Report failed/incomplete checks truthfully.
 
 Produce `QA.md` (kept with local production artifacts unless user requests publishing): tests run, actual commands, passed/failed/not-run, frames reviewed, citations checked, rights and blockers. Never claim a passing render if only static inspection was done. Use existing `video-understand`, `video-toolkit`, `ffmpeg`, `playwright-recording`, and `remotion-best-practices` as appropriate.
+
+## Desire Hook QA
+Verify the opening promise is truthful, relatable and fulfilled; check re-hooks for relevance, and confirm approved audio was preserved.
