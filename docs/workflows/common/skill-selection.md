@@ -6,7 +6,7 @@ All channels, formats and languages share **one agent skill library** in `.agent
 
 | Need | Shared route |
 |---|---|
-| Plan a Remotion sequence | [Cinetic](https://github.com/Leonxlnx/cinetic/tree/95252313ff821e8c450455e13bdf013acb557369/skills/cinetic) for shot progression, camera movement and transitions |
+| Create a continuous-camera explainer, opener, or kinetic typography sequence | [Bang Motion](../../../.agents/skills/bang-motion/SKILL.md) for anti-slideshow motion direction; port concepts to native Remotion and keep optional HTML prototypes separate |\n| Plan a Remotion sequence | [Cinetic](https://github.com/Leonxlnx/cinetic/tree/95252313ff821e8c450455e13bdf013acb557369/skills/cinetic) for shot progression, camera movement and transitions |
 | Study a reference | [Reanimate](https://github.com/NiazMorshed2007/reanimate/tree/3f7a55a2986a84ca2173e86ee9127eefe31d046d/skills/reanimate) for timing, easing and frame comparison. Use original or rights-cleared material. |
 | Review motion and typography | [Motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing/tree/8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c) for critique and polish. Adapt techniques to frame-based Remotion. Check NOTICE before using bundled assets. |
 | Music beats | Use Librosa through the existing `music-to-video/scripts/analyze-beatgrid.py` analyzer with a fresh output path. |

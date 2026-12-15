@@ -15,7 +15,7 @@
 
 ## 3. Capability routing
 - For future videos consult the shared routing guide for Cinetic, Reanimate, Motionmaxxing, Librosa and WhisperX. Apply selectively. Example projects and upstream render instructions never override slot isolation or preview approval.
-- Hooks/scripts: `instructional-storytelling` + `yt-script`, `hook-generator`, `content-matrix`.
+- Bang Motion (Codex + Antigravity): read `.agents/skills/bang-motion/SKILL.md` for continuous-camera explainers, opener motion, kinetic typography and anti-slideshow direction. Its upstream format is browser HTML; adapt the animation ideas into frame-driven Remotion. Keep HTML prototypes in `experiments/` and stop before render approval.\n- Hooks/scripts: `instructional-storytelling` + `yt-script`, `hook-generator`, `content-matrix`.
 - Visual direction: `visual-explanation-design`, `video-shotcraft`, `visual-style`; implementation: `remotion-best-practices`, `motion-graphics`, optional visualizers from shared map.
 - Audio: `speech-to-text`, `text-to-speech` only if needed, `ffmpeg`, `remotion-captions`; do not regenerate approved audio.
 - Standalone Hyperframes/OpenMontage experiments stay in `experiments/`, never imported directly into `src/` without adapting/reviewing their code and rights.
