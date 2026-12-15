@@ -1,5 +1,7 @@
 # Universal video production workflow
 
+**Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
+
 Start with `.agents/skills/video-production/SKILL.md`, [shared pipeline](common/production-pipeline.md) and [skill selection](common/skill-selection.md). Universal skills serve every channel, subject, format and language; the slot guide changes direction, not tool availability.
 
 | Slot | Workflow | Direction |
