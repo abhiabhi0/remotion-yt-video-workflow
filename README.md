@@ -4,6 +4,16 @@ This README is deliberately self-contained for a web LLM (Gemini, DeepSeek, Chat
 
 Repository: https://github.com/abhiabhi0/remotion-yt-video-workflow. The shared library supports spiritual and technical videos. Some skills require separate software, model downloads or provider credentials.
 
+## Bang Motion for Codex and Antigravity
+
+The shared [Bang Motion](.agents/skills/bang-motion/SKILL.md) skill (upstream [bangtutorial/bang-motion](https://github.com/bangtutorial/bang-motion), MIT) provides visual direction for continuous-camera explanations, cinematic openers and kinetic typography. It is available from the canonical `.agents/skills/` folder to both coding agents, with `AGENTS.md` routing. There is no need to install duplicate copies.
+
+Prompt for either Codex or Antigravity:
+
+> Read `AGENTS.md`, `.agents/skills/video-production/SKILL.md`, `.agents/skills/bang-motion/SKILL.md` and the selected slot workflow. Use Bang Motion to design continuous motion, visually motivated camera movement and kinetic text for the specified YouTube video. Translate the ideas into native frame-timed Remotion TSX, reuse supplied narration/timestamps and existing assets, preserve other slots, and stop at Studio preview before full render.
+
+Bang Motion's original output is a standalone browser `index.html`, **not** a native Remotion video. Use its design principles in Remotion; optional browser experiments belong in `experiments/` and must not override the existing approval, licensing or audio rules. Its original HTML starters, references and scripts live at [the upstream repository](https://github.com/bangtutorial/bang-motion); follow those links when an HTML prototype is explicitly required.
+
 ## Research competitor formats
 
 [Content Format Radar](.agents/skills/content-format-radar/SKILL.md) groups competitor videos by what each video does and how it presents the idea on screen. Its native Instagram workflow uses Pozy and a connected professional account. For YouTube long-form research, adapt the matrix to public YouTube videos, link each example, and distinguish observed formats from performance claims. Calculate a video's outlier score only when you have a comparable set of uploads from the same channel to establish its median.
