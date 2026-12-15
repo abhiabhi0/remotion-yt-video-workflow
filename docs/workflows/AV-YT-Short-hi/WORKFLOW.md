@@ -1,5 +1,7 @@
 # AV-YT-Short-hi — Hindi spiritual short
 
+**Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
+
 Follow [shared pipeline](../common/production-pipeline.md) and use the **same shared skills** as any other slot. Reuse `BookShort` / `AV-YT-Short-hi`, vertical 1080x1920; inspect `src/Root.tsx` and the actual slot schema before implementation.
 
 ## Content and style
