@@ -1,5 +1,7 @@
 # PC-YT-Long-en — technical educational video
 
+**Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
+
 Status: specialized guidance; full pipeline is validated only when a real topic completes QA. Reuse the existing `GolangInterviewVideo` slot and paths. Follow [shared pipeline](../common/production-pipeline.md) and **the same** `video-production`, `research-and-verification`, `instructional-storytelling`, `visual-explanation-design` and `production-quality-gates` skills available to spiritual videos.
 
 Open with a real problem or interview question. Verify claims against current official specifications and versioned behavior. Teach from first principles, then show a worked example, failure and recovery, tradeoffs and a concise takeaway. Check executable code where possible and never fabricate benchmarks.
