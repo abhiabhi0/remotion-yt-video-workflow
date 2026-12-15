@@ -3,6 +3,9 @@ name: video-production
 description: Universal zero-cost-first orchestration for AV and PC videos, Shorts and long-form: verified storytelling, accurate visualization, synchronized Remotion scenes, QA and preview approval.
 ---
 
+**Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
+
+
 # Universal video production
 
 Invoke this skill for **any** video in the repository. All disciplines share the same skills and quality contract. Slots are configuration/creative direction, not separate skill installations.
