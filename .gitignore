@@ -8,6 +8,7 @@ out
 .venv-whisper/
 .venv-video-tools/
 /.venv-tts/
+/.venv-tts-misaki/
 /models/kokoro/
 # Local Claude Code junctions to the shared skills
 /.claude/skills/cinetic/

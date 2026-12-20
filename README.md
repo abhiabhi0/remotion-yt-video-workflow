@@ -201,6 +201,54 @@ Append `--dry-run` to validate the script and pause arguments without generating
 .\.venv-tts\Scripts\python.exe -m unittest discover -s scripts -p test_generate_local_voiceover.py -v
 ```
 
+### Optional: Misaki inline phonemes for English Kokoro
+
+Use Misaki to control the pronunciation of names, Sanskrit terms, acronyms and technical words in English narration. It is opt-in: `--phonemizer espeak` is the default and preserves the existing Kokoro behavior. `--phonemizer misaki` is only supported with `--model kokoro --language en` (or `english`); Supertonic and Hindi continue using their normal pipelines.
+
+#### Install Misaki once (Windows PowerShell)
+
+The published [Misaki fork](https://pypi.org/project/misaki-fork/0.9.6/) requires Python below 3.13. To keep the existing Python 3.13 `.venv-tts` unchanged, install [64-bit Python 3.12](https://www.python.org/downloads/) alongside it and create a separate, Kokoro-only environment. The fork is the one recommended by the [Kokoro ONNX examples](https://github.com/thewh1teagle/kokoro-onnx/tree/main/examples). Do not install both `misaki` and `misaki-fork` in the same environment: both provide the `misaki` module.
+
+```powershell
+py -3.12 -m venv .venv-tts-misaki
+.\.venv-tts-misaki\Scripts\python.exe -m pip install kokoro-onnx==0.6.1 soundfile==0.14.0 "misaki-fork[en]==0.9.6"
+.\.venv-tts-misaki\Scripts\python.exe -m spacy download en_core_web_sm
+.\.venv-tts-misaki\Scripts\python.exe -m pip check
+```
+
+The setup requires internet once for packages and the lightweight English spaCy model. Existing Kokoro model and voice files under `models/kokoro` are reused; no extra Kokoro weights or GPU are required. The generator uses American English Misaki without a transformer and an eSpeak fallback for out-of-dictionary words. After setup, the generation path runs locally.
+
+#### Add pronunciation overrides to the UTF-8 voiceover input
+
+```text
+[Redis](/ɹˈɛdɪs/) is an in-memory data store. It helps reduce database load.
+
+[pause:0.8]
+
+Now let's see what happens when the cache is empty.
+```
+
+`[word](/phonemes/)` tells Misaki which Kokoro-compatible phoneme sequence to use for that word. The surrounding plain text is phonemized automatically. See the [Misaki English phoneme reference](https://github.com/hexgrad/misaki/blob/main/EN_PHONES.md); phonemes use Kokoro's conventions, which are not identical to generic IPA. Do not add a phoneme tag to every word; reserve it for pronunciation corrections and audition the result. Keep these annotations in the TTS input, not in the displayed captions.
+
+#### Generate Kokoro Fenrir with Misaki and pauses
+
+```powershell
+.\.venv-tts-misaki\Scripts\python.exe scripts/generate_local_voiceover.py `
+  --model kokoro `
+  --voice am_fenrir `
+  --language en `
+  --phonemizer misaki `
+  --speed 0.90 `
+  --paragraph-pause 0.8 `
+  --sentence-pause 0.2 `
+  --input "public/data/PC-YT-Long-en/voiceover-script.txt" `
+  --output "public/audio/PC-YT-Long-en/voiceover-fenrir-redis-misaki.wav"
+```
+
+Use the same command for spiritual English narration with the `AV-YT-Long-en` input/output paths and chosen English Kokoro voice. A plain English script without pronunciation overrides is also supported. Add `--dry-run` to validate the model, voice, markup, pause durations and Misaki phonemization without writing audio. `--sentence-pause 0` keeps the natural delivery within paragraphs; explicit pause markers still override automatic pauses. Use a new output filename for each take.
+
+To return to the original pipeline, omit `--phonemizer misaki` (or use `--phonemizer espeak`) and remove inline pronunciation overrides from the input. The generator rejects Misaki-specific markup when Misaki is not enabled instead of letting another phonemizer read it aloud.
+
 ### Optional voice tuning (M5 natural narration)
 
 Supertonic-only options: `--steps` (8), `--silence-duration` (0.3 seconds), `--max-chunk-length` (300). Both engines support optional FFmpeg post-processing: `--pitch` (semitones), `--highpass` (Hz), `--bass-hz` (180), `--bass-db`, `--presence-hz` (3500), `--presence-db`, `--treble-hz` (8000), `--treble-db`, `--lufs`. Effects are disabled by default; FFmpeg must be on PATH when enabled. Pitch shifting uses resampling and tempo compensation and may introduce artifacts. Loudness normalization is single-pass.
@@ -364,6 +412,12 @@ if (!(Test-Path -LiteralPath '.\scripts\generate_local_voiceover.py')) {
 }
 Remove-Item -LiteralPath '.\.venv-tts' -Recurse -Force -WhatIf
 Remove-Item -LiteralPath '.\models\kokoro\kokoro-v1.0.onnx', '.\models\kokoro\voices-v1.0.bin' -WhatIf
+```
+
+If you installed the optional Misaki environment, you can remove it separately (also previewing with `-WhatIf`):
+
+```powershell
+Remove-Item -LiteralPath '.\.venv-tts-misaki' -Recurse -Force -WhatIf
 ```
 
 Supertonic 3 stores its model and voice styles in a cache shared by projects under your Windows account. If you used the default cache and no other project needs it, preview this command and remove `-WhatIf` to delete the cache.

@@ -13,7 +13,10 @@ from pathlib import Path
 from uuid import uuid4
 
 
-PAUSE_MARKER = re.compile(r"(\[\s*pause\b[^\]]*(?:\]|$))", re.IGNORECASE)
+# A pronunciation override for the literal word "pause" is not a pause marker.
+PAUSE_MARKER = re.compile(r"(\[\s*pause\b[^\]]*(?:\](?!\(/)|$))", re.IGNORECASE)
+INLINE_PHONEME = re.compile(r"\[([^\[\]\r\n]+)\]\(/([^/\r\n]+?)/\)")
+INLINE_START = re.compile(r"\[[^\[\]\r\n]+\]\(/")
 PAUSE_VALUE = re.compile(r"\[\s*pause\s*:\s*(\d+(?:\.\d*)?|\.\d+)\s*\]", re.IGNORECASE)
 PARAGRAPH_BREAK = re.compile(r"\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*")
 SENTENCE_BREAK = re.compile(r"""[.!?…।॥]+["'”’)\]]*\s+""")
@@ -29,7 +32,10 @@ def validate_pause(seconds):
 def split_sentences(text):
     """Heuristic sentence boundaries; keep punctuation, decimals and common abbreviations."""
     start = 0
+    overrides = [match.span() for match in INLINE_PHONEME.finditer(text)]
     for match in SENTENCE_BREAK.finditer(text):
+        if any(first <= match.start() < last for first, last in overrides):
+            continue
         end = match.end()
         if not text[end:].strip():
             break
@@ -97,6 +103,43 @@ def synthesize_segments(segments, synthesize):
     return np.concatenate(chunks), rate
 
 
+def validate_inline_phonemes(text, enabled):
+    """Do not accidentally send pronunciation markup to another phonemizer."""
+    for start in INLINE_START.finditer(text):
+        match = INLINE_PHONEME.match(text, start.start())
+        if not match or not match.group(2).strip():
+            raise ValueError("Invalid pronunciation override; use [word](/phonemes/).")
+        if not enabled:
+            raise ValueError("Inline pronunciation overrides require Kokoro with --phonemizer misaki.")
+
+
+def load_misaki():
+    """Load lightweight English Misaki G2P with eSpeak fallback for unknown words."""
+    try:
+        import spacy
+        from misaki import en, espeak
+    except (ImportError, OSError) as exc:
+        raise ValueError("Misaki English dependencies are missing or incompatible. "
+                         "Follow the README's optional Python 3.12 Misaki setup.") from exc
+    if not spacy.util.is_package("en_core_web_sm"):
+        raise ValueError("Install the English spaCy model: python -m spacy download en_core_web_sm")
+    return en.G2P(trf=False, british=False, fallback=espeak.EspeakFallback(british=False))
+
+
+def phonemize_segments(segments, g2p):
+    """Convert text to Kokoro phonemes once, leaving numeric pause durations intact."""
+    result = []
+    for segment in segments:
+        if isinstance(segment, str):
+            phonemes, _ = g2p(segment)
+            if not phonemes or not phonemes.strip():
+                raise ValueError(f"Misaki returned no phonemes for {segment!r}.")
+            result.append(phonemes)
+        else:
+            result.append(segment)
+    return result
+
+
 def main():
     import soundfile as sf
 
@@ -105,6 +148,8 @@ def main():
     parser.add_argument("--voice", required=True)
     parser.add_argument("--language", type=str.lower, choices=["en", "english", "hi", "hindi"], default="en")
     parser.add_argument("--speed", type=float, default=1.0)
+    parser.add_argument("--phonemizer", choices=["espeak", "misaki"], default="espeak",
+                        help="Kokoro pronunciation engine; Misaki is English-only and optional.")
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true", help="Load the model and validate inputs only")
@@ -155,6 +200,9 @@ def main():
     if (effects or args.v10_processing) and not ffmpeg:
         parser.error("FFmpeg must be on PATH for audio post-processing.")
     language = {"english": "en", "hindi": "hi"}.get(args.language, args.language)
+    use_misaki = args.phonemizer == "misaki"
+    if use_misaki and (args.model != "kokoro" or language != "en"):
+        parser.error("--phonemizer misaki requires Kokoro with --language en.")
     if args.output.suffix.lower() != ".wav" or args.output.exists():
         parser.error("Choose a new .wav output path.")
     if args.v10_processing:
@@ -168,6 +216,7 @@ def main():
         parser.error("Provide nonempty text and a positive speed.")
 
     try:
+        validate_inline_phonemes(text, use_misaki)
         segments = narration_segments(text, args.paragraph_pause, args.sentence_pause)
     except ValueError as exc:
         parser.error(str(exc))
@@ -179,6 +228,11 @@ def main():
         engine = Kokoro(str(folder / "kokoro-v1.0.onnx"), str(folder / "voices-v1.0.bin"))
         if args.voice not in engine.get_voices():
             parser.error("Unknown Kokoro voice.")
+        if use_misaki:
+            try:
+                segments = phonemize_segments(segments, load_misaki())
+            except (ValueError, ImportError, OSError) as exc:
+                parser.error(str(exc))
     else:
         from supertonic import TTS
 
@@ -186,6 +240,8 @@ def main():
         style = engine.get_voice_style(voice_name=args.voice)
 
     print(f"Loaded {args.model} / {args.voice} / {language} for {len(text)} characters.")
+    if use_misaki:
+        print("Using Misaki English phonemes (eSpeak fallback).")
     if args.dry_run:
         return
 
@@ -195,6 +251,9 @@ def main():
     try:
         def synthesize(segment):
             if args.model == "kokoro":
+                if use_misaki:
+                    return engine.create(segment, voice=args.voice, speed=args.speed,
+                                         lang="en-us", is_phonemes=True)
                 return engine.create(segment, voice=args.voice, speed=args.speed,
                                      lang="hi" if language == "hi" else "en-us")
             samples, _ = engine.synthesize(
