@@ -369,18 +369,31 @@ Supertonic-only options: `--steps` (8), `--silence-duration` (0.3 seconds), `--m
   --output "public/audio/AV-YT-Short-hi/voiceover-M5-natural.wav"
 ```
 
-#### English spiritual narration with M5 v10
+#### English and Hindi spiritual narration with M5 v10
 
 Run this from the repository root with FFmpeg on PATH. For an existing TTS environment, install the extra dependency once with `.\.venv-tts\Scripts\python.exe -m pip install scipy==1.18.1`.
 
+English is the default. Use `--language en` or `--language english` to select it explicitly.
+
 ```powershell
 .\.venv-tts\Scripts\python.exe scripts/generate_m5_v10.py `
+  --language en `
   --silence-duration 0.15 `
   --input "public/data/AV-YT-Long-en/script.txt" `
   --output "public/audio/AV-YT-Long-en/voiceover-M5-v10-shorter-pauses.wav"
 ```
 
-For another English narration, change both paths and choose an unused WAV filename. Add `--dry-run` to check the input and load M5 without generating audio.
+For Hindi Shorts, use `--language hi` or `--language hindi`. Both languages use the same M5 v10 settings. Hindi sentence grouping recognizes । and ॥.
+
+```powershell
+.\.venv-tts\Scripts\python.exe scripts/generate_m5_v10.py `
+  --language hi `
+  --silence-duration 0.15 `
+  --input "public/data/AV-YT-Short-hi/script.txt" `
+  --output "public/audio/AV-YT-Short-hi/voiceover-M5-v10-hi.wav"
+```
+
+For another narration, change both paths and choose an unused WAV filename. Add `--dry-run` to check the input and load M5 without generating audio.
 
 The generator automatically groups sentences into short spoken paragraphs, keeping existing blank-line breaks and adding pauses after questions and at transitions. It prefers clause boundaries for sentences over 300 characters. Only whitespace can change. It checks every word and punctuation mark before synthesis and uses a temporary copy, leaving your input untouched.
 

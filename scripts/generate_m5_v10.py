@@ -1,4 +1,4 @@
-"""Generate English Supertonic M5 narration with the v10 sound profile."""
+"""Generate English or Hindi Supertonic M5 narration with the v10 sound profile."""
 
 import argparse
 import math
@@ -17,7 +17,7 @@ from generate_local_voiceover import validate_pause
 
 
 CHUNK_LIMIT = 300
-SENTENCE_END = re.compile(r"""[.!?…]["'”’)\]]*$""")
+SENTENCE_END = re.compile(r"""[.!?…।॥]["'”’)\]]*$""")
 ABBREVIATION = re.compile(r"(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|e\.g|i\.e|[A-Z](?:\.[A-Z])*)\.$")
 
 
@@ -155,6 +155,8 @@ def finish(source, output, *, treble_hz=8000, treble_db=-15, lufs=None):
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--language", type=str.lower, choices=["en", "english", "hi", "hindi"],
+                        default="en", help="Narration language (default: English).")
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
@@ -180,9 +182,9 @@ def parse_args(argv=None):
 def main():
     args = parse_args()
     if args.output.suffix.lower() != ".wav" or args.output.exists():
-        parser.error("Choose a new .wav output path.")
+        raise SystemExit("Choose a new .wav output path.")
     if not shutil.which("ffmpeg"):
-        parser.error("Install FFmpeg and put it on PATH.")
+        raise SystemExit("Install FFmpeg and put it on PATH.")
 
     text = narration_text(args.input)
     print(f"Narrating {args.input}", flush=True)
@@ -194,7 +196,7 @@ def main():
         result = Path(folder) / "result.wav"
         command = [
             sys.executable, str(Path(__file__).with_name("generate_local_voiceover.py")),
-            "--model", "supertonic", "--voice", "M5", "--language", "en",
+            "--model", "supertonic", "--voice", "M5", "--language", args.language,
             "--speed", "0.94", "--steps", "12", "--silence-duration", str(args.silence_duration),
             "--paragraph-pause", str(args.paragraph_pause), "--sentence-pause", str(args.sentence_pause),
             "--max-chunk-length", str(CHUNK_LIMIT), "--highpass", "50", "--bass-hz", "180",

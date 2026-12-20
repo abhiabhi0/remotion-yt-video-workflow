@@ -252,7 +252,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true", help="Load the model and validate inputs only")
     parser.add_argument("--v10-processing", action="store_true",
-                        help="Use English M5 pacing and adaptive bass/resonance processing before treble EQ. "
+                        help="Use M5 pacing and adaptive bass/resonance processing before treble EQ. "
                              "Set synthesis and EQ values explicitly as in the README.")
     parser.add_argument("--steps", "--total-steps", type=int, default=8)
     parser.add_argument("--silence-duration", type=float, default=0.3)
@@ -304,8 +304,8 @@ def main():
     if args.output.suffix.lower() != ".wav" or args.output.exists():
         parser.error("Choose a new .wav output path.")
     if args.v10_processing:
-        if (args.model, args.voice, language) != ("supertonic", "M5", "en"):
-            parser.error("--v10-processing requires Supertonic M5 in English.")
+        if (args.model, args.voice) != ("supertonic", "M5"):
+            parser.error("--v10-processing requires Supertonic M5.")
         from generate_m5_v10 import finish, narration_text
         text = narration_text(args.input).strip()
     else:

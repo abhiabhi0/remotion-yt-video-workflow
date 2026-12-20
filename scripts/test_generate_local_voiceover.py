@@ -16,6 +16,23 @@ from generate_local_voiceover import (
 )
 
 
+class M5LanguageTests(unittest.TestCase):
+    def test_wrapper_language_and_preset(self):
+        import generate_m5_v10 as m5
+
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "script.txt"
+            source.write_text("शिव।", encoding="utf-8")
+            argv = ["m5", "--input", str(source), "--output", str(source.with_suffix(".wav")), "--dry-run"]
+            for options, expected in [([], "en"), (["--language", "hi"], "hi")]:
+                with patch.object(sys, "argv", argv + options), patch.object(m5.shutil, "which", return_value="ffmpeg"), patch.object(m5.subprocess, "run") as run:
+                    m5.main()
+                cmd = run.call_args.args[0]
+                for flag, value in [("--language", expected), ("--speed", "0.94"), ("--steps", "12"),
+                                    ("--silence-duration", "0.15"), ("--max-chunk-length", "300")]:
+                    self.assertEqual(cmd[cmd.index(flag) + 1], value)
+
+
 class PauseTests(unittest.TestCase):
     def test_defaults_keep_full_text(self):
         text = "First sentence. Second sentence.\n\nNext paragraph."
