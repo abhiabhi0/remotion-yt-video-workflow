@@ -11,7 +11,8 @@ import numpy as np
 
 from generate_local_voiceover import (
     main, narration_segments, phonemize_segments, synthesize_segments,
-    validate_inline_phonemes,
+    validate_inline_phonemes, load_pronunciation_dictionary, prepare_pronunciation,
+    hindi_g2p_with_overrides,
 )
 
 
@@ -189,8 +190,8 @@ class MisakiTests(unittest.TestCase):
                 self.assertEqual(kwargs["lang"], "en-us")
             np.testing.assert_array_equal(writes[0], np.r_[np.ones(10), np.zeros(60), np.ones(10)])
 
-    def test_misaki_requires_english_kokoro(self):
-        for model, lang in [("kokoro", "hi"), ("supertonic", "en")]:
+    def test_misaki_requires_kokoro(self):
+        for model, lang in [("supertonic", "hi"), ("supertonic", "en")]:
             with self.subTest(model=model, lang=lang), \
                     patch.dict(sys.modules, {"soundfile": types.SimpleNamespace()}), \
                     patch.object(sys, "argv", ["generate_local_voiceover.py",
@@ -200,6 +201,115 @@ class MisakiTests(unittest.TestCase):
                     patch("sys.stderr"), self.assertRaises(SystemExit) as exc:
                 main()
             self.assertEqual(exc.exception.code, 2)
+
+
+
+class HindiPronunciationTests(unittest.TestCase):
+    def test_dictionary_respects_devanagari_and_inline_priority(self):
+        entries = {"शिव": {"say": "शिवा"}, "शिव शक्ति": {"say": "शिव-शक्ति"},
+                   "API": {"say": "ए पी आई"}}
+        text = "शिव शिवा शिव शक्ति [शिव](say:शिवम्) API APIs।"
+        self.assertEqual(prepare_pronunciation([text, .6], entries, False),
+                         ["शिवा शिवा शिव-शक्ति शिवम् ए पी आई APIs।", .6])
+
+    def test_alias_keeps_pause_and_sentence_boundaries(self):
+        text = "[pause](say:रुकें) [शब्द। अन्य](say:शब्द) है। [pause:.6] आगे।"
+        validate_inline_phonemes(text, False)
+        plan = narration_segments(text, .8, .2)
+        self.assertEqual(prepare_pronunciation(plan, {}, False),
+                         ["रुकें शब्द है।", .6, "आगे।"])
+
+    def test_dictionary_validation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "dict.json"
+            file.write_text('{"शिव":{"say":"शिवा"},"Redis":{"phonemes":"ɹɛdɪs"}}', encoding="utf-8")
+            entries = load_pronunciation_dictionary(file)
+            self.assertEqual(entries["शिव"], {"say": "शिवा"})
+            self.assertEqual(prepare_pronunciation(["Redis"], entries, True), ["[Redis](/ɹɛdɪs/)"])
+            with self.assertRaisesRegex(ValueError, "--phonemizer misaki"):
+                prepare_pronunciation(["Redis"], entries, False)
+            for bad in ['[]', '{"a":"b"}', '{"a":{"say":""}}', '{"a":{"phonemes":"/a/"}}',
+                        '{"a":{"say":"b","phonemes":"b"}}', '{"a":{"say":"[pause:1]"}}']:
+                file.write_text(bad, encoding="utf-8")
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    load_pronunciation_dictionary(file)
+
+    def test_hindi_splices_raw_phone_without_sending_tag_to_espeak(self):
+        calls = []
+
+        def g2p(text):
+            calls.append(text)
+            return {"यह": "jəh", "है।": "hɛ."}[text], None
+
+        phones, _ = hindi_g2p_with_overrides("यह [शब्द](/ʃəbd/) है।", g2p)
+        self.assertEqual(phones, "jəh ʃəbd hɛ.")
+        self.assertEqual(calls, ["यह", "है।"])
+        self.assertEqual(hindi_g2p_with_overrides("[शब्द](/ʃəbd/)।", lambda _: ("", None))[0], "ʃəbd.")
+
+    def test_cli_hindi_both_engines(self):
+        for model, voice in [("kokoro", "hm_omega"), ("supertonic", "M5")]:
+            with self.subTest(model=model), tempfile.TemporaryDirectory() as folder:
+                calls, writes, g2p_calls = [], [], []
+
+                class Kokoro:
+                    def __init__(self, *args):
+                        pass
+
+                    def get_voices(self):
+                        return ["hm_omega"]
+
+                    def create(self, text, **kwargs):
+                        calls.append((text, kwargs))
+                        return np.ones(10, dtype=np.float32), 100
+
+                class TTS:
+                    sample_rate = 100
+
+                    def __init__(self, **kwargs):
+                        pass
+
+                    def get_voice_style(self, **kwargs):
+                        return "style"
+
+                    def synthesize(self, text, **kwargs):
+                        calls.append((text, kwargs))
+                        return np.ones(10, dtype=np.float32), None
+
+                def g2p(text):
+                    g2p_calls.append(text)
+                    return "converted", None
+
+                def write(path, samples, rate):
+                    writes.append(samples.copy())
+                    Path(path).touch()
+
+                source = Path(folder) / "input.txt"
+                dictionary = Path(folder) / "dict.json"
+                output = Path(folder) / "out.wav"
+                source.write_text("API [शिव](say:शिवम्)\n\n[pause:.6]\n\n" +
+                                  ("[शब्द](/ʃəbd/)" if model == "kokoro" else "शब्द"), encoding="utf-8")
+                dictionary.write_text('{"API":{"say":"ए पी आई"}}', encoding="utf-8")
+                args = ["generate_local_voiceover.py", "--model", model, "--voice", voice,
+                        "--language", "hi", "--input", str(source), "--output", str(output),
+                        "--pronunciation-dictionary", str(dictionary), "--paragraph-pause", ".8"]
+                if model == "kokoro":
+                    args += ["--phonemizer", "misaki"]
+                modules = {"kokoro_onnx": types.SimpleNamespace(Kokoro=Kokoro),
+                           "supertonic": types.SimpleNamespace(TTS=TTS),
+                           "soundfile": types.SimpleNamespace(write=write)}
+                with patch.dict(sys.modules, modules), patch.object(sys, "argv", args), \
+                        patch("generate_local_voiceover.load_misaki", return_value=g2p) as loader:
+                    main()
+                if model == "kokoro":
+                    loader.assert_called_once_with("hi")
+                    self.assertEqual(g2p_calls, ["ए पी आई शिवम्"])
+                    self.assertEqual([text for text, _ in calls], ["converted", "ʃəbd"])
+                    self.assertTrue(all(kwargs["is_phonemes"] for _, kwargs in calls))
+                else:
+                    loader.assert_not_called()
+                    self.assertEqual([text for text, _ in calls], ["ए पी आई शिवम्", "शब्द"])
+                self.assertTrue(all(kwargs["lang"] == "hi" for _, kwargs in calls))
+                np.testing.assert_array_equal(writes[0], np.r_[np.ones(10), np.zeros(60), np.ones(10)])
 
 
 if __name__ == "__main__":

@@ -201,9 +201,9 @@ Append `--dry-run` to validate the script and pause arguments without generating
 .\.venv-tts\Scripts\python.exe -m unittest discover -s scripts -p test_generate_local_voiceover.py -v
 ```
 
-### Optional: Misaki inline phonemes for English Kokoro
+### Optional: Misaki inline phonemes for English and Hindi Kokoro
 
-Use Misaki to control the pronunciation of names, Sanskrit terms, acronyms and technical words in English narration. It is opt-in: `--phonemizer espeak` is the default and preserves the existing Kokoro behavior. `--phonemizer misaki` is only supported with `--model kokoro --language en` (or `english`); Supertonic and Hindi continue using their normal pipelines.
+Use Misaki to control the pronunciation of names, Sanskrit terms, acronyms and technical words. It is opt-in: `--phonemizer espeak` is the default and preserves the existing Kokoro behavior. `--phonemizer misaki` supports Kokoro English (`en`/`english`) with English Misaki and Kokoro Hindi (`hi`/`hindi`) with the Misaki package's Hindi eSpeak G2P plus our inline-phoneme parser. Supertonic does not accept raw phonemes; use spelling overrides or text dictionaries instead.
 
 #### Install Misaki once (Windows PowerShell)
 
@@ -212,8 +212,19 @@ The published [Misaki fork](https://pypi.org/project/misaki-fork/0.9.6/) require
 ```powershell
 py -3.12 -m venv .venv-tts-misaki
 .\.venv-tts-misaki\Scripts\python.exe -m pip install kokoro-onnx==0.6.1 soundfile==0.14.0 "misaki-fork[en]==0.9.6"
+.\.venv-tts-misaki\Scripts\python.exe -m pip uninstall -y spacy-curated-transformers
 .\.venv-tts-misaki\Scripts\python.exe -m spacy download en_core_web_sm
 .\.venv-tts-misaki\Scripts\python.exe -m pip check
+```
+
+Install Python 3.12 first if `py -3.12` is unavailable: `winget install --id Python.Python.3.12 --exact`, reopen PowerShell, and run `py -0p` to verify. Do not uninstall Python 3.13.
+
+**Windows compatibility fix (confirmed on the existing setup):** the English extra installs the unused `spacy-curated-transformers` plugin. With newer PyTorch, running `python -m spacy download` can fail with `AttributeError: module 'torch.jit' has no attribute 'script'`. The uninstall command above removes that optional plugin before downloading the small English spaCy model. Our English G2P uses `trf=False`; Hindi G2P uses eSpeak, so neither requires this plugin. `pip check` checks metadata, not this runtime incompatibility. If you have already installed the packages, run just the uninstall, spaCy download and check commands. The full extra can still download large packages; the verified fix does not require reinstalling or downgrading PyTorch.
+
+Verify English phonemization after setup:
+
+```powershell
+.\.venv-tts-misaki\Scripts\python.exe -c "from misaki import en, espeak; g2p = en.G2P(trf=False, british=False, fallback=espeak.EspeakFallback(british=False)); print(g2p('[Redis](/ɹˈɛdɪs/) is a database.')[0])"
 ```
 
 The setup requires internet once for packages and the lightweight English spaCy model. Existing Kokoro model and voice files under `models/kokoro` are reused; no extra Kokoro weights or GPU are required. The generator uses American English Misaki without a transformer and an eSpeak fallback for out-of-dictionary words. After setup, the generation path runs locally.
@@ -247,7 +258,88 @@ Now let's see what happens when the cache is empty.
 
 Use the same command for spiritual English narration with the `AV-YT-Long-en` input/output paths and chosen English Kokoro voice. A plain English script without pronunciation overrides is also supported. Add `--dry-run` to validate the model, voice, markup, pause durations and Misaki phonemization without writing audio. `--sentence-pause 0` keeps the natural delivery within paragraphs; explicit pause markers still override automatic pauses. Use a new output filename for each take.
 
-To return to the original pipeline, omit `--phonemizer misaki` (or use `--phonemizer espeak`) and remove inline pronunciation overrides from the input. The generator rejects Misaki-specific markup when Misaki is not enabled instead of letting another phonemizer read it aloud.
+To return to the original pipeline, omit `--phonemizer misaki` (or use `--phonemizer espeak`) and remove raw phoneme overrides from the input. The generator rejects raw phoneme markup when Misaki is not enabled instead of letting another phonemizer read it aloud. Text-based `say:` overrides remain available.
+
+#### Hindi Kokoro: inline phonemes and pronunciation inspection
+
+Use the same `.venv-tts-misaki` environment above. No additional Hindi weights or spaCy model are needed if you already have the Kokoro Hindi voice in the voice bundle. Kokoro's [language routing](https://github.com/hexgrad/kokoro/blob/main/kokoro/pipeline.py) uses eSpeak for Hindi; our parser handles `[word](/phonemes/)` explicitly and sends the complete phoneme sequence for a speech segment to Kokoro.
+
+To inspect the Hindi phonemes before deciding on a correction, run:
+
+```powershell
+.\.venv-tts-misaki\Scripts\python.exe -c "from misaki.espeak import EspeakG2P; g2p = EspeakG2P(language='hi'); print(g2p('शिव शक्ति')[0])"
+```
+
+Copy a Kokoro-compatible phoneme sequence, adjust it if needed, and audition it. Hindi eSpeak output and Kokoro's vocabulary are not identical; not every IPA sound is supported by Kokoro. The generator checks explicit phoneme symbols against the tokenizer vocabulary when available. Plain Hindi text is automatically phonemized, and `[word](/phonemes/)` bypasses that conversion for the specified word. Do not use the literal placeholder `phonemes` in production. For a smoke test, start with unannotated Hindi text, or use a text-based spelling override as shown next.
+
+```powershell
+.\.venv-tts-misaki\Scripts\python.exe scripts/generate_local_voiceover.py `
+  --model kokoro `
+  --voice hm_omega `
+  --language hi `
+  --phonemizer misaki `
+  --speed 0.90 `
+  --paragraph-pause 0.6 `
+  --sentence-pause 0 `
+  --pronunciation-dictionary "config/hindi-pronunciation.json" `
+  --input "public/data/AV-YT-Short-hi/script.txt" `
+  --output "public/audio/AV-YT-Short-hi/voiceover-omega-misaki.wav"
+```
+
+Use `hm_psi`, `hf_alpha`, or `hf_beta` instead if available in the downloaded voice bundle. Append `--dry-run` to check phonemization, or use a short sample and listen before generating the whole narration.
+
+### Pronunciation spelling overrides and reusable dictionaries (both engines)
+
+Text-based pronunciation overrides work with the default eSpeak route, Misaki English/Hindi Kokoro and Supertonic. They change only the text submitted for synthesis, not the source file or captions.
+
+```text
+यह [API](say:ए पी आई) का उदाहरण है।
+
+[pause:0.6]
+
+अब आगे बढ़ते हैं।
+```
+
+Use `[original](say:pronunciation-friendly spelling)` for acronyms, alternative spellings or deliberate word-by-word pronunciation. Use raw `[original](/phonemes/)` only with Kokoro `--phonemizer misaki`. Both inline types can coexist with pause markers and automatic paragraph/sentence pauses. Avoid nested tags and line breaks inside a marker.
+
+To correct recurring words once, use `--pronunciation-dictionary PATH`. The repository includes editable starter dictionaries [config/hindi-pronunciation.json](config/hindi-pronunciation.json) and [config/english-pronunciation.json](config/english-pronunciation.json); their initial entries are spelling examples, not required pronunciation changes. Save any personal copy in UTF-8 JSON, for example:
+
+```json
+{
+  "API": {"say": "ए पी आई"},
+  "AI": {"say": "ए आई"}
+}
+```
+
+For a Kokoro-only English phoneme dictionary entry:
+
+```json
+{
+  "Redis": {"phonemes": "ɹˈɛdɪs"}
+}
+```
+
+Each key is an exact, case-sensitive word or phrase, and each entry contains precisely one `say` or `phonemes` field. The phoneme value must omit surrounding slashes. Inline overrides win over dictionary entries, longer matching phrases take precedence, and substitutions happen once (no cascading replacements or matching inside a longer word). Use `say` entries for a dictionary shared with Supertonic. If a matching `phonemes` entry is used without Kokoro Misaki, the generator stops with an error rather than speaking phoneme symbols aloud. Pronunciation replacements are applied after pause segmentation, so they do not introduce additional automatic pauses.
+
+**Hindi Supertonic M5 using the same text dictionary:**
+
+```powershell
+.\.venv-tts\Scripts\python.exe scripts/generate_local_voiceover.py `
+  --model supertonic `
+  --voice M5 `
+  --language hi `
+  --speed 0.90 `
+  --silence-duration 0.15 `
+  --paragraph-pause 0.6 `
+  --sentence-pause 0 `
+  --pronunciation-dictionary "config/hindi-pronunciation.json" `
+  --input "public/data/AV-YT-Short-hi/script.txt" `
+  --output "public/audio/AV-YT-Short-hi/voiceover-M5-pronunciation.wav"
+```
+
+Supertonic does not require the Misaki environment. For English, use the English dictionary and the appropriate English voice and input/output paths. Add the dictionary option to the Fenrir command above if needed. For scripts that contain pronunciation markup, use the shared `generate_local_voiceover.py` command rather than the standalone M5 v10 auto-pacing wrapper.
+
+Audition corrections: spelling substitutions may change accent or timing, and phoneme overrides cannot add unsupported sounds or fix underlying model expressiveness. Update Remotion captions/timing against the chosen recording. The offline regression tests cover dictionary parsing, Hindi word boundaries, pronunciation routing, inline precedence and pauses; model audio quality must be verified locally.
 
 ### Optional voice tuning (M5 natural narration)
 
