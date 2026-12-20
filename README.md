@@ -378,6 +378,7 @@ English is the default. Use `--language en` or `--language english` to select it
 ```powershell
 .\.venv-tts\Scripts\python.exe scripts/generate_m5_v10.py `
   --language en `
+  --speed 0.94 `
   --silence-duration 0.15 `
   --input "public/data/AV-YT-Long-en/script.txt" `
   --output "public/audio/AV-YT-Long-en/voiceover-M5-v10-shorter-pauses.wav"
@@ -388,6 +389,7 @@ For Hindi Shorts, use `--language hi` or `--language hindi`. Both languages use 
 ```powershell
 .\.venv-tts\Scripts\python.exe scripts/generate_m5_v10.py `
   --language hi `
+  --speed 0.94 `
   --silence-duration 0.15 `
   --input "public/data/AV-YT-Short-hi/script.txt" `
   --output "public/audio/AV-YT-Short-hi/voiceover-M5-v10-hi.wav"
@@ -399,11 +401,13 @@ The generator automatically groups sentences into short spoken paragraphs, keepi
 
 Manual pacing is optional. A matching `script-M5.txt` beside `script.txt` takes priority. If the words, case or punctuation differ, the generator ignores the stale copy and automatically paces the current script. Passing a file ending in `-M5.txt` directly keeps its existing pacing.
 
+Speed and silence are adjustable for Hindi and English. For a faster read with shorter gaps, try `--speed 1.10 --silence-duration 0.05`. Speed must be positive and defaults to `0.94`.
+
 The default `--silence-duration 0.15` adds 150 ms between speech chunks. Use `0` for no added silence or `0.4` for the previous v10 setting. M5 also produces natural pauses within and around phrases, so the audible gap can be longer.
 
 The M5 v10 wrapper also accepts `--paragraph-pause` and `--sentence-pause`, and forwards them to the shared generator. For example, add `--paragraph-pause 1.0 --sentence-pause 0` to the v10 command above. Explicit `[pause:0.6]` markers also work. Automatic paragraph pauses apply to the paced text (including any paragraph breaks introduced by v10); use `0` to retain the preset's original timing behavior.
 
-The preset uses Supertonic 3 M5 at 0.94 speed, 12 steps and a 300-character chunk target. It applies a 50 Hz high-pass, −0.75 dB at 180 Hz, gentle bass reduction below 265 Hz, adaptive 125–390 Hz resonance control and −15 dB at 8 kHz (Q 1). It preserves the model's pitch and skips loudness normalization.
+The preset uses Supertonic 3 M5 at a default speed of 0.94, 12 steps and a 300-character chunk target. It applies a 50 Hz high-pass, −0.75 dB at 180 Hz, gentle bass reduction below 265 Hz, adaptive 125–390 Hz resonance control and −15 dB at 8 kHz (Q 1). It preserves the model's pitch and skips loudness normalization.
 
 Keep approved WAVs. Each synthesis can vary, and the two word-specific edits in the original v10 recording were timed to that take alone. The preset leaves those timestamps out of new recordings.
 

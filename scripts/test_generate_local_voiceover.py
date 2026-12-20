@@ -24,12 +24,16 @@ class M5LanguageTests(unittest.TestCase):
             source = Path(folder) / "script.txt"
             source.write_text("शिव।", encoding="utf-8")
             argv = ["m5", "--input", str(source), "--output", str(source.with_suffix(".wav")), "--dry-run"]
-            for options, expected in [([], "en"), (["--language", "hi"], "hi")]:
+            for options, expected, speed, silence in [
+                ([], "en", "0.94", "0.15"),
+                (["--language", "hi", "--speed", "1.10", "--silence-duration", "0.05"], "hi", "1.1", "0.05"),
+                (["--language", "en", "--speed", "1.02", "--silence-duration", "0"], "en", "1.02", "0.0"),
+            ]:
                 with patch.object(sys, "argv", argv + options), patch.object(m5.shutil, "which", return_value="ffmpeg"), patch.object(m5.subprocess, "run") as run:
                     m5.main()
                 cmd = run.call_args.args[0]
-                for flag, value in [("--language", expected), ("--speed", "0.94"), ("--steps", "12"),
-                                    ("--silence-duration", "0.15"), ("--max-chunk-length", "300")]:
+                for flag, value in [("--language", expected), ("--speed", speed), ("--steps", "12"),
+                                    ("--silence-duration", silence), ("--max-chunk-length", "300")]:
                     self.assertEqual(cmd[cmd.index(flag) + 1], value)
 
 

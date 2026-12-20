@@ -157,6 +157,8 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--language", type=str.lower, choices=["en", "english", "hi", "hindi"],
                         default="en", help="Narration language (default: English).")
+    parser.add_argument("--speed", type=float, default=0.94,
+                        help="Positive narration speed multiplier (default: %(default)s).")
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
@@ -169,6 +171,8 @@ def parse_args(argv=None):
                         help="Extra silence between sentences.")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
+    if not math.isfinite(args.speed) or args.speed <= 0:
+        parser.error("--speed must be finite and greater than zero.")
     if not math.isfinite(args.silence_duration) or args.silence_duration < 0:
         parser.error("--silence-duration must be a finite, nonnegative number of seconds.")
     try:
@@ -197,7 +201,7 @@ def main():
         command = [
             sys.executable, str(Path(__file__).with_name("generate_local_voiceover.py")),
             "--model", "supertonic", "--voice", "M5", "--language", args.language,
-            "--speed", "0.94", "--steps", "12", "--silence-duration", str(args.silence_duration),
+            "--speed", str(args.speed), "--steps", "12", "--silence-duration", str(args.silence_duration),
             "--paragraph-pause", str(args.paragraph_pause), "--sentence-pause", str(args.sentence_pause),
             "--max-chunk-length", str(CHUNK_LIMIT), "--highpass", "50", "--bass-hz", "180",
             "--bass-db", "-0.75", "--input", str(source), "--output", str(base),
