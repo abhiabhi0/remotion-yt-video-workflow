@@ -13,6 +13,8 @@ import numpy as np
 import soundfile as sf
 from scipy import signal
 
+from generate_local_voiceover import validate_pause
+
 
 CHUNK_LIMIT = 300
 SENTENCE_END = re.compile(r"""[.!?…]["'”’)\]]*$""")
@@ -159,10 +161,19 @@ def parse_args(argv=None):
         "--silence-duration", type=float, default=0.15, metavar="SECONDS",
         help="Extra silence between speech chunks (default: %(default)s, 0 disables it).",
     )
+    parser.add_argument("--paragraph-pause", type=float, default=0.0, metavar="SECONDS",
+                        help="Extra silence between paced paragraphs.")
+    parser.add_argument("--sentence-pause", type=float, default=0.0, metavar="SECONDS",
+                        help="Extra silence between sentences.")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     if not math.isfinite(args.silence_duration) or args.silence_duration < 0:
         parser.error("--silence-duration must be a finite, nonnegative number of seconds.")
+    try:
+        validate_pause(args.paragraph_pause)
+        validate_pause(args.sentence_pause)
+    except ValueError as exc:
+        parser.error(str(exc))
     return args
 
 
@@ -185,6 +196,7 @@ def main():
             sys.executable, str(Path(__file__).with_name("generate_local_voiceover.py")),
             "--model", "supertonic", "--voice", "M5", "--language", "en",
             "--speed", "0.94", "--steps", "12", "--silence-duration", str(args.silence_duration),
+            "--paragraph-pause", str(args.paragraph_pause), "--sentence-pause", str(args.sentence_pause),
             "--max-chunk-length", str(CHUNK_LIMIT), "--highpass", "50", "--bass-hz", "180",
             "--bass-db", "-0.75", "--input", str(source), "--output", str(base),
         ]

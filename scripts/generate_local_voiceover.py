@@ -6,15 +6,100 @@ Supertonic assets: huggingface.co/Supertone/supertonic-3
 
 import argparse
 import math
+import re
 import shutil
 import subprocess
 from pathlib import Path
 from uuid import uuid4
 
-import soundfile as sf
+
+PAUSE_MARKER = re.compile(r"(\[\s*pause\b[^\]]*(?:\]|$))", re.IGNORECASE)
+PAUSE_VALUE = re.compile(r"\[\s*pause\s*:\s*(\d+(?:\.\d*)?|\.\d+)\s*\]", re.IGNORECASE)
+PARAGRAPH_BREAK = re.compile(r"\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*")
+SENTENCE_BREAK = re.compile(r"""[.!?…।॥]+["'”’)\]]*\s+""")
+ABBREVIATION = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|e\.g|i\.e|etc)|\b[A-Z](?:\.[A-Z])*)\.$")
+
+
+def validate_pause(seconds):
+    if not math.isfinite(seconds) or not 0 <= seconds <= 60:
+        raise ValueError("Pause durations must be between 0 and 60 seconds.")
+    return seconds
+
+
+def split_sentences(text):
+    """Heuristic sentence boundaries; keep punctuation, decimals and common abbreviations."""
+    start = 0
+    for match in SENTENCE_BREAK.finditer(text):
+        end = match.end()
+        if not text[end:].strip():
+            break
+        prefix = text[start:match.start() + len(match.group().rstrip())]
+        if ABBREVIATION.search(prefix.rstrip("\"'”’)]")):
+            continue
+        yield prefix.strip()
+        start = end
+    if text[start:].strip():
+        yield text[start:].strip()
+
+
+def narration_segments(text, paragraph_pause=0.0, sentence_pause=0.0):
+    """Return speech strings and explicit/automatic pause floats in playback order."""
+    validate_pause(paragraph_pause)
+    validate_pause(sentence_pause)
+    segments = []
+    # Split explicit markers first: adjacent whitespace never adds another pause.
+    for i, part in enumerate(PAUSE_MARKER.split(text)):
+        if i % 2:
+            match = PAUSE_VALUE.fullmatch(part)
+            if not match:
+                raise ValueError(f"Invalid pause marker {part!r}; use [pause:0.6].")
+            segments.append(validate_pause(float(match.group(1))))
+            continue
+        if not part.strip():
+            continue
+        paragraphs = PARAGRAPH_BREAK.split(part.strip()) if paragraph_pause else [part.strip()]
+        for j, paragraph in enumerate(paragraphs):
+            paragraph = paragraph.strip()
+            if j:
+                segments.append(float(paragraph_pause))
+            sentences = list(split_sentences(paragraph)) if sentence_pause else [paragraph]
+            for k, sentence in enumerate(sentences):
+                if k:
+                    segments.append(float(sentence_pause))
+                segments.append(sentence)
+    if not any(isinstance(segment, str) and segment.strip() for segment in segments):
+        raise ValueError("Provide narration text, not only pause markers.")
+    return segments
+
+
+def synthesize_segments(segments, synthesize):
+    """Synthesize speech segments once, inserting zero samples at the actual model rate."""
+    import numpy as np
+
+    chunks = []
+    rate = None
+    pending = []
+    for segment in segments:
+        if not isinstance(segment, str):
+            pending.append(segment)
+            continue
+        audio, sample_rate = synthesize(segment)
+        audio = np.asarray(audio).reshape(-1)
+        if rate is not None and sample_rate != rate:
+            raise ValueError("TTS sample rate changed between segments.")
+        rate = sample_rate
+        for seconds in pending:
+            chunks.append(np.zeros(round(rate * seconds), dtype=audio.dtype))
+        pending.clear()
+        chunks.append(audio)
+    for seconds in pending:
+        chunks.append(np.zeros(round(rate * seconds), dtype=chunks[-1].dtype))
+    return np.concatenate(chunks), rate
 
 
 def main():
+    import soundfile as sf
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["kokoro", "supertonic"], required=True)
     parser.add_argument("--voice", required=True)
@@ -28,6 +113,10 @@ def main():
                              "Set synthesis and EQ values explicitly as in the README.")
     parser.add_argument("--steps", "--total-steps", type=int, default=8)
     parser.add_argument("--silence-duration", type=float, default=0.3)
+    parser.add_argument("--paragraph-pause", type=float, default=0.0, metavar="SECONDS",
+                        help="Extra silence between blank-line-separated paragraphs (both engines).")
+    parser.add_argument("--sentence-pause", type=float, default=0.0, metavar="SECONDS",
+                        help="Extra silence between sentences (both engines; heuristic splitting).")
     parser.add_argument("--max-chunk-length", type=int, default=300)
     parser.add_argument("--pitch", type=float, default=0, help="Pitch shift in semitones")
     parser.add_argument("--highpass", type=float, default=0, help="High-pass frequency in Hz; 0 disables")
@@ -39,6 +128,11 @@ def main():
     parser.add_argument("--treble-hz", type=float, default=8000)
     parser.add_argument("--lufs", type=float, default=None, help="Optional loudness normalization target")
     args = parser.parse_args()
+    try:
+        validate_pause(args.paragraph_pause)
+        validate_pause(args.sentence_pause)
+    except ValueError as exc:
+        parser.error(str(exc))
     numeric = [args.speed, args.silence_duration, args.pitch, args.highpass,
                args.bass_db, args.bass_hz, args.presence_db, args.presence_hz,
                args.treble_db, args.treble_hz]
@@ -73,6 +167,11 @@ def main():
     if not text or args.speed <= 0:
         parser.error("Provide nonempty text and a positive speed.")
 
+    try:
+        segments = narration_segments(text, args.paragraph_pause, args.sentence_pause)
+    except ValueError as exc:
+        parser.error(str(exc))
+
     if args.model == "kokoro":
         from kokoro_onnx import Kokoro
 
@@ -94,15 +193,21 @@ def main():
     temporary = args.output.with_name(f".{uuid4().hex}.wav")
     processed = temporary.with_name(f".{uuid4().hex}.wav")
     try:
-        if args.model == "kokoro":
-            samples, rate = engine.create(text, voice=args.voice, speed=args.speed, lang="hi" if language == "hi" else "en-us")
-        else:
+        def synthesize(segment):
+            if args.model == "kokoro":
+                return engine.create(segment, voice=args.voice, speed=args.speed,
+                                     lang="hi" if language == "hi" else "en-us")
             samples, _ = engine.synthesize(
-                text, voice_style=style, speed=args.speed, lang=language,
+                segment, voice_style=style, speed=args.speed, lang=language,
                 total_steps=args.steps, silence_duration=args.silence_duration,
                 max_chunk_length=args.max_chunk_length,
             )
-            rate = engine.sample_rate
+            return samples, engine.sample_rate
+
+        if len(segments) == 1:
+            samples, rate = synthesize(segments[0])
+        else:
+            samples, rate = synthesize_segments(segments, synthesize)
         sf.write(str(temporary), samples.reshape(-1), rate)
         if effects:
             filters = []

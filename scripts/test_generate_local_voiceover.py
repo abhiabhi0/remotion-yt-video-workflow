@@ -1,0 +1,119 @@
+"""Offline regression tests for pause parsing and sample assembly."""
+
+import unittest
+from pathlib import Path
+import sys
+import tempfile
+import types
+from unittest.mock import patch
+
+import numpy as np
+
+from generate_local_voiceover import main, narration_segments, synthesize_segments
+
+
+class PauseTests(unittest.TestCase):
+    def test_defaults_keep_full_text(self):
+        text = "First sentence. Second sentence.\n\nNext paragraph."
+        self.assertEqual(narration_segments(text), [text])
+
+    def test_priorities_and_windows_blank_lines(self):
+        text = 'First sentence. Second sentence.\r\n \r\nThird sentence.[pause:0.6]\n\nFourth sentence.'
+        self.assertEqual(narration_segments(text, .8, .2),
+                         ['First sentence.', .2, 'Second sentence.', .8,
+                          'Third sentence.', .6, 'Fourth sentence.'])
+
+    def test_zero_pause_overrides_defaults(self):
+        self.assertEqual(narration_segments("First.\n\n[pause:0]\n\nSecond.", .8, .2),
+                         ['First.', 0.0, 'Second.'])
+
+    def test_hindi_and_abbreviations(self):
+        self.assertEqual(narration_segments("पहला वाक्य। दूसरा वाक्य? फिर।", sentence_pause=.2),
+                         ["पहला वाक्य।", .2, "दूसरा वाक्य?", .2, "फिर।"])
+        self.assertEqual(narration_segments('Dr. Rao uses 3.14. "Got it?" Next.', sentence_pause=.2),
+                         ['Dr. Rao uses 3.14.', .2, '"Got it?"', .2, 'Next.'])
+
+    def test_invalid_durations_and_marker_only(self):
+        for text in ["[pause:0.6]", "Text [pause:-1]", "Text [pause:nan]",
+                     "Text [pause:61]", "Text [pause:]", "Text [pause:1"]:
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                narration_segments(text)
+        for seconds in [-1, 61, float("nan"), float("inf")]:
+            with self.subTest(seconds=seconds), self.assertRaises(ValueError):
+                narration_segments("Speech.", paragraph_pause=seconds)
+
+    def test_exact_samples_including_leading_and_trailing_pauses(self):
+        plan = narration_segments("[pause:.1] First.[pause:.2][pause:.3] Second.[pause:.4]")
+        calls = []
+
+        def synthesize(text):
+            calls.append(text)
+            return np.ones((1, 10), dtype=np.float32), 100
+
+        samples, rate = synthesize_segments(plan, synthesize)
+        self.assertEqual(rate, 100)
+        self.assertEqual(calls, ["First.", "Second."])
+        np.testing.assert_array_equal(samples, np.r_[np.zeros(10), np.ones(10),
+                                      np.zeros(50), np.ones(10), np.zeros(40)])
+
+    def test_sample_rate_mismatch(self):
+        rates = iter([100, 200])
+        with self.assertRaisesRegex(ValueError, "sample rate"):
+            synthesize_segments(["One", .2, "Two"],
+                                lambda _: (np.ones(10), next(rates)))
+
+    def test_cli_both_engines(self):
+        for model, voice in [("kokoro", "am_fenrir"), ("supertonic", "M5")]:
+            with self.subTest(model=model), tempfile.TemporaryDirectory() as folder:
+                calls = []
+                writes = []
+
+                class Kokoro:
+                    def __init__(self, *args):
+                        pass
+
+                    def get_voices(self):
+                        return ["am_fenrir"]
+
+                    def create(self, text, **kwargs):
+                        calls.append((text, kwargs))
+                        return np.ones(10, dtype=np.float32), 100
+
+                class TTS:
+                    sample_rate = 100
+
+                    def __init__(self, **kwargs):
+                        pass
+
+                    def get_voice_style(self, **kwargs):
+                        return "style"
+
+                    def synthesize(self, text, **kwargs):
+                        calls.append((text, kwargs))
+                        return np.ones((1, 10), dtype=np.float32), None
+
+                def write(path, samples, rate):
+                    writes.append((samples.copy(), rate))
+                    Path(path).touch()
+
+                source = Path(folder) / "input.txt"
+                output = Path(folder) / "out.wav"
+                source.write_text("First. Second.\n\n[pause:.4]\n\nThird.", encoding="utf-8")
+                args = ["generate_local_voiceover.py", "--model", model, "--voice", voice,
+                        "--input", str(source), "--output", str(output),
+                        "--speed", ".9", "--paragraph-pause", ".8", "--sentence-pause", ".2"]
+                fake_modules = {"kokoro_onnx": types.SimpleNamespace(Kokoro=Kokoro),
+                                "supertonic": types.SimpleNamespace(TTS=TTS),
+                                "soundfile": types.SimpleNamespace(write=write)}
+                with patch.dict(sys.modules, fake_modules), patch.object(sys, "argv", args):
+                    main()
+                self.assertEqual([text for text, _ in calls], ["First.", "Second.", "Third."])
+                self.assertTrue(all(kwargs["speed"] == .9 for _, kwargs in calls))
+                self.assertTrue(output.exists())
+                self.assertEqual(writes[0][1], 100)
+                np.testing.assert_array_equal(writes[0][0], np.r_[np.ones(10), np.zeros(20),
+                                              np.ones(10), np.zeros(40), np.ones(10)])
+
+
+if __name__ == "__main__":
+    unittest.main()
