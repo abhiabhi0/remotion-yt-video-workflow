@@ -5,6 +5,8 @@ description: Choose accurate, memorable visuals and animation techniques for any
 
 # Visual explanation design
 
+For spiritual content, follow the [spiritual editorial guide](../../../docs/workflows/common/spiritual-editorial.md). Carry the packaging motif into the opening. Test the first frame muted on a phone and identify what each visual change teaches.
+
 Use after content verification and narration beats. Choose the visual *grammar* from the idea rather than the channel.
 
 ## Reusable visual grammar

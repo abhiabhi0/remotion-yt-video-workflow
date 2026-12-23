@@ -9,6 +9,8 @@ description: >-
 
 # yt-package
 
+For spiritual content, follow the [spiritual editorial guide](../../../docs/workflows/common/spiritual-editorial.md). Compare the proposed title and thumbnail or feed frame with the actual opening and answer. Narrow unsupported promises.
+
 The title and the thumbnail are ONE unit. Writing them separately is why most packaging fails: the
 thumbnail repeats the title, and half the click surface says the same thing twice.
 

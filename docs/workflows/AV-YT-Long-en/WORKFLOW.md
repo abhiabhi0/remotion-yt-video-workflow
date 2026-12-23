@@ -1,5 +1,7 @@
 # AV-YT-Long-en — spiritual documentary
 
+Follow the [spiritual editorial guide](../common/spiritual-editorial.md). Plan the first 30 seconds alongside the title and thumbnail. Show a concrete example and deliver an early insight before extended context.
+
 **Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
 
 Reuse the existing `LongBookVideo` slot, 1920x1080 and actual local input schema. Follow [shared pipeline](../common/production-pipeline.md) and the **same** universal video skills used by technical videos.

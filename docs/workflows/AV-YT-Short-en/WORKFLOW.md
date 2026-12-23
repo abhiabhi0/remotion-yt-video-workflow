@@ -1,5 +1,7 @@
 # English Shorts · 1080 × 1920 · 30 fps
 
+Follow the [spiritual editorial guide](../common/spiritual-editorial.md). Check that each excerpt delivers a standalone insight in natural English. Follow the [shared pipeline](../common/production-pipeline.md) and stop at preview. The render commands below require explicit approval after preview.
+
 Run each command from the repository root in PowerShell. Each creates a separate H.264 MP4 with AAC audio. The local public folder supplies the narration, original scores, captions and artwork. Short 3 keeps the original composition ID.
 
 ## 01 · What Happens Between Two Thoughts?

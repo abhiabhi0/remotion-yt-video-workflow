@@ -8,6 +8,8 @@ description: Independently audit facts, copyright, timing, visual clarity, acces
 
 # Production quality gates
 
+For spiritual content, follow the [spiritual editorial guide](../../../docs/workflows/common/spiritual-editorial.md). Report promise and payoff timestamps, mobile readability, listening checks and measured mix levels separately. Mark missing evidence untested.
+
 Apply to spiritual, technical, Hindi, English, long-form and Shorts without different standards for factual honesty.
 
 ## Required gates

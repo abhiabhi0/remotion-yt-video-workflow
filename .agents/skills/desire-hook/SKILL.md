@@ -5,6 +5,8 @@ description: Mandatory audience-desire-first scripting for every new or revised 
 
 # Desire Hook
 
+For spiritual content, follow the [spiritual editorial guide](../../../docs/workflows/common/spiritual-editorial.md). Reject candidates whose central question disappears into background exposition. Choose one that leads naturally to an early insight and a concrete payoff.
+
 Use before writing narration or generating voiceover. The two source-inspired principles are lead with the desired outcome and tie it to a relatable character. The remaining steps below are locally authored extensions, not a reconstruction of the original method.
 
 ## Procedure

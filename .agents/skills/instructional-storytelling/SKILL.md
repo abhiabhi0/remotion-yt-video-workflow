@@ -5,6 +5,8 @@ description: Turn verified material into engaging, audience-aware narration with
 
 # Instructional storytelling
 
+For spiritual content, follow the [spiritual editorial guide](../../../docs/workflows/common/spiritual-editorial.md). Map each beat to a new discovery. Introduce a lived example early, explain the teaching in context and return to the example.
+
 Use this skill before storyboarding when new narration, restructuring, analogies or viewer-retention improvements are requested.
 
 1. Define audience prior knowledge, single core question, promised takeaway, and a one-sentence teaching thesis.

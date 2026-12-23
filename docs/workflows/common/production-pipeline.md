@@ -1,5 +1,7 @@
 # Shared video production pipeline
 
+For all spiritual projects use the [spiritual editorial guide](spiritual-editorial.md) at briefing, before asset creation, at preview and when reviewing published results.
+
 **Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
 
 Use one universal process for **technical, spiritual, educational, historical and creative videos**, at any aspect ratio or language. Slot-specific guides specify creative direction only. The canonical shared skill library is `.agents/skills/`.

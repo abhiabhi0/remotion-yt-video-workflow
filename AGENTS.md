@@ -1,5 +1,7 @@
 # Agent Routing & Project Rules
 
+**All spiritual videos and Shorts, in every language**, must follow [the spiritual editorial guide](docs/workflows/common/spiritual-editorial.md). Check audience, click appeal, opening promise, progression, lived experience and payoff before new production. Verify mobile visuals and sound at preview. Use available analytics to inform the next brief. Apply only the relevant stages for partial requests.
+
 **Mandatory Desire Hook:** Before creating or revising any narration/script, read `.agents/skills/desire-hook/SKILL.md` and apply its audience-outcome, relatable-character, candidate selection, curiosity and payoff rules in the requested language. Apply to every slot and standalone script request. Preserve approved narration or supplied voiceover; enhance visual hooks only unless rewriting is authorized. For narration-only/TTS requests output only the finished narration.
 
 ## 1. One shared skill library
