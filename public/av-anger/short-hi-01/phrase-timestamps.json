@@ -1,0 +1,1482 @@
+[
+  {
+    "id": 1,
+    "sentenceId": 1,
+    "text": "आप रोज़",
+    "start": 0.1,
+    "end": 0.68,
+    "duration": 0.58,
+    "wordCount": 2,
+    "wordStartIndex": 0,
+    "wordEndIndex": 1,
+    "words": [
+      {
+        "word": "आप",
+        "text": "आप",
+        "start": 0.1,
+        "end": 0.36
+      },
+      {
+        "word": "रोज़",
+        "text": "रोज़",
+        "start": 0.42,
+        "end": 0.68
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "sentenceId": 1,
+    "text": "ध्यान करते हैं,",
+    "start": 0.88,
+    "end": 1.841,
+    "duration": 0.961,
+    "wordCount": 3,
+    "wordStartIndex": 2,
+    "wordEndIndex": 4,
+    "words": [
+      {
+        "word": "ध्यान",
+        "text": "ध्यान",
+        "start": 0.88,
+        "end": 1.141
+      },
+      {
+        "word": "करते",
+        "text": "करते",
+        "start": 1.221,
+        "end": 1.481
+      },
+      {
+        "word": "हैं,",
+        "text": "हैं,",
+        "start": 1.521,
+        "end": 1.841
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "sentenceId": 1,
+    "text": "पूजा करते हैं,",
+    "start": 1.981,
+    "end": 2.881,
+    "duration": 0.9,
+    "wordCount": 3,
+    "wordStartIndex": 5,
+    "wordEndIndex": 7,
+    "words": [
+      {
+        "word": "पूजा",
+        "text": "पूजा",
+        "start": 1.981,
+        "end": 2.201
+      },
+      {
+        "word": "करते",
+        "text": "करते",
+        "start": 2.321,
+        "end": 2.561
+      },
+      {
+        "word": "हैं,",
+        "text": "हैं,",
+        "start": 2.621,
+        "end": 2.881
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "sentenceId": 1,
+    "text": "आध्यात्मिक किताबें पढ़ते हैं।",
+    "start": 3.062,
+    "end": 4.462,
+    "duration": 1.4,
+    "wordCount": 4,
+    "wordStartIndex": 8,
+    "wordEndIndex": 11,
+    "words": [
+      {
+        "word": "आध्यात्मिक",
+        "text": "आध्यात्मिक",
+        "start": 3.062,
+        "end": 3.542
+      },
+      {
+        "word": "किताबें",
+        "text": "किताबें",
+        "start": 3.602,
+        "end": 3.902
+      },
+      {
+        "word": "पढ़ते",
+        "text": "पढ़ते",
+        "start": 3.962,
+        "end": 4.222
+      },
+      {
+        "word": "हैं।",
+        "text": "हैं।",
+        "start": 4.282,
+        "end": 4.462
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "sentenceId": 2,
+    "text": "लेकिन कोई आपको",
+    "start": 4.562,
+    "end": 5.683,
+    "duration": 1.121,
+    "wordCount": 3,
+    "wordStartIndex": 12,
+    "wordEndIndex": 14,
+    "words": [
+      {
+        "word": "लेकिन",
+        "text": "लेकिन",
+        "start": 4.562,
+        "end": 4.722
+      },
+      {
+        "word": "कोई",
+        "text": "कोई",
+        "start": 4.862,
+        "end": 5.103
+      },
+      {
+        "word": "आपको",
+        "text": "आपको",
+        "start": 5.243,
+        "end": 5.683
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "sentenceId": 2,
+    "text": "दो शब्द बुरे बोल दे,",
+    "start": 5.783,
+    "end": 6.843,
+    "duration": 1.06,
+    "wordCount": 5,
+    "wordStartIndex": 15,
+    "wordEndIndex": 19,
+    "words": [
+      {
+        "word": "दो",
+        "text": "दो",
+        "start": 5.783,
+        "end": 5.923
+      },
+      {
+        "word": "शब्द",
+        "text": "शब्द",
+        "start": 6.003,
+        "end": 6.203
+      },
+      {
+        "word": "बुरे",
+        "text": "बुरे",
+        "start": 6.303,
+        "end": 6.483
+      },
+      {
+        "word": "बोल",
+        "text": "बोल",
+        "start": 6.543,
+        "end": 6.703
+      },
+      {
+        "word": "दे,",
+        "text": "दे,",
+        "start": 6.763,
+        "end": 6.843
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "sentenceId": 2,
+    "text": "तो आपको",
+    "start": 6.923,
+    "end": 7.184,
+    "duration": 0.261,
+    "wordCount": 2,
+    "wordStartIndex": 20,
+    "wordEndIndex": 21,
+    "words": [
+      {
+        "word": "तो",
+        "text": "तो",
+        "start": 6.923,
+        "end": 6.964
+      },
+      {
+        "word": "आपको",
+        "text": "आपको",
+        "start": 6.984,
+        "end": 7.184
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "sentenceId": 2,
+    "text": "गुस्सा आ जाता है।",
+    "start": 7.224,
+    "end": 7.924,
+    "duration": 0.7,
+    "wordCount": 4,
+    "wordStartIndex": 22,
+    "wordEndIndex": 25,
+    "words": [
+      {
+        "word": "गुस्सा",
+        "text": "गुस्सा",
+        "start": 7.224,
+        "end": 7.424
+      },
+      {
+        "word": "आ",
+        "text": "आ",
+        "start": 7.444,
+        "end": 7.504
+      },
+      {
+        "word": "जाता",
+        "text": "जाता",
+        "start": 7.544,
+        "end": 7.744
+      },
+      {
+        "word": "है।",
+        "text": "है।",
+        "start": 7.764,
+        "end": 7.924
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "sentenceId": 3,
+    "text": "और जब गुस्सा",
+    "start": 8.004,
+    "end": 8.684,
+    "duration": 0.68,
+    "wordCount": 3,
+    "wordStartIndex": 26,
+    "wordEndIndex": 28,
+    "words": [
+      {
+        "word": "और",
+        "text": "और",
+        "start": 8.004,
+        "end": 8.124
+      },
+      {
+        "word": "जब",
+        "text": "जब",
+        "start": 8.164,
+        "end": 8.304
+      },
+      {
+        "word": "गुस्सा",
+        "text": "गुस्सा",
+        "start": 8.384,
+        "end": 8.684
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "sentenceId": 3,
+    "text": "शांत होता है,",
+    "start": 8.764,
+    "end": 9.445,
+    "duration": 0.681,
+    "wordCount": 3,
+    "wordStartIndex": 29,
+    "wordEndIndex": 31,
+    "words": [
+      {
+        "word": "शांत",
+        "text": "शांत",
+        "start": 8.764,
+        "end": 8.965
+      },
+      {
+        "word": "होता",
+        "text": "होता",
+        "start": 9.005,
+        "end": 9.245
+      },
+      {
+        "word": "है,",
+        "text": "है,",
+        "start": 9.285,
+        "end": 9.445
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "sentenceId": 3,
+    "text": "तो मन में",
+    "start": 9.525,
+    "end": 9.885,
+    "duration": 0.36,
+    "wordCount": 3,
+    "wordStartIndex": 32,
+    "wordEndIndex": 34,
+    "words": [
+      {
+        "word": "तो",
+        "text": "तो",
+        "start": 9.525,
+        "end": 9.605
+      },
+      {
+        "word": "मन",
+        "text": "मन",
+        "start": 9.625,
+        "end": 9.765
+      },
+      {
+        "word": "में",
+        "text": "में",
+        "start": 9.805,
+        "end": 9.885
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "sentenceId": 3,
+    "text": "एक सवाल उठता है।",
+    "start": 9.905,
+    "end": 10.785,
+    "duration": 0.88,
+    "wordCount": 4,
+    "wordStartIndex": 35,
+    "wordEndIndex": 38,
+    "words": [
+      {
+        "word": "एक",
+        "text": "एक",
+        "start": 9.905,
+        "end": 9.965
+      },
+      {
+        "word": "सवाल",
+        "text": "सवाल",
+        "start": 10.025,
+        "end": 10.265
+      },
+      {
+        "word": "उठता",
+        "text": "उठता",
+        "start": 10.285,
+        "end": 10.525
+      },
+      {
+        "word": "है।",
+        "text": "है।",
+        "start": 10.565,
+        "end": 10.785
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "sentenceId": 4,
+    "text": "इतना सब",
+    "start": 10.805,
+    "end": 11.406,
+    "duration": 0.601,
+    "wordCount": 2,
+    "wordStartIndex": 39,
+    "wordEndIndex": 40,
+    "words": [
+      {
+        "word": "इतना",
+        "text": "इतना",
+        "start": 10.805,
+        "end": 11.206
+      },
+      {
+        "word": "सब",
+        "text": "सब",
+        "start": 11.306,
+        "end": 11.406
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "sentenceId": 4,
+    "text": "करने के बाद भी,",
+    "start": 11.526,
+    "end": 12.426,
+    "duration": 0.9,
+    "wordCount": 4,
+    "wordStartIndex": 41,
+    "wordEndIndex": 44,
+    "words": [
+      {
+        "word": "करने",
+        "text": "करने",
+        "start": 11.526,
+        "end": 11.786
+      },
+      {
+        "word": "के",
+        "text": "के",
+        "start": 11.846,
+        "end": 11.946
+      },
+      {
+        "word": "बाद",
+        "text": "बाद",
+        "start": 12.026,
+        "end": 12.226
+      },
+      {
+        "word": "भी,",
+        "text": "भी,",
+        "start": 12.286,
+        "end": 12.426
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "sentenceId": 4,
+    "text": "आखिर मुझमें क्या बदला?",
+    "start": 12.546,
+    "end": 13.627,
+    "duration": 1.081,
+    "wordCount": 4,
+    "wordStartIndex": 45,
+    "wordEndIndex": 48,
+    "words": [
+      {
+        "word": "आखिर",
+        "text": "आखिर",
+        "start": 12.546,
+        "end": 12.726
+      },
+      {
+        "word": "मुझमें",
+        "text": "मुझमें",
+        "start": 12.766,
+        "end": 13.007
+      },
+      {
+        "word": "क्या",
+        "text": "क्या",
+        "start": 13.087,
+        "end": 13.227
+      },
+      {
+        "word": "बदला?",
+        "text": "बदला?",
+        "start": 13.267,
+        "end": 13.627
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "sentenceId": 5,
+    "text": "श्री अरविंदो से",
+    "start": 13.647,
+    "end": 14.167,
+    "duration": 0.52,
+    "wordCount": 3,
+    "wordStartIndex": 49,
+    "wordEndIndex": 51,
+    "words": [
+      {
+        "word": "श्री",
+        "text": "श्री",
+        "start": 13.647,
+        "end": 13.747
+      },
+      {
+        "word": "अरविंदो",
+        "text": "अरविंदो",
+        "start": 13.767,
+        "end": 14.067
+      },
+      {
+        "word": "से",
+        "text": "से",
+        "start": 14.107,
+        "end": 14.167
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "sentenceId": 5,
+    "text": "पूछा गया कि",
+    "start": 14.227,
+    "end": 14.787,
+    "duration": 0.56,
+    "wordCount": 3,
+    "wordStartIndex": 52,
+    "wordEndIndex": 54,
+    "words": [
+      {
+        "word": "पूछा",
+        "text": "पूछा",
+        "start": 14.227,
+        "end": 14.427
+      },
+      {
+        "word": "गया",
+        "text": "गया",
+        "start": 14.507,
+        "end": 14.647
+      },
+      {
+        "word": "कि",
+        "text": "कि",
+        "start": 14.707,
+        "end": 14.787
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "sentenceId": 5,
+    "text": "क्या योग के मार्ग पर",
+    "start": 14.867,
+    "end": 15.768,
+    "duration": 0.901,
+    "wordCount": 5,
+    "wordStartIndex": 55,
+    "wordEndIndex": 59,
+    "words": [
+      {
+        "word": "क्या",
+        "text": "क्या",
+        "start": 14.867,
+        "end": 15.028
+      },
+      {
+        "word": "योग",
+        "text": "योग",
+        "start": 15.108,
+        "end": 15.208
+      },
+      {
+        "word": "के",
+        "text": "के",
+        "start": 15.268,
+        "end": 15.328
+      },
+      {
+        "word": "मार्ग",
+        "text": "मार्ग",
+        "start": 15.388,
+        "end": 15.628
+      },
+      {
+        "word": "पर",
+        "text": "पर",
+        "start": 15.688,
+        "end": 15.768
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "sentenceId": 5,
+    "text": "चलने से पहले",
+    "start": 15.868,
+    "end": 16.528,
+    "duration": 0.66,
+    "wordCount": 3,
+    "wordStartIndex": 60,
+    "wordEndIndex": 62,
+    "words": [
+      {
+        "word": "चलने",
+        "text": "चलने",
+        "start": 15.868,
+        "end": 16.068
+      },
+      {
+        "word": "से",
+        "text": "से",
+        "start": 16.128,
+        "end": 16.188
+      },
+      {
+        "word": "पहले",
+        "text": "पहले",
+        "start": 16.248,
+        "end": 16.528
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "sentenceId": 5,
+    "text": "अपने स्वभाव को",
+    "start": 16.628,
+    "end": 17.389,
+    "duration": 0.761,
+    "wordCount": 3,
+    "wordStartIndex": 63,
+    "wordEndIndex": 65,
+    "words": [
+      {
+        "word": "अपने",
+        "text": "अपने",
+        "start": 16.628,
+        "end": 16.808
+      },
+      {
+        "word": "स्वभाव",
+        "text": "स्वभाव",
+        "start": 16.888,
+        "end": 17.229
+      },
+      {
+        "word": "को",
+        "text": "को",
+        "start": 17.309,
+        "end": 17.389
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "sentenceId": 5,
+    "text": "पूरी तरह शुद्ध",
+    "start": 17.469,
+    "end": 18.149,
+    "duration": 0.68,
+    "wordCount": 3,
+    "wordStartIndex": 66,
+    "wordEndIndex": 68,
+    "words": [
+      {
+        "word": "पूरी",
+        "text": "पूरी",
+        "start": 17.469,
+        "end": 17.669
+      },
+      {
+        "word": "तरह",
+        "text": "तरह",
+        "start": 17.729,
+        "end": 17.889
+      },
+      {
+        "word": "शुद्ध",
+        "text": "शुद्ध",
+        "start": 17.969,
+        "end": 18.149
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "sentenceId": 5,
+    "text": "करना ज़रूरी है?",
+    "start": 18.209,
+    "end": 18.89,
+    "duration": 0.681,
+    "wordCount": 3,
+    "wordStartIndex": 69,
+    "wordEndIndex": 71,
+    "words": [
+      {
+        "word": "करना",
+        "text": "करना",
+        "start": 18.209,
+        "end": 18.429
+      },
+      {
+        "word": "ज़रूरी",
+        "text": "ज़रूरी",
+        "start": 18.489,
+        "end": 18.729
+      },
+      {
+        "word": "है?",
+        "text": "है?",
+        "start": 18.769,
+        "end": 18.89
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "sentenceId": 6,
+    "text": "उन्होंने कहा कि",
+    "start": 18.99,
+    "end": 19.73,
+    "duration": 0.74,
+    "wordCount": 3,
+    "wordStartIndex": 72,
+    "wordEndIndex": 74,
+    "words": [
+      {
+        "word": "उन्होंने",
+        "text": "उन्होंने",
+        "start": 18.99,
+        "end": 19.21
+      },
+      {
+        "word": "कहा",
+        "text": "कहा",
+        "start": 19.27,
+        "end": 19.53
+      },
+      {
+        "word": "कि",
+        "text": "कि",
+        "start": 19.61,
+        "end": 19.73
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "sentenceId": 6,
+    "text": "ऐसा कहना ही",
+    "start": 19.75,
+    "end": 20.47,
+    "duration": 0.72,
+    "wordCount": 3,
+    "wordStartIndex": 75,
+    "wordEndIndex": 77,
+    "words": [
+      {
+        "word": "ऐसा",
+        "text": "ऐसा",
+        "start": 19.75,
+        "end": 20.07
+      },
+      {
+        "word": "कहना",
+        "text": "कहना",
+        "start": 20.15,
+        "end": 20.37
+      },
+      {
+        "word": "ही",
+        "text": "ही",
+        "start": 20.41,
+        "end": 20.47
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "sentenceId": 6,
+    "text": "बेतुका है।",
+    "start": 20.55,
+    "end": 21.111,
+    "duration": 0.561,
+    "wordCount": 2,
+    "wordStartIndex": 78,
+    "wordEndIndex": 79,
+    "words": [
+      {
+        "word": "बेतुका",
+        "text": "बेतुका",
+        "start": 20.55,
+        "end": 20.891
+      },
+      {
+        "word": "है।",
+        "text": "है।",
+        "start": 20.951,
+        "end": 21.111
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "sentenceId": 7,
+    "text": "उनके अनुसार,",
+    "start": 21.171,
+    "end": 21.711,
+    "duration": 0.54,
+    "wordCount": 2,
+    "wordStartIndex": 80,
+    "wordEndIndex": 81,
+    "words": [
+      {
+        "word": "उनके",
+        "text": "उनके",
+        "start": 21.171,
+        "end": 21.331
+      },
+      {
+        "word": "अनुसार,",
+        "text": "अनुसार,",
+        "start": 21.351,
+        "end": 21.711
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "sentenceId": 7,
+    "text": "जब हमारे भीतर",
+    "start": 21.851,
+    "end": 22.571,
+    "duration": 0.72,
+    "wordCount": 3,
+    "wordStartIndex": 82,
+    "wordEndIndex": 84,
+    "words": [
+      {
+        "word": "जब",
+        "text": "जब",
+        "start": 21.851,
+        "end": 21.911
+      },
+      {
+        "word": "हमारे",
+        "text": "हमारे",
+        "start": 21.931,
+        "end": 22.171
+      },
+      {
+        "word": "भीतर",
+        "text": "भीतर",
+        "start": 22.231,
+        "end": 22.571
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "sentenceId": 7,
+    "text": "क्रोध जैसी भावनाएँ उठें,",
+    "start": 22.711,
+    "end": 24.072,
+    "duration": 1.361,
+    "wordCount": 4,
+    "wordStartIndex": 85,
+    "wordEndIndex": 88,
+    "words": [
+      {
+        "word": "क्रोध",
+        "text": "क्रोध",
+        "start": 22.711,
+        "end": 22.952
+      },
+      {
+        "word": "जैसी",
+        "text": "जैसी",
+        "start": 23.012,
+        "end": 23.232
+      },
+      {
+        "word": "भावनाएँ",
+        "text": "भावनाएँ",
+        "start": 23.312,
+        "end": 23.732
+      },
+      {
+        "word": "उठें,",
+        "text": "उठें,",
+        "start": 23.792,
+        "end": 24.072
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "sentenceId": 7,
+    "text": "तो हमें अपने भीतर",
+    "start": 24.192,
+    "end": 24.953,
+    "duration": 0.761,
+    "wordCount": 4,
+    "wordStartIndex": 89,
+    "wordEndIndex": 92,
+    "words": [
+      {
+        "word": "तो",
+        "text": "तो",
+        "start": 24.192,
+        "end": 24.252
+      },
+      {
+        "word": "हमें",
+        "text": "हमें",
+        "start": 24.272,
+        "end": 24.452
+      },
+      {
+        "word": "अपने",
+        "text": "अपने",
+        "start": 24.472,
+        "end": 24.612
+      },
+      {
+        "word": "भीतर",
+        "text": "भीतर",
+        "start": 24.672,
+        "end": 24.953
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "sentenceId": 7,
+    "text": "परिवर्तन की इच्छा",
+    "start": 25.013,
+    "end": 25.693,
+    "duration": 0.68,
+    "wordCount": 3,
+    "wordStartIndex": 93,
+    "wordEndIndex": 95,
+    "words": [
+      {
+        "word": "परिवर्तन",
+        "text": "परिवर्तन",
+        "start": 25.013,
+        "end": 25.393
+      },
+      {
+        "word": "की",
+        "text": "की",
+        "start": 25.453,
+        "end": 25.513
+      },
+      {
+        "word": "इच्छा",
+        "text": "इच्छा",
+        "start": 25.533,
+        "end": 25.693
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "sentenceId": 7,
+    "text": "बनाए रखनी चाहिए,",
+    "start": 25.733,
+    "end": 26.493,
+    "duration": 0.76,
+    "wordCount": 3,
+    "wordStartIndex": 96,
+    "wordEndIndex": 98,
+    "words": [
+      {
+        "word": "बनाए",
+        "text": "बनाए",
+        "start": 25.733,
+        "end": 25.913
+      },
+      {
+        "word": "रखनी",
+        "text": "रखनी",
+        "start": 25.933,
+        "end": 26.153
+      },
+      {
+        "word": "चाहिए,",
+        "text": "चाहिए,",
+        "start": 26.213,
+        "end": 26.493
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "sentenceId": 7,
+    "text": "उन आवेगों के वश में",
+    "start": 26.613,
+    "end": 27.614,
+    "duration": 1.001,
+    "wordCount": 5,
+    "wordStartIndex": 99,
+    "wordEndIndex": 103,
+    "words": [
+      {
+        "word": "उन",
+        "text": "उन",
+        "start": 26.613,
+        "end": 26.713
+      },
+      {
+        "word": "आवेगों",
+        "text": "आवेगों",
+        "start": 26.813,
+        "end": 27.134
+      },
+      {
+        "word": "के",
+        "text": "के",
+        "start": 27.194,
+        "end": 27.254
+      },
+      {
+        "word": "वश",
+        "text": "वश",
+        "start": 27.274,
+        "end": 27.414
+      },
+      {
+        "word": "में",
+        "text": "में",
+        "start": 27.534,
+        "end": 27.614
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "sentenceId": 7,
+    "text": "आने से बचना चाहिए",
+    "start": 27.634,
+    "end": 28.895,
+    "duration": 1.261,
+    "wordCount": 4,
+    "wordStartIndex": 104,
+    "wordEndIndex": 107,
+    "words": [
+      {
+        "word": "आने",
+        "text": "आने",
+        "start": 27.634,
+        "end": 27.814
+      },
+      {
+        "word": "से",
+        "text": "से",
+        "start": 27.894,
+        "end": 28.074
+      },
+      {
+        "word": "बचना",
+        "text": "बचना",
+        "start": 28.234,
+        "end": 28.494
+      },
+      {
+        "word": "चाहिए",
+        "text": "चाहिए",
+        "start": 28.574,
+        "end": 28.895
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "sentenceId": 7,
+    "text": "और ईश्वर से",
+    "start": 29.075,
+    "end": 29.775,
+    "duration": 0.7,
+    "wordCount": 3,
+    "wordStartIndex": 108,
+    "wordEndIndex": 110,
+    "words": [
+      {
+        "word": "और",
+        "text": "और",
+        "start": 29.075,
+        "end": 29.235
+      },
+      {
+        "word": "ईश्वर",
+        "text": "ईश्वर",
+        "start": 29.335,
+        "end": 29.615
+      },
+      {
+        "word": "से",
+        "text": "से",
+        "start": 29.695,
+        "end": 29.775
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "sentenceId": 7,
+    "text": "सहायता माँगनी चाहिए।",
+    "start": 29.855,
+    "end": 30.996,
+    "duration": 1.141,
+    "wordCount": 3,
+    "wordStartIndex": 111,
+    "wordEndIndex": 113,
+    "words": [
+      {
+        "word": "सहायता",
+        "text": "सहायता",
+        "start": 29.855,
+        "end": 30.255
+      },
+      {
+        "word": "माँगनी",
+        "text": "माँगनी",
+        "start": 30.375,
+        "end": 30.635
+      },
+      {
+        "word": "चाहिए।",
+        "text": "चाहिए।",
+        "start": 30.695,
+        "end": 30.996
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "sentenceId": 8,
+    "text": "याद रखिए,",
+    "start": 31.136,
+    "end": 31.576,
+    "duration": 0.44,
+    "wordCount": 2,
+    "wordStartIndex": 114,
+    "wordEndIndex": 115,
+    "words": [
+      {
+        "word": "याद",
+        "text": "याद",
+        "start": 31.136,
+        "end": 31.356
+      },
+      {
+        "word": "रखिए,",
+        "text": "रखिए,",
+        "start": 31.416,
+        "end": 31.576
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "sentenceId": 8,
+    "text": "आध्यात्मिक यात्रा",
+    "start": 31.696,
+    "end": 32.396,
+    "duration": 0.7,
+    "wordCount": 2,
+    "wordStartIndex": 116,
+    "wordEndIndex": 117,
+    "words": [
+      {
+        "word": "आध्यात्मिक",
+        "text": "आध्यात्मिक",
+        "start": 31.696,
+        "end": 32.076
+      },
+      {
+        "word": "यात्रा",
+        "text": "यात्रा",
+        "start": 32.156,
+        "end": 32.396
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "sentenceId": 8,
+    "text": "शुरू करने के लिए",
+    "start": 32.476,
+    "end": 33.077,
+    "duration": 0.601,
+    "wordCount": 4,
+    "wordStartIndex": 118,
+    "wordEndIndex": 121,
+    "words": [
+      {
+        "word": "शुरू",
+        "text": "शुरू",
+        "start": 32.476,
+        "end": 32.596
+      },
+      {
+        "word": "करने",
+        "text": "करने",
+        "start": 32.656,
+        "end": 32.837
+      },
+      {
+        "word": "के",
+        "text": "के",
+        "start": 32.897,
+        "end": 32.957
+      },
+      {
+        "word": "लिए",
+        "text": "लिए",
+        "start": 32.977,
+        "end": 33.077
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "sentenceId": 8,
+    "text": "आपको अपनी",
+    "start": 33.137,
+    "end": 33.737,
+    "duration": 0.6,
+    "wordCount": 2,
+    "wordStartIndex": 122,
+    "wordEndIndex": 123,
+    "words": [
+      {
+        "word": "आपको",
+        "text": "आपको",
+        "start": 33.137,
+        "end": 33.357
+      },
+      {
+        "word": "अपनी",
+        "text": "अपनी",
+        "start": 33.397,
+        "end": 33.737
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "sentenceId": 8,
+    "text": "सभी कमियों को",
+    "start": 34.017,
+    "end": 34.677,
+    "duration": 0.66,
+    "wordCount": 3,
+    "wordStartIndex": 124,
+    "wordEndIndex": 126,
+    "words": [
+      {
+        "word": "सभी",
+        "text": "सभी",
+        "start": 34.017,
+        "end": 34.217
+      },
+      {
+        "word": "कमियों",
+        "text": "कमियों",
+        "start": 34.277,
+        "end": 34.497
+      },
+      {
+        "word": "को",
+        "text": "को",
+        "start": 34.557,
+        "end": 34.677
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "sentenceId": 8,
+    "text": "पहले दूर करने की",
+    "start": 34.757,
+    "end": 35.558,
+    "duration": 0.801,
+    "wordCount": 4,
+    "wordStartIndex": 127,
+    "wordEndIndex": 130,
+    "words": [
+      {
+        "word": "पहले",
+        "text": "पहले",
+        "start": 34.757,
+        "end": 34.998
+      },
+      {
+        "word": "दूर",
+        "text": "दूर",
+        "start": 35.078,
+        "end": 35.218
+      },
+      {
+        "word": "करने",
+        "text": "करने",
+        "start": 35.258,
+        "end": 35.438
+      },
+      {
+        "word": "की",
+        "text": "की",
+        "start": 35.498,
+        "end": 35.558
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "sentenceId": 8,
+    "text": "ज़रूरत नहीं है।",
+    "start": 35.618,
+    "end": 36.238,
+    "duration": 0.62,
+    "wordCount": 3,
+    "wordStartIndex": 131,
+    "wordEndIndex": 133,
+    "words": [
+      {
+        "word": "ज़रूरत",
+        "text": "ज़रूरत",
+        "start": 35.618,
+        "end": 35.878
+      },
+      {
+        "word": "नहीं",
+        "text": "नहीं",
+        "start": 35.918,
+        "end": 36.058
+      },
+      {
+        "word": "है।",
+        "text": "है।",
+        "start": 36.118,
+        "end": 36.238
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "sentenceId": 9,
+    "text": "उन कमियों को",
+    "start": 36.358,
+    "end": 36.899,
+    "duration": 0.541,
+    "wordCount": 3,
+    "wordStartIndex": 134,
+    "wordEndIndex": 136,
+    "words": [
+      {
+        "word": "उन",
+        "text": "उन",
+        "start": 36.358,
+        "end": 36.438
+      },
+      {
+        "word": "कमियों",
+        "text": "कमियों",
+        "start": 36.538,
+        "end": 36.779
+      },
+      {
+        "word": "को",
+        "text": "को",
+        "start": 36.819,
+        "end": 36.899
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "sentenceId": 9,
+    "text": "दूर करना भी",
+    "start": 36.939,
+    "end": 37.539,
+    "duration": 0.6,
+    "wordCount": 3,
+    "wordStartIndex": 137,
+    "wordEndIndex": 139,
+    "words": [
+      {
+        "word": "दूर",
+        "text": "दूर",
+        "start": 36.939,
+        "end": 37.059
+      },
+      {
+        "word": "करना",
+        "text": "करना",
+        "start": 37.119,
+        "end": 37.339
+      },
+      {
+        "word": "भी",
+        "text": "भी",
+        "start": 37.399,
+        "end": 37.539
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "sentenceId": 9,
+    "text": "आपकी आध्यात्मिक यात्रा",
+    "start": 37.719,
+    "end": 38.84,
+    "duration": 1.121,
+    "wordCount": 3,
+    "wordStartIndex": 140,
+    "wordEndIndex": 142,
+    "words": [
+      {
+        "word": "आपकी",
+        "text": "आपकी",
+        "start": 37.719,
+        "end": 38.039
+      },
+      {
+        "word": "आध्यात्मिक",
+        "text": "आध्यात्मिक",
+        "start": 38.059,
+        "end": 38.599
+      },
+      {
+        "word": "यात्रा",
+        "text": "यात्रा",
+        "start": 38.639,
+        "end": 38.84
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "sentenceId": 9,
+    "text": "का ही हिस्सा है।",
+    "start": 38.9,
+    "end": 39.4,
+    "duration": 0.5,
+    "wordCount": 4,
+    "wordStartIndex": 143,
+    "wordEndIndex": 146,
+    "words": [
+      {
+        "word": "का",
+        "text": "का",
+        "start": 38.9,
+        "end": 38.96
+      },
+      {
+        "word": "ही",
+        "text": "ही",
+        "start": 38.98,
+        "end": 39.06
+      },
+      {
+        "word": "हिस्सा",
+        "text": "हिस्सा",
+        "start": 39.08,
+        "end": 39.32
+      },
+      {
+        "word": "है।",
+        "text": "है।",
+        "start": 39.36,
+        "end": 39.4
+      }
+    ]
+  }
+]

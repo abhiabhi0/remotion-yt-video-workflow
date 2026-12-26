@@ -1,0 +1,1708 @@
+{
+  "slot": "AV-YT-Short-hi",
+  "compositionId": "BookShort",
+  "episode": "anger-hi",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 1193,
+  "frameConvention": "Global [startFrame,endFrameExclusive). Seconds rounded to 6 decimals. Source phrase and word numbers are one-based. Frame grid uses decimal half up.",
+  "sourceFiles": [
+    "phrase-timestamps.json",
+    "word-timestamps.json",
+    "sentence-timestamps.json"
+  ],
+  "colors": {
+    "ivory": "#FFF4DF",
+    "gold": "#F8D487",
+    "crimson": "#FF9593",
+    "matte": "#17100D"
+  },
+  "styles": {
+    "body": {
+      "fontFamily": "Mukta",
+      "weight": 600,
+      "fontSizePx": 80,
+      "lineHeight": 1.32
+    },
+    "opening": {
+      "fontFamily": "Mukta",
+      "weight": 700,
+      "fontSizePx": 78,
+      "lineHeight": 1.32
+    },
+    "question": {
+      "fontFamily": "Mukta",
+      "weight": 700,
+      "fontSizePx": 84,
+      "lineHeight": 1.32
+    },
+    "name": {
+      "fontFamily": "Noto Sans Devanagari",
+      "weight": 600,
+      "fontSizePx": 72,
+      "lineHeight": 1.32
+    },
+    "answer": {
+      "fontFamily": "Tiro Devanagari Hindi",
+      "weight": 400,
+      "fontSizePx": 92,
+      "lineHeight": 1.32
+    },
+    "final": {
+      "fontFamily": "Mukta",
+      "weight": 600,
+      "fontSizePx": 73,
+      "lineHeight": 1.32
+    }
+  },
+  "layout": {
+    "centerX": 505,
+    "maxWidthPx": 850,
+    "topLimit": 180,
+    "bottomLimit": 1480,
+    "lineCenterSpacingPx": 112,
+    "language": "hi",
+    "fallback": "Noto Sans Devanagari",
+    "letterSpacingPx": 0,
+    "primaryColor": "ivory",
+    "rowPlacement": "Single row at centerY. For two rows reserve centerY minus 56 and plus 56, even before row two appears."
+  },
+  "animation": {
+    "entry": "Swap instantly at full opacity. Show each complete line from its fromFrame to parent end, no layout change.",
+    "tint": "Interpolate ivory to target on whole words using 1-(1-t)^3, clamp t from startFrame to fullColorFrame. Hold until endFrameExclusive. Never change size or weight.",
+    "exit": "Hard replace. Hold final lines through frame 1192."
+  },
+  "phrases": [
+    {
+      "id": 1,
+      "sentenceId": 1,
+      "text": "आप रोज़",
+      "firstWord": 1,
+      "lastWord": 2,
+      "spokenStartSec": 0.1,
+      "spokenEndSec": 0.68,
+      "onsetFrame": 3,
+      "speechEndFrameExclusive": 20,
+      "cueId": "C01"
+    },
+    {
+      "id": 2,
+      "sentenceId": 1,
+      "text": "ध्यान करते हैं,",
+      "firstWord": 3,
+      "lastWord": 5,
+      "spokenStartSec": 0.88,
+      "spokenEndSec": 1.841,
+      "onsetFrame": 26,
+      "speechEndFrameExclusive": 55,
+      "cueId": "C01"
+    },
+    {
+      "id": 3,
+      "sentenceId": 1,
+      "text": "पूजा करते हैं,",
+      "firstWord": 6,
+      "lastWord": 8,
+      "spokenStartSec": 1.981,
+      "spokenEndSec": 2.881,
+      "onsetFrame": 59,
+      "speechEndFrameExclusive": 86,
+      "cueId": "C02"
+    },
+    {
+      "id": 4,
+      "sentenceId": 1,
+      "text": "आध्यात्मिक किताबें पढ़ते हैं।",
+      "firstWord": 9,
+      "lastWord": 12,
+      "spokenStartSec": 3.062,
+      "spokenEndSec": 4.462,
+      "onsetFrame": 92,
+      "speechEndFrameExclusive": 134,
+      "cueId": "C03"
+    },
+    {
+      "id": 5,
+      "sentenceId": 2,
+      "text": "लेकिन कोई आपको",
+      "firstWord": 13,
+      "lastWord": 15,
+      "spokenStartSec": 4.562,
+      "spokenEndSec": 5.683,
+      "onsetFrame": 137,
+      "speechEndFrameExclusive": 170,
+      "cueId": "C04"
+    },
+    {
+      "id": 6,
+      "sentenceId": 2,
+      "text": "दो शब्द बुरे बोल दे,",
+      "firstWord": 16,
+      "lastWord": 20,
+      "spokenStartSec": 5.783,
+      "spokenEndSec": 6.843,
+      "onsetFrame": 173,
+      "speechEndFrameExclusive": 205,
+      "cueId": "C05"
+    },
+    {
+      "id": 7,
+      "sentenceId": 2,
+      "text": "तो आपको",
+      "firstWord": 21,
+      "lastWord": 22,
+      "spokenStartSec": 6.923,
+      "spokenEndSec": 7.184,
+      "onsetFrame": 208,
+      "speechEndFrameExclusive": 216,
+      "cueId": "C06"
+    },
+    {
+      "id": 8,
+      "sentenceId": 2,
+      "text": "गुस्सा आ जाता है।",
+      "firstWord": 23,
+      "lastWord": 26,
+      "spokenStartSec": 7.224,
+      "spokenEndSec": 7.924,
+      "onsetFrame": 217,
+      "speechEndFrameExclusive": 238,
+      "cueId": "C06"
+    },
+    {
+      "id": 9,
+      "sentenceId": 3,
+      "text": "और जब गुस्सा",
+      "firstWord": 27,
+      "lastWord": 29,
+      "spokenStartSec": 8.004,
+      "spokenEndSec": 8.684,
+      "onsetFrame": 240,
+      "speechEndFrameExclusive": 261,
+      "cueId": "C07"
+    },
+    {
+      "id": 10,
+      "sentenceId": 3,
+      "text": "शांत होता है,",
+      "firstWord": 30,
+      "lastWord": 32,
+      "spokenStartSec": 8.764,
+      "spokenEndSec": 9.445,
+      "onsetFrame": 263,
+      "speechEndFrameExclusive": 283,
+      "cueId": "C08"
+    },
+    {
+      "id": 11,
+      "sentenceId": 3,
+      "text": "तो मन में",
+      "firstWord": 33,
+      "lastWord": 35,
+      "spokenStartSec": 9.525,
+      "spokenEndSec": 9.885,
+      "onsetFrame": 286,
+      "speechEndFrameExclusive": 297,
+      "cueId": "C09"
+    },
+    {
+      "id": 12,
+      "sentenceId": 3,
+      "text": "एक सवाल उठता है।",
+      "firstWord": 36,
+      "lastWord": 39,
+      "spokenStartSec": 9.905,
+      "spokenEndSec": 10.785,
+      "onsetFrame": 297,
+      "speechEndFrameExclusive": 324,
+      "cueId": "C09"
+    },
+    {
+      "id": 13,
+      "sentenceId": 4,
+      "text": "इतना सब",
+      "firstWord": 40,
+      "lastWord": 41,
+      "spokenStartSec": 10.805,
+      "spokenEndSec": 11.406,
+      "onsetFrame": 324,
+      "speechEndFrameExclusive": 342,
+      "cueId": "C10"
+    },
+    {
+      "id": 14,
+      "sentenceId": 4,
+      "text": "करने के बाद भी,",
+      "firstWord": 42,
+      "lastWord": 45,
+      "spokenStartSec": 11.526,
+      "spokenEndSec": 12.426,
+      "onsetFrame": 346,
+      "speechEndFrameExclusive": 373,
+      "cueId": "C11"
+    },
+    {
+      "id": 15,
+      "sentenceId": 4,
+      "text": "आखिर मुझमें क्या बदला?",
+      "firstWord": 46,
+      "lastWord": 49,
+      "spokenStartSec": 12.546,
+      "spokenEndSec": 13.627,
+      "onsetFrame": 376,
+      "speechEndFrameExclusive": 409,
+      "cueId": "C12"
+    },
+    {
+      "id": 16,
+      "sentenceId": 5,
+      "text": "श्री अरविंदो से",
+      "firstWord": 50,
+      "lastWord": 52,
+      "spokenStartSec": 13.647,
+      "spokenEndSec": 14.167,
+      "onsetFrame": 409,
+      "speechEndFrameExclusive": 425,
+      "cueId": "C13"
+    },
+    {
+      "id": 17,
+      "sentenceId": 5,
+      "text": "पूछा गया कि",
+      "firstWord": 53,
+      "lastWord": 55,
+      "spokenStartSec": 14.227,
+      "spokenEndSec": 14.787,
+      "onsetFrame": 427,
+      "speechEndFrameExclusive": 444,
+      "cueId": "C13"
+    },
+    {
+      "id": 18,
+      "sentenceId": 5,
+      "text": "क्या योग के मार्ग पर",
+      "firstWord": 56,
+      "lastWord": 60,
+      "spokenStartSec": 14.867,
+      "spokenEndSec": 15.768,
+      "onsetFrame": 446,
+      "speechEndFrameExclusive": 473,
+      "cueId": "C14"
+    },
+    {
+      "id": 19,
+      "sentenceId": 5,
+      "text": "चलने से पहले",
+      "firstWord": 61,
+      "lastWord": 63,
+      "spokenStartSec": 15.868,
+      "spokenEndSec": 16.528,
+      "onsetFrame": 476,
+      "speechEndFrameExclusive": 496,
+      "cueId": "C15"
+    },
+    {
+      "id": 20,
+      "sentenceId": 5,
+      "text": "अपने स्वभाव को",
+      "firstWord": 64,
+      "lastWord": 66,
+      "spokenStartSec": 16.628,
+      "spokenEndSec": 17.389,
+      "onsetFrame": 499,
+      "speechEndFrameExclusive": 522,
+      "cueId": "C16"
+    },
+    {
+      "id": 21,
+      "sentenceId": 5,
+      "text": "पूरी तरह शुद्ध",
+      "firstWord": 67,
+      "lastWord": 69,
+      "spokenStartSec": 17.469,
+      "spokenEndSec": 18.149,
+      "onsetFrame": 524,
+      "speechEndFrameExclusive": 544,
+      "cueId": "C17"
+    },
+    {
+      "id": 22,
+      "sentenceId": 5,
+      "text": "करना ज़रूरी है?",
+      "firstWord": 70,
+      "lastWord": 72,
+      "spokenStartSec": 18.209,
+      "spokenEndSec": 18.89,
+      "onsetFrame": 546,
+      "speechEndFrameExclusive": 567,
+      "cueId": "C18"
+    },
+    {
+      "id": 23,
+      "sentenceId": 6,
+      "text": "उन्होंने कहा कि",
+      "firstWord": 73,
+      "lastWord": 75,
+      "spokenStartSec": 18.99,
+      "spokenEndSec": 19.73,
+      "onsetFrame": 570,
+      "speechEndFrameExclusive": 592,
+      "cueId": "C19"
+    },
+    {
+      "id": 24,
+      "sentenceId": 6,
+      "text": "ऐसा कहना ही",
+      "firstWord": 76,
+      "lastWord": 78,
+      "spokenStartSec": 19.75,
+      "spokenEndSec": 20.47,
+      "onsetFrame": 593,
+      "speechEndFrameExclusive": 614,
+      "cueId": "C20"
+    },
+    {
+      "id": 25,
+      "sentenceId": 6,
+      "text": "बेतुका है।",
+      "firstWord": 79,
+      "lastWord": 80,
+      "spokenStartSec": 20.55,
+      "spokenEndSec": 21.111,
+      "onsetFrame": 617,
+      "speechEndFrameExclusive": 633,
+      "cueId": "C20"
+    },
+    {
+      "id": 26,
+      "sentenceId": 7,
+      "text": "उनके अनुसार,",
+      "firstWord": 81,
+      "lastWord": 82,
+      "spokenStartSec": 21.171,
+      "spokenEndSec": 21.711,
+      "onsetFrame": 635,
+      "speechEndFrameExclusive": 651,
+      "cueId": "C21"
+    },
+    {
+      "id": 27,
+      "sentenceId": 7,
+      "text": "जब हमारे भीतर",
+      "firstWord": 83,
+      "lastWord": 85,
+      "spokenStartSec": 21.851,
+      "spokenEndSec": 22.571,
+      "onsetFrame": 656,
+      "speechEndFrameExclusive": 677,
+      "cueId": "C22"
+    },
+    {
+      "id": 28,
+      "sentenceId": 7,
+      "text": "क्रोध जैसी भावनाएँ उठें,",
+      "firstWord": 86,
+      "lastWord": 89,
+      "spokenStartSec": 22.711,
+      "spokenEndSec": 24.072,
+      "onsetFrame": 681,
+      "speechEndFrameExclusive": 722,
+      "cueId": "C23"
+    },
+    {
+      "id": 29,
+      "sentenceId": 7,
+      "text": "तो हमें अपने भीतर",
+      "firstWord": 90,
+      "lastWord": 93,
+      "spokenStartSec": 24.192,
+      "spokenEndSec": 24.953,
+      "onsetFrame": 726,
+      "speechEndFrameExclusive": 749,
+      "cueId": "C24"
+    },
+    {
+      "id": 30,
+      "sentenceId": 7,
+      "text": "परिवर्तन की इच्छा",
+      "firstWord": 94,
+      "lastWord": 96,
+      "spokenStartSec": 25.013,
+      "spokenEndSec": 25.693,
+      "onsetFrame": 750,
+      "speechEndFrameExclusive": 771,
+      "cueId": "C25"
+    },
+    {
+      "id": 31,
+      "sentenceId": 7,
+      "text": "बनाए रखनी चाहिए,",
+      "firstWord": 97,
+      "lastWord": 99,
+      "spokenStartSec": 25.733,
+      "spokenEndSec": 26.493,
+      "onsetFrame": 772,
+      "speechEndFrameExclusive": 795,
+      "cueId": "C26"
+    },
+    {
+      "id": 32,
+      "sentenceId": 7,
+      "text": "उन आवेगों के वश में",
+      "firstWord": 100,
+      "lastWord": 104,
+      "spokenStartSec": 26.613,
+      "spokenEndSec": 27.614,
+      "onsetFrame": 798,
+      "speechEndFrameExclusive": 828,
+      "cueId": "C27"
+    },
+    {
+      "id": 33,
+      "sentenceId": 7,
+      "text": "आने से बचना चाहिए",
+      "firstWord": 105,
+      "lastWord": 108,
+      "spokenStartSec": 27.634,
+      "spokenEndSec": 28.895,
+      "onsetFrame": 829,
+      "speechEndFrameExclusive": 867,
+      "cueId": "C28"
+    },
+    {
+      "id": 34,
+      "sentenceId": 7,
+      "text": "और ईश्वर से",
+      "firstWord": 109,
+      "lastWord": 111,
+      "spokenStartSec": 29.075,
+      "spokenEndSec": 29.775,
+      "onsetFrame": 872,
+      "speechEndFrameExclusive": 893,
+      "cueId": "C29"
+    },
+    {
+      "id": 35,
+      "sentenceId": 7,
+      "text": "सहायता माँगनी चाहिए।",
+      "firstWord": 112,
+      "lastWord": 114,
+      "spokenStartSec": 29.855,
+      "spokenEndSec": 30.996,
+      "onsetFrame": 896,
+      "speechEndFrameExclusive": 930,
+      "cueId": "C30"
+    },
+    {
+      "id": 36,
+      "sentenceId": 8,
+      "text": "याद रखिए,",
+      "firstWord": 115,
+      "lastWord": 116,
+      "spokenStartSec": 31.136,
+      "spokenEndSec": 31.576,
+      "onsetFrame": 934,
+      "speechEndFrameExclusive": 947,
+      "cueId": "C31"
+    },
+    {
+      "id": 37,
+      "sentenceId": 8,
+      "text": "आध्यात्मिक यात्रा",
+      "firstWord": 117,
+      "lastWord": 118,
+      "spokenStartSec": 31.696,
+      "spokenEndSec": 32.396,
+      "onsetFrame": 951,
+      "speechEndFrameExclusive": 972,
+      "cueId": "C32"
+    },
+    {
+      "id": 38,
+      "sentenceId": 8,
+      "text": "शुरू करने के लिए",
+      "firstWord": 119,
+      "lastWord": 122,
+      "spokenStartSec": 32.476,
+      "spokenEndSec": 33.077,
+      "onsetFrame": 974,
+      "speechEndFrameExclusive": 992,
+      "cueId": "C33"
+    },
+    {
+      "id": 39,
+      "sentenceId": 8,
+      "text": "आपको अपनी",
+      "firstWord": 123,
+      "lastWord": 124,
+      "spokenStartSec": 33.137,
+      "spokenEndSec": 33.737,
+      "onsetFrame": 994,
+      "speechEndFrameExclusive": 1012,
+      "cueId": "C34"
+    },
+    {
+      "id": 40,
+      "sentenceId": 8,
+      "text": "सभी कमियों को",
+      "firstWord": 125,
+      "lastWord": 127,
+      "spokenStartSec": 34.017,
+      "spokenEndSec": 34.677,
+      "onsetFrame": 1021,
+      "speechEndFrameExclusive": 1040,
+      "cueId": "C35"
+    },
+    {
+      "id": 41,
+      "sentenceId": 8,
+      "text": "पहले दूर करने की",
+      "firstWord": 128,
+      "lastWord": 131,
+      "spokenStartSec": 34.757,
+      "spokenEndSec": 35.558,
+      "onsetFrame": 1043,
+      "speechEndFrameExclusive": 1067,
+      "cueId": "C36"
+    },
+    {
+      "id": 42,
+      "sentenceId": 8,
+      "text": "ज़रूरत नहीं है।",
+      "firstWord": 132,
+      "lastWord": 134,
+      "spokenStartSec": 35.618,
+      "spokenEndSec": 36.238,
+      "onsetFrame": 1069,
+      "speechEndFrameExclusive": 1087,
+      "cueId": "C37"
+    },
+    {
+      "id": 43,
+      "sentenceId": 9,
+      "text": "उन कमियों को",
+      "firstWord": 135,
+      "lastWord": 137,
+      "spokenStartSec": 36.358,
+      "spokenEndSec": 36.899,
+      "onsetFrame": 1091,
+      "speechEndFrameExclusive": 1107,
+      "cueId": "C38"
+    },
+    {
+      "id": 44,
+      "sentenceId": 9,
+      "text": "दूर करना भी",
+      "firstWord": 138,
+      "lastWord": 140,
+      "spokenStartSec": 36.939,
+      "spokenEndSec": 37.539,
+      "onsetFrame": 1108,
+      "speechEndFrameExclusive": 1126,
+      "cueId": "C38"
+    },
+    {
+      "id": 45,
+      "sentenceId": 9,
+      "text": "आपकी आध्यात्मिक यात्रा",
+      "firstWord": 141,
+      "lastWord": 143,
+      "spokenStartSec": 37.719,
+      "spokenEndSec": 38.84,
+      "onsetFrame": 1132,
+      "speechEndFrameExclusive": 1165,
+      "cueId": "C40"
+    },
+    {
+      "id": 46,
+      "sentenceId": 9,
+      "text": "का ही हिस्सा है।",
+      "firstWord": 144,
+      "lastWord": 147,
+      "spokenStartSec": 38.9,
+      "spokenEndSec": 39.4,
+      "onsetFrame": 1167,
+      "speechEndFrameExclusive": 1182,
+      "cueId": "C40"
+    }
+  ],
+  "cues": [
+    {
+      "id": "C01",
+      "startFrame": 0,
+      "endFrameExclusive": 59,
+      "startSec": 0.0,
+      "endSecExclusive": 1.966667,
+      "phraseIds": [
+        1,
+        2
+      ],
+      "firstWord": 1,
+      "lastWord": 5,
+      "centerY": 932,
+      "lines": [
+        {
+          "text": "आप रोज़ ध्यान करते हैं,",
+          "fromFrame": 0,
+          "style": "opening"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 3,
+          "lastWord": 3,
+          "text": "ध्यान",
+          "spokenStartSec": 0.88,
+          "spokenEndSec": 1.141,
+          "startFrame": 26,
+          "fullColorFrame": 29,
+          "endFrameExclusive": 59,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "startFrame": 59,
+      "endFrameExclusive": 92,
+      "startSec": 1.966667,
+      "endSecExclusive": 3.066667,
+      "phraseIds": [
+        3
+      ],
+      "firstWord": 6,
+      "lastWord": 8,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "पूजा करते हैं,",
+          "fromFrame": 59,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C03",
+      "startFrame": 92,
+      "endFrameExclusive": 137,
+      "startSec": 3.066667,
+      "endSecExclusive": 4.566667,
+      "phraseIds": [
+        4
+      ],
+      "firstWord": 9,
+      "lastWord": 12,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "आध्यात्मिक किताबें",
+          "fromFrame": 92,
+          "style": "body"
+        },
+        {
+          "text": "पढ़ते हैं।",
+          "fromFrame": 92,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C04",
+      "startFrame": 137,
+      "endFrameExclusive": 173,
+      "startSec": 4.566667,
+      "endSecExclusive": 5.766667,
+      "phraseIds": [
+        5
+      ],
+      "firstWord": 13,
+      "lastWord": 15,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "लेकिन कोई आपको",
+          "fromFrame": 137,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C05",
+      "startFrame": 173,
+      "endFrameExclusive": 208,
+      "startSec": 5.766667,
+      "endSecExclusive": 6.933333,
+      "phraseIds": [
+        6
+      ],
+      "firstWord": 16,
+      "lastWord": 20,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "दो शब्द",
+          "fromFrame": 173,
+          "style": "body"
+        },
+        {
+          "text": "बुरे बोल दे,",
+          "fromFrame": 173,
+          "style": "body"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 18,
+          "lastWord": 18,
+          "text": "बुरे",
+          "spokenStartSec": 6.303,
+          "spokenEndSec": 6.483,
+          "startFrame": 189,
+          "fullColorFrame": 192,
+          "endFrameExclusive": 208,
+          "color": "crimson",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "startFrame": 208,
+      "endFrameExclusive": 240,
+      "startSec": 6.933333,
+      "endSecExclusive": 8.0,
+      "phraseIds": [
+        7,
+        8
+      ],
+      "firstWord": 21,
+      "lastWord": 26,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "तो आपको",
+          "fromFrame": 208,
+          "style": "body"
+        },
+        {
+          "text": "गुस्सा आ जाता है।",
+          "fromFrame": 208,
+          "style": "body"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 23,
+          "lastWord": 23,
+          "text": "गुस्सा",
+          "spokenStartSec": 7.224,
+          "spokenEndSec": 7.424,
+          "startFrame": 217,
+          "fullColorFrame": 220,
+          "endFrameExclusive": 240,
+          "color": "crimson",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "startFrame": 240,
+      "endFrameExclusive": 263,
+      "startSec": 8.0,
+      "endSecExclusive": 8.766667,
+      "phraseIds": [
+        9
+      ],
+      "firstWord": 27,
+      "lastWord": 29,
+      "centerY": 1360,
+      "lines": [
+        {
+          "text": "और जब गुस्सा",
+          "fromFrame": 240,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C08",
+      "startFrame": 263,
+      "endFrameExclusive": 286,
+      "startSec": 8.766667,
+      "endSecExclusive": 9.533333,
+      "phraseIds": [
+        10
+      ],
+      "firstWord": 30,
+      "lastWord": 32,
+      "centerY": 1360,
+      "lines": [
+        {
+          "text": "शांत होता है,",
+          "fromFrame": 263,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C09",
+      "startFrame": 286,
+      "endFrameExclusive": 324,
+      "startSec": 9.533333,
+      "endSecExclusive": 10.8,
+      "phraseIds": [
+        11,
+        12
+      ],
+      "firstWord": 33,
+      "lastWord": 39,
+      "centerY": 1360,
+      "lines": [
+        {
+          "text": "तो मन में",
+          "fromFrame": 286,
+          "style": "body"
+        },
+        {
+          "text": "एक सवाल उठता है।",
+          "fromFrame": 297,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C10",
+      "startFrame": 324,
+      "endFrameExclusive": 346,
+      "startSec": 10.8,
+      "endSecExclusive": 11.533333,
+      "phraseIds": [
+        13
+      ],
+      "firstWord": 40,
+      "lastWord": 41,
+      "centerY": 1360,
+      "lines": [
+        {
+          "text": "इतना सब",
+          "fromFrame": 324,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C11",
+      "startFrame": 346,
+      "endFrameExclusive": 376,
+      "startSec": 11.533333,
+      "endSecExclusive": 12.533333,
+      "phraseIds": [
+        14
+      ],
+      "firstWord": 42,
+      "lastWord": 45,
+      "centerY": 1360,
+      "lines": [
+        {
+          "text": "करने के बाद भी,",
+          "fromFrame": 346,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C12",
+      "startFrame": 376,
+      "endFrameExclusive": 409,
+      "startSec": 12.533333,
+      "endSecExclusive": 13.633333,
+      "phraseIds": [
+        15
+      ],
+      "firstWord": 46,
+      "lastWord": 49,
+      "centerY": 1360,
+      "lines": [
+        {
+          "text": "आखिर",
+          "fromFrame": 376,
+          "style": "question"
+        },
+        {
+          "text": "मुझमें क्या बदला?",
+          "fromFrame": 376,
+          "style": "question"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 47,
+          "lastWord": 49,
+          "text": "मुझमें क्या बदला?",
+          "spokenStartSec": 12.766,
+          "spokenEndSec": 13.627,
+          "startFrame": 383,
+          "fullColorFrame": 386,
+          "endFrameExclusive": 409,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "startFrame": 409,
+      "endFrameExclusive": 446,
+      "startSec": 13.633333,
+      "endSecExclusive": 14.866667,
+      "phraseIds": [
+        16,
+        17
+      ],
+      "firstWord": 50,
+      "lastWord": 55,
+      "centerY": 1280,
+      "lines": [
+        {
+          "text": "श्री अरविंदो से",
+          "fromFrame": 409,
+          "style": "name"
+        },
+        {
+          "text": "पूछा गया कि",
+          "fromFrame": 427,
+          "style": "name"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 50,
+          "lastWord": 51,
+          "text": "श्री अरविंदो",
+          "spokenStartSec": 13.647,
+          "spokenEndSec": 14.067,
+          "startFrame": 409,
+          "fullColorFrame": 412,
+          "endFrameExclusive": 446,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "startFrame": 446,
+      "endFrameExclusive": 476,
+      "startSec": 14.866667,
+      "endSecExclusive": 15.866667,
+      "phraseIds": [
+        18
+      ],
+      "firstWord": 56,
+      "lastWord": 60,
+      "centerY": 1280,
+      "lines": [
+        {
+          "text": "क्या योग के मार्ग पर",
+          "fromFrame": 446,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C15",
+      "startFrame": 476,
+      "endFrameExclusive": 499,
+      "startSec": 15.866667,
+      "endSecExclusive": 16.633333,
+      "phraseIds": [
+        19
+      ],
+      "firstWord": 61,
+      "lastWord": 63,
+      "centerY": 1280,
+      "lines": [
+        {
+          "text": "चलने से पहले",
+          "fromFrame": 476,
+          "style": "body"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 63,
+          "lastWord": 63,
+          "text": "पहले",
+          "spokenStartSec": 16.248,
+          "spokenEndSec": 16.528,
+          "startFrame": 487,
+          "fullColorFrame": 490,
+          "endFrameExclusive": 499,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "startFrame": 499,
+      "endFrameExclusive": 524,
+      "startSec": 16.633333,
+      "endSecExclusive": 17.466667,
+      "phraseIds": [
+        20
+      ],
+      "firstWord": 64,
+      "lastWord": 66,
+      "centerY": 1280,
+      "lines": [
+        {
+          "text": "अपने स्वभाव को",
+          "fromFrame": 499,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C17",
+      "startFrame": 524,
+      "endFrameExclusive": 546,
+      "startSec": 17.466667,
+      "endSecExclusive": 18.2,
+      "phraseIds": [
+        21
+      ],
+      "firstWord": 67,
+      "lastWord": 69,
+      "centerY": 1280,
+      "lines": [
+        {
+          "text": "पूरी तरह शुद्ध",
+          "fromFrame": 524,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C18",
+      "startFrame": 546,
+      "endFrameExclusive": 570,
+      "startSec": 18.2,
+      "endSecExclusive": 19.0,
+      "phraseIds": [
+        22
+      ],
+      "firstWord": 70,
+      "lastWord": 72,
+      "centerY": 1280,
+      "lines": [
+        {
+          "text": "करना ज़रूरी है?",
+          "fromFrame": 546,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C19",
+      "startFrame": 570,
+      "endFrameExclusive": 593,
+      "startSec": 19.0,
+      "endSecExclusive": 19.766667,
+      "phraseIds": [
+        23
+      ],
+      "firstWord": 73,
+      "lastWord": 75,
+      "centerY": 1280,
+      "lines": [
+        {
+          "text": "उन्होंने कहा कि",
+          "fromFrame": 570,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C20",
+      "startFrame": 593,
+      "endFrameExclusive": 635,
+      "startSec": 19.766667,
+      "endSecExclusive": 21.166667,
+      "phraseIds": [
+        24,
+        25
+      ],
+      "firstWord": 76,
+      "lastWord": 80,
+      "centerY": 1280,
+      "lines": [
+        {
+          "text": "ऐसा कहना ही",
+          "fromFrame": 593,
+          "style": "body"
+        },
+        {
+          "text": "बेतुका है।",
+          "fromFrame": 617,
+          "style": "answer"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 79,
+          "lastWord": 79,
+          "text": "बेतुका",
+          "spokenStartSec": 20.55,
+          "spokenEndSec": 20.891,
+          "startFrame": 617,
+          "fullColorFrame": 619,
+          "endFrameExclusive": 635,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "startFrame": 635,
+      "endFrameExclusive": 656,
+      "startSec": 21.166667,
+      "endSecExclusive": 21.866667,
+      "phraseIds": [
+        26
+      ],
+      "firstWord": 81,
+      "lastWord": 82,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "उनके अनुसार,",
+          "fromFrame": 635,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C22",
+      "startFrame": 656,
+      "endFrameExclusive": 681,
+      "startSec": 21.866667,
+      "endSecExclusive": 22.7,
+      "phraseIds": [
+        27
+      ],
+      "firstWord": 83,
+      "lastWord": 85,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "जब हमारे भीतर",
+          "fromFrame": 656,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C23",
+      "startFrame": 681,
+      "endFrameExclusive": 726,
+      "startSec": 22.7,
+      "endSecExclusive": 24.2,
+      "phraseIds": [
+        28
+      ],
+      "firstWord": 86,
+      "lastWord": 89,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "क्रोध जैसी",
+          "fromFrame": 681,
+          "style": "body"
+        },
+        {
+          "text": "भावनाएँ उठें,",
+          "fromFrame": 681,
+          "style": "body"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 86,
+          "lastWord": 86,
+          "text": "क्रोध",
+          "spokenStartSec": 22.711,
+          "spokenEndSec": 22.952,
+          "startFrame": 681,
+          "fullColorFrame": 684,
+          "endFrameExclusive": 726,
+          "color": "crimson",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C24",
+      "startFrame": 726,
+      "endFrameExclusive": 750,
+      "startSec": 24.2,
+      "endSecExclusive": 25.0,
+      "phraseIds": [
+        29
+      ],
+      "firstWord": 90,
+      "lastWord": 93,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "तो हमें अपने भीतर",
+          "fromFrame": 726,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C25",
+      "startFrame": 750,
+      "endFrameExclusive": 772,
+      "startSec": 25.0,
+      "endSecExclusive": 25.733333,
+      "phraseIds": [
+        30
+      ],
+      "firstWord": 94,
+      "lastWord": 96,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "परिवर्तन की इच्छा",
+          "fromFrame": 750,
+          "style": "body"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 94,
+          "lastWord": 94,
+          "text": "परिवर्तन",
+          "spokenStartSec": 25.013,
+          "spokenEndSec": 25.393,
+          "startFrame": 750,
+          "fullColorFrame": 753,
+          "endFrameExclusive": 772,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C26",
+      "startFrame": 772,
+      "endFrameExclusive": 798,
+      "startSec": 25.733333,
+      "endSecExclusive": 26.6,
+      "phraseIds": [
+        31
+      ],
+      "firstWord": 97,
+      "lastWord": 99,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "बनाए रखनी चाहिए,",
+          "fromFrame": 772,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C27",
+      "startFrame": 798,
+      "endFrameExclusive": 829,
+      "startSec": 26.6,
+      "endSecExclusive": 27.633333,
+      "phraseIds": [
+        32
+      ],
+      "firstWord": 100,
+      "lastWord": 104,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "उन आवेगों के वश में",
+          "fromFrame": 798,
+          "style": "body"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 101,
+          "lastWord": 101,
+          "text": "आवेगों",
+          "spokenStartSec": 26.813,
+          "spokenEndSec": 27.134,
+          "startFrame": 804,
+          "fullColorFrame": 807,
+          "endFrameExclusive": 829,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C28",
+      "startFrame": 829,
+      "endFrameExclusive": 872,
+      "startSec": 27.633333,
+      "endSecExclusive": 29.066667,
+      "phraseIds": [
+        33
+      ],
+      "firstWord": 105,
+      "lastWord": 108,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "आने से बचना चाहिए",
+          "fromFrame": 829,
+          "style": "body"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 107,
+          "lastWord": 107,
+          "text": "बचना",
+          "spokenStartSec": 28.234,
+          "spokenEndSec": 28.494,
+          "startFrame": 847,
+          "fullColorFrame": 850,
+          "endFrameExclusive": 872,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C29",
+      "startFrame": 872,
+      "endFrameExclusive": 896,
+      "startSec": 29.066667,
+      "endSecExclusive": 29.866667,
+      "phraseIds": [
+        34
+      ],
+      "firstWord": 109,
+      "lastWord": 111,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "और ईश्वर से",
+          "fromFrame": 872,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C30",
+      "startFrame": 896,
+      "endFrameExclusive": 934,
+      "startSec": 29.866667,
+      "endSecExclusive": 31.133333,
+      "phraseIds": [
+        35
+      ],
+      "firstWord": 112,
+      "lastWord": 114,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "सहायता",
+          "fromFrame": 896,
+          "style": "body"
+        },
+        {
+          "text": "माँगनी चाहिए।",
+          "fromFrame": 896,
+          "style": "body"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 112,
+          "lastWord": 112,
+          "text": "सहायता",
+          "spokenStartSec": 29.855,
+          "spokenEndSec": 30.255,
+          "startFrame": 896,
+          "fullColorFrame": 899,
+          "endFrameExclusive": 934,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C31",
+      "startFrame": 934,
+      "endFrameExclusive": 951,
+      "startSec": 31.133333,
+      "endSecExclusive": 31.7,
+      "phraseIds": [
+        36
+      ],
+      "firstWord": 115,
+      "lastWord": 116,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "याद रखिए,",
+          "fromFrame": 934,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C32",
+      "startFrame": 951,
+      "endFrameExclusive": 974,
+      "startSec": 31.7,
+      "endSecExclusive": 32.466667,
+      "phraseIds": [
+        37
+      ],
+      "firstWord": 117,
+      "lastWord": 118,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "आध्यात्मिक यात्रा",
+          "fromFrame": 951,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C33",
+      "startFrame": 974,
+      "endFrameExclusive": 994,
+      "startSec": 32.466667,
+      "endSecExclusive": 33.133333,
+      "phraseIds": [
+        38
+      ],
+      "firstWord": 119,
+      "lastWord": 122,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "शुरू करने के लिए",
+          "fromFrame": 974,
+          "style": "body"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 119,
+          "lastWord": 119,
+          "text": "शुरू",
+          "spokenStartSec": 32.476,
+          "spokenEndSec": 32.596,
+          "startFrame": 974,
+          "fullColorFrame": 977,
+          "endFrameExclusive": 994,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C34",
+      "startFrame": 994,
+      "endFrameExclusive": 1021,
+      "startSec": 33.133333,
+      "endSecExclusive": 34.033333,
+      "phraseIds": [
+        39
+      ],
+      "firstWord": 123,
+      "lastWord": 124,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "आपको अपनी",
+          "fromFrame": 994,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C35",
+      "startFrame": 1021,
+      "endFrameExclusive": 1043,
+      "startSec": 34.033333,
+      "endSecExclusive": 34.766667,
+      "phraseIds": [
+        40
+      ],
+      "firstWord": 125,
+      "lastWord": 127,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "सभी कमियों को",
+          "fromFrame": 1021,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C36",
+      "startFrame": 1043,
+      "endFrameExclusive": 1069,
+      "startSec": 34.766667,
+      "endSecExclusive": 35.633333,
+      "phraseIds": [
+        41
+      ],
+      "firstWord": 128,
+      "lastWord": 131,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "पहले दूर करने की",
+          "fromFrame": 1043,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C37",
+      "startFrame": 1069,
+      "endFrameExclusive": 1091,
+      "startSec": 35.633333,
+      "endSecExclusive": 36.366667,
+      "phraseIds": [
+        42
+      ],
+      "firstWord": 132,
+      "lastWord": 134,
+      "centerY": 1330,
+      "lines": [
+        {
+          "text": "ज़रूरत नहीं है।",
+          "fromFrame": 1069,
+          "style": "body"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 133,
+          "lastWord": 133,
+          "text": "नहीं",
+          "spokenStartSec": 35.918,
+          "spokenEndSec": 36.058,
+          "startFrame": 1078,
+          "fullColorFrame": 1081,
+          "endFrameExclusive": 1091,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    },
+    {
+      "id": "C38",
+      "startFrame": 1091,
+      "endFrameExclusive": 1132,
+      "startSec": 36.366667,
+      "endSecExclusive": 37.733333,
+      "phraseIds": [
+        43,
+        44
+      ],
+      "firstWord": 135,
+      "lastWord": 140,
+      "centerY": 306,
+      "lines": [
+        {
+          "text": "उन कमियों को",
+          "fromFrame": 1091,
+          "style": "body"
+        },
+        {
+          "text": "दूर करना भी",
+          "fromFrame": 1108,
+          "style": "body"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "C40",
+      "startFrame": 1132,
+      "endFrameExclusive": 1193,
+      "startSec": 37.733333,
+      "endSecExclusive": 39.766667,
+      "phraseIds": [
+        45,
+        46
+      ],
+      "firstWord": 141,
+      "lastWord": 147,
+      "centerY": 306,
+      "lines": [
+        {
+          "text": "आपकी आध्यात्मिक यात्रा",
+          "fromFrame": 1132,
+          "style": "final"
+        },
+        {
+          "text": "का ही हिस्सा है।",
+          "fromFrame": 1167,
+          "style": "final"
+        }
+      ],
+      "highlights": [
+        {
+          "firstWord": 146,
+          "lastWord": 146,
+          "text": "हिस्सा",
+          "spokenStartSec": 39.08,
+          "spokenEndSec": 39.32,
+          "startFrame": 1172,
+          "fullColorFrame": 1175,
+          "endFrameExclusive": 1193,
+          "color": "gold",
+          "animation": "tint"
+        }
+      ]
+    }
+  ]
+}

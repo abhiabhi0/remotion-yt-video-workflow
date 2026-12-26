@@ -5,7 +5,7 @@ import {resolve, dirname, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const library = resolve(root, 'public/images/shared');
+const library = resolve(root, 'public/shared/images');
 const imageRoot = resolve(root, 'public/images');
 const manifest = JSON.parse(readFileSync(resolve(library, 'manifest.json'), 'utf8'));
 const restore = process.argv.includes('--restore-legacy');

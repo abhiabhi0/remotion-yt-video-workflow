@@ -1,0 +1,15 @@
+{
+  "id": "av-shiva-spiral-short-hi-01",
+  "title": "दो विचारों के बीच का मौन — शिव का शून्य ध्यान",
+  "channel": "av",
+  "format": "short",
+  "language": "hi",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSec": 48.013312,
+  "voiceover": "voiceover.wav",
+  "bgm": "score.wav",
+  "script": "script.json",
+  "timeline": "timeline.json"
+}

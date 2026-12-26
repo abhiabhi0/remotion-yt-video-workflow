@@ -1,0 +1,14 @@
+{
+  "id": "av-observer-short-en-01",
+  "title": "The Observer (Short EN 14)",
+  "channel": "av",
+  "format": "short",
+  "language": "en",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 1179,
+  "voiceover": "voiceover.wav",
+  "bgm": "score.wav",
+  "script": "script.json"
+}

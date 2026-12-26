@@ -1,0 +1,13 @@
+{
+  "id": "av-english-shorts-short-en-04",
+  "title": "Middle Space (Short EN 04)",
+  "channel": "av",
+  "format": "short",
+  "language": "en",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 1115,
+  "voiceover": "voiceover.wav",
+  "bgm": "bgm.mp3"
+}

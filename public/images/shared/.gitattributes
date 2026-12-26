@@ -1,4 +1,0 @@
-# Preserve exact image bytes so manifest checksums work on every platform.
-*.svg -text
-*.png -text
-*.jpg -text

@@ -10,11 +10,13 @@
 - Select existing specialist skills based on content from `docs/workflows/common/skill-selection.md`. Read selected `SKILL.md` files. **Do not duplicate skills by channel**, mass-install redundant aliases or assume an optional API/library is configured.
 - Slot workflows provide direction, not exclusive capability access. State skill choices and reasons before editing.
 
-## 2. Slot and data isolation
-- Preserve unrendered Shorts, including untracked scene files, registrations and local assets. Never repurpose or overwrite an existing draft for a new video. Check the working tree first and keep new scenes separate.
-- Reuse `AV-YT-Long-en`, `AV-YT-Short-hi`, `PC-YT-Long-en` following `<Channel>-<Platform>-<Format>-<Language>`. Never create duplicate registrations in `src/Root.tsx`.
-- Store production data in `public/data/<slug>/` (`script.json`, `transcript.txt`, timestamps as supported); audio in `public/audio/<slug>/` (`voiceover.*`, optional `bgm.mp3`).
-- Inspect actual script schema, composition, media availability and slot guide before changing anything. Preserve approved narration, unrelated slots and local changes.
+## 2. Project and data isolation
+- Preserve unrendered Shorts and existing projects, including untracked scene files, registrations and local assets. Never repurpose or overwrite an existing project/video for a new video. Check the working tree first and keep each video isolated.
+- Use project-based paths following `public/<project>/<video>/` (e.g. `av-gita-02/long-en`, `av-gita-02/short-hi-01`, `pc-lru-cache/long-en`). Shorts derived from a long video belong under the same `<project>/`; standalone shorts get their own `<project>/`.
+- Store production data and audio together in `public/<project>/<video>/` (`config.json`, `script.txt`, `script.json`, `timestamps.json`, `scenes.json`, `CREDITS.json`, `voiceover.wav`/`.mp3`, `bgm.*`, `assets/`).
+- Project-specific TSX lives under `src/projects/<project>/<video>/`. Shared components live in `src/components/`, templates in `src/templates/`, and utilities in `src/utils/`.
+- Compositions register automatically via `npm run registry` (`scripts/generate-registry.mjs` -> `src/generated/registry.ts`). Never add hardcoded episode branches to `src/Root.tsx`.
+- Inspect actual `config.json`, script schema, composition, and media availability before changing anything. Preserve approved narration, unrelated projects and local changes.
 - Source truth: official technical materials, checked code, original scripture/translation and qualified historical sources. Distinguish empirical fact, interpretation, fictional reconstruction and spiritual belief.
 
 ## 3. Capability routing
@@ -26,9 +28,9 @@
 - QA: `production-quality-gates` and existing tests/preview tooling.
 
 ## 4. Build, cost and release
-- On a fresh clone run `node scripts/init-local-video-data.mjs`; it must not overwrite real production data.
-- Run `npx tsc --noEmit` after TS/TSX changes; report exact results. For 8 GB RAM machines use `--concurrency=2` on renders.
+- Scaffold new videos with `npm run new -- <project>/<video>`; it never overwrites existing projects.
+- Run `npx tsc --noEmit` after TS/TSX changes; report exact results. For 8 GB RAM machines use `--concurrency=2` on renders (`npm run render -- <project>/<video>`).
 - Prefer local/free materials; verify commercial licenses and provider availability; no paid calls without explicit approval.
 - Full renders, publishing, archive tags and overwriting approved assets **require explicit approval after preview**.
-- Keep ignored `public/` data, audio, renders, private media, provider keys and copyrighted downloads out of Git. Record asset retrieval for reproducibility.
-- Exception: reusable generated artwork lives in `public/images/shared/`, with a visual catalog and provenance/checksum manifest, and may be committed. All workflows should search and reuse this common library first. Keep old draft paths working; `node scripts/shared-images.mjs --restore-legacy` restores missing compatibility copies without overwriting local assets.
+- Keep ignored `public/` audio, video, renders, private media, provider keys and copyrighted downloads out of Git. Track lightweight `config.json`, `script.txt`, `timestamps.json`, `scenes.json`, `CREDITS.json` and `.srt` files. Record asset retrieval for reproducibility.
+- Exception: reusable generated artwork lives in `public/shared/images/`, with a visual catalog and provenance/checksum manifest, and may be committed. All workflows should search and reuse this common library first (`node scripts/shared-images.mjs`).

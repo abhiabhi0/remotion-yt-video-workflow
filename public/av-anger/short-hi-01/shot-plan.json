@@ -1,0 +1,1590 @@
+{
+  "slot": "AV-YT-Short-hi",
+  "compositionId": "BookShort",
+  "episode": "anger-hi",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 1193,
+  "frameConvention": "Global [startFrame,endFrameExclusive). Seconds rounded to 6 decimals. Source phrase and word numbers are one-based. Frame grid uses decimal half up.",
+  "voiceover": {
+    "path": "public/audio/AV-YT-Short-hi/voiceover.wav",
+    "durationSec": 39.76,
+    "samplesPerChannel": 1908480,
+    "sampleRate": 48000,
+    "volume": 1,
+    "sha256": "dd6e3a1c727b4c181c69a3535a03acbe23e43519fbd3dfa90dfc4f8d3fd3b0db"
+  },
+  "script": {
+    "path": "public/data/AV-YT-Short-hi/script.txt",
+    "sha256": "f1c2f5c2aaa4ce4382bd91530e7014cfee82c9f2eaa88986429a8d3674ac002e"
+  },
+  "captionFile": "caption-plan.json",
+  "sourceConvention": "Paths relative to repository root. Rects use x,y,width,height. Video trims are on the 30 fps composition clock from local file zero. Still images have null source times and hold for the full shot. Matte fx/fy identify interest only. See visual-style-guide.md.",
+  "shots": [
+    {
+      "id": "H01",
+      "title": "Two hands, one morning",
+      "startFrame": 0,
+      "endFrameExclusive": 59,
+      "startSec": 0.0,
+      "endSecExclusive": 1.966667,
+      "durationInFrames": 59,
+      "firstWord": 1,
+      "lastWord": 5,
+      "spokenStartSec": 0.1,
+      "spokenEndSec": 1.841,
+      "narration": "आप रोज़ ध्यान करते हैं,",
+      "phraseIds": [
+        1,
+        2
+      ],
+      "emotionalPurpose": "Peace with a contradiction already in sight.",
+      "assetId": "REP-01",
+      "path": "public/videos/AV-YT-Long-en/anger/astra/rep-01-meditation-30.mp4",
+      "type": "video",
+      "sourceInSec": 0.0,
+      "sourceOutSecExclusive": 1.966667,
+      "trimBeforeAt30Fps": 0,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "upper-window",
+        "fx": 0.48,
+        "fy": 0.5,
+        "sourceRectPx": [
+          382,
+          0,
+          1080,
+          1080
+        ],
+        "destRectPx": [
+          0,
+          0,
+          1080,
+          1080
+        ]
+      },
+      "focalPoint": "Closed eyes and resting fingers above a separate close-up of curled knuckles. Keep the eye line above the caption and the thumb below it.",
+      "cameraMovement": "Lock the upper window to the real breath. The lower still is fixed.",
+      "animation": "Both images visible on f0. At f26–34 ease the horizontal boundary from y1080 to y1000, revealing 80 px more of the dark space over the fist. Hold through f58.",
+      "captionTreatment": [
+        {
+          "cueId": "C01",
+          "centerY": 932,
+          "styles": [
+            "opening"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "direct-open",
+        "frame": 0,
+        "overlapFrames": 0,
+        "direction": "Open directly on both scales of the gesture. No fade."
+      },
+      "retentionPurpose": "The viewer sees what troubles them before the voice reaches anger. The question is implicit in the two images.",
+      "implementationNotes": "Use the first 59 frames of the Astra copy. The split is symbolic. Do not composite the fist onto the sitter or imply that it belongs to her.",
+      "overlay": {
+        "assetId": "REP-04",
+        "path": "public/images/AV-YT-Long-en/anger/rep/rep-04-anger-fist.jpg",
+        "type": "image",
+        "sourceInSec": null,
+        "sourceOutSecExclusive": null,
+        "trimBeforeAt30Fps": null,
+        "playbackRate": null,
+        "muted": true,
+        "verticalCrop": {
+          "mode": "masked-lower-window",
+          "sourceRectPx": [
+            480,
+            0,
+            1440,
+            1320
+          ],
+          "destRectPx": [
+            0,
+            930,
+            1080,
+            990
+          ],
+          "maskTopPx": [
+            [
+              0,
+              1080
+            ],
+            [
+              26,
+              1080
+            ],
+            [
+              34,
+              1000
+            ],
+            [
+              58,
+              1000
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "title": "Palms at the shrine",
+      "startFrame": 59,
+      "endFrameExclusive": 92,
+      "startSec": 1.966667,
+      "endSecExclusive": 3.066667,
+      "durationInFrames": 33,
+      "firstWord": 6,
+      "lastWord": 8,
+      "spokenStartSec": 1.981,
+      "spokenEndSec": 2.881,
+      "narration": "पूजा करते हैं,",
+      "phraseIds": [
+        3
+      ],
+      "emotionalPurpose": "Restore the familiar order of practice.",
+      "assetId": "DV-179477",
+      "path": "public/videos/AV-YT-Long-en/anger/devotion/joined-palms.mp4",
+      "type": "video",
+      "sourceInSec": 1.0,
+      "sourceOutSecExclusive": 2.1,
+      "trimBeforeAt30Fps": 30,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.76,
+        "fy": 0.5
+      },
+      "focalPoint": "Rings, joined fingertips and carved terracotta. Keep wrist and sari edge as context.",
+      "cameraMovement": "Keep the crop fixed as the framing changes in the take.",
+      "animation": "Remove the split in one frame. Let the pressed fingers carry the movement.",
+      "captionTreatment": [
+        {
+          "cueId": "C02",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 59,
+        "overlapFrames": 0,
+        "direction": "Match the vertical fist to upright palms on पूजा."
+      },
+      "retentionPurpose": "A third shape of the hand changes tension to devotion.",
+      "implementationNotes": "Use the early window before the fingers drift to the left edge. Do not mirror devotional gestures."
+    },
+    {
+      "id": "H03",
+      "title": "A finger holds the page",
+      "startFrame": 92,
+      "endFrameExclusive": 137,
+      "startSec": 3.066667,
+      "endSecExclusive": 4.566667,
+      "durationInFrames": 45,
+      "firstWord": 9,
+      "lastWord": 12,
+      "spokenStartSec": 3.062,
+      "spokenEndSec": 4.462,
+      "narration": "आध्यात्मिक किताबें पढ़ते हैं।",
+      "phraseIds": [
+        4
+      ],
+      "emotionalPurpose": "Let the viewer recognise a sincere routine.",
+      "assetId": "REP-02",
+      "path": "public/videos/AV-YT-Long-en/anger/astra/rep-02-reading-30.mp4",
+      "type": "video",
+      "sourceInSec": 0.6,
+      "sourceOutSecExclusive": 2.1,
+      "trimBeforeAt30Fps": 18,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalPoint": "The reading hand above the page and the thumb under it. Printed lines stay incidental.",
+      "cameraMovement": "Use the existing camera drift only.",
+      "animation": "Let the white page replace the warm sari. Keep the print soft.",
+      "captionTreatment": [
+        {
+          "cueId": "C03",
+          "centerY": 1330,
+          "styles": [
+            "body",
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 92,
+        "overlapFrames": 0,
+        "direction": "Cut from fingertips together to fingers resting apart at the end of the breath."
+      },
+      "retentionPurpose": "The familiar touch will return on glass.",
+      "implementationNotes": "Use Astra. This book illustrates reading, with no claim to identify a particular edition."
+    },
+    {
+      "id": "H04",
+      "title": "Two hurtful words",
+      "startFrame": 137,
+      "endFrameExclusive": 217,
+      "startSec": 4.566667,
+      "endSecExclusive": 7.233333,
+      "durationInFrames": 80,
+      "firstWord": 13,
+      "lastWord": 22,
+      "spokenStartSec": 4.562,
+      "spokenEndSec": 7.184,
+      "narration": "लेकिन कोई आपको दो शब्द बुरे बोल दे, तो आपको",
+      "phraseIds": [
+        5,
+        6,
+        7
+      ],
+      "emotionalPurpose": "Introduce the tiny social trigger.",
+      "assetId": "REP-03",
+      "path": "public/videos/AV-YT-Long-en/anger/rep/rep-03-phone-tension.mp4",
+      "type": "video",
+      "sourceInSec": 10.8,
+      "sourceOutSecExclusive": 13.466667,
+      "trimBeforeAt30Fps": 324,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.51,
+        "fy": 0.5
+      },
+      "focalPoint": "Downcast eye at upper right, phone entering from left. The space between them carries the tension.",
+      "cameraMovement": "Locked profile. Preserve the visible phone edge and the eye, even if the ear falls outside.",
+      "animation": "Cool the room at the cut. At f189 let only बुरे change colour. Keep the screen private.",
+      "captionTreatment": [
+        {
+          "cueId": "C04",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C05",
+          "centerY": 1330,
+          "styles": [
+            "body",
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C06",
+          "centerY": 1330,
+          "styles": [
+            "body",
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 137,
+        "overlapFrames": 0,
+        "direction": "On लेकिन cut from page to phone along the same downward glance."
+      },
+      "retentionPurpose": "A reader becomes a recipient. The audience supplies the hurtful words from memory.",
+      "implementationNotes": "Start at 10.8 s, well past the smile. No invented insult or message UI. C06 starts before the picture cut at f217."
+    },
+    {
+      "id": "H05",
+      "title": "The fist takes the frame",
+      "startFrame": 217,
+      "endFrameExclusive": 240,
+      "startSec": 7.233333,
+      "endSecExclusive": 8.0,
+      "durationInFrames": 23,
+      "firstWord": 23,
+      "lastWord": 26,
+      "spokenStartSec": 7.224,
+      "spokenEndSec": 7.924,
+      "narration": "गुस्सा आ जाता है।",
+      "phraseIds": [
+        8
+      ],
+      "emotionalPurpose": "Give anger one physical instant.",
+      "assetId": "REP-04",
+      "path": "public/images/AV-YT-Long-en/anger/rep/rep-04-anger-fist.jpg",
+      "type": "image",
+      "sourceInSec": null,
+      "sourceOutSecExclusive": null,
+      "trimBeforeAt30Fps": null,
+      "playbackRate": null,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalPoint": "Thumb folded across the fingers. Keep the knuckle ridge fully visible.",
+      "cameraMovement": "Change scale by the cut alone. Hold the still.",
+      "animation": "The lower image from the opener now fills the screen. गुस्सा changes to crimson exactly at the cut.",
+      "captionTreatment": [
+        {
+          "cueId": "C06",
+          "centerY": 1330,
+          "styles": [
+            "body",
+            "body"
+          ],
+          "continuesFromPrevious": true
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 217,
+        "overlapFrames": 0,
+        "direction": "Hard cut on गुस्सा inside C06. Keep the two lines fixed."
+      },
+      "retentionPurpose": "Resolve the first visual question with a single short recognition beat.",
+      "implementationNotes": "A 23-frame insert. No punch, shake, impact sound or red flash."
+    },
+    {
+      "id": "H06",
+      "title": "After the surge",
+      "startFrame": 240,
+      "endFrameExclusive": 409,
+      "startSec": 8.0,
+      "endSecExclusive": 13.633333,
+      "durationInFrames": 169,
+      "firstWord": 27,
+      "lastWord": 49,
+      "spokenStartSec": 8.004,
+      "spokenEndSec": 13.627,
+      "narration": "और जब गुस्सा शांत होता है, तो मन में एक सवाल उठता है। इतना सब करने के बाद भी, आखिर मुझमें क्या बदला?",
+      "phraseIds": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "emotionalPurpose": "Regret settles into an honest question.",
+      "assetId": "REP-05",
+      "path": "public/av-anger/short-hi-01/assets/videos/regret-30.mp4",
+      "type": "video",
+      "sourceInSec": 0.0,
+      "sourceOutSecExclusive": 5.633333,
+      "trimBeforeAt30Fps": 0,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.783,
+        "fy": 0.5
+      },
+      "focalPoint": "Track the shrinking gap between brow and palm, closed eye and bowed temple.",
+      "cameraMovement": "One unbroken take. The performer supplies the move. Hold the crop completely still.",
+      "animation": "Drop crimson at f240 and leave शांत होता है, in ivory at f263. Let the head fall through f324. From f376 the only designed motion is the f383 tint across मुझमें क्या बदला?",
+      "captionTreatment": [
+        {
+          "cueId": "C07",
+          "centerY": 1360,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C08",
+          "centerY": 1360,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C09",
+          "centerY": 1360,
+          "styles": [
+            "body",
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C10",
+          "centerY": 1360,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C11",
+          "centerY": 1360,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C12",
+          "centerY": 1360,
+          "styles": [
+            "question",
+            "question"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 240,
+        "overlapFrames": 0,
+        "direction": "Cut from clenched hand to fingertips near a forehead on और. Decelerate immediately."
+      },
+      "retentionPurpose": "Stay for the change of thought. Cutting to another actor during the question would break the intimacy.",
+      "implementationNotes": "Centre the crop at 0.783 to keep the brow and hand contact clear of Shorts controls during the bow. Keep the entire take intact. The episode-local 169-frame derivative starts at original 6.2 s. Play from frame zero."
+    },
+    {
+      "id": "H07",
+      "title": "A question put to Sri Aurobindo",
+      "startFrame": 409,
+      "endFrameExclusive": 499,
+      "startSec": 13.633333,
+      "endSecExclusive": 16.633333,
+      "durationInFrames": 90,
+      "firstWord": 50,
+      "lastWord": 63,
+      "spokenStartSec": 13.647,
+      "spokenEndSec": 16.528,
+      "narration": "श्री अरविंदो से पूछा गया कि क्या योग के मार्ग पर चलने से पहले",
+      "phraseIds": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "emotionalPurpose": "Move from private shame to a question another seeker has asked.",
+      "assetId": "REP-06",
+      "path": "public/images/AV-YT-Long-en/anger/rep/rep-06-sri-aurobindo.jpg",
+      "type": "image",
+      "sourceInSec": null,
+      "sourceOutSecExclusive": null,
+      "trimBeforeAt30Fps": null,
+      "playbackRate": null,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "contain-on-matte",
+        "fx": 0.44,
+        "fy": 0.5,
+        "frameCenterPx": [
+          505,
+          660
+        ],
+        "widthStartPx": 842,
+        "widthEndPx": 888
+      },
+      "focalPoint": "Keep the whole seated photograph including the arm of the chair. His face rests just left of centre.",
+      "cameraMovement": "Full photograph on espresso, centre (505,660). Increase width 842 to 888 px over f409–490 then hold, preserving aspect.",
+      "animation": "Keep the name in the caption alone. The first line stays as the second appears at f427. A single 2 px antique gold rule sits at y1050, x365–645.",
+      "captionTreatment": [
+        {
+          "cueId": "C13",
+          "centerY": 1280,
+          "styles": [
+            "name",
+            "name"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C14",
+          "centerY": 1280,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C15",
+          "centerY": 1280,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 409,
+        "overlapFrames": 0,
+        "direction": "A direct cut from bowed profile to the calm archival gaze at श्री."
+      },
+      "retentionPurpose": "The named teacher enters only when the question needs him.",
+      "implementationNotes": "No full-height enlargement, caption plaque, source tag or artificial portrait movement. The rule lives on the matte."
+    },
+    {
+      "id": "H08",
+      "title": "How pure, and when?",
+      "startFrame": 499,
+      "endFrameExclusive": 570,
+      "startSec": 16.633333,
+      "endSecExclusive": 19.0,
+      "durationInFrames": 71,
+      "firstWord": 64,
+      "lastWord": 72,
+      "spokenStartSec": 16.628,
+      "spokenEndSec": 18.89,
+      "narration": "अपने स्वभाव को पूरी तरह शुद्ध करना ज़रूरी है?",
+      "phraseIds": [
+        20,
+        21,
+        22
+      ],
+      "emotionalPurpose": "Make the imagined prerequisite feel demanding.",
+      "assetId": "S08-BOOK",
+      "path": "public/videos/AV-YT-Long-en/anger/s3b/s08-book-pages.mp4",
+      "type": "video",
+      "sourceInSec": 2.9,
+      "sourceOutSecExclusive": 5.266667,
+      "trimBeforeAt30Fps": 87,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalPoint": "A fingertip and the diagonal fold of a turning leaf. Only the change of page matters.",
+      "cameraMovement": "Locked macro. Let the page cross the field naturally.",
+      "animation": "Apply 7 px output-space defocus to the image throughout. Keep the caption sharp. The matte rule disappears with the portrait.",
+      "captionTreatment": [
+        {
+          "cueId": "C16",
+          "centerY": 1280,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C17",
+          "centerY": 1280,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C18",
+          "centerY": 1280,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 499,
+        "overlapFrames": 0,
+        "direction": "Match the white drape to the leaf at अपने. The turn crosses the purity question."
+      },
+      "retentionPurpose": "The physical turn keeps the longer philosophical question moving without a second title.",
+      "implementationNotes": "Inspect f524 and f546. No readable page copy and no implication that this is the cited book. Increase background defocus if type resolves."
+    },
+    {
+      "id": "H09",
+      "title": "The answer stops the motion",
+      "startFrame": 570,
+      "endFrameExclusive": 635,
+      "startSec": 19.0,
+      "endSecExclusive": 21.166667,
+      "durationInFrames": 65,
+      "firstWord": 73,
+      "lastWord": 80,
+      "spokenStartSec": 18.99,
+      "spokenEndSec": 21.111,
+      "narration": "उन्होंने कहा कि ऐसा कहना ही बेतुका है।",
+      "phraseIds": [
+        23,
+        24,
+        25
+      ],
+      "emotionalPurpose": "Relieve the seeker of the demand for perfection.",
+      "assetId": "S11-SA-WRITE",
+      "path": "public/images/AV-YT-Long-en/anger/s3b/s11-sri-aurobindo-write.jpg",
+      "type": "image",
+      "sourceInSec": null,
+      "sourceOutSecExclusive": null,
+      "trimBeforeAt30Fps": null,
+      "playbackRate": null,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "contain-on-matte",
+        "fx": 0.5,
+        "fy": 0.5,
+        "frameCenterPx": [
+          505,
+          660
+        ],
+        "widthStartPx": 840,
+        "widthEndPx": 840
+      },
+      "focalPoint": "The real writer, forearm and desk remain in one full landscape frame, 840 px wide centred at (505,660).",
+      "cameraMovement": "Still. Preserve the original grain and the entire pen hand.",
+      "animation": "Restore the same matte rule. At f593 set ऐसा कहना ही on row one. At f617 reveal बेतुका है। intact in Tiro below it. Retract the rule symmetrically to zero over f617–623.",
+      "captionTreatment": [
+        {
+          "cueId": "C19",
+          "centerY": 1280,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C20",
+          "centerY": 1280,
+          "styles": [
+            "body",
+            "answer"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 570,
+        "overlapFrames": 0,
+        "direction": "Cut from the turning page to the photographed writing hand at उन्होंने. Keep the image still through the answer."
+      },
+      "retentionPurpose": "As the invented condition falls away, its dividing line disappears. The reply is about the premise, never the person.",
+      "implementationNotes": "Keep कि and the full grammatical lead-in. The two-line answer is narration in indirect speech, without quotes, signature or attribution footer. The photo does not document this specific exchange."
+    },
+    {
+      "id": "H10",
+      "title": "The next impulse",
+      "startFrame": 635,
+      "endFrameExclusive": 726,
+      "startSec": 21.166667,
+      "endSecExclusive": 24.2,
+      "durationInFrames": 91,
+      "firstWord": 81,
+      "lastWord": 89,
+      "spokenStartSec": 21.171,
+      "spokenEndSec": 24.072,
+      "narration": "उनके अनुसार, जब हमारे भीतर क्रोध जैसी भावनाएँ उठें,",
+      "phraseIds": [
+        26,
+        27,
+        28
+      ],
+      "emotionalPurpose": "Bring the teaching back into ordinary life.",
+      "assetId": "REP-09",
+      "path": "public/videos/AV-YT-Long-en/anger/rep/rep-09-refuse-phone.mp4",
+      "type": "video",
+      "sourceInSec": 4.0,
+      "sourceOutSecExclusive": 7.033333,
+      "trimBeforeAt30Fps": 120,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalPoint": "Thumb tips above the glowing keyboard. Read their approach, never screen text.",
+      "cameraMovement": "Locked close shot. Preserve natural taps.",
+      "animation": "At f681 tint क्रोध. Keep the background dark and clean.",
+      "captionTreatment": [
+        {
+          "cueId": "C21",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C22",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C23",
+          "centerY": 1330,
+          "styles": [
+            "body",
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 635,
+        "overlapFrames": 0,
+        "direction": "Match a writing hand to a hand composing a reply on glass."
+      },
+      "retentionPurpose": "This is the moment a viewer can change. The same phone will return after the flame.",
+      "implementationNotes": "The keyboard is active. Never assert that a message was sent. If any screen text resolves, soften just the screen."
+    },
+    {
+      "id": "H11",
+      "title": "Wanting to change",
+      "startFrame": 726,
+      "endFrameExclusive": 798,
+      "startSec": 24.2,
+      "endSecExclusive": 26.6,
+      "durationInFrames": 72,
+      "firstWord": 90,
+      "lastWord": 99,
+      "spokenStartSec": 24.192,
+      "spokenEndSec": 26.493,
+      "narration": "तो हमें अपने भीतर परिवर्तन की इच्छा बनाए रखनी चाहिए,",
+      "phraseIds": [
+        29,
+        30,
+        31
+      ],
+      "emotionalPurpose": "Show a sustained intention that can coexist with agitation.",
+      "assetId": "S07-WICK",
+      "path": "public/videos/AV-YT-Long-en/anger/s3b/s07-wick-light.mp4",
+      "type": "video",
+      "sourceInSec": 7.0,
+      "sourceOutSecExclusive": 9.4,
+      "trimBeforeAt30Fps": 210,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalPoint": "Upright wick and luminous tip against black. Leave the base below the flame.",
+      "cameraMovement": "Lock camera and exposure.",
+      "animation": "Natural flame movement only. Let the gold on परिवर्तन echo its colour. Hold through बनाए रखनी चाहिए,",
+      "captionTreatment": [
+        {
+          "cueId": "C24",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C25",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C26",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 726,
+        "overlapFrames": 0,
+        "direction": "Cut from reflected phone light to the single source on तो हमें."
+      },
+      "retentionPurpose": "A steady vertical shape interrupts the alternating thumbs. Intention gets time to form.",
+      "implementationNotes": "Use the clean wick. Keep the bright core free of text and avoid animated glow."
+    },
+    {
+      "id": "H12",
+      "title": "A reply is still possible",
+      "startFrame": 798,
+      "endFrameExclusive": 847,
+      "startSec": 26.6,
+      "endSecExclusive": 28.233333,
+      "durationInFrames": 49,
+      "firstWord": 100,
+      "lastWord": 106,
+      "spokenStartSec": 26.613,
+      "spokenEndSec": 28.074,
+      "narration": "उन आवेगों के वश में आने से",
+      "phraseIds": [
+        32,
+        33
+      ],
+      "emotionalPurpose": "Return to the precise choice of whether to follow the impulse.",
+      "assetId": "REP-09",
+      "path": "public/videos/AV-YT-Long-en/anger/rep/rep-09-refuse-phone.mp4",
+      "type": "video",
+      "sourceInSec": 7.033333,
+      "sourceOutSecExclusive": 8.666667,
+      "trimBeforeAt30Fps": 211,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalPoint": "Opposed thumbs framing a narrow gap of light.",
+      "cameraMovement": "Resume the same fixed angle near the last source position.",
+      "animation": "Allow the thumbs to hover and move at natural speed. Let आवेगों land without a push.",
+      "captionTreatment": [
+        {
+          "cueId": "C27",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C28",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 798,
+        "overlapFrames": 0,
+        "direction": "Return to the phone after the flame. Preserve screen size and orientation from H10."
+      },
+      "retentionPurpose": "Repeat the situation with a different endpoint.",
+      "implementationNotes": "Stop before the word बचना. The cut supplies the pause. Avoid reversing or freezing live fingers."
+    },
+    {
+      "id": "H13",
+      "title": "The pause",
+      "startFrame": 847,
+      "endFrameExclusive": 872,
+      "startSec": 28.233333,
+      "endSecExclusive": 29.066667,
+      "durationInFrames": 25,
+      "firstWord": 107,
+      "lastWord": 108,
+      "spokenStartSec": 28.234,
+      "spokenEndSec": 28.895,
+      "narration": "बचना चाहिए",
+      "phraseIds": [
+        33
+      ],
+      "emotionalPurpose": "Give non-yielding a visible action through absence.",
+      "assetId": "S18-PHONE-FLAT",
+      "path": "public/images/AV-YT-Long-en/anger/s3b/s18-phone-flatlay.jpg",
+      "type": "image",
+      "sourceInSec": null,
+      "sourceOutSecExclusive": null,
+      "trimBeforeAt30Fps": null,
+      "playbackRate": null,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.36,
+        "fy": 0.5
+      },
+      "focalPoint": "A resting phone, empty space where the hands had been. Keep the cable junction.",
+      "cameraMovement": "Fixed, one still beat.",
+      "animation": "The moving fingers disappear. Hold C28 steady while बचना changes colour.",
+      "captionTreatment": [
+        {
+          "cueId": "C28",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": true
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 847,
+        "overlapFrames": 0,
+        "direction": "Hard cut on बचना mid-caption. Keep screen brightness low."
+      },
+      "retentionPurpose": "A short silence in the picture lets the viewer imagine withholding a sharp reply.",
+      "implementationNotes": "An illustrative cutaway to a different phone. No put-down action, sent status or claim of literal continuity."
+    },
+    {
+      "id": "H14",
+      "title": "Ask for help",
+      "startFrame": 872,
+      "endFrameExclusive": 934,
+      "startSec": 29.066667,
+      "endSecExclusive": 31.133333,
+      "durationInFrames": 62,
+      "firstWord": 109,
+      "lastWord": 114,
+      "spokenStartSec": 29.075,
+      "spokenEndSec": 30.996,
+      "narration": "और ईश्वर से सहायता माँगनी चाहिए।",
+      "phraseIds": [
+        34,
+        35
+      ],
+      "emotionalPurpose": "Open out from solitary effort to devotional practice.",
+      "assetId": "DV-1636",
+      "path": "public/videos/AV-YT-Long-en/anger/devotion/aarti.mp4",
+      "type": "video",
+      "sourceInSec": 1.0,
+      "sourceOutSecExclusive": 3.066667,
+      "trimBeforeAt30Fps": 30,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalPoint": "The rise of the aarti flame beside the worshipper. Keep the gesture and the top of the flame clear.",
+      "cameraMovement": "Hold the camera. Follow the motion with the eye only.",
+      "animation": "Let real fire return warmth to the skin and smoke. सहायता takes the single accent.",
+      "captionTreatment": [
+        {
+          "cueId": "C29",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C30",
+          "centerY": 1330,
+          "styles": [
+            "body",
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 872,
+        "overlapFrames": 0,
+        "direction": "After the small breath, cut from the dark phone to a real Hindu aarti on और ईश्वर से."
+      },
+      "retentionPurpose": "Prayer now has a purpose the viewer understands. The light moves through a space shared by people.",
+      "implementationNotes": "Protect highlights. Keep captions below the worshipper’s head. Use actual footage without overlays on the ritual."
+    },
+    {
+      "id": "H15",
+      "title": "Begin where you are",
+      "startFrame": 934,
+      "endFrameExclusive": 994,
+      "startSec": 31.133333,
+      "endSecExclusive": 33.133333,
+      "durationInFrames": 60,
+      "firstWord": 115,
+      "lastWord": 122,
+      "spokenStartSec": 31.136,
+      "spokenEndSec": 33.077,
+      "narration": "याद रखिए, आध्यात्मिक यात्रा शुरू करने के लिए",
+      "phraseIds": [
+        36,
+        37,
+        38
+      ],
+      "emotionalPurpose": "Replace striving with permission to begin.",
+      "assetId": "REP-01",
+      "path": "public/videos/AV-YT-Long-en/anger/astra/rep-01-meditation-30.mp4",
+      "type": "video",
+      "sourceInSec": 1.9,
+      "sourceOutSecExclusive": 3.9,
+      "trimBeforeAt30Fps": 57,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.48,
+        "fy": 0.5
+      },
+      "focalPoint": "Eyes at rest and the open hand on the knee. This time the room fills the entire height.",
+      "cameraMovement": "Use the latter 60 frames of the Astra take, including its gentle widening.",
+      "animation": "Remove the split entirely. Restore soft daylight. Let शुरू carry the emphasis.",
+      "captionTreatment": [
+        {
+          "cueId": "C31",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C32",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C33",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 934,
+        "overlapFrames": 0,
+        "direction": "Cut on याद रखिए, from collective prayer to a familiar private morning."
+      },
+      "retentionPurpose": "Seeing the opener without the fist asks what has actually changed.",
+      "implementationNotes": "The source window overlaps the opening by two source frames in a different composition. Out is exactly 117/30 s. No handles or loop."
+    },
+    {
+      "id": "H16",
+      "title": "The same imperfection",
+      "startFrame": 994,
+      "endFrameExclusive": 1043,
+      "startSec": 33.133333,
+      "endSecExclusive": 34.766667,
+      "durationInFrames": 49,
+      "firstWord": 123,
+      "lastWord": 127,
+      "spokenStartSec": 33.137,
+      "spokenEndSec": 34.677,
+      "narration": "आपको अपनी सभी कमियों को",
+      "phraseIds": [
+        39,
+        40
+      ],
+      "emotionalPurpose": "Acknowledge the possibility of anger returning.",
+      "assetId": "REP-04",
+      "path": "public/images/AV-YT-Long-en/anger/rep/rep-04-anger-fist.jpg",
+      "type": "image",
+      "sourceInSec": null,
+      "sourceOutSecExclusive": null,
+      "trimBeforeAt30Fps": null,
+      "playbackRate": null,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalPoint": "Exactly the knuckle contour and thumb of H05.",
+      "cameraMovement": "Same full-height framing and scale as H05.",
+      "animation": "This time keep the fist neutral. No red lettering, flash or attack. Hold through the pause after अपनी.",
+      "captionTreatment": [
+        {
+          "cueId": "C34",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C35",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 994,
+        "overlapFrames": 0,
+        "direction": "Interrupt on आपको अपनी and let the pause lead into सभी कमियों को."
+      },
+      "retentionPurpose": "The hand still closes. The film has promised a way to respond, without guaranteeing the disappearance of anger.",
+      "implementationNotes": "The anonymous gesture is a metaphor. Keep the caption off the knuckle ridge."
+    },
+    {
+      "id": "H17",
+      "title": "Space between fingers",
+      "startFrame": 1043,
+      "endFrameExclusive": 1091,
+      "startSec": 34.766667,
+      "endSecExclusive": 36.366667,
+      "durationInFrames": 48,
+      "firstWord": 128,
+      "lastWord": 134,
+      "spokenStartSec": 34.757,
+      "spokenEndSec": 36.238,
+      "narration": "पहले दूर करने की ज़रूरत नहीं है।",
+      "phraseIds": [
+        41,
+        42
+      ],
+      "emotionalPurpose": "Offer a response before perfection.",
+      "assetId": "S21-OPEN-HANDS",
+      "path": "public/videos/AV-YT-Long-en/anger/s3b/s21-open-hands.mp4",
+      "type": "video",
+      "sourceInSec": 6.5,
+      "sourceOutSecExclusive": 8.1,
+      "trimBeforeAt30Fps": 195,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.53,
+        "fy": 0.5
+      },
+      "focalPoint": "Follow the widening sliver of daylight between curling fingertips.",
+      "cameraMovement": "Hold the crop. The original fingers open against window light.",
+      "animation": "Cut from the curled contour to a gap. Let light grow naturally and stress नहीं at f1078.",
+      "captionTreatment": [
+        {
+          "cueId": "C36",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C37",
+          "centerY": 1330,
+          "styles": [
+            "body"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 1043,
+        "overlapFrames": 0,
+        "direction": "Graphic match at पहले. Change hand and lighting openly, without a morph."
+      },
+      "retentionPurpose": "The opening contrast acquires a third possibility. The next gesture is still a choice.",
+      "implementationNotes": "Use the 6.5–8.1 s opening motion. Keep the backlit fingertips clear. These are real filmed hands."
+    },
+    {
+      "id": "H18",
+      "title": "Growth is the work",
+      "startFrame": 1091,
+      "endFrameExclusive": 1193,
+      "startSec": 36.366667,
+      "endSecExclusive": 39.766667,
+      "durationInFrames": 102,
+      "firstWord": 135,
+      "lastWord": 147,
+      "spokenStartSec": 36.358,
+      "spokenEndSec": 39.4,
+      "narration": "उन कमियों को दूर करना भी आपकी आध्यात्मिक यात्रा का ही हिस्सा है।",
+      "phraseIds": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "emotionalPurpose": "Leave the viewer with an imperfect place where growth has already begun.",
+      "assetId": "DV-164232",
+      "path": "public/av-anger/short-hi-01/assets/videos/stone-plant-164232-30.mp4",
+      "type": "video",
+      "sourceInSec": 0.0,
+      "sourceOutSecExclusive": 3.4,
+      "trimBeforeAt30Fps": 0,
+      "playbackRate": 1,
+      "muted": true,
+      "verticalCrop": {
+        "mode": "full-height",
+        "fx": 0.407,
+        "fy": 0.5
+      },
+      "focalPoint": "Living green leaves and a single golden wildflower emerging from a vertical cracked grey stone fissure; caption stays clear in upper defocused field (y=306).",
+      "cameraMovement": "Locked macro shot; real gentle wind motion in leaves and blossom at 1x.",
+      "animation": "Move the caption to the upper field at the cut. Keep उन कमियों को above दूर करना भी as the second row arrives at f1108. C40 then adds its own second line at f1167. Hold through f1192.",
+      "captionTreatment": [
+        {
+          "cueId": "C38",
+          "centerY": 306,
+          "styles": [
+            "body",
+            "body"
+          ],
+          "continuesFromPrevious": false
+        },
+        {
+          "cueId": "C40",
+          "centerY": 306,
+          "styles": [
+            "final",
+            "final"
+          ],
+          "continuesFromPrevious": false
+        }
+      ],
+      "transitionIn": {
+        "type": "cut",
+        "frame": 1091,
+        "overlapFrames": 0,
+        "direction": "Cut from the gap between fingers to the gap between leaves at उन कमियों को. End in motion, with no dissolve."
+      },
+      "retentionPurpose": "The answer is a process the viewer can see. A replay cuts from an upright living form to the seated spine.",
+      "implementationNotes": "Trimmed from stone-plant-164232.mp4 [23.0, 27.0)s (liveliest 4s breeze window) into muted 30fps CFR Rec.709 derivative rebased to 0. DV-260395 soil sprout retained in assetLedger as documented fallback.",
+      "preferredAssetId": "plant-growing-through-cracked-stone",
+      "preferredStatus": "acquired",
+      "binding": "acquired-cracked-stone-video-cfr30"
+    }
+  ],
+  "assetLedger": [
+    {
+      "assetId": "REP-01",
+      "provider": "Pixabay",
+      "creator": "Amorn_mimi",
+      "sourceUrl": "https://pixabay.com/videos/id-124251/",
+      "license": "Pixabay Content License",
+      "attributionRequired": false,
+      "remainingRestrictions": "Pixabay Content License: respectful positive portrayal; no standalone resale. Note: woman meditator in bright room — warm/deepen grade in Stage 4 to harmonize with darker teal tones.",
+      "aiGenerated": false,
+      "path": "public/videos/AV-YT-Long-en/anger/astra/rep-01-meditation-30.mp4",
+      "originalPath": "public/videos/AV-YT-Long-en/anger/rep/rep-01-meditation.mp4",
+      "sha256": "8307c532dc186d57e0b390b134d859614fcba5ceecaf4a61614c16de1df631a7",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "3.900000",
+        "nb_frames": "117"
+      }
+    },
+    {
+      "assetId": "REP-04",
+      "provider": "Unsplash",
+      "creator": "Luis Quintero",
+      "sourceUrl": "https://unsplash.com/photos/human-fist-photography-W03iF08TEew",
+      "license": "Unsplash License",
+      "attributionRequired": false,
+      "remainingRestrictions": "Unsplash License: free commercial YouTube use; anonymous hand minimizes personality-rights risk.",
+      "aiGenerated": false,
+      "path": "public/images/AV-YT-Long-en/anger/rep/rep-04-anger-fist.jpg",
+      "originalPath": "public/images/AV-YT-Long-en/anger/rep/rep-04-anger-fist.jpg",
+      "sha256": "e6240ba8ee73182ad8773fbbbaaa8c9bdcdbda12b0393dd765322de96be8b7f6",
+      "imageSizePx": [
+        2400,
+        1600
+      ]
+    },
+    {
+      "assetId": "DV-179477",
+      "provider": "Pixabay",
+      "creator": "ankitsitar",
+      "sourceUrl": "https://pixabay.com/videos/id-179477/",
+      "license": "Pixabay Content License",
+      "attributionRequired": false,
+      "remainingRestrictions": "Edited program use only. Do not redistribute as stock, identify people, attribute religion or opinions to performers, or imply endorsement. Separate model and property clearances not supplied.",
+      "aiGenerated": false,
+      "path": "public/videos/AV-YT-Long-en/anger/devotion/joined-palms.mp4",
+      "originalPath": "public/videos/AV-YT-Long-en/anger/devotion/joined-palms.mp4",
+      "sha256": "1587bfb80137aba641194e92e546b1614b9671e1267e0f74b4a69be2fc26d07e",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "5.133333",
+        "nb_frames": "154"
+      }
+    },
+    {
+      "assetId": "REP-02",
+      "provider": "Mixkit",
+      "creator": "Unknown",
+      "sourceUrl": "https://mixkit.co/free-stock-video/a-person-reading-a-book-close-up-1724/",
+      "license": "Mixkit Free (Stock Video Free License)",
+      "attributionRequired": false,
+      "remainingRestrictions": "Mixkit Stock Video Free License: commercial YouTube use allowed; no standalone redistribution.",
+      "aiGenerated": false,
+      "path": "public/videos/AV-YT-Long-en/anger/astra/rep-02-reading-30.mp4",
+      "originalPath": "public/videos/AV-YT-Long-en/anger/rep/rep-02-reading.mp4",
+      "sha256": "5a304ec672b1106010460efcfc25e3d9125b4cc0045a280d71299b14949fb4d2",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "4.333333",
+        "nb_frames": "130"
+      }
+    },
+    {
+      "assetId": "REP-03",
+      "provider": "Coverr",
+      "creator": "Unknown",
+      "sourceUrl": "https://coverr.co/videos/a-man-looking-at-his-phone-in-his-home-late-at-night-d7asxhulmu",
+      "license": "Coverr License (free clips)",
+      "attributionRequired": false,
+      "remainingRestrictions": "Coverr License (free clips): no AI training; avoid implying real-world misconduct by the model.",
+      "aiGenerated": false,
+      "path": "public/videos/AV-YT-Long-en/anger/rep/rep-03-phone-tension.mp4",
+      "originalPath": "public/videos/AV-YT-Long-en/anger/rep/rep-03-phone-tension.mp4",
+      "sha256": "99cb44d8b36dc9d1301da8cc084732d34591297e47c5b8495f1e1b28e9078ac1",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24000/1001",
+        "avg_frame_rate": "1127424/47023",
+        "duration": "15.306966",
+        "nb_frames": "367"
+      }
+    },
+    {
+      "assetId": "REP-05",
+      "provider": "Mixkit",
+      "creator": "Unknown",
+      "sourceUrl": "https://mixkit.co/free-stock-video/worried-and-sad-man-with-his-head-down-4701/",
+      "license": "Mixkit Free (Stock Video Free License)",
+      "attributionRequired": false,
+      "remainingRestrictions": "Mixkit Stock Video Free License: commercial YouTube use allowed; no standalone redistribution.",
+      "aiGenerated": false,
+      "path": "public/av-anger/short-hi-01/assets/videos/regret-30.mp4",
+      "originalPath": "public/videos/AV-YT-Long-en/anger/rep/rep-05-regret.mp4",
+      "sha256": "2b5450aeba86a570c77988331bf15abb2456296db01522de2ff047380f85ed83",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "5.633333",
+        "nb_frames": "169"
+      },
+      "derivative": {
+        "originalSha256": "a555285ab6272ce65ae714eb9d8f2dff4638601b3593d2bae73c66c66f65dade",
+        "originalTrimSec": [
+          6.2,
+          11.833333
+        ],
+        "command": "ffmpeg -loglevel error -n -ss 6.2 -i public/videos/AV-YT-Long-en/anger/rep/rep-05-regret.mp4 -an -vf fps=30 -frames:v 169 -c:v libx264 -threads 3 -preset veryfast -crf 15 -g 15 -pix_fmt yuv420p -colorspace bt709 -color_trc bt709 -color_primaries bt709 -movflags +faststart public/av-anger/short-hi-01/assets/videos/regret-30.mp4"
+      }
+    },
+    {
+      "assetId": "REP-06",
+      "provider": "Wikimedia Commons",
+      "creator": "Sri Aurobindo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri-Aurobindo-sit-side.jpg",
+      "license": "public domain",
+      "attributionRequired": false,
+      "remainingRestrictions": "Public Domain: verify India/global PD terms on Wikimedia page before publishing. Frame inside editorial card rather than full-screen upscale.",
+      "aiGenerated": false,
+      "path": "public/images/AV-YT-Long-en/anger/rep/rep-06-sri-aurobindo.jpg",
+      "originalPath": "public/images/AV-YT-Long-en/anger/rep/rep-06-sri-aurobindo.jpg",
+      "sha256": "0e6443b67321391731d42bab667e1188d009f0bf4d7354bf04456365d76dce30",
+      "imageSizePx": [
+        1143,
+        729
+      ]
+    },
+    {
+      "assetId": "S08-BOOK",
+      "provider": "Pixabay",
+      "creator": "Oliver_GR",
+      "sourceUrl": "https://pixabay.com/videos/id-84006/",
+      "license": "Pixabay Content License",
+      "attributionRequired": false,
+      "remainingRestrictions": "Pixabay Content License: anonymous hand/book; verify no copyrighted page text dominates frame.",
+      "aiGenerated": false,
+      "path": "public/videos/AV-YT-Long-en/anger/s3b/s08-book-pages.mp4",
+      "originalPath": "public/videos/AV-YT-Long-en/anger/s3b/s08-book-pages.mp4",
+      "sha256": "482e6b2e6ae408991cd767b3f5a8bd04087bce29525f7e08840c834befd4de09",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30000/1001",
+        "avg_frame_rate": "30000/1001",
+        "duration": "18.016667",
+        "nb_frames": "540"
+      }
+    },
+    {
+      "assetId": "S11-SA-WRITE",
+      "provider": "Wikimedia Commons",
+      "creator": "Sri Aurobindo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri-Aurobindo-write.jpg",
+      "license": "public domain",
+      "attributionRequired": false,
+      "remainingRestrictions": "Public Domain: verify country-specific PD status on Wikimedia Commons page before publication. Present inside framed matte (never full-screen upscale).",
+      "aiGenerated": false,
+      "path": "public/images/AV-YT-Long-en/anger/s3b/s11-sri-aurobindo-write.jpg",
+      "originalPath": "public/images/AV-YT-Long-en/anger/s3b/s11-sri-aurobindo-write.jpg",
+      "sha256": "1d255faba987542b6b33f4886830b9aadc446d83c93525e48d1480bf3a195ed7",
+      "imageSizePx": [
+        857,
+        570
+      ]
+    },
+    {
+      "assetId": "REP-09",
+      "provider": "Pixabay",
+      "creator": "Natures_Embrace",
+      "sourceUrl": "https://pixabay.com/videos/id-202987/",
+      "license": "Pixabay Content License",
+      "attributionRequired": false,
+      "remainingRestrictions": "Pixabay Content License: anonymous hands only; no identifiable face.",
+      "aiGenerated": false,
+      "path": "public/videos/AV-YT-Long-en/anger/rep/rep-09-refuse-phone.mp4",
+      "originalPath": "public/videos/AV-YT-Long-en/anger/rep/rep-09-refuse-phone.mp4",
+      "sha256": "71f3a59294910e5971475f2b210fc8ccec71bc33c5a640466abfbb365193dca2",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "15.000000",
+        "nb_frames": "450"
+      }
+    },
+    {
+      "assetId": "S07-WICK",
+      "provider": "Pixabay",
+      "creator": "NickyPe",
+      "sourceUrl": "https://pixabay.com/videos/id-143419/",
+      "license": "Pixabay Content License",
+      "attributionRequired": false,
+      "remainingRestrictions": "Pixabay Content License: non-human macro; zero personality-rights risk.",
+      "aiGenerated": false,
+      "path": "public/videos/AV-YT-Long-en/anger/s3b/s07-wick-light.mp4",
+      "originalPath": "public/videos/AV-YT-Long-en/anger/s3b/s07-wick-light.mp4",
+      "sha256": "36b4926f9ec68c081803c61a4f8aca9e19e3fe935e8de5d5e7c1ca392a46dd22",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30000/1001",
+        "avg_frame_rate": "30000/1001",
+        "duration": "30.963333",
+        "nb_frames": "928"
+      }
+    },
+    {
+      "assetId": "S18-PHONE-FLAT",
+      "provider": "Unsplash",
+      "creator": "Andreas Haslinger",
+      "sourceUrl": "https://unsplash.com/photos/black-smartphone-with-charger-cord-connected-W9Z87k4hV08",
+      "license": "Unsplash License",
+      "attributionRequired": false,
+      "remainingRestrictions": "Unsplash License: non-human object; free commercial YouTube use.",
+      "aiGenerated": false,
+      "path": "public/images/AV-YT-Long-en/anger/s3b/s18-phone-flatlay.jpg",
+      "originalPath": "public/images/AV-YT-Long-en/anger/s3b/s18-phone-flatlay.jpg",
+      "sha256": "58879f8bfbe6216a3148b234022c9314b08f2d4a0f81a2dcc3ff81ff6337eee9",
+      "imageSizePx": [
+        2400,
+        1600
+      ]
+    },
+    {
+      "assetId": "DV-1636",
+      "provider": "Pixabay",
+      "creator": "Coverr-Free-Footage",
+      "sourceUrl": "https://pixabay.com/videos/id-1636/",
+      "license": "Pixabay Content License",
+      "attributionRequired": false,
+      "remainingRestrictions": "Edited program use only. Do not redistribute as stock, identify people, attribute religion or opinions to performers, or imply endorsement. Separate model and property clearances not supplied.",
+      "aiGenerated": false,
+      "path": "public/videos/AV-YT-Long-en/anger/devotion/aarti.mp4",
+      "originalPath": "public/videos/AV-YT-Long-en/anger/devotion/aarti.mp4",
+      "sha256": "5e3eeb5d31c4b4944e50756319307c3c985d7511c7311152d8d931a3e0a7b82b",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "3.333333",
+        "nb_frames": "100"
+      }
+    },
+    {
+      "assetId": "S21-OPEN-HANDS",
+      "provider": "Coverr",
+      "creator": "Unknown",
+      "sourceUrl": "https://coverr.co/videos/hands-in-the-sunlight-iicwtbuyx8",
+      "license": "Coverr License (free clips)",
+      "attributionRequired": false,
+      "remainingRestrictions": "Coverr License (free clips): anonymous hands only; no AI training.",
+      "aiGenerated": false,
+      "path": "public/videos/AV-YT-Long-en/anger/s3b/s21-open-hands.mp4",
+      "originalPath": "public/videos/AV-YT-Long-en/anger/s3b/s21-open-hands.mp4",
+      "sha256": "bd7aa48972edcaf2afdfbf012a059d9c52e693da2f866229f9a94c24e1027428",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "50/1",
+        "avg_frame_rate": "18032640/360653",
+        "duration": "23.480013",
+        "nb_frames": "1174"
+      }
+    },
+    {
+      "assetId": "DV-260395",
+      "provider": "Pixabay",
+      "creator": "adege",
+      "sourceUrl": "https://pixabay.com/videos/id-260395/",
+      "license": "Pixabay Content License",
+      "attributionRequired": false,
+      "remainingRestrictions": "Edited program use only. Do not redistribute as stock, identify people, attribute religion or opinions to performers, or imply endorsement. Separate model and property clearances not supplied.",
+      "aiGenerated": false,
+      "path": "public/videos/AV-YT-Long-en/anger/devotion/unfolding.mp4",
+      "originalPath": "public/videos/AV-YT-Long-en/anger/devotion/unfolding.mp4",
+      "sha256": "bf45f1d2f1c1d96c019797402bf8aa918b9e1fecebad2364b978277966e80ca8",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "7.733333",
+        "nb_frames": "232"
+      }
+    },
+    {
+      "assetId": "DV-164232",
+      "provider": "Pixabay",
+      "creator": "KIMDAEJEUNG",
+      "sourceUrl": "https://pixabay.com/videos/id-164232/",
+      "license": "Pixabay Content License",
+      "attributionRequired": false,
+      "remainingRestrictions": "Pixabay Content License: non-human macro; no standalone resale. Commercial YouTube use allowed.",
+      "aiGenerated": false,
+      "path": "public/av-anger/short-hi-01/assets/videos/stone-plant-164232-30.mp4",
+      "originalPath": "public/av-anger/short-hi-01/assets/videos/stone-plant-164232.mp4",
+      "originalSha256": "f1c6fe9f53f3ce165ce63f47dc08464480731985ee975ce1971e5cbd1ba9bcf9",
+      "originalSourceInSec": 23.0,
+      "originalSourceOutSecExclusive": 27.0,
+      "sha256": "ca87f1d21496d0e08c12c8fee88aaffdde587a59be89eab4d522cc93f915c005",
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "3.966667",
+        "nb_frames": "119"
+      }
+    }
+  ]
+}

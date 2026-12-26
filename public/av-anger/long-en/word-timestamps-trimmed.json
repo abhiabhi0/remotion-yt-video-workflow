@@ -1,0 +1,3312 @@
+[
+  {
+    "word": "You",
+    "start": 0.738,
+    "end": 0.898
+  },
+  {
+    "word": "meditate",
+    "start": 0.978,
+    "end": 1.539
+  },
+  {
+    "word": "every",
+    "start": 1.74,
+    "end": 1.96
+  },
+  {
+    "word": "morning.",
+    "start": 2.02,
+    "end": 2.4
+  },
+  {
+    "word": "You",
+    "start": 3.202,
+    "end": 3.342
+  },
+  {
+    "word": "read",
+    "start": 3.422,
+    "end": 3.642
+  },
+  {
+    "word": "spiritual",
+    "start": 3.763,
+    "end": 4.403
+  },
+  {
+    "word": "books.",
+    "start": 4.484,
+    "end": 4.844
+  },
+  {
+    "word": "You",
+    "start": 6.727,
+    "end": 6.867
+  },
+  {
+    "word": "try",
+    "start": 6.907,
+    "end": 7.128
+  },
+  {
+    "word": "to",
+    "start": 7.168,
+    "end": 7.228
+  },
+  {
+    "word": "become",
+    "start": 7.248,
+    "end": 7.568
+  },
+  {
+    "word": "more",
+    "start": 7.648,
+    "end": 7.829
+  },
+  {
+    "word": "peaceful",
+    "start": 7.909,
+    "end": 8.429
+  },
+  {
+    "word": "and",
+    "start": 8.49,
+    "end": 8.57
+  },
+  {
+    "word": "compassionate.",
+    "start": 8.63,
+    "end": 9.411
+  },
+  {
+    "word": "Yet",
+    "start": 10.673,
+    "end": 10.833
+  },
+  {
+    "word": "someone",
+    "start": 10.913,
+    "end": 11.234
+  },
+  {
+    "word": "says",
+    "start": 11.274,
+    "end": 11.474
+  },
+  {
+    "word": "a",
+    "start": 11.534,
+    "end": 11.554
+  },
+  {
+    "word": "few",
+    "start": 11.634,
+    "end": 11.855
+  },
+  {
+    "word": "hurtful",
+    "start": 11.935,
+    "end": 12.395
+  },
+  {
+    "word": "words,",
+    "start": 12.475,
+    "end": 12.876
+  },
+  {
+    "word": "and",
+    "start": 13.577,
+    "end": 13.697
+  },
+  {
+    "word": "within",
+    "start": 13.737,
+    "end": 14.098
+  },
+  {
+    "word": "seconds,",
+    "start": 14.258,
+    "end": 14.739
+  },
+  {
+    "word": "you",
+    "start": 15.22,
+    "end": 15.36
+  },
+  {
+    "word": "lose",
+    "start": 15.42,
+    "end": 15.66
+  },
+  {
+    "word": "your",
+    "start": 15.68,
+    "end": 15.82
+  },
+  {
+    "word": "temper.",
+    "start": 15.88,
+    "end": 16.261
+  },
+  {
+    "word": "And",
+    "start": 17.208,
+    "end": 17.288
+  },
+  {
+    "word": "when",
+    "start": 17.328,
+    "end": 17.448
+  },
+  {
+    "word": "the",
+    "start": 17.468,
+    "end": 17.569
+  },
+  {
+    "word": "anger",
+    "start": 17.709,
+    "end": 17.969
+  },
+  {
+    "word": "finally",
+    "start": 18.129,
+    "end": 18.57
+  },
+  {
+    "word": "subsides,",
+    "start": 18.67,
+    "end": 19.431
+  },
+  {
+    "word": "a",
+    "start": 20.072,
+    "end": 20.092
+  },
+  {
+    "word": "question",
+    "start": 20.213,
+    "end": 20.733
+  },
+  {
+    "word": "arises",
+    "start": 20.874,
+    "end": 21.394
+  },
+  {
+    "word": "within",
+    "start": 21.494,
+    "end": 21.815
+  },
+  {
+    "word": "you.",
+    "start": 21.875,
+    "end": 22.055
+  },
+  {
+    "word": "After",
+    "start": 22.716,
+    "end": 22.937
+  },
+  {
+    "word": "everything",
+    "start": 23.117,
+    "end": 23.598
+  },
+  {
+    "word": "I",
+    "start": 23.698,
+    "end": 23.738
+  },
+  {
+    "word": "have",
+    "start": 23.798,
+    "end": 23.918
+  },
+  {
+    "word": "read",
+    "start": 24.018,
+    "end": 24.279
+  },
+  {
+    "word": "and",
+    "start": 24.339,
+    "end": 24.419
+  },
+  {
+    "word": "practised,",
+    "start": 24.499,
+    "end": 25.06
+  },
+  {
+    "word": "why",
+    "start": 25.781,
+    "end": 26.001
+  },
+  {
+    "word": "am",
+    "start": 26.101,
+    "end": 26.202
+  },
+  {
+    "word": "I",
+    "start": 26.282,
+    "end": 26.342
+  },
+  {
+    "word": "still",
+    "start": 26.522,
+    "end": 26.822
+  },
+  {
+    "word": "like",
+    "start": 26.883,
+    "end": 27.083
+  },
+  {
+    "word": "this?",
+    "start": 27.143,
+    "end": 27.383
+  },
+  {
+    "word": "Can",
+    "start": 28.445,
+    "end": 28.685
+  },
+  {
+    "word": "I",
+    "start": 28.705,
+    "end": 28.725
+  },
+  {
+    "word": "really",
+    "start": 28.805,
+    "end": 29.086
+  },
+  {
+    "word": "call",
+    "start": 29.146,
+    "end": 29.386
+  },
+  {
+    "word": "myself",
+    "start": 29.446,
+    "end": 29.907
+  },
+  {
+    "word": "spiritual",
+    "start": 30.468,
+    "end": 31.129
+  },
+  {
+    "word": "if",
+    "start": 31.209,
+    "end": 31.269
+  },
+  {
+    "word": "I",
+    "start": 31.349,
+    "end": 31.409
+  },
+  {
+    "word": "still",
+    "start": 31.509,
+    "end": 31.73
+  },
+  {
+    "word": "get",
+    "start": 31.77,
+    "end": 31.91
+  },
+  {
+    "word": "angry?",
+    "start": 32.07,
+    "end": 32.371
+  },
+  {
+    "word": "In",
+    "start": 33.482,
+    "end": 33.542
+  },
+  {
+    "word": "his",
+    "start": 33.582,
+    "end": 33.702
+  },
+  {
+    "word": "book,",
+    "start": 33.742,
+    "end": 33.922
+  },
+  {
+    "word": "Elements",
+    "start": 34.523,
+    "end": 34.923
+  },
+  {
+    "word": "of",
+    "start": 34.983,
+    "end": 35.043
+  },
+  {
+    "word": "Yoga,",
+    "start": 35.144,
+    "end": 35.604
+  },
+  {
+    "word": "Sri",
+    "start": 36.285,
+    "end": 36.605
+  },
+  {
+    "word": "Aurobindo",
+    "start": 36.725,
+    "end": 37.466
+  },
+  {
+    "word": "was",
+    "start": 37.626,
+    "end": 37.786
+  },
+  {
+    "word": "asked",
+    "start": 38.006,
+    "end": 38.286
+  },
+  {
+    "word": "whether",
+    "start": 38.387,
+    "end": 38.667
+  },
+  {
+    "word": "a",
+    "start": 38.707,
+    "end": 38.747
+  },
+  {
+    "word": "person",
+    "start": 38.787,
+    "end": 39.167
+  },
+  {
+    "word": "must",
+    "start": 39.227,
+    "end": 39.407
+  },
+  {
+    "word": "completely",
+    "start": 39.448,
+    "end": 40.068
+  },
+  {
+    "word": "purify",
+    "start": 40.208,
+    "end": 40.829
+  },
+  {
+    "word": "their",
+    "start": 40.869,
+    "end": 41.049
+  },
+  {
+    "word": "nature",
+    "start": 41.109,
+    "end": 41.489
+  },
+  {
+    "word": "before",
+    "start": 42.19,
+    "end": 42.67
+  },
+  {
+    "word": "they",
+    "start": 42.751,
+    "end": 42.891
+  },
+  {
+    "word": "can",
+    "start": 42.931,
+    "end": 43.091
+  },
+  {
+    "word": "truly",
+    "start": 43.151,
+    "end": 43.571
+  },
+  {
+    "word": "begin",
+    "start": 43.631,
+    "end": 43.952
+  },
+  {
+    "word": "Yoga.",
+    "start": 44.052,
+    "end": 44.452
+  },
+  {
+    "word": "His",
+    "start": 45.413,
+    "end": 45.553
+  },
+  {
+    "word": "answer",
+    "start": 45.713,
+    "end": 46.034
+  },
+  {
+    "word": "was",
+    "start": 46.094,
+    "end": 46.254
+  },
+  {
+    "word": "remarkably",
+    "start": 46.334,
+    "end": 46.994
+  },
+  {
+    "word": "direct.",
+    "start": 47.034,
+    "end": 47.475
+  },
+  {
+    "word": "“It",
+    "start": 48.436,
+    "end": 48.496
+  },
+  {
+    "word": "is",
+    "start": 48.556,
+    "end": 48.636
+  },
+  {
+    "word": "absurd",
+    "start": 48.716,
+    "end": 49.236
+  },
+  {
+    "word": "to",
+    "start": 49.297,
+    "end": 49.397
+  },
+  {
+    "word": "say",
+    "start": 49.517,
+    "end": 49.717
+  },
+  {
+    "word": "that.”",
+    "start": 49.777,
+    "end": 50.017
+  },
+  {
+    "word": "But",
+    "start": 51.038,
+    "end": 51.158
+  },
+  {
+    "word": "if",
+    "start": 51.198,
+    "end": 51.278
+  },
+  {
+    "word": "we",
+    "start": 51.318,
+    "end": 51.418
+  },
+  {
+    "word": "can",
+    "start": 51.458,
+    "end": 51.578
+  },
+  {
+    "word": "begin",
+    "start": 51.618,
+    "end": 51.878
+  },
+  {
+    "word": "our",
+    "start": 51.938,
+    "end": 52.038
+  },
+  {
+    "word": "spiritual",
+    "start": 52.158,
+    "end": 52.819
+  },
+  {
+    "word": "journey",
+    "start": 52.939,
+    "end": 53.359
+  },
+  {
+    "word": "while",
+    "start": 53.679,
+    "end": 53.919
+  },
+  {
+    "word": "anger,",
+    "start": 54.179,
+    "end": 54.479
+  },
+  {
+    "word": "jealousy,",
+    "start": 55.039,
+    "end": 55.64
+  },
+  {
+    "word": "attachment",
+    "start": 56.26,
+    "end": 56.96
+  },
+  {
+    "word": "and",
+    "start": 57.04,
+    "end": 57.14
+  },
+  {
+    "word": "desire",
+    "start": 57.18,
+    "end": 57.76
+  },
+  {
+    "word": "still",
+    "start": 57.94,
+    "end": 58.24
+  },
+  {
+    "word": "exist",
+    "start": 58.3,
+    "end": 58.721
+  },
+  {
+    "word": "within",
+    "start": 58.781,
+    "end": 59.081
+  },
+  {
+    "word": "us,",
+    "start": 59.181,
+    "end": 59.301
+  },
+  {
+    "word": "what",
+    "start": 60.201,
+    "end": 60.381
+  },
+  {
+    "word": "exactly",
+    "start": 60.461,
+    "end": 61.061
+  },
+  {
+    "word": "makes",
+    "start": 61.181,
+    "end": 61.421
+  },
+  {
+    "word": "us",
+    "start": 61.521,
+    "end": 61.622
+  },
+  {
+    "word": "ready",
+    "start": 61.762,
+    "end": 62.042
+  },
+  {
+    "word": "for",
+    "start": 62.162,
+    "end": 62.302
+  },
+  {
+    "word": "spiritual",
+    "start": 62.422,
+    "end": 63.042
+  },
+  {
+    "word": "life?",
+    "start": 63.102,
+    "end": 63.362
+  },
+  {
+    "word": "According",
+    "start": 64.963,
+    "end": 65.363
+  },
+  {
+    "word": "to",
+    "start": 65.423,
+    "end": 65.523
+  },
+  {
+    "word": "Sri",
+    "start": 65.623,
+    "end": 65.923
+  },
+  {
+    "word": "Aurobindo,",
+    "start": 66.003,
+    "end": 66.703
+  },
+  {
+    "word": "nobody",
+    "start": 67.103,
+    "end": 67.543
+  },
+  {
+    "word": "can",
+    "start": 67.603,
+    "end": 67.784
+  },
+  {
+    "word": "know",
+    "start": 67.844,
+    "end": 68.064
+  },
+  {
+    "word": "beforehand",
+    "start": 68.164,
+    "end": 68.904
+  },
+  {
+    "word": "whether",
+    "start": 69.544,
+    "end": 69.784
+  },
+  {
+    "word": "they",
+    "start": 69.824,
+    "end": 69.944
+  },
+  {
+    "word": "are",
+    "start": 69.984,
+    "end": 70.084
+  },
+  {
+    "word": "capable",
+    "start": 70.144,
+    "end": 70.684
+  },
+  {
+    "word": "of",
+    "start": 70.745,
+    "end": 70.805
+  },
+  {
+    "word": "spiritual",
+    "start": 70.965,
+    "end": 71.705
+  },
+  {
+    "word": "realisation.",
+    "start": 71.845,
+    "end": 72.725
+  },
+  {
+    "word": "How",
+    "start": 73.886,
+    "end": 74.086
+  },
+  {
+    "word": "can",
+    "start": 74.146,
+    "end": 74.326
+  },
+  {
+    "word": "we",
+    "start": 74.366,
+    "end": 74.486
+  },
+  {
+    "word": "possibly",
+    "start": 74.606,
+    "end": 75.206
+  },
+  {
+    "word": "know",
+    "start": 75.286,
+    "end": 75.526
+  },
+  {
+    "word": "the",
+    "start": 75.606,
+    "end": 75.706
+  },
+  {
+    "word": "full",
+    "start": 75.866,
+    "end": 76.146
+  },
+  {
+    "word": "extent",
+    "start": 76.206,
+    "end": 76.766
+  },
+  {
+    "word": "of",
+    "start": 76.867,
+    "end": 76.927
+  },
+  {
+    "word": "our",
+    "start": 77.027,
+    "end": 77.127
+  },
+  {
+    "word": "own",
+    "start": 77.247,
+    "end": 77.387
+  },
+  {
+    "word": "nature",
+    "start": 77.487,
+    "end": 77.867
+  },
+  {
+    "word": "when",
+    "start": 79.008,
+    "end": 79.148
+  },
+  {
+    "word": "we",
+    "start": 79.208,
+    "end": 79.368
+  },
+  {
+    "word": "have",
+    "start": 79.408,
+    "end": 79.588
+  },
+  {
+    "word": "barely",
+    "start": 79.688,
+    "end": 80.049
+  },
+  {
+    "word": "begun",
+    "start": 80.109,
+    "end": 80.449
+  },
+  {
+    "word": "to",
+    "start": 80.509,
+    "end": 80.589
+  },
+  {
+    "word": "understand",
+    "start": 80.689,
+    "end": 81.269
+  },
+  {
+    "word": "ourselves?",
+    "start": 81.35,
+    "end": 81.91
+  },
+  {
+    "word": "It",
+    "start": 83.651,
+    "end": 83.711
+  },
+  {
+    "word": "is",
+    "start": 83.771,
+    "end": 83.851
+  },
+  {
+    "word": "through",
+    "start": 83.931,
+    "end": 84.211
+  },
+  {
+    "word": "the",
+    "start": 84.251,
+    "end": 84.331
+  },
+  {
+    "word": "practice",
+    "start": 84.371,
+    "end": 84.832
+  },
+  {
+    "word": "of",
+    "start": 84.892,
+    "end": 84.952
+  },
+  {
+    "word": "Yoga",
+    "start": 85.072,
+    "end": 85.452
+  },
+  {
+    "word": "itself",
+    "start": 85.532,
+    "end": 86.033
+  },
+  {
+    "word": "that",
+    "start": 86.713,
+    "end": 86.853
+  },
+  {
+    "word": "this",
+    "start": 86.913,
+    "end": 87.093
+  },
+  {
+    "word": "knowledge",
+    "start": 87.233,
+    "end": 87.754
+  },
+  {
+    "word": "gradually",
+    "start": 87.834,
+    "end": 88.434
+  },
+  {
+    "word": "develops.",
+    "start": 88.494,
+    "end": 89.034
+  },
+  {
+    "word": "What",
+    "start": 89.755,
+    "end": 89.915
+  },
+  {
+    "word": "we",
+    "start": 89.975,
+    "end": 90.075
+  },
+  {
+    "word": "can",
+    "start": 90.135,
+    "end": 90.295
+  },
+  {
+    "word": "know,",
+    "start": 90.375,
+    "end": 90.675
+  },
+  {
+    "word": "however,",
+    "start": 91.136,
+    "end": 91.516
+  },
+  {
+    "word": "is",
+    "start": 92.136,
+    "end": 92.216
+  },
+  {
+    "word": "whether",
+    "start": 92.276,
+    "end": 92.537
+  },
+  {
+    "word": "we",
+    "start": 92.597,
+    "end": 92.717
+  },
+  {
+    "word": "feel",
+    "start": 92.797,
+    "end": 93.097
+  },
+  {
+    "word": "an",
+    "start": 93.157,
+    "end": 93.217
+  },
+  {
+    "word": "inner",
+    "start": 93.337,
+    "end": 93.537
+  },
+  {
+    "word": "aspiration",
+    "start": 93.657,
+    "end": 94.418
+  },
+  {
+    "word": "towards",
+    "start": 94.738,
+    "end": 95.178
+  },
+  {
+    "word": "the",
+    "start": 95.258,
+    "end": 95.358
+  },
+  {
+    "word": "Divine.",
+    "start": 95.398,
+    "end": 95.979
+  },
+  {
+    "word": "Whether",
+    "start": 97.78,
+    "end": 98.04
+  },
+  {
+    "word": "something",
+    "start": 98.14,
+    "end": 98.52
+  },
+  {
+    "word": "within",
+    "start": 98.601,
+    "end": 98.921
+  },
+  {
+    "word": "us",
+    "start": 99.041,
+    "end": 99.161
+  },
+  {
+    "word": "sincerely",
+    "start": 99.241,
+    "end": 99.941
+  },
+  {
+    "word": "longs",
+    "start": 100.021,
+    "end": 100.482
+  },
+  {
+    "word": "to",
+    "start": 100.542,
+    "end": 100.642
+  },
+  {
+    "word": "discover",
+    "start": 100.682,
+    "end": 101.242
+  },
+  {
+    "word": "and",
+    "start": 101.602,
+    "end": 101.682
+  },
+  {
+    "word": "experience",
+    "start": 101.743,
+    "end": 102.543
+  },
+  {
+    "word": "a",
+    "start": 102.623,
+    "end": 102.663
+  },
+  {
+    "word": "deeper",
+    "start": 102.763,
+    "end": 103.123
+  },
+  {
+    "word": "reality.",
+    "start": 103.203,
+    "end": 103.804
+  },
+  {
+    "word": "And",
+    "start": 105.228,
+    "end": 105.328
+  },
+  {
+    "word": "how",
+    "start": 105.408,
+    "end": 105.548
+  },
+  {
+    "word": "do",
+    "start": 105.568,
+    "end": 105.688
+  },
+  {
+    "word": "we",
+    "start": 105.728,
+    "end": 105.849
+  },
+  {
+    "word": "recognise",
+    "start": 105.949,
+    "end": 106.669
+  },
+  {
+    "word": "this",
+    "start": 106.749,
+    "end": 106.909
+  },
+  {
+    "word": "inner",
+    "start": 107.03,
+    "end": 107.23
+  },
+  {
+    "word": "calling?",
+    "start": 107.29,
+    "end": 107.73
+  },
+  {
+    "word": "Sri",
+    "start": 108.291,
+    "end": 108.691
+  },
+  {
+    "word": "Aurobindo",
+    "start": 108.971,
+    "end": 109.672
+  },
+  {
+    "word": "explains",
+    "start": 109.752,
+    "end": 110.452
+  },
+  {
+    "word": "that",
+    "start": 110.612,
+    "end": 110.753
+  },
+  {
+    "word": "just",
+    "start": 110.853,
+    "end": 111.153
+  },
+  {
+    "word": "as",
+    "start": 111.253,
+    "end": 111.333
+  },
+  {
+    "word": "you",
+    "start": 111.393,
+    "end": 111.573
+  },
+  {
+    "word": "know",
+    "start": 111.653,
+    "end": 111.934
+  },
+  {
+    "word": "when",
+    "start": 112.174,
+    "end": 112.314
+  },
+  {
+    "word": "you",
+    "start": 112.354,
+    "end": 112.474
+  },
+  {
+    "word": "are",
+    "start": 112.554,
+    "end": 112.674
+  },
+  {
+    "word": "happy,",
+    "start": 112.774,
+    "end": 113.195
+  },
+  {
+    "word": "angry",
+    "start": 113.735,
+    "end": 114.095
+  },
+  {
+    "word": "or",
+    "start": 114.356,
+    "end": 114.436
+  },
+  {
+    "word": "sorrowful,",
+    "start": 114.576,
+    "end": 115.176
+  },
+  {
+    "word": "you",
+    "start": 115.737,
+    "end": 115.917
+  },
+  {
+    "word": "know",
+    "start": 115.997,
+    "end": 116.237
+  },
+  {
+    "word": "when",
+    "start": 116.297,
+    "end": 116.437
+  },
+  {
+    "word": "this",
+    "start": 116.477,
+    "end": 116.637
+  },
+  {
+    "word": "aspiration",
+    "start": 116.818,
+    "end": 117.558
+  },
+  {
+    "word": "arises",
+    "start": 117.778,
+    "end": 118.359
+  },
+  {
+    "word": "within",
+    "start": 118.479,
+    "end": 118.799
+  },
+  {
+    "word": "you.",
+    "start": 118.859,
+    "end": 119.019
+  },
+  {
+    "word": "You",
+    "start": 120.16,
+    "end": 120.401
+  },
+  {
+    "word": "feel",
+    "start": 120.501,
+    "end": 120.761
+  },
+  {
+    "word": "it.",
+    "start": 120.841,
+    "end": 120.921
+  },
+  {
+    "word": "But",
+    "start": 122.562,
+    "end": 122.682
+  },
+  {
+    "word": "suppose",
+    "start": 122.722,
+    "end": 123.123
+  },
+  {
+    "word": "you",
+    "start": 123.183,
+    "end": 123.323
+  },
+  {
+    "word": "genuinely",
+    "start": 123.403,
+    "end": 123.984
+  },
+  {
+    "word": "feel",
+    "start": 124.084,
+    "end": 124.364
+  },
+  {
+    "word": "this",
+    "start": 124.404,
+    "end": 124.564
+  },
+  {
+    "word": "aspiration.",
+    "start": 124.664,
+    "end": 125.305
+  },
+  {
+    "word": "You",
+    "start": 126.494,
+    "end": 126.674
+  },
+  {
+    "word": "sincerely",
+    "start": 126.794,
+    "end": 127.495
+  },
+  {
+    "word": "wish",
+    "start": 127.575,
+    "end": 127.855
+  },
+  {
+    "word": "to",
+    "start": 127.895,
+    "end": 127.975
+  },
+  {
+    "word": "transform",
+    "start": 128.056,
+    "end": 128.736
+  },
+  {
+    "word": "yourself,",
+    "start": 128.776,
+    "end": 129.297
+  },
+  {
+    "word": "and",
+    "start": 130.017,
+    "end": 130.118
+  },
+  {
+    "word": "yet,",
+    "start": 130.178,
+    "end": 130.458
+  },
+  {
+    "word": "despite",
+    "start": 131.018,
+    "end": 131.499
+  },
+  {
+    "word": "your",
+    "start": 131.559,
+    "end": 131.699
+  },
+  {
+    "word": "repeated",
+    "start": 131.759,
+    "end": 132.24
+  },
+  {
+    "word": "efforts,",
+    "start": 132.4,
+    "end": 132.78
+  },
+  {
+    "word": "the",
+    "start": 133.401,
+    "end": 133.501
+  },
+  {
+    "word": "same",
+    "start": 133.601,
+    "end": 133.881
+  },
+  {
+    "word": "weaknesses",
+    "start": 133.981,
+    "end": 134.602
+  },
+  {
+    "word": "keep",
+    "start": 134.682,
+    "end": 134.902
+  },
+  {
+    "word": "returning.",
+    "start": 134.982,
+    "end": 135.483
+  },
+  {
+    "word": "You",
+    "start": 136.704,
+    "end": 136.824
+  },
+  {
+    "word": "become",
+    "start": 136.864,
+    "end": 137.204
+  },
+  {
+    "word": "angry,",
+    "start": 137.445,
+    "end": 137.825
+  },
+  {
+    "word": "regret",
+    "start": 138.085,
+    "end": 138.526
+  },
+  {
+    "word": "your",
+    "start": 138.606,
+    "end": 138.766
+  },
+  {
+    "word": "behaviour",
+    "start": 138.806,
+    "end": 139.427
+  },
+  {
+    "word": "and",
+    "start": 140.267,
+    "end": 140.387
+  },
+  {
+    "word": "promise",
+    "start": 140.528,
+    "end": 140.948
+  },
+  {
+    "word": "yourself",
+    "start": 140.988,
+    "end": 141.469
+  },
+  {
+    "word": "that",
+    "start": 141.849,
+    "end": 141.989
+  },
+  {
+    "word": "you",
+    "start": 142.029,
+    "end": 142.129
+  },
+  {
+    "word": "will",
+    "start": 142.169,
+    "end": 142.329
+  },
+  {
+    "word": "never",
+    "start": 142.47,
+    "end": 142.77
+  },
+  {
+    "word": "react",
+    "start": 142.93,
+    "end": 143.37
+  },
+  {
+    "word": "that",
+    "start": 143.45,
+    "end": 143.631
+  },
+  {
+    "word": "way",
+    "start": 143.711,
+    "end": 143.891
+  },
+  {
+    "word": "again.",
+    "start": 143.971,
+    "end": 144.291
+  },
+  {
+    "word": "And",
+    "start": 144.852,
+    "end": 144.952
+  },
+  {
+    "word": "a",
+    "start": 145.012,
+    "end": 145.052
+  },
+  {
+    "word": "few",
+    "start": 145.112,
+    "end": 145.312
+  },
+  {
+    "word": "days",
+    "start": 145.352,
+    "end": 145.573
+  },
+  {
+    "word": "later,",
+    "start": 145.673,
+    "end": 145.973
+  },
+  {
+    "word": "you",
+    "start": 146.553,
+    "end": 146.674
+  },
+  {
+    "word": "find",
+    "start": 146.774,
+    "end": 147.034
+  },
+  {
+    "word": "yourself",
+    "start": 147.074,
+    "end": 147.554
+  },
+  {
+    "word": "making",
+    "start": 147.755,
+    "end": 148.115
+  },
+  {
+    "word": "the",
+    "start": 148.155,
+    "end": 148.255
+  },
+  {
+    "word": "very",
+    "start": 148.395,
+    "end": 148.756
+  },
+  {
+    "word": "same",
+    "start": 148.896,
+    "end": 149.176
+  },
+  {
+    "word": "mistake.",
+    "start": 149.236,
+    "end": 149.737
+  },
+  {
+    "word": "What",
+    "start": 150.713,
+    "end": 150.873
+  },
+  {
+    "word": "should",
+    "start": 150.973,
+    "end": 151.193
+  },
+  {
+    "word": "you",
+    "start": 151.234,
+    "end": 151.394
+  },
+  {
+    "word": "do",
+    "start": 151.454,
+    "end": 151.694
+  },
+  {
+    "word": "when",
+    "start": 152.014,
+    "end": 152.174
+  },
+  {
+    "word": "even",
+    "start": 152.355,
+    "end": 152.555
+  },
+  {
+    "word": "your",
+    "start": 152.595,
+    "end": 152.795
+  },
+  {
+    "word": "sincere",
+    "start": 152.855,
+    "end": 153.395
+  },
+  {
+    "word": "efforts",
+    "start": 153.576,
+    "end": 153.996
+  },
+  {
+    "word": "seem",
+    "start": 154.717,
+    "end": 154.977
+  },
+  {
+    "word": "insufficient?",
+    "start": 155.057,
+    "end": 155.778
+  },
+  {
+    "word": "When",
+    "start": 156.758,
+    "end": 156.899
+  },
+  {
+    "word": "a",
+    "start": 156.939,
+    "end": 156.959
+  },
+  {
+    "word": "similar",
+    "start": 157.079,
+    "end": 157.459
+  },
+  {
+    "word": "question",
+    "start": 157.539,
+    "end": 157.96
+  },
+  {
+    "word": "was",
+    "start": 158.02,
+    "end": 158.16
+  },
+  {
+    "word": "put",
+    "start": 158.24,
+    "end": 158.44
+  },
+  {
+    "word": "to",
+    "start": 158.52,
+    "end": 158.66
+  },
+  {
+    "word": "Sri",
+    "start": 158.8,
+    "end": 159.061
+  },
+  {
+    "word": "Aurobindo,",
+    "start": 159.121,
+    "end": 159.821
+  },
+  {
+    "word": "he",
+    "start": 160.402,
+    "end": 160.502
+  },
+  {
+    "word": "replied,",
+    "start": 160.582,
+    "end": 161.142
+  },
+  {
+    "word": "“Who",
+    "start": 162.364,
+    "end": 162.504
+  },
+  {
+    "word": "is",
+    "start": 162.584,
+    "end": 162.664
+  },
+  {
+    "word": "able",
+    "start": 162.804,
+    "end": 163.004
+  },
+  {
+    "word": "to",
+    "start": 163.064,
+    "end": 163.164
+  },
+  {
+    "word": "reject",
+    "start": 163.244,
+    "end": 163.745
+  },
+  {
+    "word": "the",
+    "start": 163.765,
+    "end": 163.965
+  },
+  {
+    "word": "lower",
+    "start": 164.025,
+    "end": 164.325
+  },
+  {
+    "word": "nature",
+    "start": 164.385,
+    "end": 164.706
+  },
+  {
+    "word": "fully?",
+    "start": 164.846,
+    "end": 165.226
+  },
+  {
+    "word": "All",
+    "start": 165.887,
+    "end": 166.027
+  },
+  {
+    "word": "one",
+    "start": 166.127,
+    "end": 166.247
+  },
+  {
+    "word": "can",
+    "start": 166.287,
+    "end": 166.447
+  },
+  {
+    "word": "do",
+    "start": 166.487,
+    "end": 166.747
+  },
+  {
+    "word": "is",
+    "start": 166.928,
+    "end": 166.988
+  },
+  {
+    "word": "to",
+    "start": 167.048,
+    "end": 167.188
+  },
+  {
+    "word": "aspire",
+    "start": 167.248,
+    "end": 167.868
+  },
+  {
+    "word": "and",
+    "start": 167.949,
+    "end": 168.049
+  },
+  {
+    "word": "reject",
+    "start": 168.129,
+    "end": 168.589
+  },
+  {
+    "word": "the",
+    "start": 168.609,
+    "end": 168.809
+  },
+  {
+    "word": "lower",
+    "start": 168.869,
+    "end": 169.19
+  },
+  {
+    "word": "impulses",
+    "start": 169.31,
+    "end": 169.97
+  },
+  {
+    "word": "and",
+    "start": 170.391,
+    "end": 170.491
+  },
+  {
+    "word": "call",
+    "start": 170.571,
+    "end": 170.931
+  },
+  {
+    "word": "in",
+    "start": 170.971,
+    "end": 171.051
+  },
+  {
+    "word": "the",
+    "start": 171.091,
+    "end": 171.171
+  },
+  {
+    "word": "Divine",
+    "start": 171.211,
+    "end": 171.752
+  },
+  {
+    "word": "to",
+    "start": 171.952,
+    "end": 172.072
+  },
+  {
+    "word": "do",
+    "start": 172.152,
+    "end": 172.332
+  },
+  {
+    "word": "the",
+    "start": 172.392,
+    "end": 172.473
+  },
+  {
+    "word": "rest.”",
+    "start": 172.553,
+    "end": 172.913
+  },
+  {
+    "word": "There",
+    "start": 174.635,
+    "end": 174.795
+  },
+  {
+    "word": "are",
+    "start": 174.815,
+    "end": 174.915
+  },
+  {
+    "word": "three",
+    "start": 174.975,
+    "end": 175.215
+  },
+  {
+    "word": "important",
+    "start": 175.275,
+    "end": 175.735
+  },
+  {
+    "word": "aspects",
+    "start": 175.876,
+    "end": 176.356
+  },
+  {
+    "word": "to",
+    "start": 176.436,
+    "end": 176.536
+  },
+  {
+    "word": "this",
+    "start": 176.576,
+    "end": 176.736
+  },
+  {
+    "word": "answer.",
+    "start": 176.877,
+    "end": 177.197
+  },
+  {
+    "word": "The",
+    "start": 178.84,
+    "end": 178.94
+  },
+  {
+    "word": "first",
+    "start": 178.98,
+    "end": 179.26
+  },
+  {
+    "word": "is",
+    "start": 179.34,
+    "end": 179.4
+  },
+  {
+    "word": "to",
+    "start": 179.44,
+    "end": 179.5
+  },
+  {
+    "word": "keep",
+    "start": 179.56,
+    "end": 179.76
+  },
+  {
+    "word": "your",
+    "start": 179.8,
+    "end": 179.961
+  },
+  {
+    "word": "aspiration",
+    "start": 180.021,
+    "end": 180.701
+  },
+  {
+    "word": "alive,",
+    "start": 180.781,
+    "end": 181.261
+  },
+  {
+    "word": "even",
+    "start": 182.121,
+    "end": 182.302
+  },
+  {
+    "word": "when",
+    "start": 182.362,
+    "end": 182.502
+  },
+  {
+    "word": "you",
+    "start": 182.522,
+    "end": 182.642
+  },
+  {
+    "word": "experience",
+    "start": 182.702,
+    "end": 183.362
+  },
+  {
+    "word": "setbacks.",
+    "start": 183.422,
+    "end": 184.062
+  },
+  {
+    "word": "The",
+    "start": 185.783,
+    "end": 185.903
+  },
+  {
+    "word": "second",
+    "start": 185.983,
+    "end": 186.403
+  },
+  {
+    "word": "is",
+    "start": 186.583,
+    "end": 186.683
+  },
+  {
+    "word": "to",
+    "start": 186.764,
+    "end": 186.904
+  },
+  {
+    "word": "reject",
+    "start": 186.964,
+    "end": 187.424
+  },
+  {
+    "word": "the",
+    "start": 187.504,
+    "end": 187.624
+  },
+  {
+    "word": "impulses",
+    "start": 187.684,
+    "end": 188.264
+  },
+  {
+    "word": "that",
+    "start": 188.764,
+    "end": 188.924
+  },
+  {
+    "word": "stand",
+    "start": 189.005,
+    "end": 189.385
+  },
+  {
+    "word": "in",
+    "start": 189.425,
+    "end": 189.505
+  },
+  {
+    "word": "the",
+    "start": 189.545,
+    "end": 189.625
+  },
+  {
+    "word": "way",
+    "start": 189.685,
+    "end": 189.885
+  },
+  {
+    "word": "of",
+    "start": 189.925,
+    "end": 189.965
+  },
+  {
+    "word": "your",
+    "start": 190.005,
+    "end": 190.185
+  },
+  {
+    "word": "spiritual",
+    "start": 190.265,
+    "end": 190.885
+  },
+  {
+    "word": "transformation.",
+    "start": 190.965,
+    "end": 191.786
+  },
+  {
+    "word": "When",
+    "start": 192.646,
+    "end": 192.786
+  },
+  {
+    "word": "anger",
+    "start": 192.886,
+    "end": 193.126
+  },
+  {
+    "word": "arises,",
+    "start": 193.186,
+    "end": 193.767
+  },
+  {
+    "word": "you",
+    "start": 194.407,
+    "end": 194.507
+  },
+  {
+    "word": "may",
+    "start": 194.547,
+    "end": 194.727
+  },
+  {
+    "word": "feel",
+    "start": 194.807,
+    "end": 195.127
+  },
+  {
+    "word": "an",
+    "start": 195.227,
+    "end": 195.307
+  },
+  {
+    "word": "immediate",
+    "start": 195.347,
+    "end": 195.808
+  },
+  {
+    "word": "urge",
+    "start": 196.048,
+    "end": 196.348
+  },
+  {
+    "word": "to",
+    "start": 196.888,
+    "end": 197.008
+  },
+  {
+    "word": "hurt",
+    "start": 197.088,
+    "end": 197.328
+  },
+  {
+    "word": "the",
+    "start": 197.428,
+    "end": 197.528
+  },
+  {
+    "word": "person",
+    "start": 197.568,
+    "end": 197.988
+  },
+  {
+    "word": "who",
+    "start": 198.069,
+    "end": 198.189
+  },
+  {
+    "word": "has",
+    "start": 198.229,
+    "end": 198.389
+  },
+  {
+    "word": "hurt",
+    "start": 198.449,
+    "end": 198.669
+  },
+  {
+    "word": "you.",
+    "start": 198.749,
+    "end": 199.009
+  },
+  {
+    "word": "You",
+    "start": 199.549,
+    "end": 199.649
+  },
+  {
+    "word": "can",
+    "start": 199.669,
+    "end": 199.829
+  },
+  {
+    "word": "refuse",
+    "start": 199.889,
+    "end": 200.35
+  },
+  {
+    "word": "to",
+    "start": 200.41,
+    "end": 200.51
+  },
+  {
+    "word": "encourage",
+    "start": 200.59,
+    "end": 201.19
+  },
+  {
+    "word": "that",
+    "start": 201.33,
+    "end": 201.53
+  },
+  {
+    "word": "impulse,",
+    "start": 201.65,
+    "end": 202.13
+  },
+  {
+    "word": "even",
+    "start": 203.311,
+    "end": 203.511
+  },
+  {
+    "word": "while",
+    "start": 203.571,
+    "end": 203.791
+  },
+  {
+    "word": "the",
+    "start": 203.831,
+    "end": 203.931
+  },
+  {
+    "word": "anger",
+    "start": 204.111,
+    "end": 204.411
+  },
+  {
+    "word": "is",
+    "start": 204.511,
+    "end": 204.591
+  },
+  {
+    "word": "still",
+    "start": 204.671,
+    "end": 204.952
+  },
+  {
+    "word": "present",
+    "start": 205.072,
+    "end": 205.452
+  },
+  {
+    "word": "within",
+    "start": 205.512,
+    "end": 205.792
+  },
+  {
+    "word": "you.",
+    "start": 205.852,
+    "end": 205.952
+  },
+  {
+    "word": "And",
+    "start": 206.782,
+    "end": 206.882
+  },
+  {
+    "word": "the",
+    "start": 206.922,
+    "end": 207.022
+  },
+  {
+    "word": "third",
+    "start": 207.122,
+    "end": 207.563
+  },
+  {
+    "word": "is",
+    "start": 207.683,
+    "end": 207.763
+  },
+  {
+    "word": "to",
+    "start": 207.803,
+    "end": 207.903
+  },
+  {
+    "word": "call",
+    "start": 207.963,
+    "end": 208.263
+  },
+  {
+    "word": "upon",
+    "start": 208.324,
+    "end": 208.584
+  },
+  {
+    "word": "the",
+    "start": 208.624,
+    "end": 208.704
+  },
+  {
+    "word": "Divine",
+    "start": 208.744,
+    "end": 209.144
+  },
+  {
+    "word": "for",
+    "start": 209.224,
+    "end": 209.365
+  },
+  {
+    "word": "help,",
+    "start": 209.465,
+    "end": 209.785
+  },
+  {
+    "word": "recognising",
+    "start": 211.086,
+    "end": 211.907
+  },
+  {
+    "word": "that",
+    "start": 212.067,
+    "end": 212.207
+  },
+  {
+    "word": "there",
+    "start": 212.247,
+    "end": 212.448
+  },
+  {
+    "word": "are",
+    "start": 212.588,
+    "end": 212.708
+  },
+  {
+    "word": "limitations",
+    "start": 212.808,
+    "end": 213.729
+  },
+  {
+    "word": "to",
+    "start": 214.269,
+    "end": 214.449
+  },
+  {
+    "word": "what",
+    "start": 214.57,
+    "end": 214.77
+  },
+  {
+    "word": "you",
+    "start": 214.89,
+    "end": 215.11
+  },
+  {
+    "word": "can",
+    "start": 215.17,
+    "end": 215.33
+  },
+  {
+    "word": "accomplish",
+    "start": 215.37,
+    "end": 216.091
+  },
+  {
+    "word": "through",
+    "start": 216.652,
+    "end": 216.932
+  },
+  {
+    "word": "your",
+    "start": 216.972,
+    "end": 217.152
+  },
+  {
+    "word": "own",
+    "start": 217.332,
+    "end": 217.512
+  },
+  {
+    "word": "willpower.",
+    "start": 217.613,
+    "end": 218.293
+  },
+  {
+    "word": "This",
+    "start": 219.975,
+    "end": 220.155
+  },
+  {
+    "word": "is",
+    "start": 220.235,
+    "end": 220.295
+  },
+  {
+    "word": "where",
+    "start": 220.355,
+    "end": 220.555
+  },
+  {
+    "word": "Divine",
+    "start": 220.616,
+    "end": 221.056
+  },
+  {
+    "word": "Grace",
+    "start": 221.116,
+    "end": 221.456
+  },
+  {
+    "word": "becomes",
+    "start": 221.536,
+    "end": 221.977
+  },
+  {
+    "word": "significant.",
+    "start": 222.057,
+    "end": 222.718
+  },
+  {
+    "word": "Sri",
+    "start": 223.799,
+    "end": 224.119
+  },
+  {
+    "word": "Aurobindo",
+    "start": 224.219,
+    "end": 224.94
+  },
+  {
+    "word": "explains",
+    "start": 225.2,
+    "end": 225.781
+  },
+  {
+    "word": "that",
+    "start": 225.861,
+    "end": 226.021
+  },
+  {
+    "word": "very",
+    "start": 226.181,
+    "end": 226.521
+  },
+  {
+    "word": "few",
+    "start": 226.641,
+    "end": 226.922
+  },
+  {
+    "word": "can",
+    "start": 227.022,
+    "end": 227.162
+  },
+  {
+    "word": "attain",
+    "start": 227.222,
+    "end": 227.642
+  },
+  {
+    "word": "the",
+    "start": 227.702,
+    "end": 227.803
+  },
+  {
+    "word": "Divine",
+    "start": 227.843,
+    "end": 228.423
+  },
+  {
+    "word": "through",
+    "start": 228.663,
+    "end": 228.904
+  },
+  {
+    "word": "their",
+    "start": 228.944,
+    "end": 229.104
+  },
+  {
+    "word": "own",
+    "start": 229.264,
+    "end": 229.424
+  },
+  {
+    "word": "strength",
+    "start": 229.564,
+    "end": 230.005
+  },
+  {
+    "word": "alone.",
+    "start": 230.205,
+    "end": 230.625
+  },
+  {
+    "word": "But",
+    "start": 231.808,
+    "end": 231.908
+  },
+  {
+    "word": "through",
+    "start": 231.928,
+    "end": 232.168
+  },
+  {
+    "word": "faith",
+    "start": 232.288,
+    "end": 232.628
+  },
+  {
+    "word": "in",
+    "start": 232.768,
+    "end": 232.848
+  },
+  {
+    "word": "the",
+    "start": 232.888,
+    "end": 232.968
+  },
+  {
+    "word": "Divine",
+    "start": 233.008,
+    "end": 233.508
+  },
+  {
+    "word": "and",
+    "start": 234.109,
+    "end": 234.209
+  },
+  {
+    "word": "the",
+    "start": 234.229,
+    "end": 234.309
+  },
+  {
+    "word": "Grace",
+    "start": 234.369,
+    "end": 234.729
+  },
+  {
+    "word": "of",
+    "start": 234.789,
+    "end": 234.849
+  },
+  {
+    "word": "the",
+    "start": 234.909,
+    "end": 234.989
+  },
+  {
+    "word": "Divine,",
+    "start": 235.029,
+    "end": 235.509
+  },
+  {
+    "word": "it",
+    "start": 236.449,
+    "end": 236.509
+  },
+  {
+    "word": "becomes",
+    "start": 236.569,
+    "end": 236.989
+  },
+  {
+    "word": "possible.",
+    "start": 237.089,
+    "end": 237.649
+  },
+  {
+    "word": "Now,",
+    "start": 239.09,
+    "end": 239.21
+  },
+  {
+    "word": "suppose",
+    "start": 239.31,
+    "end": 239.83
+  },
+  {
+    "word": "that",
+    "start": 239.89,
+    "end": 240.01
+  },
+  {
+    "word": "one",
+    "start": 240.23,
+    "end": 240.35
+  },
+  {
+    "word": "day",
+    "start": 240.41,
+    "end": 240.63
+  },
+  {
+    "word": "you",
+    "start": 240.69,
+    "end": 240.85
+  },
+  {
+    "word": "overcome",
+    "start": 241.01,
+    "end": 241.49
+  },
+  {
+    "word": "your",
+    "start": 241.53,
+    "end": 241.69
+  },
+  {
+    "word": "anger.",
+    "start": 241.791,
+    "end": 242.051
+  },
+  {
+    "word": "You",
+    "start": 243.191,
+    "end": 243.351
+  },
+  {
+    "word": "become",
+    "start": 243.391,
+    "end": 243.791
+  },
+  {
+    "word": "peaceful,",
+    "start": 243.931,
+    "end": 244.411
+  },
+  {
+    "word": "patient",
+    "start": 244.871,
+    "end": 245.331
+  },
+  {
+    "word": "and",
+    "start": 245.551,
+    "end": 245.651
+  },
+  {
+    "word": "compassionate.",
+    "start": 245.712,
+    "end": 246.512
+  },
+  {
+    "word": "Jealousy",
+    "start": 247.412,
+    "end": 247.992
+  },
+  {
+    "word": "and",
+    "start": 248.192,
+    "end": 248.292
+  },
+  {
+    "word": "selfish",
+    "start": 248.452,
+    "end": 248.912
+  },
+  {
+    "word": "desires",
+    "start": 248.992,
+    "end": 249.632
+  },
+  {
+    "word": "gradually",
+    "start": 249.933,
+    "end": 250.593
+  },
+  {
+    "word": "lose",
+    "start": 250.673,
+    "end": 250.953
+  },
+  {
+    "word": "their",
+    "start": 250.993,
+    "end": 251.173
+  },
+  {
+    "word": "hold",
+    "start": 251.253,
+    "end": 251.573
+  },
+  {
+    "word": "over",
+    "start": 251.673,
+    "end": 251.873
+  },
+  {
+    "word": "you.",
+    "start": 251.933,
+    "end": 252.113
+  },
+  {
+    "word": "Have",
+    "start": 253.654,
+    "end": 253.794
+  },
+  {
+    "word": "you",
+    "start": 253.834,
+    "end": 253.974
+  },
+  {
+    "word": "then",
+    "start": 254.034,
+    "end": 254.214
+  },
+  {
+    "word": "achieved",
+    "start": 254.294,
+    "end": 254.854
+  },
+  {
+    "word": "the",
+    "start": 254.934,
+    "end": 255.034
+  },
+  {
+    "word": "ultimate",
+    "start": 255.174,
+    "end": 255.574
+  },
+  {
+    "word": "goal",
+    "start": 255.614,
+    "end": 255.934
+  },
+  {
+    "word": "of",
+    "start": 255.974,
+    "end": 256.034
+  },
+  {
+    "word": "Yoga?",
+    "start": 256.114,
+    "end": 256.534
+  },
+  {
+    "word": "Sri",
+    "start": 257.474,
+    "end": 257.695
+  },
+  {
+    "word": "Aurobindo",
+    "start": 257.735,
+    "end": 258.315
+  },
+  {
+    "word": "answers,",
+    "start": 258.455,
+    "end": 258.815
+  },
+  {
+    "word": "“To",
+    "start": 259.827,
+    "end": 259.907
+  },
+  {
+    "word": "be",
+    "start": 259.947,
+    "end": 260.067
+  },
+  {
+    "word": "in",
+    "start": 260.107,
+    "end": 260.188
+  },
+  {
+    "word": "full",
+    "start": 260.328,
+    "end": 260.608
+  },
+  {
+    "word": "union",
+    "start": 260.768,
+    "end": 261.049
+  },
+  {
+    "word": "with",
+    "start": 261.109,
+    "end": 261.269
+  },
+  {
+    "word": "the",
+    "start": 261.289,
+    "end": 261.369
+  },
+  {
+    "word": "Divine",
+    "start": 261.409,
+    "end": 261.99
+  },
+  {
+    "word": "is",
+    "start": 262.431,
+    "end": 262.511
+  },
+  {
+    "word": "the",
+    "start": 262.571,
+    "end": 262.651
+  },
+  {
+    "word": "final",
+    "start": 262.771,
+    "end": 263.152
+  },
+  {
+    "word": "aim.”",
+    "start": 263.352,
+    "end": 263.532
+  },
+  {
+    "word": "And",
+    "start": 264.717,
+    "end": 264.817
+  },
+  {
+    "word": "in",
+    "start": 264.877,
+    "end": 264.957
+  },
+  {
+    "word": "his",
+    "start": 265.017,
+    "end": 265.177
+  },
+  {
+    "word": "Integral",
+    "start": 265.317,
+    "end": 265.817
+  },
+  {
+    "word": "Yoga,",
+    "start": 265.857,
+    "end": 266.277
+  },
+  {
+    "word": "this",
+    "start": 266.997,
+    "end": 267.177
+  },
+  {
+    "word": "union",
+    "start": 267.378,
+    "end": 267.658
+  },
+  {
+    "word": "must",
+    "start": 267.738,
+    "end": 267.938
+  },
+  {
+    "word": "extend",
+    "start": 268.018,
+    "end": 268.518
+  },
+  {
+    "word": "to",
+    "start": 268.558,
+    "end": 268.618
+  },
+  {
+    "word": "every",
+    "start": 268.858,
+    "end": 269.098
+  },
+  {
+    "word": "part",
+    "start": 269.178,
+    "end": 269.458
+  },
+  {
+    "word": "of",
+    "start": 269.478,
+    "end": 269.538
+  },
+  {
+    "word": "our",
+    "start": 269.598,
+    "end": 269.698
+  },
+  {
+    "word": "being.",
+    "start": 269.778,
+    "end": 270.118
+  },
+  {
+    "word": "Our",
+    "start": 270.678,
+    "end": 270.798
+  },
+  {
+    "word": "thoughts,",
+    "start": 270.918,
+    "end": 271.338
+  },
+  {
+    "word": "our",
+    "start": 271.898,
+    "end": 272.038
+  },
+  {
+    "word": "emotions,",
+    "start": 272.098,
+    "end": 272.819
+  },
+  {
+    "word": "our",
+    "start": 273.159,
+    "end": 273.259
+  },
+  {
+    "word": "desires,",
+    "start": 273.339,
+    "end": 274.099
+  },
+  {
+    "word": "and",
+    "start": 274.779,
+    "end": 274.879
+  },
+  {
+    "word": "even",
+    "start": 275.039,
+    "end": 275.239
+  },
+  {
+    "word": "our",
+    "start": 275.379,
+    "end": 275.499
+  },
+  {
+    "word": "physical",
+    "start": 275.639,
+    "end": 276.059
+  },
+  {
+    "word": "consciousness",
+    "start": 276.139,
+    "end": 276.859
+  },
+  {
+    "word": "must",
+    "start": 277.339,
+    "end": 277.559
+  },
+  {
+    "word": "participate",
+    "start": 277.639,
+    "end": 278.42
+  },
+  {
+    "word": "in",
+    "start": 278.62,
+    "end": 278.68
+  },
+  {
+    "word": "this",
+    "start": 278.72,
+    "end": 278.88
+  },
+  {
+    "word": "transformation.",
+    "start": 278.98,
+    "end": 279.82
+  },
+  {
+    "word": "Overcoming",
+    "start": 280.76,
+    "end": 281.32
+  },
+  {
+    "word": "anger",
+    "start": 281.54,
+    "end": 281.82
+  },
+  {
+    "word": "is",
+    "start": 282.2,
+    "end": 282.28
+  },
+  {
+    "word": "therefore",
+    "start": 282.32,
+    "end": 282.8
+  },
+  {
+    "word": "one",
+    "start": 283.0,
+    "end": 283.14
+  },
+  {
+    "word": "small",
+    "start": 283.24,
+    "end": 283.541
+  },
+  {
+    "word": "part",
+    "start": 283.601,
+    "end": 283.921
+  },
+  {
+    "word": "of",
+    "start": 284.601,
+    "end": 284.681
+  },
+  {
+    "word": "a",
+    "start": 284.721,
+    "end": 284.761
+  },
+  {
+    "word": "much",
+    "start": 284.861,
+    "end": 285.081
+  },
+  {
+    "word": "greater",
+    "start": 285.261,
+    "end": 285.681
+  },
+  {
+    "word": "spiritual",
+    "start": 285.821,
+    "end": 286.461
+  },
+  {
+    "word": "journey.",
+    "start": 286.521,
+    "end": 286.901
+  },
+  {
+    "word": "So,",
+    "start": 288.021,
+    "end": 288.241
+  },
+  {
+    "word": "the",
+    "start": 288.621,
+    "end": 288.721
+  },
+  {
+    "word": "next",
+    "start": 288.781,
+    "end": 288.962
+  },
+  {
+    "word": "time",
+    "start": 289.002,
+    "end": 289.182
+  },
+  {
+    "word": "you",
+    "start": 289.242,
+    "end": 289.362
+  },
+  {
+    "word": "find",
+    "start": 289.402,
+    "end": 289.622
+  },
+  {
+    "word": "yourself",
+    "start": 289.662,
+    "end": 290.122
+  },
+  {
+    "word": "becoming",
+    "start": 290.262,
+    "end": 290.662
+  },
+  {
+    "word": "angry,",
+    "start": 290.882,
+    "end": 291.242
+  },
+  {
+    "word": "remember",
+    "start": 292.21,
+    "end": 292.71
+  },
+  {
+    "word": "that",
+    "start": 293.29,
+    "end": 293.431
+  },
+  {
+    "word": "the",
+    "start": 293.471,
+    "end": 293.571
+  },
+  {
+    "word": "presence",
+    "start": 293.711,
+    "end": 294.211
+  },
+  {
+    "word": "of",
+    "start": 294.251,
+    "end": 294.331
+  },
+  {
+    "word": "anger",
+    "start": 294.491,
+    "end": 294.751
+  },
+  {
+    "word": "alone",
+    "start": 294.851,
+    "end": 295.291
+  },
+  {
+    "word": "does",
+    "start": 295.631,
+    "end": 295.812
+  },
+  {
+    "word": "not",
+    "start": 295.872,
+    "end": 296.092
+  },
+  {
+    "word": "mean",
+    "start": 296.192,
+    "end": 296.452
+  },
+  {
+    "word": "that",
+    "start": 296.552,
+    "end": 296.692
+  },
+  {
+    "word": "you",
+    "start": 296.752,
+    "end": 296.872
+  },
+  {
+    "word": "are",
+    "start": 296.952,
+    "end": 297.072
+  },
+  {
+    "word": "unfit",
+    "start": 297.232,
+    "end": 297.792
+  },
+  {
+    "word": "for",
+    "start": 297.952,
+    "end": 298.092
+  },
+  {
+    "word": "spiritual",
+    "start": 298.233,
+    "end": 298.893
+  },
+  {
+    "word": "life.",
+    "start": 298.953,
+    "end": 299.253
+  },
+  {
+    "word": "What",
+    "start": 300.113,
+    "end": 300.273
+  },
+  {
+    "word": "matters",
+    "start": 300.373,
+    "end": 300.794
+  },
+  {
+    "word": "is",
+    "start": 301.074,
+    "end": 301.154
+  },
+  {
+    "word": "how",
+    "start": 301.254,
+    "end": 301.574
+  },
+  {
+    "word": "you",
+    "start": 301.674,
+    "end": 301.834
+  },
+  {
+    "word": "respond",
+    "start": 301.894,
+    "end": 302.394
+  },
+  {
+    "word": "to",
+    "start": 302.434,
+    "end": 302.534
+  },
+  {
+    "word": "it.",
+    "start": 302.614,
+    "end": 302.694
+  },
+  {
+    "word": "Do",
+    "start": 303.115,
+    "end": 303.235
+  },
+  {
+    "word": "you",
+    "start": 303.275,
+    "end": 303.395
+  },
+  {
+    "word": "justify",
+    "start": 303.455,
+    "end": 304.035
+  },
+  {
+    "word": "it?",
+    "start": 304.095,
+    "end": 304.155
+  },
+  {
+    "word": "Do",
+    "start": 305.055,
+    "end": 305.155
+  },
+  {
+    "word": "you",
+    "start": 305.195,
+    "end": 305.315
+  },
+  {
+    "word": "surrender",
+    "start": 305.415,
+    "end": 305.876
+  },
+  {
+    "word": "to",
+    "start": 305.916,
+    "end": 306.056
+  },
+  {
+    "word": "it?",
+    "start": 306.136,
+    "end": 306.196
+  },
+  {
+    "word": "Or",
+    "start": 307.302,
+    "end": 307.382
+  },
+  {
+    "word": "do",
+    "start": 307.442,
+    "end": 307.562
+  },
+  {
+    "word": "you",
+    "start": 307.582,
+    "end": 307.722
+  },
+  {
+    "word": "sincerely",
+    "start": 307.822,
+    "end": 308.502
+  },
+  {
+    "word": "aspire",
+    "start": 308.602,
+    "end": 309.183
+  },
+  {
+    "word": "to",
+    "start": 309.283,
+    "end": 309.403
+  },
+  {
+    "word": "overcome",
+    "start": 309.543,
+    "end": 310.023
+  },
+  {
+    "word": "it,",
+    "start": 310.083,
+    "end": 310.183
+  },
+  {
+    "word": "reject",
+    "start": 310.763,
+    "end": 311.203
+  },
+  {
+    "word": "the",
+    "start": 311.263,
+    "end": 311.363
+  },
+  {
+    "word": "impulse",
+    "start": 311.443,
+    "end": 311.884
+  },
+  {
+    "word": "to",
+    "start": 311.924,
+    "end": 312.004
+  },
+  {
+    "word": "act",
+    "start": 312.204,
+    "end": 312.364
+  },
+  {
+    "word": "upon",
+    "start": 312.424,
+    "end": 312.684
+  },
+  {
+    "word": "it,",
+    "start": 312.744,
+    "end": 312.824
+  },
+  {
+    "word": "and",
+    "start": 313.424,
+    "end": 313.524
+  },
+  {
+    "word": "seek",
+    "start": 313.704,
+    "end": 314.004
+  },
+  {
+    "word": "the",
+    "start": 314.084,
+    "end": 314.184
+  },
+  {
+    "word": "help",
+    "start": 314.264,
+    "end": 314.524
+  },
+  {
+    "word": "of",
+    "start": 314.664,
+    "end": 314.764
+  },
+  {
+    "word": "the",
+    "start": 314.825,
+    "end": 314.905
+  },
+  {
+    "word": "Divine?",
+    "start": 314.945,
+    "end": 315.445
+  },
+  {
+    "word": "You",
+    "start": 316.725,
+    "end": 316.845
+  },
+  {
+    "word": "do",
+    "start": 316.905,
+    "end": 317.025
+  },
+  {
+    "word": "not",
+    "start": 317.085,
+    "end": 317.265
+  },
+  {
+    "word": "have",
+    "start": 317.345,
+    "end": 317.605
+  },
+  {
+    "word": "to",
+    "start": 317.685,
+    "end": 317.805
+  },
+  {
+    "word": "wait",
+    "start": 317.966,
+    "end": 318.306
+  },
+  {
+    "word": "until",
+    "start": 318.966,
+    "end": 319.246
+  },
+  {
+    "word": "you",
+    "start": 319.286,
+    "end": 319.406
+  },
+  {
+    "word": "have",
+    "start": 319.446,
+    "end": 319.566
+  },
+  {
+    "word": "overcome",
+    "start": 319.706,
+    "end": 320.286
+  },
+  {
+    "word": "all",
+    "start": 320.566,
+    "end": 320.726
+  },
+  {
+    "word": "your",
+    "start": 320.766,
+    "end": 320.947
+  },
+  {
+    "word": "imperfections",
+    "start": 321.067,
+    "end": 321.947
+  },
+  {
+    "word": "to",
+    "start": 322.447,
+    "end": 322.547
+  },
+  {
+    "word": "begin",
+    "start": 322.587,
+    "end": 322.967
+  },
+  {
+    "word": "your",
+    "start": 323.027,
+    "end": 323.227
+  },
+  {
+    "word": "spiritual",
+    "start": 323.367,
+    "end": 323.968
+  },
+  {
+    "word": "journey.",
+    "start": 324.028,
+    "end": 324.408
+  },
+  {
+    "word": "The",
+    "start": 325.608,
+    "end": 325.708
+  },
+  {
+    "word": "transformation",
+    "start": 325.768,
+    "end": 326.768
+  },
+  {
+    "word": "of",
+    "start": 326.868,
+    "end": 326.948
+  },
+  {
+    "word": "those",
+    "start": 327.049,
+    "end": 327.349
+  },
+  {
+    "word": "very",
+    "start": 327.489,
+    "end": 327.829
+  },
+  {
+    "word": "imperfections",
+    "start": 327.929,
+    "end": 328.769
+  },
+  {
+    "word": "is",
+    "start": 329.429,
+    "end": 329.529
+  },
+  {
+    "word": "part",
+    "start": 329.649,
+    "end": 329.889
+  },
+  {
+    "word": "of",
+    "start": 329.929,
+    "end": 329.989
+  },
+  {
+    "word": "the",
+    "start": 330.029,
+    "end": 330.11
+  },
+  {
+    "word": "journey",
+    "start": 330.17,
+    "end": 330.51
+  },
+  {
+    "word": "itself.",
+    "start": 330.59,
+    "end": 331.07
+  }
+]

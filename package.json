@@ -11,31 +11,43 @@
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.82.0",
     "@huggingface/transformers": "4.2.0",
+    "@react-three/fiber": "^9.8.2",
     "@remotion/captions": "4.0.548",
     "@remotion/cli": "4.0.548",
     "@remotion/elevenlabs": "4.0.548",
     "@remotion/google-fonts": "4.0.548",
     "@remotion/media": "4.0.548",
     "@remotion/media-utils": "4.0.548",
+    "@remotion/three": "^4.0.548",
     "@remotion/whisper-webgpu": "4.0.548",
     "mediabunny": "1.66.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.548"
+    "remotion": "4.0.548",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.548",
     "@types/react": "19.3.0",
+    "@types/three": "^0.187.0",
     "@types/web": "0.0.166",
     "eslint": "10.15.0",
     "prettier": "3.8.1",
     "typescript": "5.9.3"
   },
   "scripts": {
-    "dev": "remotion studio",
-    "build": "remotion bundle",
+    "dev": "npm run studio",
+    "build": "node scripts/generate-registry.mjs && remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "registry": "node scripts/generate-registry.mjs",
+    "new": "node scripts/cli.mjs new",
+    "voiceover": "node scripts/cli.mjs voiceover",
+    "timestamps": "node scripts/cli.mjs timestamps",
+    "preview": "node scripts/cli.mjs preview",
+    "studio": "node scripts/cli.mjs studio",
+    "render": "node scripts/cli.mjs render",
+    "projects": "node scripts/cli.mjs projects"
   },
   "allowScripts": {
     "esbuild": false

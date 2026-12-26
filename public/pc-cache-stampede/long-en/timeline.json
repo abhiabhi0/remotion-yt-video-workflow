@@ -1,0 +1,1750 @@
+{
+  "title": "How to Stop a Cache Stampede \u2014 Two-Layer Request Coalescing",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationSec": 411.490333,
+  "totalFrames": 12345,
+  "audioSrc": "pc-cache-stampede/long-en/voiceover.wav",
+  "chapters": [
+    {
+      "chapterNumber": 1,
+      "id": "ch01-question",
+      "title": "The Interview Question",
+      "subtitle": "1M users, 1 DB query",
+      "mode": "PROBLEM",
+      "startSec": 0.0,
+      "endSec": 36.756,
+      "startFrame": 0,
+      "endFrame": 1103,
+      "beats": [
+        {
+          "id": "hook",
+          "label": "I was asked this question",
+          "startSec": 0.0,
+          "endSec": 3.012,
+          "startFrame": 0,
+          "endFrame": 90
+        },
+        {
+          "id": "problem",
+          "label": "Imagine an online shopping",
+          "startSec": 3.012,
+          "endSec": 16.376,
+          "startFrame": 90,
+          "endFrame": 491
+        },
+        {
+          "id": "goal",
+          "label": "only one request reaches",
+          "startSec": 16.376,
+          "endSec": 23.198,
+          "startFrame": 491,
+          "endFrame": 696
+        },
+        {
+          "id": "redis_alone",
+          "label": "At first this might sound",
+          "startSec": 23.198,
+          "endSec": 36.756,
+          "startFrame": 696,
+          "endFrame": 1103
+        }
+      ]
+    },
+    {
+      "chapterNumber": 2,
+      "id": "ch02-hit-miss",
+      "title": "Cache Hit vs Cache Miss",
+      "subtitle": "Cache-aside basics",
+      "mode": "BASICS",
+      "startSec": 36.756,
+      "endSec": 60.574,
+      "startFrame": 1103,
+      "endFrame": 1817,
+      "beats": [
+        {
+          "id": "intro",
+          "label": "Normally when a user opens",
+          "startSec": 36.756,
+          "endSec": 44.382,
+          "startFrame": 1103,
+          "endFrame": 1331
+        },
+        {
+          "id": "hit",
+          "label": "If the product is there",
+          "startSec": 44.382,
+          "endSec": 49.125,
+          "startFrame": 1331,
+          "endFrame": 1474
+        },
+        {
+          "id": "miss",
+          "label": "If it is missing",
+          "startSec": 49.125,
+          "endSec": 60.574,
+          "startFrame": 1474,
+          "endFrame": 1817
+        }
+      ]
+    },
+    {
+      "chapterNumber": 3,
+      "id": "ch03-stampede",
+      "title": "The Cache Stampede",
+      "subtitle": "Why databases melt",
+      "mode": "FAILURE",
+      "startSec": 60.574,
+      "endSec": 113.327,
+      "startFrame": 1817,
+      "endFrame": 3400,
+      "beats": [
+        {
+          "id": "sale",
+          "label": "But what happens during a major",
+          "startSec": 60.574,
+          "endSec": 73.765,
+          "startFrame": 1817,
+          "endFrame": 2213
+        },
+        {
+          "id": "first_req",
+          "label": "The first request checks",
+          "startSec": 73.765,
+          "endSec": 79.535,
+          "startFrame": 2213,
+          "endFrame": 2386
+        },
+        {
+          "id": "flood",
+          "label": "Databases take time to respond",
+          "startSec": 79.535,
+          "endSec": 101.241,
+          "startFrame": 2386,
+          "endFrame": 3037
+        },
+        {
+          "id": "loop",
+          "label": "As the database slows down",
+          "startSec": 101.241,
+          "endSec": 108.863,
+          "startFrame": 3037,
+          "endFrame": 3266
+        },
+        {
+          "id": "name",
+          "label": "This is called a cache stampede",
+          "startSec": 108.863,
+          "endSec": 113.327,
+          "startFrame": 3266,
+          "endFrame": 3400
+        }
+      ]
+    },
+    {
+      "chapterNumber": 4,
+      "id": "ch04-coalescing",
+      "title": "Request Coalescing",
+      "subtitle": "One loader, others wait",
+      "mode": "SOLUTION",
+      "startSec": 113.327,
+      "endSec": 175.754,
+      "startFrame": 3400,
+      "endFrame": 5273,
+      "beats": [
+        {
+          "id": "idea",
+          "label": "So how do we stop it",
+          "startSec": 113.327,
+          "endSec": 128.94,
+          "startFrame": 3400,
+          "endFrame": 3868
+        },
+        {
+          "id": "loader",
+          "label": "Imagine five requests arriving",
+          "startSec": 128.94,
+          "endSec": 141.073,
+          "startFrame": 3868,
+          "endFrame": 4232
+        },
+        {
+          "id": "waiters",
+          "label": "The other four requests",
+          "startSec": 141.073,
+          "endSec": 152.284,
+          "startFrame": 4232,
+          "endFrame": 4569
+        },
+        {
+          "id": "fanout",
+          "label": "Once the database responds",
+          "startSec": 152.284,
+          "endSec": 164.329,
+          "startFrame": 4569,
+          "endFrame": 4930
+        },
+        {
+          "id": "isolation",
+          "label": "Notice that this coordination",
+          "startSec": 164.329,
+          "endSec": 175.754,
+          "startFrame": 4930,
+          "endFrame": 5273
+        }
+      ]
+    },
+    {
+      "chapterNumber": 5,
+      "id": "ch05-multi-server",
+      "title": "Scaling to Multiple Servers",
+      "subtitle": "Two-layer protection",
+      "mode": "SCALING",
+      "startSec": 175.754,
+      "endSec": 258.463,
+      "startFrame": 5273,
+      "endFrame": 7754,
+      "beats": [
+        {
+          "id": "setup",
+          "label": "Now let's make the system",
+          "startSec": 175.754,
+          "endSec": 182.82,
+          "startFrame": 5273,
+          "endFrame": 5485
+        },
+        {
+          "id": "problem",
+          "label": "If each server only coordinates",
+          "startSec": 182.82,
+          "endSec": 193.883,
+          "startFrame": 5485,
+          "endFrame": 5816
+        },
+        {
+          "id": "two_layer",
+          "label": "To fix this we combine two layers",
+          "startSec": 193.883,
+          "endSec": 214.393,
+          "startFrame": 5816,
+          "endFrame": 6432
+        },
+        {
+          "id": "lock_win",
+          "label": "When Server A sees",
+          "startSec": 214.393,
+          "endSec": 238.31,
+          "startFrame": 6432,
+          "endFrame": 7149
+        },
+        {
+          "id": "wait_read",
+          "label": "Meanwhile Servers B and C",
+          "startSec": 238.31,
+          "endSec": 258.463,
+          "startFrame": 7149,
+          "endFrame": 7754
+        }
+      ]
+    },
+    {
+      "chapterNumber": 6,
+      "id": "ch06-lock-safety",
+      "title": "Lock Failures & Safety",
+      "subtitle": "TTL, owner ID & tradeoffs",
+      "mode": "SAFETY",
+      "startSec": 258.463,
+      "endSec": 334.067,
+      "startFrame": 7754,
+      "endFrame": 10022,
+      "beats": [
+        {
+          "id": "crash",
+          "label": "Now what if Server A acquires",
+          "startSec": 258.463,
+          "endSec": 267.488,
+          "startFrame": 7754,
+          "endFrame": 8025
+        },
+        {
+          "id": "ttl",
+          "label": "To prevent that we give the lock",
+          "startSec": 267.488,
+          "endSec": 279.052,
+          "startFrame": 8025,
+          "endFrame": 8372
+        },
+        {
+          "id": "owner_id",
+          "label": "We also give each lock a unique",
+          "startSec": 279.052,
+          "endSec": 303.633,
+          "startFrame": 8372,
+          "endFrame": 9109
+        },
+        {
+          "id": "tradeoff",
+          "label": "still a trade off",
+          "startSec": 303.633,
+          "endSec": 334.067,
+          "startFrame": 9109,
+          "endFrame": 10022
+        }
+      ]
+    },
+    {
+      "chapterNumber": 7,
+      "id": "ch07-ttl-jitter",
+      "title": "Mass Expiration & TTL Jitter",
+      "subtitle": "Smooth out spikes",
+      "mode": "TIMING",
+      "startSec": 334.067,
+      "endSec": 374.418,
+      "startFrame": 10022,
+      "endFrame": 11233,
+      "beats": [
+        {
+          "id": "spike",
+          "label": "There is one last scenario",
+          "startSec": 334.067,
+          "endSec": 349.537,
+          "startFrame": 10022,
+          "endFrame": 10486
+        },
+        {
+          "id": "jitter",
+          "label": "To prevent this we add a small",
+          "startSec": 349.537,
+          "endSec": 368.751,
+          "startFrame": 10486,
+          "endFrame": 11063
+        },
+        {
+          "id": "refresh",
+          "label": "products you can also refresh",
+          "startSec": 368.751,
+          "endSec": 374.418,
+          "startFrame": 11063,
+          "endFrame": 11233
+        }
+      ]
+    },
+    {
+      "chapterNumber": 8,
+      "id": "ch08-recap",
+      "title": "Complete Interview Answer",
+      "subtitle": "6 building blocks",
+      "mode": "RECAP",
+      "startSec": 374.418,
+      "endSec": 399.205,
+      "startFrame": 11233,
+      "endFrame": 11976,
+      "beats": [
+        {
+          "id": "recap",
+          "label": "So if I were asked this question",
+          "startSec": 374.418,
+          "endSec": 399.205,
+          "startFrame": 11233,
+          "endFrame": 11976
+        }
+      ]
+    },
+    {
+      "chapterNumber": 9,
+      "id": "ch09-question",
+      "title": "One More Question",
+      "subtitle": "Think about it",
+      "mode": "QUESTION",
+      "startSec": 399.205,
+      "endSec": 411.49,
+      "startFrame": 11976,
+      "endFrame": 12345,
+      "beats": [
+        {
+          "id": "ask",
+          "label": "Now consider one more question",
+          "startSec": 399.205,
+          "endSec": 411.49,
+          "startFrame": 11976,
+          "endFrame": 12345
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "id": 1,
+      "startSec": 0.071,
+      "endSec": 2.032,
+      "startFrame": 2,
+      "endFrame": 61,
+      "text": "I was asked this question in an interview.",
+      "lines": [
+        "I was asked this question in an interview."
+      ]
+    },
+    {
+      "id": 2,
+      "startSec": 3.012,
+      "endSec": 8.594,
+      "startFrame": 90,
+      "endFrame": 258,
+      "text": "Imagine an online shopping application where a million users request the same product",
+      "lines": [
+        "Imagine an online shopping application where",
+        "a million users request the same product"
+      ]
+    },
+    {
+      "id": 3,
+      "startSec": 8.634,
+      "endSec": 10.134,
+      "startFrame": 259,
+      "endFrame": 304,
+      "text": "at almost the same time.",
+      "lines": [
+        "at almost the same time."
+      ]
+    },
+    {
+      "id": 4,
+      "startSec": 10.634,
+      "endSec": 13.515,
+      "startFrame": 319,
+      "endFrame": 405,
+      "text": "The product details are currently missing from the cache.",
+      "lines": [
+        "The product details are",
+        "currently missing from the cache."
+      ]
+    },
+    {
+      "id": 5,
+      "startSec": 14.095,
+      "endSec": 18.133,
+      "startFrame": 423,
+      "endFrame": 544,
+      "text": "How would you design the system so that only one request reaches the",
+      "lines": [
+        "How would you design the system so",
+        "that only one request reaches the"
+      ]
+    },
+    {
+      "id": 6,
+      "startSec": 18.137,
+      "endSec": 22.198,
+      "startFrame": 544,
+      "endFrame": 666,
+      "text": "database while every user still receives the product details?",
+      "lines": [
+        "database while every user still",
+        "receives the product details?"
+      ]
+    },
+    {
+      "id": 7,
+      "startSec": 23.198,
+      "endSec": 26.201,
+      "startFrame": 696,
+      "endFrame": 786,
+      "text": "At first, this might sound like a simple caching question,",
+      "lines": [
+        "At first, this might sound",
+        "like a simple caching question,"
+      ]
+    },
+    {
+      "id": 8,
+      "startSec": 26.642,
+      "endSec": 31.907,
+      "startFrame": 799,
+      "endFrame": 957,
+      "text": "but adding Redis alone cannot guarantee that only one request reaches the database.",
+      "lines": [
+        "but adding Redis alone cannot guarantee",
+        "that only one request reaches the database."
+      ]
+    },
+    {
+      "id": 9,
+      "startSec": 32.408,
+      "endSec": 35.771,
+      "startFrame": 972,
+      "endFrame": 1073,
+      "text": "To understand why, let's build the solution from the beginning.",
+      "lines": [
+        "To understand why, let's build",
+        "the solution from the beginning."
+      ]
+    },
+    {
+      "id": 10,
+      "startSec": 36.756,
+      "endSec": 39.458,
+      "startFrame": 1103,
+      "endFrame": 1184,
+      "text": "Normally, when a user opens a product page,",
+      "lines": [
+        "Normally, when a user opens a product page,"
+      ]
+    },
+    {
+      "id": 11,
+      "startSec": 39.538,
+      "endSec": 43.821,
+      "startFrame": 1186,
+      "endFrame": 1315,
+      "text": "the backend checks a fast cache like Redis before touching the database.",
+      "lines": [
+        "the backend checks a fast cache like",
+        "Redis before touching the database."
+      ]
+    },
+    {
+      "id": 12,
+      "startSec": 44.382,
+      "endSec": 46.824,
+      "startFrame": 1331,
+      "endFrame": 1405,
+      "text": "If the product is there, that is a cache hit,",
+      "lines": [
+        "If the product is there, that is a cache hit,"
+      ]
+    },
+    {
+      "id": 13,
+      "startSec": 46.984,
+      "endSec": 48.565,
+      "startFrame": 1410,
+      "endFrame": 1457,
+      "text": "and we return it immediately.",
+      "lines": [
+        "and we return it immediately."
+      ]
+    },
+    {
+      "id": 14,
+      "startSec": 49.125,
+      "endSec": 51.447,
+      "startFrame": 1474,
+      "endFrame": 1543,
+      "text": "If it is missing, that is a cache miss.",
+      "lines": [
+        "If it is missing, that is a cache miss."
+      ]
+    },
+    {
+      "id": 15,
+      "startSec": 51.807,
+      "endSec": 56.571,
+      "startFrame": 1554,
+      "endFrame": 1697,
+      "text": "The backend queries the database, saves the result in Redis and returns it",
+      "lines": [
+        "The backend queries the database, saves",
+        "the result in Redis and returns it"
+      ]
+    },
+    {
+      "id": 16,
+      "startSec": 56.551,
+      "endSec": 57.312,
+      "startFrame": 1697,
+      "endFrame": 1719,
+      "text": "to the user.",
+      "lines": [
+        "to the user."
+      ]
+    },
+    {
+      "id": 17,
+      "startSec": 57.792,
+      "endSec": 59.673,
+      "startFrame": 1734,
+      "endFrame": 1790,
+      "text": "For everyday traffic, this works great.",
+      "lines": [
+        "For everyday traffic, this works great."
+      ]
+    },
+    {
+      "id": 18,
+      "startSec": 60.574,
+      "endSec": 62.976,
+      "startFrame": 1817,
+      "endFrame": 1889,
+      "text": "But what happens during a major online sale?",
+      "lines": [
+        "But what happens during a major online sale?"
+      ]
+    },
+    {
+      "id": 19,
+      "startSec": 63.857,
+      "endSec": 68.967,
+      "startFrame": 1916,
+      "endFrame": 2069,
+      "text": "A popular smartphone goes on sale, and a million users open its page",
+      "lines": [
+        "A popular smartphone goes on sale,",
+        "and a million users open its page"
+      ]
+    },
+    {
+      "id": 20,
+      "startSec": 68.981,
+      "endSec": 70.522,
+      "startFrame": 2069,
+      "endFrame": 2116,
+      "text": "at the exact same moment.",
+      "lines": [
+        "at the exact same moment."
+      ]
+    },
+    {
+      "id": 21,
+      "startSec": 71.003,
+      "endSec": 73.285,
+      "startFrame": 2130,
+      "endFrame": 2199,
+      "text": "Suppose the product is missing from the cache.",
+      "lines": [
+        "Suppose the product is missing from the cache."
+      ]
+    },
+    {
+      "id": 22,
+      "startSec": 73.765,
+      "endSec": 78.0,
+      "startFrame": 2213,
+      "endFrame": 2340,
+      "text": "The first request checks Redis finds nothing and sends a query to the",
+      "lines": [
+        "The first request checks Redis finds",
+        "nothing and sends a query to the"
+      ]
+    },
+    {
+      "id": 23,
+      "startSec": 78.009,
+      "endSec": 78.669,
+      "startFrame": 2340,
+      "endFrame": 2360,
+      "text": "database.",
+      "lines": [
+        "database."
+      ]
+    },
+    {
+      "id": 24,
+      "startSec": 79.535,
+      "endSec": 81.375,
+      "startFrame": 2386,
+      "endFrame": 2441,
+      "text": "Databases take time to respond.",
+      "lines": [
+        "Databases take time to respond."
+      ]
+    },
+    {
+      "id": 25,
+      "startSec": 81.856,
+      "endSec": 83.936,
+      "startFrame": 2456,
+      "endFrame": 2518,
+      "text": "While that first query is still running,",
+      "lines": [
+        "While that first query is still running,"
+      ]
+    },
+    {
+      "id": 26,
+      "startSec": 84.216,
+      "endSec": 86.297,
+      "startFrame": 2526,
+      "endFrame": 2589,
+      "text": "thousands of other requests arrive.",
+      "lines": [
+        "thousands of other requests arrive."
+      ]
+    },
+    {
+      "id": 27,
+      "startSec": 86.797,
+      "endSec": 89.598,
+      "startFrame": 2604,
+      "endFrame": 2688,
+      "text": "They also check Redis, see an empty cache,",
+      "lines": [
+        "They also check Redis, see an empty cache,"
+      ]
+    },
+    {
+      "id": 28,
+      "startSec": 89.818,
+      "endSec": 92.759,
+      "startFrame": 2695,
+      "endFrame": 2783,
+      "text": "and each one fires its own query to the database.",
+      "lines": [
+        "and each one fires its own query to the database."
+      ]
+    },
+    {
+      "id": 29,
+      "startSec": 93.359,
+      "endSec": 96.68,
+      "startFrame": 2801,
+      "endFrame": 2900,
+      "text": "Even though every user wants the exact same product,",
+      "lines": [
+        "Even though every user wants the exact same product,"
+      ]
+    },
+    {
+      "id": 30,
+      "startSec": 96.92,
+      "endSec": 100.621,
+      "startFrame": 2908,
+      "endFrame": 3019,
+      "text": "the database gets hammered with thousands of identical queries.",
+      "lines": [
+        "the database gets hammered with",
+        "thousands of identical queries."
+      ]
+    },
+    {
+      "id": 31,
+      "startSec": 101.241,
+      "endSec": 105.602,
+      "startFrame": 3037,
+      "endFrame": 3168,
+      "text": "As the database slows down, the cache takes even longer to refill,",
+      "lines": [
+        "As the database slows down, the",
+        "cache takes even longer to refill,"
+      ]
+    },
+    {
+      "id": 32,
+      "startSec": 105.682,
+      "endSec": 107.883,
+      "startFrame": 3170,
+      "endFrame": 3236,
+      "text": "which lets even more requests pile in.",
+      "lines": [
+        "which lets even more requests pile in."
+      ]
+    },
+    {
+      "id": 33,
+      "startSec": 108.863,
+      "endSec": 112.446,
+      "startFrame": 3266,
+      "endFrame": 3373,
+      "text": "This is called a cache stampede or the thundering herd problem.",
+      "lines": [
+        "This is called a cache stampede",
+        "or the thundering herd problem."
+      ]
+    },
+    {
+      "id": 34,
+      "startSec": 113.327,
+      "endSec": 114.468,
+      "startFrame": 3400,
+      "endFrame": 3434,
+      "text": "So how do we stop it?",
+      "lines": [
+        "So how do we stop it?"
+      ]
+    },
+    {
+      "id": 35,
+      "startSec": 115.048,
+      "endSec": 116.81,
+      "startFrame": 3451,
+      "endFrame": 3504,
+      "text": "The main idea is simple.",
+      "lines": [
+        "The main idea is simple."
+      ]
+    },
+    {
+      "id": 36,
+      "startSec": 117.09,
+      "endSec": 120.473,
+      "startFrame": 3513,
+      "endFrame": 3614,
+      "text": "When multiple requests miss the cache for the same product,",
+      "lines": [
+        "When multiple requests miss",
+        "the cache for the same product,"
+      ]
+    },
+    {
+      "id": 37,
+      "startSec": 120.693,
+      "endSec": 124.467,
+      "startFrame": 3621,
+      "endFrame": 3734,
+      "text": "we let one request load it from the database while the others wait",
+      "lines": [
+        "we let one request load it from",
+        "the database while the others wait"
+      ]
+    },
+    {
+      "id": 38,
+      "startSec": 124.476,
+      "endSec": 125.397,
+      "startFrame": 3734,
+      "endFrame": 3762,
+      "text": "for that result.",
+      "lines": [
+        "for that result."
+      ]
+    },
+    {
+      "id": 39,
+      "startSec": 125.878,
+      "endSec": 127.999,
+      "startFrame": 3776,
+      "endFrame": 3840,
+      "text": "This technique is called request coalescing.",
+      "lines": [
+        "This technique is called request coalescing."
+      ]
+    },
+    {
+      "id": 40,
+      "startSec": 128.94,
+      "endSec": 132.544,
+      "startFrame": 3868,
+      "endFrame": 3976,
+      "text": "Imagine five requests arriving for Product 101.",
+      "lines": [
+        "Imagine five requests arriving for Product 101."
+      ]
+    },
+    {
+      "id": 41,
+      "startSec": 133.064,
+      "endSec": 138.07,
+      "startFrame": 3992,
+      "endFrame": 4142,
+      "text": "The first request checks the cache, sees it is missing and registers itself",
+      "lines": [
+        "The first request checks the cache,",
+        "sees it is missing and registers itself"
+      ]
+    },
+    {
+      "id": 42,
+      "startSec": 138.11,
+      "endSec": 140.512,
+      "startFrame": 4143,
+      "endFrame": 4215,
+      "text": "as the loader for Product 101.",
+      "lines": [
+        "as the loader for Product 101."
+      ]
+    },
+    {
+      "id": 43,
+      "startSec": 141.073,
+      "endSec": 144.236,
+      "startFrame": 4232,
+      "endFrame": 4327,
+      "text": "The other four requests also see an empty cache.",
+      "lines": [
+        "The other four requests also see an empty cache."
+      ]
+    },
+    {
+      "id": 44,
+      "startSec": 144.496,
+      "endSec": 147.379,
+      "startFrame": 4335,
+      "endFrame": 4421,
+      "text": "Notice a load is already in progress and wait,",
+      "lines": [
+        "Notice a load is already in progress and wait,"
+      ]
+    },
+    {
+      "id": 45,
+      "startSec": 147.579,
+      "endSec": 151.684,
+      "startFrame": 4427,
+      "endFrame": 4551,
+      "text": "sharing the same in-flight promise or singleflight call in memory.",
+      "lines": [
+        "sharing the same in-flight promise",
+        "or singleflight call in memory."
+      ]
+    },
+    {
+      "id": 46,
+      "startSec": 152.284,
+      "endSec": 156.6,
+      "startFrame": 4569,
+      "endFrame": 4698,
+      "text": "Once the database responds, the backend writes the product to the cache and",
+      "lines": [
+        "Once the database responds, the backend",
+        "writes the product to the cache and"
+      ]
+    },
+    {
+      "id": 47,
+      "startSec": 156.606,
+      "endSec": 159.507,
+      "startFrame": 4698,
+      "endFrame": 4785,
+      "text": "hands the result to all five waiting requests.",
+      "lines": [
+        "hands the result to all five waiting requests."
+      ]
+    },
+    {
+      "id": 48,
+      "startSec": 160.067,
+      "endSec": 163.409,
+      "startFrame": 4802,
+      "endFrame": 4902,
+      "text": "Five users get their data with just one database query.",
+      "lines": [
+        "Five users get their data",
+        "with just one database query."
+      ]
+    },
+    {
+      "id": 49,
+      "startSec": 164.329,
+      "endSec": 167.05,
+      "startFrame": 4930,
+      "endFrame": 5012,
+      "text": "Notice that this coordination happens per product.",
+      "lines": [
+        "Notice that this coordination happens per product."
+      ]
+    },
+    {
+      "id": 50,
+      "startSec": 167.551,
+      "endSec": 169.451,
+      "startFrame": 5027,
+      "endFrame": 5084,
+      "text": "If someone else requests product",
+      "lines": [
+        "If someone else requests product"
+      ]
+    },
+    {
+      "id": 51,
+      "startSec": 170.092,
+      "endSec": 174.073,
+      "startFrame": 5103,
+      "endFrame": 5222,
+      "text": "202, it loads independently without waiting on Product 101.",
+      "lines": [
+        "202, it loads independently",
+        "without waiting on Product 101."
+      ]
+    },
+    {
+      "id": 52,
+      "startSec": 175.754,
+      "endSec": 177.938,
+      "startFrame": 5273,
+      "endFrame": 5338,
+      "text": "Now let's make the system more realistic.",
+      "lines": [
+        "Now let's make the system more realistic."
+      ]
+    },
+    {
+      "id": 53,
+      "startSec": 178.46,
+      "endSec": 181.886,
+      "startFrame": 5354,
+      "endFrame": 5457,
+      "text": "Suppose we have three backend servers behind a load balancer.",
+      "lines": [
+        "Suppose we have three backend",
+        "servers behind a load balancer."
+      ]
+    },
+    {
+      "id": 54,
+      "startSec": 182.82,
+      "endSec": 186.101,
+      "startFrame": 5485,
+      "endFrame": 5583,
+      "text": "If each server only coordinates in its own memory,",
+      "lines": [
+        "If each server only coordinates in its own memory,"
+      ]
+    },
+    {
+      "id": 55,
+      "startSec": 186.301,
+      "endSec": 191.767,
+      "startFrame": 5589,
+      "endFrame": 5753,
+      "text": "Server A, Server B and Server C could each independently query the database",
+      "lines": [
+        "Server A, Server B and Server C could",
+        "each independently query the database"
+      ]
+    },
+    {
+      "id": 56,
+      "startSec": 191.763,
+      "endSec": 193.423,
+      "startFrame": 5753,
+      "endFrame": 5803,
+      "text": "for Product 101.",
+      "lines": [
+        "for Product 101."
+      ]
+    },
+    {
+      "id": 57,
+      "startSec": 193.883,
+      "endSec": 195.904,
+      "startFrame": 5816,
+      "endFrame": 5877,
+      "text": "To fix this we combine two layers.",
+      "lines": [
+        "To fix this we combine two layers."
+      ]
+    },
+    {
+      "id": 58,
+      "startSec": 196.444,
+      "endSec": 200.465,
+      "startFrame": 5893,
+      "endFrame": 6014,
+      "text": "First, each server coalesces duplicate requests in its own memory.",
+      "lines": [
+        "First, each server coalesces",
+        "duplicate requests in its own memory."
+      ]
+    },
+    {
+      "id": 59,
+      "startSec": 200.945,
+      "endSec": 205.147,
+      "startFrame": 6028,
+      "endFrame": 6154,
+      "text": "That way, we don't send a million lock requests to Redis and stampede",
+      "lines": [
+        "That way, we don't send a million",
+        "lock requests to Redis and stampede"
+      ]
+    },
+    {
+      "id": 60,
+      "startSec": 205.127,
+      "endSec": 206.087,
+      "startFrame": 6154,
+      "endFrame": 6183,
+      "text": "Redis instead.",
+      "lines": [
+        "Redis instead."
+      ]
+    },
+    {
+      "id": 61,
+      "startSec": 206.667,
+      "endSec": 211.367,
+      "startFrame": 6200,
+      "endFrame": 6341,
+      "text": "Then, the three servers coordinate with each other using a short-lived lock in",
+      "lines": [
+        "Then, the three servers coordinate with",
+        "each other using a short-lived lock in"
+      ]
+    },
+    {
+      "id": 62,
+      "startSec": 211.371,
+      "endSec": 213.473,
+      "startFrame": 6341,
+      "endFrame": 6404,
+      "text": "Redis for Product 101.",
+      "lines": [
+        "Redis for Product 101."
+      ]
+    },
+    {
+      "id": 63,
+      "startSec": 214.393,
+      "endSec": 217.075,
+      "startFrame": 6432,
+      "endFrame": 6512,
+      "text": "When Server A sees the product is missing,",
+      "lines": [
+        "When Server A sees the product is missing,"
+      ]
+    },
+    {
+      "id": 64,
+      "startSec": 217.216,
+      "endSec": 219.778,
+      "startFrame": 6516,
+      "endFrame": 6593,
+      "text": "it tries to acquire that lock atomically,",
+      "lines": [
+        "it tries to acquire that lock atomically,"
+      ]
+    },
+    {
+      "id": 65,
+      "startSec": 219.998,
+      "endSec": 223.901,
+      "startFrame": 6600,
+      "endFrame": 6717,
+      "text": "meaning two servers cannot grab the same lock at the same time.",
+      "lines": [
+        "meaning two servers cannot grab",
+        "the same lock at the same time."
+      ]
+    },
+    {
+      "id": 66,
+      "startSec": 224.422,
+      "endSec": 225.682,
+      "startFrame": 6733,
+      "endFrame": 6770,
+      "text": "Suppose Server A wins.",
+      "lines": [
+        "Suppose Server A wins."
+      ]
+    },
+    {
+      "id": 67,
+      "startSec": 226.283,
+      "endSec": 228.884,
+      "startFrame": 6788,
+      "endFrame": 6867,
+      "text": "First, it checks the cache one more time,",
+      "lines": [
+        "First, it checks the cache one more time,"
+      ]
+    },
+    {
+      "id": 68,
+      "startSec": 229.105,
+      "endSec": 233.667,
+      "startFrame": 6873,
+      "endFrame": 7010,
+      "text": "just in case another server populated it right before the lock was acquired.",
+      "lines": [
+        "just in case another server populated",
+        "it right before the lock was acquired."
+      ]
+    },
+    {
+      "id": 69,
+      "startSec": 234.207,
+      "endSec": 237.309,
+      "startFrame": 7026,
+      "endFrame": 7119,
+      "text": "If it is still missing, Server A queries the database.",
+      "lines": [
+        "If it is still missing,",
+        "Server A queries the database."
+      ]
+    },
+    {
+      "id": 70,
+      "startSec": 238.31,
+      "endSec": 241.771,
+      "startFrame": 7149,
+      "endFrame": 7253,
+      "text": "Meanwhile, Servers B and C fail to get the lock,",
+      "lines": [
+        "Meanwhile, Servers B and C fail to get the lock,"
+      ]
+    },
+    {
+      "id": 71,
+      "startSec": 241.871,
+      "endSec": 245.767,
+      "startFrame": 7256,
+      "endFrame": 7373,
+      "text": "so they wait briefly with a small random delay and check the cache",
+      "lines": [
+        "so they wait briefly with a small",
+        "random delay and check the cache"
+      ]
+    },
+    {
+      "id": 72,
+      "startSec": 245.774,
+      "endSec": 248.295,
+      "startFrame": 7373,
+      "endFrame": 7449,
+      "text": "again, or listen for a completion event.",
+      "lines": [
+        "again, or listen for a completion event."
+      ]
+    },
+    {
+      "id": 73,
+      "startSec": 248.898,
+      "endSec": 252.7,
+      "startFrame": 7467,
+      "endFrame": 7581,
+      "text": "Once Server A writes the product to Redis and releases the lock,",
+      "lines": [
+        "Once Server A writes the product",
+        "to Redis and releases the lock,"
+      ]
+    },
+    {
+      "id": 74,
+      "startSec": 253.02,
+      "endSec": 257.443,
+      "startFrame": 7591,
+      "endFrame": 7723,
+      "text": "Servers B and C read it from the cache and respond to their users.",
+      "lines": [
+        "Servers B and C read it from the",
+        "cache and respond to their users."
+      ]
+    },
+    {
+      "id": 75,
+      "startSec": 258.463,
+      "endSec": 262.485,
+      "startFrame": 7754,
+      "endFrame": 7875,
+      "text": "Now what if Server A acquires the lock and crashes before finishing?",
+      "lines": [
+        "Now what if Server A acquires the",
+        "lock and crashes before finishing?"
+      ]
+    },
+    {
+      "id": 76,
+      "startSec": 263.386,
+      "endSec": 267.008,
+      "startFrame": 7902,
+      "endFrame": 8010,
+      "text": "If the lock never expires, every other server waits forever.",
+      "lines": [
+        "If the lock never expires, every",
+        "other server waits forever."
+      ]
+    },
+    {
+      "id": 77,
+      "startSec": 267.488,
+      "endSec": 270.41,
+      "startFrame": 8025,
+      "endFrame": 8112,
+      "text": "To prevent that we give the lock an expiration time,",
+      "lines": [
+        "To prevent that we give the lock an expiration time,"
+      ]
+    },
+    {
+      "id": 78,
+      "startSec": 270.61,
+      "endSec": 273.171,
+      "startFrame": 8118,
+      "endFrame": 8195,
+      "text": "known as a time to live or TTL.",
+      "lines": [
+        "known as a time to live or TTL."
+      ]
+    },
+    {
+      "id": 79,
+      "startSec": 273.691,
+      "endSec": 278.134,
+      "startFrame": 8211,
+      "endFrame": 8344,
+      "text": "If Server A crashes, the lock expires and another server can take over.",
+      "lines": [
+        "If Server A crashes, the lock expires",
+        "and another server can take over."
+      ]
+    },
+    {
+      "id": 80,
+      "startSec": 279.052,
+      "endSec": 282.095,
+      "startFrame": 8372,
+      "endFrame": 8463,
+      "text": "We also give each lock a unique owner ID,",
+      "lines": [
+        "We also give each lock a unique owner ID,"
+      ]
+    },
+    {
+      "id": 81,
+      "startSec": 282.355,
+      "endSec": 286.333,
+      "startFrame": 8471,
+      "endFrame": 8590,
+      "text": "and a server must verify that it still owns the lock before deleting",
+      "lines": [
+        "and a server must verify that it",
+        "still owns the lock before deleting"
+      ]
+    },
+    {
+      "id": 82,
+      "startSec": 286.338,
+      "endSec": 286.518,
+      "startFrame": 8590,
+      "endFrame": 8596,
+      "text": "it.",
+      "lines": [
+        "it."
+      ]
+    },
+    {
+      "id": 83,
+      "startSec": 286.999,
+      "endSec": 287.739,
+      "startFrame": 8610,
+      "endFrame": 8632,
+      "text": "Here is why.",
+      "lines": [
+        "Here is why."
+      ]
+    },
+    {
+      "id": 84,
+      "startSec": 288.12,
+      "endSec": 291.182,
+      "startFrame": 8644,
+      "endFrame": 8735,
+      "text": "Imagine Server A stalls, its lock expires,",
+      "lines": [
+        "Imagine Server A stalls, its lock expires,"
+      ]
+    },
+    {
+      "id": 85,
+      "startSec": 291.202,
+      "endSec": 293.464,
+      "startFrame": 8736,
+      "endFrame": 8804,
+      "text": "and Server B acquires a fresh lock.",
+      "lines": [
+        "and Server B acquires a fresh lock."
+      ]
+    },
+    {
+      "id": 86,
+      "startSec": 293.964,
+      "endSec": 297.667,
+      "startFrame": 8819,
+      "endFrame": 8930,
+      "text": "If Server A suddenly wakes up and blindly deletes the key,",
+      "lines": [
+        "If Server A suddenly wakes up",
+        "and blindly deletes the key,"
+      ]
+    },
+    {
+      "id": 87,
+      "startSec": 297.948,
+      "endSec": 300.61,
+      "startFrame": 8938,
+      "endFrame": 9018,
+      "text": "it accidentally wipes out Server B's lock.",
+      "lines": [
+        "it accidentally wipes out Server B's lock."
+      ]
+    },
+    {
+      "id": 88,
+      "startSec": 301.13,
+      "endSec": 302.511,
+      "startFrame": 9034,
+      "endFrame": 9075,
+      "text": "Ownership checks prevent that.",
+      "lines": [
+        "Ownership checks prevent that."
+      ]
+    },
+    {
+      "id": 89,
+      "startSec": 303.393,
+      "endSec": 304.713,
+      "startFrame": 9102,
+      "endFrame": 9141,
+      "text": "There's still a trade-off here.",
+      "lines": [
+        "There's still a trade-off here."
+      ]
+    },
+    {
+      "id": 90,
+      "startSec": 305.274,
+      "endSec": 309.195,
+      "startFrame": 9158,
+      "endFrame": 9276,
+      "text": "If a lock expires while a slow database query is still running,",
+      "lines": [
+        "If a lock expires while a slow",
+        "database query is still running,"
+      ]
+    },
+    {
+      "id": 91,
+      "startSec": 309.475,
+      "endSec": 311.816,
+      "startFrame": 9284,
+      "endFrame": 9354,
+      "text": "a second server might start another query.",
+      "lines": [
+        "a second server might start another query."
+      ]
+    },
+    {
+      "id": 92,
+      "startSec": 312.356,
+      "endSec": 316.157,
+      "startFrame": 9371,
+      "endFrame": 9485,
+      "text": "So an expiring lock drastically reduces duplicate work,",
+      "lines": [
+        "So an expiring lock drastically",
+        "reduces duplicate work,"
+      ]
+    },
+    {
+      "id": 93,
+      "startSec": 316.477,
+      "endSec": 321.279,
+      "startFrame": 9494,
+      "endFrame": 9638,
+      "text": "even if it cannot guarantee strictly one query under every possible failure.",
+      "lines": [
+        "even if it cannot guarantee strictly",
+        "one query under every possible failure."
+      ]
+    },
+    {
+      "id": 94,
+      "startSec": 321.839,
+      "endSec": 324.701,
+      "startFrame": 9655,
+      "endFrame": 9741,
+      "text": "To stay safe, set a maximum wait time,",
+      "lines": [
+        "To stay safe, set a maximum wait time,"
+      ]
+    },
+    {
+      "id": 95,
+      "startSec": 324.941,
+      "endSec": 326.982,
+      "startFrame": 9748,
+      "endFrame": 9809,
+      "text": "and if the cache is completely down,",
+      "lines": [
+        "and if the cache is completely down,"
+      ]
+    },
+    {
+      "id": 96,
+      "startSec": 327.143,
+      "endSec": 332.3,
+      "startFrame": 9814,
+      "endFrame": 9969,
+      "text": "either serve slightly stale data or fail fast rather than letting traffic melt",
+      "lines": [
+        "either serve slightly stale data or fail",
+        "fast rather than letting traffic melt"
+      ]
+    },
+    {
+      "id": 97,
+      "startSec": 332.306,
+      "endSec": 333.166,
+      "startFrame": 9969,
+      "endFrame": 9995,
+      "text": "your database.",
+      "lines": [
+        "your database."
+      ]
+    },
+    {
+      "id": 98,
+      "startSec": 334.067,
+      "endSec": 336.388,
+      "startFrame": 10022,
+      "endFrame": 10092,
+      "text": "There is one last scenario to watch out for.",
+      "lines": [
+        "There is one last scenario to watch out for."
+      ]
+    },
+    {
+      "id": 99,
+      "startSec": 336.889,
+      "endSec": 341.172,
+      "startFrame": 10107,
+      "endFrame": 10235,
+      "text": "What if thousands of different products expire from the cache at the exact",
+      "lines": [
+        "What if thousands of different products",
+        "expire from the cache at the exact"
+      ]
+    },
+    {
+      "id": 100,
+      "startSec": 341.152,
+      "endSec": 341.992,
+      "startFrame": 10235,
+      "endFrame": 10260,
+      "text": "same second?",
+      "lines": [
+        "same second?"
+      ]
+    },
+    {
+      "id": 101,
+      "startSec": 342.533,
+      "endSec": 347.115,
+      "startFrame": 10276,
+      "endFrame": 10413,
+      "text": "Even with one loader per product, the database still gets hit with thousands",
+      "lines": [
+        "Even with one loader per product, the",
+        "database still gets hit with thousands"
+      ]
+    },
+    {
+      "id": 102,
+      "startSec": 347.096,
+      "endSec": 348.596,
+      "startFrame": 10413,
+      "endFrame": 10458,
+      "text": "of different queries at once.",
+      "lines": [
+        "of different queries at once."
+      ]
+    },
+    {
+      "id": 103,
+      "startSec": 349.537,
+      "endSec": 354.261,
+      "startFrame": 10486,
+      "endFrame": 10628,
+      "text": "To prevent this, we add a small random variation to our expiration times,",
+      "lines": [
+        "To prevent this, we add a small random",
+        "variation to our expiration times,"
+      ]
+    },
+    {
+      "id": 104,
+      "startSec": 354.481,
+      "endSec": 356.022,
+      "startFrame": 10634,
+      "endFrame": 10681,
+      "text": "called TTL jitter.",
+      "lines": [
+        "called TTL jitter."
+      ]
+    },
+    {
+      "id": 105,
+      "startSec": 356.582,
+      "endSec": 360.145,
+      "startFrame": 10697,
+      "endFrame": 10804,
+      "text": "Instead of expiring every product at exactly 10 minutes,",
+      "lines": [
+        "Instead of expiring every",
+        "product at exactly 10 minutes,"
+      ]
+    },
+    {
+      "id": 106,
+      "startSec": 360.465,
+      "endSec": 364.7,
+      "startFrame": 10814,
+      "endFrame": 10941,
+      "text": "some expire at 9 minutes and 50 seconds and others at 10 minutes",
+      "lines": [
+        "some expire at 9 minutes and 50",
+        "seconds and others at 10 minutes"
+      ]
+    },
+    {
+      "id": 107,
+      "startSec": 364.688,
+      "endSec": 367.09,
+      "startFrame": 10941,
+      "endFrame": 11013,
+      "text": "and 10 seconds, spreading out the load.",
+      "lines": [
+        "and 10 seconds, spreading out the load."
+      ]
+    },
+    {
+      "id": 108,
+      "startSec": 367.61,
+      "endSec": 372.667,
+      "startFrame": 11028,
+      "endFrame": 11180,
+      "text": "For ultra-popular products, you can also refresh the cache in the background before",
+      "lines": [
+        "For ultra-popular products, you can also",
+        "refresh the cache in the background before"
+      ]
+    },
+    {
+      "id": 109,
+      "startSec": 372.654,
+      "endSec": 373.415,
+      "startFrame": 11180,
+      "endFrame": 11202,
+      "text": "it expires.",
+      "lines": [
+        "it expires."
+      ]
+    },
+    {
+      "id": 110,
+      "startSec": 374.418,
+      "endSec": 376.659,
+      "startFrame": 11233,
+      "endFrame": 11300,
+      "text": "So, if I were asked this question again,",
+      "lines": [
+        "So, if I were asked this question again,"
+      ]
+    },
+    {
+      "id": 111,
+      "startSec": 376.799,
+      "endSec": 380.681,
+      "startFrame": 11304,
+      "endFrame": 11420,
+      "text": "I would explain that I would use cache-aside with two-layer request",
+      "lines": [
+        "I would explain that I would use",
+        "cache-aside with two-layer request"
+      ]
+    },
+    {
+      "id": 112,
+      "startSec": 380.681,
+      "endSec": 384.163,
+      "startFrame": 11420,
+      "endFrame": 11525,
+      "text": "coalescing, in-memory coalescing on each server,",
+      "lines": [
+        "coalescing, in-memory coalescing on each server,"
+      ]
+    },
+    {
+      "id": 113,
+      "startSec": 384.423,
+      "endSec": 389.445,
+      "startFrame": 11533,
+      "endFrame": 11683,
+      "text": "paired with a Redis distributed lock using a TTL double-checked locking and",
+      "lines": [
+        "paired with a Redis distributed lock",
+        "using a TTL double-checked locking and"
+      ]
+    },
+    {
+      "id": 114,
+      "startSec": 389.465,
+      "endSec": 391.646,
+      "startFrame": 11684,
+      "endFrame": 11749,
+      "text": "safe ownership checks across servers.",
+      "lines": [
+        "safe ownership checks across servers."
+      ]
+    },
+    {
+      "id": 115,
+      "startSec": 392.207,
+      "endSec": 397.267,
+      "startFrame": 11766,
+      "endFrame": 11918,
+      "text": "I would also add TTL jitter, bounded wait times and graceful fallbacks for",
+      "lines": [
+        "I would also add TTL jitter, bounded",
+        "wait times and graceful fallbacks for"
+      ]
+    },
+    {
+      "id": 116,
+      "startSec": 397.269,
+      "endSec": 398.23,
+      "startFrame": 11918,
+      "endFrame": 11947,
+      "text": "cache outages.",
+      "lines": [
+        "cache outages."
+      ]
+    },
+    {
+      "id": 117,
+      "startSec": 399.205,
+      "endSec": 400.927,
+      "startFrame": 11976,
+      "endFrame": 12028,
+      "text": "Now, consider one more question.",
+      "lines": [
+        "Now, consider one more question."
+      ]
+    },
+    {
+      "id": 118,
+      "startSec": 401.467,
+      "endSec": 405.431,
+      "startFrame": 12044,
+      "endFrame": 12163,
+      "text": "What if those million users are requesting a million different products?",
+      "lines": [
+        "What if those million users are",
+        "requesting a million different products?"
+      ]
+    },
+    {
+      "id": 119,
+      "startSec": 405.952,
+      "endSec": 408.354,
+      "startFrame": 12179,
+      "endFrame": 12251,
+      "text": "Would request coalescing still solve the problem?",
+      "lines": [
+        "Would request coalescing still solve the problem?"
+      ]
+    },
+    {
+      "id": 120,
+      "startSec": 408.794,
+      "endSec": 411.217,
+      "startFrame": 12264,
+      "endFrame": 12337,
+      "text": "Think about it and share your answer in the comments.",
+      "lines": [
+        "Think about it and share",
+        "your answer in the comments."
+      ]
+    }
+  ]
+}

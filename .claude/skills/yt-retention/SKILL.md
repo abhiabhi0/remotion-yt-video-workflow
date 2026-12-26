@@ -9,7 +9,9 @@ description: >-
 
 # yt-retention
 
-The retention graph is the only honest feedback YouTube gives you. Almost nobody exports it.
+For spiritual content, follow the [spiritual editorial guide](../../../docs/workflows/common/spiritual-editorial.md). Separate reach, clicks or swipes and viewing depth. Compare matched uploads and propose one measurable test.
+
+Use the retention graph to locate changes in viewing behavior. Check the corresponding footage before proposing causes.
 
 ```bash
 python3 retention.py retention.csv --duration 600

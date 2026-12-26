@@ -80,6 +80,23 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+// Load repository root .env if present; existing process.env values take precedence.
+function loadRootEnv() {
+  if (typeof process.loadEnvFile !== 'function') return;
+  const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+  const candidates = [
+    path.resolve(process.cwd(), '.env'),
+    path.resolve(scriptDir, '../../../../..', '.env'),
+  ];
+  for (const envPath of candidates) {
+    if (fs.existsSync(envPath)) {
+      process.loadEnvFile(envPath);
+      return;
+    }
+  }
+}
+loadRootEnv();
+
 export const UA = 'cinetic-assets/1.2 (film imagery search; +https://github.com/Leonxlnx/cinetic)';
 const AIC_HEADERS = { 'AIC-User-Agent': UA };
 const CHECKED = '2026-10-24';

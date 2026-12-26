@@ -1,0 +1,13 @@
+{
+  "id": "av-english-shorts-short-en-02",
+  "title": "Restless Mind (Short EN 02)",
+  "channel": "av",
+  "format": "short",
+  "language": "en",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 1731,
+  "voiceover": "voiceover.wav",
+  "bgm": "bgm.mp3"
+}

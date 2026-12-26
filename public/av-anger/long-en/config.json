@@ -1,0 +1,16 @@
+{
+  "id": "av-anger-long-en",
+  "title": "Overcoming Anger (Sri Aurobindo)",
+  "channel": "av",
+  "format": "long",
+  "language": "en",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "durationSec": 333.152,
+  "voiceover": "voiceover-trimmed.mp3",
+  "bgm": "score.wav",
+  "script": "script.txt",
+  "timestamps": "word-timestamps-trimmed.json",
+  "credits": "production/CREDITS.json"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "pc-grpc-podcast-long-en",
+  "title": "gRPC Deep Dive Podcast",
+  "channel": "pc",
+  "format": "long",
+  "language": "en",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+}

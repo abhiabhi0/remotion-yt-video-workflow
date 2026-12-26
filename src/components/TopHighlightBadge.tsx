@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, DEVANAGARI_FONT } from "../lib/fonts";
+import { COLORS, DEVANAGARI_FONT } from "../utils/fonts";
 
 type TopHighlightBadgeProps = {
   readonly text: string;

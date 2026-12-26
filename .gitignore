@@ -18,12 +18,30 @@ out
 # Optional upstream showcase media (see pinned Motionmaxxing source)
 /.agents/skills/motionmaxxing/docs/media/
 # Local production inputs, generated data and media
-/public/
-!/public/
 /public/*
-!/public/images/
-/public/images/*
-!/public/images/shared/
+!/public/shared/
+/public/shared/*
+!/public/shared/images/
+!/public/*/
+/public/*/*
+!/public/*/*/
+/public/*/*/*
+!/public/*/*/config.json
+!/public/*/*/script.txt
+!/public/*/*/script.json
+!/public/*/*/timestamps.json
+!/public/*/*/word-timestamps*.json
+!/public/*/*/sentence-timestamps*.json
+!/public/*/*/phrase-timestamps*.json
+!/public/*/*/scenes.json
+!/public/*/*/timeline.json
+!/public/*/*/caption-plan.json
+!/public/*/*/shot-plan.json
+!/public/*/*/CREDITS.json
+!/public/*/*/transcript.txt
+!/public/*/*/*.srt
+!/public/*/*/*.vtt
+!/public/*/*/*.md
 
 experiments/
 

@@ -1,0 +1,45 @@
+I was asked this question in an interview.
+
+Imagine an online shopping application where a million users request the same product at almost the same time. The product details are currently missing from the cache. How would you design the system so that only one request reaches the database, while every user still receives the product details?
+
+At first, this might sound like a simple caching question. But adding Redis alone cannot guarantee that only one request reaches the database. To understand why, let's build the solution from the beginning.
+
+Normally, when a user opens a product page, the backend checks a fast cache like Redis before touching the database. If the product is there, that is a cache hit, and we return it immediately. If it is missing, that is a cache miss—the backend queries the database, saves the result in Redis, and returns it to the user. For everyday traffic, this works great.
+
+But what happens during a major online sale?
+
+A popular smartphone goes on sale, and a million users open its page at the exact same moment. Suppose the product is missing from the cache. The first request checks Redis, finds nothing, and sends a query to the database.
+
+Databases take time to respond. While that first query is still running, thousands of other requests arrive. They also check Redis, see an empty cache, and each one fires its own query to the database. Even though every user wants the exact same product, the database gets hammered with thousands of identical queries. As the database slows down, the cache takes even longer to refill, which lets even more requests pile in.
+
+This is called a cache stampede, or the thundering herd problem.
+
+So how do we stop it? The main idea is simple: when multiple requests miss the cache for the same product, we let one request load it from the database, while the others wait for that result. This technique is called request coalescing.
+
+Imagine five requests arriving for Product 101. The first request checks the cache, sees it is missing, and registers itself as the loader for Product 101. The other four requests also see an empty cache, notice a load is already in progress, and wait, sharing the same in-flight promise or singleflight call in memory. Once the database responds, the backend writes the product to the cache and hands the result to all five waiting requests. Five users get their data with just one database query.
+
+Notice that this coordination happens per product. If someone else requests Product 202, it loads independently without waiting on Product 101.
+
+Now, let's make the system more realistic. Suppose we have three backend servers behind a load balancer.
+
+If each server only coordinates in its own memory, Server A, Server B, and Server C could each independently query the database for Product 101. To fix this, we combine two layers. First, each server coalesces duplicate requests in its own memory. That way, we don't send a million lock requests to Redis and stampede Redis instead. Then, the three servers coordinate with each other using a short-lived lock in Redis for Product 101.
+
+When Server A sees the product is missing, it tries to acquire that lock atomically, meaning two servers cannot grab the same lock at the same time. Suppose Server A wins. First, it checks the cache one more time, just in case another server populated it right before the lock was acquired. If it is still missing, Server A queries the database.
+
+Meanwhile, Servers B and C fail to get the lock, so they wait briefly with a small random delay and check the cache again, or listen for a completion event. Once Server A writes the product to Redis and releases the lock, Servers B and C read it from the cache and respond to their users.
+
+Now, what if Server A acquires the lock and crashes before finishing?
+
+If the lock never expires, every other server waits forever. To prevent that, we give the lock an expiration time, known as a time to live, or TTL. If Server A crashes, the lock expires and another server can take over.
+
+We also give each lock a unique owner ID, and a server must verify that it still owns the lock before deleting it. Here is why, imagine Server A stalls, its lock expires, and Server B acquires a fresh lock. If Server A suddenly wakes up and blindly deletes the key, it accidentally wipes out Server B's lock. Ownership checks prevent that.
+
+There is still a tradeoff here. If a lock expires while a slow database query is still running, a second server might start another query. So an expiring lock drastically reduces duplicate work, even if it cannot guarantee strictly one query under every possible failure. To stay safe, set a maximum wait time—and if the cache is completely down, either serve slightly stale data or fail fast rather than letting traffic melt your database.
+
+There is one last scenario to watch out for. What if thousands of different products expire from the cache at the exact same second? Even with one loader per product, the database still gets hit with thousands of different queries at once.
+
+To prevent this, we add a small random variation to our expiration times, called TTL jitter. Instead of expiring every product at exactly ten minutes, some expire at nine minutes and fifty seconds, and others at ten minutes and ten seconds, spreading out the load. For ultra-popular products, you can also refresh the cache in the background before it expires.
+
+So, if I were asked this question again, I would explain that I would use cache-aside with two-layer request coalescing, in-memory coalescing on each server, paired with a Redis distributed lock using a TTL, double-checked locking, and safe ownership checks across servers. I would also add TTL jitter, bounded wait times, and graceful fallbacks for cache outages.
+
+Now, consider one more question. What if those million users are requesting a million different products? Would request coalescing still solve the problem? Think about it, and share your answer in the comments.

@@ -1,0 +1,1255 @@
+[
+  {
+    "start": 0,
+    "end": 1546,
+    "focus": 3,
+    "words": [
+      {
+        "text": "अगर",
+        "startMs": 0,
+        "endMs": 262,
+        "timestampMs": 0,
+        "confidence": 0.971
+      },
+      {
+        "text": " सब",
+        "startMs": 362,
+        "endMs": 463,
+        "timestampMs": 362,
+        "confidence": 0.996
+      },
+      {
+        "text": " कुछ",
+        "startMs": 523,
+        "endMs": 664,
+        "timestampMs": 523,
+        "confidence": 0.86
+      },
+      {
+        "text": " शिव",
+        "startMs": 765,
+        "endMs": 906,
+        "timestampMs": 765,
+        "confidence": 0.57
+      },
+      {
+        "text": " है",
+        "startMs": 966,
+        "endMs": 1006,
+        "timestampMs": 966,
+        "confidence": 0.996
+      }
+    ]
+  },
+  {
+    "start": 1698,
+    "end": 2561,
+    "focus": 1,
+    "words": [
+      {
+        "text": " तो",
+        "startMs": 1751,
+        "endMs": 1811,
+        "timestampMs": 1751,
+        "confidence": 0.757
+      },
+      {
+        "text": " हमें",
+        "startMs": 1851,
+        "endMs": 2032,
+        "timestampMs": 1851,
+        "confidence": 0.618
+      },
+      {
+        "text": " सब",
+        "startMs": 2132,
+        "endMs": 2233,
+        "timestampMs": 2132,
+        "confidence": 0.996
+      },
+      {
+        "text": " कुछ",
+        "startMs": 2293,
+        "endMs": 2433,
+        "timestampMs": 2293,
+        "confidence": 0.747
+      }
+    ]
+  },
+  {
+    "start": 2561,
+    "end": 4358,
+    "focus": 0,
+    "words": [
+      {
+        "text": " अलग-अलग",
+        "startMs": 2614,
+        "endMs": 2935,
+        "timestampMs": 2614,
+        "confidence": 0.532
+      },
+      {
+        "text": " क्यों",
+        "startMs": 3036,
+        "endMs": 3156,
+        "timestampMs": 3036,
+        "confidence": 0.874
+      },
+      {
+        "text": " दिखाई",
+        "startMs": 3216,
+        "endMs": 3457,
+        "timestampMs": 3216,
+        "confidence": 0.875
+      },
+      {
+        "text": " देता",
+        "startMs": 3497,
+        "endMs": 3718,
+        "timestampMs": 3497,
+        "confidence": 0.942
+      },
+      {
+        "text": " है?",
+        "startMs": 3758,
+        "endMs": 3818,
+        "timestampMs": 3758,
+        "confidence": 0.911
+      }
+    ]
+  },
+  {
+    "start": 4389,
+    "end": 5880,
+    "focus": 1,
+    "words": [
+      {
+        "text": " कश्मीर",
+        "startMs": 4442,
+        "endMs": 4744,
+        "timestampMs": 4442,
+        "confidence": 0.809
+      },
+      {
+        "text": " शैव",
+        "startMs": 4845,
+        "endMs": 4946,
+        "timestampMs": 4845,
+        "confidence": 0.325
+      },
+      {
+        "text": " दर्शन",
+        "startMs": 5066,
+        "endMs": 5329,
+        "timestampMs": 5066,
+        "confidence": 0.781
+      },
+      {
+        "text": " के",
+        "startMs": 5389,
+        "endMs": 5429,
+        "timestampMs": 5389,
+        "confidence": 0.527
+      },
+      {
+        "text": " अनुसार",
+        "startMs": 5449,
+        "endMs": 5792,
+        "timestampMs": 5449,
+        "confidence": 0.843
+      }
+    ]
+  },
+  {
+    "start": 5880,
+    "end": 6889,
+    "focus": 0,
+    "words": [
+      {
+        "text": " शिव",
+        "startMs": 5933,
+        "endMs": 6054,
+        "timestampMs": 5933,
+        "confidence": 0.611
+      },
+      {
+        "text": " ही",
+        "startMs": 6155,
+        "endMs": 6296,
+        "timestampMs": 6155,
+        "confidence": 0.946
+      },
+      {
+        "text": " वो",
+        "startMs": 6397,
+        "endMs": 6457,
+        "timestampMs": 6397,
+        "confidence": 0.993
+      }
+    ]
+  },
+  {
+    "start": 6889,
+    "end": 8247,
+    "focus": 1,
+    "words": [
+      {
+        "text": " अनंत",
+        "startMs": 6942,
+        "endMs": 7287,
+        "timestampMs": 6942,
+        "confidence": 0.908
+      },
+      {
+        "text": " चेतना",
+        "startMs": 7389,
+        "endMs": 7714,
+        "timestampMs": 7389,
+        "confidence": 0.888
+      },
+      {
+        "text": " हैं",
+        "startMs": 7795,
+        "endMs": 7856,
+        "timestampMs": 7795,
+        "confidence": 0.666
+      }
+    ]
+  },
+  {
+    "start": 8247,
+    "end": 9718,
+    "focus": 3,
+    "words": [
+      {
+        "text": " जो",
+        "startMs": 8300,
+        "endMs": 8583,
+        "timestampMs": 8300,
+        "confidence": 0.969
+      },
+      {
+        "text": " इस",
+        "startMs": 8603,
+        "endMs": 8704,
+        "timestampMs": 8603,
+        "confidence": 0.839
+      },
+      {
+        "text": " पूरे",
+        "startMs": 8805,
+        "endMs": 9066,
+        "timestampMs": 8805,
+        "confidence": 0.71
+      },
+      {
+        "text": " संसार",
+        "startMs": 9207,
+        "endMs": 9690,
+        "timestampMs": 9207,
+        "confidence": 0.851
+      }
+    ]
+  },
+  {
+    "start": 9718,
+    "end": 11247,
+    "focus": 3,
+    "words": [
+      {
+        "text": " के",
+        "startMs": 9771,
+        "endMs": 9831,
+        "timestampMs": 9771,
+        "confidence": 0.996
+      },
+      {
+        "text": " रूप",
+        "startMs": 9892,
+        "endMs": 10113,
+        "timestampMs": 9892,
+        "confidence": 0.994
+      },
+      {
+        "text": " में",
+        "startMs": 10153,
+        "endMs": 10274,
+        "timestampMs": 10153,
+        "confidence": 0.642
+      },
+      {
+        "text": " प्रकट",
+        "startMs": 10355,
+        "endMs": 10576,
+        "timestampMs": 10355,
+        "confidence": 0.559
+      },
+      {
+        "text": " होती",
+        "startMs": 10596,
+        "endMs": 10818,
+        "timestampMs": 10596,
+        "confidence": 0.942
+      },
+      {
+        "text": " है।",
+        "startMs": 10858,
+        "endMs": 10919,
+        "timestampMs": 10858,
+        "confidence": 0.663
+      }
+    ]
+  },
+  {
+    "start": 11247,
+    "end": 12447,
+    "focus": 1,
+    "words": [
+      {
+        "text": " ये",
+        "startMs": 11300,
+        "endMs": 11526,
+        "timestampMs": 11300,
+        "confidence": 0.5
+      },
+      {
+        "text": " पहाड़,",
+        "startMs": 11648,
+        "endMs": 12176,
+        "timestampMs": 11648,
+        "confidence": 0.648
+      }
+    ]
+  },
+  {
+    "start": 12447,
+    "end": 13332,
+    "focus": 1,
+    "words": [
+      {
+        "text": " ये",
+        "startMs": 12500,
+        "endMs": 12742,
+        "timestampMs": 12500,
+        "confidence": 0.514
+      },
+      {
+        "text": " नदियाँ,",
+        "startMs": 12822,
+        "endMs": 13305,
+        "timestampMs": 12822,
+        "confidence": 0.819
+      }
+    ]
+  },
+  {
+    "start": 13332,
+    "end": 14479,
+    "focus": 1,
+    "words": [
+      {
+        "text": " ये",
+        "startMs": 13385,
+        "endMs": 13466,
+        "timestampMs": 13385,
+        "confidence": 0.508
+      },
+      {
+        "text": " पेड़,",
+        "startMs": 13586,
+        "endMs": 14029,
+        "timestampMs": 13586,
+        "confidence": 0.578
+      }
+    ]
+  },
+  {
+    "start": 14479,
+    "end": 15589,
+    "focus": 1,
+    "words": [
+      {
+        "text": " और",
+        "startMs": 14532,
+        "endMs": 14633,
+        "timestampMs": 14532,
+        "confidence": 0.986
+      },
+      {
+        "text": " यहाँ",
+        "startMs": 14694,
+        "endMs": 14875,
+        "timestampMs": 14694,
+        "confidence": 0.811
+      },
+      {
+        "text": " तक",
+        "startMs": 14936,
+        "endMs": 15016,
+        "timestampMs": 14936,
+        "confidence": 0.468
+      },
+      {
+        "text": " कि",
+        "startMs": 15157,
+        "endMs": 15198,
+        "timestampMs": 15157,
+        "confidence": 0.497
+      }
+    ]
+  },
+  {
+    "start": 15589,
+    "end": 16517,
+    "focus": 2,
+    "words": [
+      {
+        "text": " आप",
+        "startMs": 15642,
+        "endMs": 15783,
+        "timestampMs": 15642,
+        "confidence": 0.887
+      },
+      {
+        "text": " और",
+        "startMs": 15884,
+        "endMs": 16005,
+        "timestampMs": 15884,
+        "confidence": 0.633
+      },
+      {
+        "text": " मैं",
+        "startMs": 16086,
+        "endMs": 16167,
+        "timestampMs": 16086,
+        "confidence": 0.955
+      },
+      {
+        "text": " भी",
+        "startMs": 16268,
+        "endMs": 16309,
+        "timestampMs": 16268,
+        "confidence": 0.988
+      }
+    ]
+  },
+  {
+    "start": 16517,
+    "end": 17902,
+    "focus": 1,
+    "words": [
+      {
+        "text": " उसी",
+        "startMs": 16570,
+        "endMs": 16831,
+        "timestampMs": 16570,
+        "confidence": 0.854
+      },
+      {
+        "text": " एक",
+        "startMs": 17032,
+        "endMs": 17193,
+        "timestampMs": 17032,
+        "confidence": 0.994
+      },
+      {
+        "text": " चेतना",
+        "startMs": 17293,
+        "endMs": 17634,
+        "timestampMs": 17293,
+        "confidence": 0.867
+      },
+      {
+        "text": " के",
+        "startMs": 17734,
+        "endMs": 17815,
+        "timestampMs": 17734,
+        "confidence": 0.87
+      }
+    ]
+  },
+  {
+    "start": 17902,
+    "end": 19278,
+    "focus": 0,
+    "words": [
+      {
+        "text": " अलग-अलग",
+        "startMs": 17955,
+        "endMs": 18397,
+        "timestampMs": 17955,
+        "confidence": 0.661
+      },
+      {
+        "text": " रूप",
+        "startMs": 18437,
+        "endMs": 18638,
+        "timestampMs": 18437,
+        "confidence": 0.93
+      },
+      {
+        "text": " हैं।",
+        "startMs": 18658,
+        "endMs": 18738,
+        "timestampMs": 18658,
+        "confidence": 0.249
+      }
+    ]
+  },
+  {
+    "start": 19597,
+    "end": 20859,
+    "focus": 2,
+    "words": [
+      {
+        "text": " लेकिन",
+        "startMs": 19650,
+        "endMs": 20005,
+        "timestampMs": 19650,
+        "confidence": 0.896
+      },
+      {
+        "text": " अगर",
+        "startMs": 20045,
+        "endMs": 20227,
+        "timestampMs": 20045,
+        "confidence": 0.89
+      },
+      {
+        "text": " सब",
+        "startMs": 20368,
+        "endMs": 20489,
+        "timestampMs": 20368,
+        "confidence": 0.894
+      },
+      {
+        "text": " कुछ",
+        "startMs": 20569,
+        "endMs": 20730,
+        "timestampMs": 20569,
+        "confidence": 0.838
+      }
+    ]
+  },
+  {
+    "start": 20859,
+    "end": 21935,
+    "focus": 0,
+    "words": [
+      {
+        "text": " शिव",
+        "startMs": 20912,
+        "endMs": 21053,
+        "timestampMs": 20912,
+        "confidence": 0.651
+      },
+      {
+        "text": " ही",
+        "startMs": 21154,
+        "endMs": 21254,
+        "timestampMs": 21154,
+        "confidence": 0.884
+      },
+      {
+        "text": " हैं",
+        "startMs": 21335,
+        "endMs": 21395,
+        "timestampMs": 21335,
+        "confidence": 0.665
+      }
+    ]
+  },
+  {
+    "start": 22189,
+    "end": 23987,
+    "focus": 4,
+    "words": [
+      {
+        "text": " तो",
+        "startMs": 22242,
+        "endMs": 22322,
+        "timestampMs": 22242,
+        "confidence": 0.982
+      },
+      {
+        "text": " इस",
+        "startMs": 22463,
+        "endMs": 22584,
+        "timestampMs": 22463,
+        "confidence": 0.8
+      },
+      {
+        "text": " संसार",
+        "startMs": 22664,
+        "endMs": 23128,
+        "timestampMs": 22664,
+        "confidence": 0.785
+      },
+      {
+        "text": " का",
+        "startMs": 23208,
+        "endMs": 23309,
+        "timestampMs": 23208,
+        "confidence": 0.873
+      },
+      {
+        "text": " अनुभव",
+        "startMs": 23409,
+        "endMs": 23873,
+        "timestampMs": 23409,
+        "confidence": 0.762
+      }
+    ]
+  },
+  {
+    "start": 23987,
+    "end": 25017,
+    "focus": 0,
+    "words": [
+      {
+        "text": " कौन",
+        "startMs": 24040,
+        "endMs": 24275,
+        "timestampMs": 24040,
+        "confidence": 0.601
+      },
+      {
+        "text": " कर",
+        "startMs": 24356,
+        "endMs": 24456,
+        "timestampMs": 24356,
+        "confidence": 0.754
+      },
+      {
+        "text": " रहा",
+        "startMs": 24497,
+        "endMs": 24577,
+        "timestampMs": 24497,
+        "confidence": 0.805
+      },
+      {
+        "text": " है?",
+        "startMs": 24658,
+        "endMs": 24718,
+        "timestampMs": 24658,
+        "confidence": 0.105
+      }
+    ]
+  },
+  {
+    "start": 25017,
+    "end": 26191,
+    "focus": 1,
+    "words": [
+      {
+        "text": " स्वयं",
+        "startMs": 25070,
+        "endMs": 25366,
+        "timestampMs": 25070,
+        "confidence": 0.443
+      },
+      {
+        "text": " शिव।",
+        "startMs": 25480,
+        "endMs": 25651,
+        "timestampMs": 25480,
+        "confidence": 0.471
+      }
+    ]
+  },
+  {
+    "start": 26417,
+    "end": 28375,
+    "focus": 3,
+    "words": [
+      {
+        "text": " जब",
+        "startMs": 26470,
+        "endMs": 26684,
+        "timestampMs": 26470,
+        "confidence": 0.667
+      },
+      {
+        "text": " आप",
+        "startMs": 26704,
+        "endMs": 26745,
+        "timestampMs": 26704,
+        "confidence": 0.0
+      },
+      {
+        "text": " किसी",
+        "startMs": 26826,
+        "endMs": 27027,
+        "timestampMs": 26826,
+        "confidence": 0.726
+      },
+      {
+        "text": " फूल",
+        "startMs": 27108,
+        "endMs": 27270,
+        "timestampMs": 27108,
+        "confidence": 0.664
+      },
+      {
+        "text": " को",
+        "startMs": 27310,
+        "endMs": 27371,
+        "timestampMs": 27310,
+        "confidence": 0.857
+      },
+      {
+        "text": " देखते",
+        "startMs": 27431,
+        "endMs": 27694,
+        "timestampMs": 27431,
+        "confidence": 0.966
+      },
+      {
+        "text": " हैं",
+        "startMs": 27774,
+        "endMs": 27835,
+        "timestampMs": 27774,
+        "confidence": 0.665
+      }
+    ]
+  },
+  {
+    "start": 28609,
+    "end": 29314,
+    "focus": 2,
+    "words": [
+      {
+        "text": " तो",
+        "startMs": 28662,
+        "endMs": 28722,
+        "timestampMs": 28662,
+        "confidence": 0.889
+      },
+      {
+        "text": " उस",
+        "startMs": 28783,
+        "endMs": 28904,
+        "timestampMs": 28783,
+        "confidence": 0.738
+      },
+      {
+        "text": " फूल",
+        "startMs": 29005,
+        "endMs": 29166,
+        "timestampMs": 29005,
+        "confidence": 0.98
+      },
+      {
+        "text": " के",
+        "startMs": 29247,
+        "endMs": 29307,
+        "timestampMs": 29247,
+        "confidence": 0.996
+      }
+    ]
+  },
+  {
+    "start": 29314,
+    "end": 30875,
+    "focus": 3,
+    "words": [
+      {
+        "text": " रूप",
+        "startMs": 29367,
+        "endMs": 29569,
+        "timestampMs": 29367,
+        "confidence": 0.994
+      },
+      {
+        "text": " में",
+        "startMs": 29609,
+        "endMs": 29690,
+        "timestampMs": 29609,
+        "confidence": 0.678
+      },
+      {
+        "text": " भी",
+        "startMs": 29771,
+        "endMs": 29871,
+        "timestampMs": 29771,
+        "confidence": 0.852
+      },
+      {
+        "text": " शिव",
+        "startMs": 30053,
+        "endMs": 30214,
+        "timestampMs": 30053,
+        "confidence": 0.728
+      },
+      {
+        "text": " हैं",
+        "startMs": 30274,
+        "endMs": 30335,
+        "timestampMs": 30274,
+        "confidence": 0.664
+      }
+    ]
+  },
+  {
+    "start": 31309,
+    "end": 32918,
+    "focus": 2,
+    "words": [
+      {
+        "text": " और",
+        "startMs": 31362,
+        "endMs": 31462,
+        "timestampMs": 31362,
+        "confidence": 0.944
+      },
+      {
+        "text": " आपके",
+        "startMs": 31543,
+        "endMs": 31784,
+        "timestampMs": 31543,
+        "confidence": 0.955
+      },
+      {
+        "text": " भीतर",
+        "startMs": 31865,
+        "endMs": 32106,
+        "timestampMs": 31865,
+        "confidence": 0.689
+      },
+      {
+        "text": " बैठकर",
+        "startMs": 32186,
+        "endMs": 32609,
+        "timestampMs": 32186,
+        "confidence": 0.87
+      }
+    ]
+  },
+  {
+    "start": 32918,
+    "end": 33969,
+    "focus": 3,
+    "words": [
+      {
+        "text": " उस",
+        "startMs": 32971,
+        "endMs": 33093,
+        "timestampMs": 32971,
+        "confidence": 0.759
+      },
+      {
+        "text": " फूल",
+        "startMs": 33194,
+        "endMs": 33355,
+        "timestampMs": 33194,
+        "confidence": 0.977
+      },
+      {
+        "text": " को",
+        "startMs": 33416,
+        "endMs": 33477,
+        "timestampMs": 33416,
+        "confidence": 0.994
+      },
+      {
+        "text": " देखने",
+        "startMs": 33537,
+        "endMs": 33759,
+        "timestampMs": 33537,
+        "confidence": 0.987
+      },
+      {
+        "text": " वाले",
+        "startMs": 33800,
+        "endMs": 33962,
+        "timestampMs": 33800,
+        "confidence": 0.829
+      }
+    ]
+  },
+  {
+    "start": 33969,
+    "end": 34838,
+    "focus": 1,
+    "words": [
+      {
+        "text": " भी",
+        "startMs": 34022,
+        "endMs": 34103,
+        "timestampMs": 34022,
+        "confidence": 0.772
+      },
+      {
+        "text": " शिव",
+        "startMs": 34204,
+        "endMs": 34265,
+        "timestampMs": 34204,
+        "confidence": 0.167
+      },
+      {
+        "text": " हैं।",
+        "startMs": 34285,
+        "endMs": 34366,
+        "timestampMs": 34285,
+        "confidence": 0.466
+      }
+    ]
+  },
+  {
+    "start": 34838,
+    "end": 35794,
+    "focus": 1,
+    "words": [
+      {
+        "text": " यानी",
+        "startMs": 34891,
+        "endMs": 35052,
+        "timestampMs": 34891,
+        "confidence": 0.806
+      },
+      {
+        "text": " शिव",
+        "startMs": 35133,
+        "endMs": 35254,
+        "timestampMs": 35133,
+        "confidence": 0.282
+      }
+    ]
+  },
+  {
+    "start": 36037,
+    "end": 36790,
+    "focus": 0,
+    "words": [
+      {
+        "text": " स्वयं",
+        "startMs": 36090,
+        "endMs": 36382,
+        "timestampMs": 36090,
+        "confidence": 0.508
+      },
+      {
+        "text": " को",
+        "startMs": 36462,
+        "endMs": 36542,
+        "timestampMs": 36462,
+        "confidence": 0.996
+      },
+      {
+        "text": " ही",
+        "startMs": 36622,
+        "endMs": 36743,
+        "timestampMs": 36622,
+        "confidence": 0.794
+      }
+    ]
+  },
+  {
+    "start": 36790,
+    "end": 37633,
+    "focus": 0,
+    "words": [
+      {
+        "text": " अनगिनत",
+        "startMs": 36843,
+        "endMs": 37225,
+        "timestampMs": 36843,
+        "confidence": 0.976
+      },
+      {
+        "text": " रूपों",
+        "startMs": 37265,
+        "endMs": 37486,
+        "timestampMs": 37265,
+        "confidence": 0.579
+      },
+      {
+        "text": " में",
+        "startMs": 37526,
+        "endMs": 37626,
+        "timestampMs": 37526,
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "start": 37633,
+    "end": 38909,
+    "focus": 0,
+    "words": [
+      {
+        "text": " प्रकट",
+        "startMs": 37686,
+        "endMs": 37947,
+        "timestampMs": 37686,
+        "confidence": 0.588
+      },
+      {
+        "text": " करते",
+        "startMs": 38007,
+        "endMs": 38248,
+        "timestampMs": 38007,
+        "confidence": 0.854
+      },
+      {
+        "text": " हैं",
+        "startMs": 38308,
+        "endMs": 38369,
+        "timestampMs": 38308,
+        "confidence": 0.662
+      }
+    ]
+  },
+  {
+    "start": 38959,
+    "end": 39845,
+    "focus": 1,
+    "words": [
+      {
+        "text": " और",
+        "startMs": 39012,
+        "endMs": 39092,
+        "timestampMs": 39012,
+        "confidence": 0.986
+      },
+      {
+        "text": " स्वयं",
+        "startMs": 39213,
+        "endMs": 39415,
+        "timestampMs": 39213,
+        "confidence": 0.549
+      },
+      {
+        "text": " ही",
+        "startMs": 39495,
+        "endMs": 39616,
+        "timestampMs": 39495,
+        "confidence": 0.825
+      }
+    ]
+  },
+  {
+    "start": 39845,
+    "end": 40510,
+    "focus": 1,
+    "words": [
+      {
+        "text": " उन",
+        "startMs": 39898,
+        "endMs": 39999,
+        "timestampMs": 39898,
+        "confidence": 0.848
+      },
+      {
+        "text": " रूपों",
+        "startMs": 40059,
+        "endMs": 40321,
+        "timestampMs": 40059,
+        "confidence": 0.942
+      },
+      {
+        "text": " का",
+        "startMs": 40401,
+        "endMs": 40482,
+        "timestampMs": 40401,
+        "confidence": 0.784
+      }
+    ]
+  },
+  {
+    "start": 40510,
+    "end": 41739,
+    "focus": 0,
+    "words": [
+      {
+        "text": " अनुभव",
+        "startMs": 40563,
+        "endMs": 40824,
+        "timestampMs": 40563,
+        "confidence": 0.718
+      },
+      {
+        "text": " भी",
+        "startMs": 40905,
+        "endMs": 40986,
+        "timestampMs": 40905,
+        "confidence": 0.81
+      },
+      {
+        "text": " करते",
+        "startMs": 41046,
+        "endMs": 41288,
+        "timestampMs": 41046,
+        "confidence": 0.821
+      },
+      {
+        "text": " हैं।",
+        "startMs": 41328,
+        "endMs": 41408,
+        "timestampMs": 41328,
+        "confidence": 0.501
+      }
+    ]
+  },
+  {
+    "start": 41739,
+    "end": 42547,
+    "focus": 2,
+    "words": [
+      {
+        "text": " और",
+        "startMs": 41792,
+        "endMs": 41873,
+        "timestampMs": 41792,
+        "confidence": 0.988
+      },
+      {
+        "text": " यही",
+        "startMs": 41953,
+        "endMs": 42135,
+        "timestampMs": 41953,
+        "confidence": 0.774
+      },
+      {
+        "text": " शिव",
+        "startMs": 42236,
+        "endMs": 42337,
+        "timestampMs": 42236,
+        "confidence": 0.774
+      },
+      {
+        "text": " की",
+        "startMs": 42438,
+        "endMs": 42519,
+        "timestampMs": 42438,
+        "confidence": 0.845
+      }
+    ]
+  },
+  {
+    "start": 42547,
+    "end": 43698,
+    "focus": 0,
+    "words": [
+      {
+        "text": " महिमा",
+        "startMs": 42600,
+        "endMs": 42923,
+        "timestampMs": 42600,
+        "confidence": 0.906
+      },
+      {
+        "text": " है",
+        "startMs": 42984,
+        "endMs": 43105,
+        "timestampMs": 42984,
+        "confidence": 0.95
+      },
+      {
+        "text": " कि",
+        "startMs": 43227,
+        "endMs": 43267,
+        "timestampMs": 43227,
+        "confidence": 0.494
+      }
+    ]
+  },
+  {
+    "start": 43698,
+    "end": 45248,
+    "focus": 0,
+    "words": [
+      {
+        "text": " अनेक",
+        "startMs": 43751,
+        "endMs": 44134,
+        "timestampMs": 43751,
+        "confidence": 0.96
+      },
+      {
+        "text": " रूपों",
+        "startMs": 44234,
+        "endMs": 44536,
+        "timestampMs": 44234,
+        "confidence": 0.728
+      },
+      {
+        "text": " में",
+        "startMs": 44637,
+        "endMs": 44717,
+        "timestampMs": 44637,
+        "confidence": 0.992
+      }
+    ]
+  },
+  {
+    "start": 45248,
+    "end": 46092,
+    "focus": 0,
+    "words": [
+      {
+        "text": " प्रकट",
+        "startMs": 45301,
+        "endMs": 45542,
+        "timestampMs": 45301,
+        "confidence": 0.559
+      },
+      {
+        "text": " होकर",
+        "startMs": 45602,
+        "endMs": 45884,
+        "timestampMs": 45602,
+        "confidence": 0.791
+      },
+      {
+        "text": " भी",
+        "startMs": 45964,
+        "endMs": 46085,
+        "timestampMs": 45964,
+        "confidence": 0.862
+      }
+    ]
+  },
+  {
+    "start": 46092,
+    "end": 47247,
+    "focus": 1,
+    "words": [
+      {
+        "text": " वे",
+        "startMs": 46145,
+        "endMs": 46346,
+        "timestampMs": 46145,
+        "confidence": 0.628
+      },
+      {
+        "text": " सदैव",
+        "startMs": 46447,
+        "endMs": 46808,
+        "timestampMs": 46447,
+        "confidence": 0.745
+      }
+    ]
+  },
+  {
+    "start": 47247,
+    "end": 47920,
+    "focus": 0,
+    "words": [
+      {
+        "text": " एक",
+        "startMs": 47300,
+        "endMs": 47541,
+        "timestampMs": 47300,
+        "confidence": 0.838
+      },
+      {
+        "text": " हैं।",
+        "startMs": 47561,
+        "endMs": 47643,
+        "timestampMs": 47561,
+        "confidence": 0.292
+      }
+    ]
+  }
+]
