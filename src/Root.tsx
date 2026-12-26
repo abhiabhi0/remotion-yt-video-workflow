@@ -2,6 +2,7 @@ import React from 'react';
 import { Composition, Folder, staticFile, type CalculateMetadataFunction } from 'remotion';
 import { getAudioDurationInSeconds } from '@remotion/media-utils';
 import { PROJECT_REGISTRY, type RegistryEntry } from './generated/registry';
+import { SpiritualLong } from './templates/SpiritualLong';
 
 function createFallbackCalculateMetadata(
   entry: RegistryEntry,
@@ -63,6 +64,33 @@ function groupByChannelAndProject(entries: readonly RegistryEntry[]) {
 
 export const RemotionRoot: React.FC = () => {
   const grouped = groupByChannelAndProject(PROJECT_REGISTRY);
+
+  if (PROJECT_REGISTRY.length === 0) {
+    return (
+      <Composition
+        id="Starter-Spiritual-Long"
+        component={SpiritualLong as unknown as React.FC<Record<string, unknown>>}
+        fps={30}
+        width={1920}
+        height={1080}
+        durationInFrames={900}
+        defaultProps={{
+          project: 'starter',
+          video: 'long-en',
+          config: {
+            id: 'Starter-Spiritual-Long',
+            title: 'Scaffold a project with: npm run new -- av-topic/long-en',
+            channel: 'av',
+            format: 'long',
+            language: 'en',
+            width: 1920,
+            height: 1080,
+            fps: 30,
+          },
+        }}
+      />
+    );
+  }
 
   return (
     <>

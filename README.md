@@ -134,8 +134,16 @@ Direct Python usage still works unchanged:
 
 ---
 
-## 6. Validation & Git Tracking
+## 6. Validation, Repo Size & Git Tracking
 
 - **TypeScript & lint:** `npx tsc --noEmit` and `npm run lint`
-- **Git-tracked in `public/`:** `config.json`, `script.txt`, `script.json`, `timestamps.json`, `word-timestamps*.json`, `sentence-timestamps*.json`, `phrase-timestamps*.json`, `scenes.json`, `timeline.json`, `caption-plan.json`, `shot-plan.json`, `CREDITS.json`, `transcript.txt`, `*.srt`, `*.vtt`, `*.md`, and `public/shared/images/`.
-- **Git-ignored:** large binary audio/video files (`voiceover.*`, `bgm.*`, `score.*`, `assets/`), `out/`, `.venv-*`, `models/`, `.env`, and temporary files. Back up local media outside Git before major machine changes.
+- **Repository size check:** `npm run repo:size` (verifies tracked file count `<= 5,000` and uncompressed size `<= 100 MB` for Gemini GitHub import)
+- **Git-tracked:** reusable framework code (`src/components/`, `src/templates/`, `src/types/`, `src/utils/`, `src/Root.tsx`), canonical AI skills (`.agents/skills/`), workflows (`docs/workflows/`), CLI & TTS scripts (`scripts/`), and configuration templates.
+- **Git-ignored (local-only):** `public/`, `src/projects/`, `src/generated/`, `.claude/skills/` (junctions), `out/`, `.venv-*`, `models/`, `.env`, and heavy media/font binaries.
+- **Fresh clone setup:**
+  ```powershell
+  npm ci
+  npm run skills:link   # Recreates .claude/skills/* -> .agents/skills/* junctions
+  npm run new -- av-gita-02/long-en
+  ```
+  Back up `public/` and `src/projects/` locally outside Git if moving between machines.

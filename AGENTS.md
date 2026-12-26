@@ -32,5 +32,5 @@
 - Run `npx tsc --noEmit` after TS/TSX changes; report exact results. For 8 GB RAM machines use `--concurrency=2` on renders (`npm run render -- <project>/<video>`).
 - Prefer local/free materials; verify commercial licenses and provider availability; no paid calls without explicit approval.
 - Full renders, publishing, archive tags and overwriting approved assets **require explicit approval after preview**.
-- Keep ignored `public/` audio, video, renders, private media, provider keys and copyrighted downloads out of Git. Track lightweight `config.json`, `script.txt`, `timestamps.json`, `scenes.json`, `CREDITS.json` and `.srt` files. Record asset retrieval for reproducibility.
-- Exception: reusable generated artwork lives in `public/shared/images/`, with a visual catalog and provenance/checksum manifest, and may be committed. All workflows should search and reuse this common library first (`node scripts/shared-images.mjs`).
+- Keep `public/`, `src/projects/`, `src/generated/`, renders, private media, provider keys, and heavy binaries out of Git. Only reusable framework code, skills (`.agents/skills/`), templates, components, utilities, scripts, and documentation are tracked.
+- Run `npm run repo:size` to verify tracked size/count stay within Gemini import limits (<= 100 MB, <= 5,000 files). On a fresh clone, run `npm run skills:link` to recreate `.claude/skills/` junctions.

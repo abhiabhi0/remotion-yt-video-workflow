@@ -36,10 +36,11 @@
     "typescript": "5.9.3"
   },
   "scripts": {
+    "postinstall": "node scripts/generate-registry.mjs",
     "dev": "npm run studio",
     "build": "node scripts/generate-registry.mjs && remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc",
+    "lint": "node scripts/generate-registry.mjs && eslint src && tsc",
     "registry": "node scripts/generate-registry.mjs",
     "new": "node scripts/cli.mjs new",
     "voiceover": "node scripts/cli.mjs voiceover",
@@ -47,7 +48,9 @@
     "preview": "node scripts/cli.mjs preview",
     "studio": "node scripts/cli.mjs studio",
     "render": "node scripts/cli.mjs render",
-    "projects": "node scripts/cli.mjs projects"
+    "projects": "node scripts/cli.mjs projects",
+    "repo:size": "node scripts/repo-size.mjs",
+    "skills:link": "node scripts/setup-skill-junctions.mjs"
   },
   "allowScripts": {
     "esbuild": false

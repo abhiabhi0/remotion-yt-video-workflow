@@ -2,50 +2,57 @@ node_modules
 dist
 .DS_Store
 .env
+.env.*
+!.env.example
 
-# Ignore the output video from Git but not videos you import into src/.
+# Render outputs and local Python/model environments
 out
 .venv-whisper/
 .venv-video-tools/
 /.venv-tts/
 /.venv-tts-misaki/
 /models/kokoro/
-# Local Claude Code junctions to the shared skills
-/.claude/skills/cinetic/
-/.claude/skills/reanimate/
-/.claude/skills/motionmaxxing/
-/.claude/skills/whisperx/
-# Optional upstream showcase media (see pinned Motionmaxxing source)
+
+# Local Claude Code junctions to canonical .agents/skills/
+/.claude/skills/
 /.agents/skills/motionmaxxing/docs/media/
-# Local production inputs, generated data and media
-/public/*
-!/public/shared/
-/public/shared/*
-!/public/shared/images/
-!/public/*/
-/public/*/*
-!/public/*/*/
-/public/*/*/*
-!/public/*/*/config.json
-!/public/*/*/script.txt
-!/public/*/*/script.json
-!/public/*/*/timestamps.json
-!/public/*/*/word-timestamps*.json
-!/public/*/*/sentence-timestamps*.json
-!/public/*/*/phrase-timestamps*.json
-!/public/*/*/scenes.json
-!/public/*/*/timeline.json
-!/public/*/*/caption-plan.json
-!/public/*/*/shot-plan.json
-!/public/*/*/CREDITS.json
-!/public/*/*/transcript.txt
-!/public/*/*/*.srt
-!/public/*/*/*.vtt
-!/public/*/*/*.md
 
+# Entire public/ directory is local-only (scripts, audio, timestamps, assets, shared media)
+/public/
+
+# Project-specific implementations and generated registry are local-only
+/src/projects/
+/src/generated/
+
+# Experiments and caches
 experiments/
-
-.env.*
-!.env.example
 __pycache__/
 *.pyc
+
+# Heavy binary media, fonts, and archives across skills and assets
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.flac
+*.aac
+*.ogg
+*.m4a
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.woff2
+*.woff
+*.ttf
+*.otf
+*.eot
+*.zip
+*.tar
+*.gz
+*.7z
